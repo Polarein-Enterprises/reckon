@@ -1,0 +1,33 @@
+{
+  "document": "returns.md",
+  "synthetic": true,
+  "style": "Internal operations tool, requirement tables with IDs, Given/When/Then acceptance criteria, numbered rollout",
+  "labelled_by": "ai-engineer, by hand, before tuning the planners",
+  "notes": "One task per FR/NFR row. Acceptance criteria belong to their FR task and are not tasks. Integration rows describe how FRs are built and are not separate tasks.",
+  "milestones": [
+    { "title": "Pilot at Leeds with 5 associates", "section": "Rollout", "due": null },
+    { "title": "All Leeds shifts", "section": "Rollout", "due": "2027-06-30" },
+    { "title": "Rotterdam", "section": "Rollout", "due": null }
+  ],
+  "tasks": [
+    { "title": "Scan a return label and show the order", "section": "Functional requirements", "quote": "Associates scan the return label barcode and the console shows the matching order, customer and items." },
+    { "title": "Record a condition grade per item", "section": "Functional requirements", "quote": "Associates record a condition grade for each item: A (resell as new), B (resell as open box), C (refurbish) or D (dispose)." },
+    { "title": "Return grade A and B items to WMS stock within 5 minutes", "section": "Functional requirements", "quote": "Grade A and B items are put back into available stock in the warehouse management system (WMS) within 5 minutes of grading." },
+    { "title": "Trigger the refund when every item is graded", "section": "Functional requirements", "quote": "The console triggers the customer refund through the payments API once every item in the return has a grade." },
+    { "title": "Attach up to 5 webcam photos per item", "section": "Functional requirements", "quote": "Associates can attach up to 5 photos per item from a webcam." },
+    { "title": "Live dashboard for shift leads", "section": "Functional requirements", "quote": "Shift leads see a live dashboard of parcels received, graded and waiting, and the average handling time per associate." },
+    { "title": "Exceptions queue for returns with no matching order", "section": "Functional requirements", "quote": "Returns with no matching order go to an exceptions queue that shift leads work through." },
+    { "title": "Daily reconciliation export for finance", "section": "Functional requirements", "quote": "Finance analysts can export a daily reconciliation file listing refunds and stock movements." },
+    { "title": "Read Dutch-language return labels", "section": "Functional requirements", "quote": "The console reads the Dutch-language return labels used at the Rotterdam site." },
+    { "title": "Show the order in under 1 second for 95% of scans", "section": "Non-functional requirements", "quote": "Scanning a label shows the order in under 1 second for 95% of scans." },
+    { "title": "Okta single sign-on", "section": "Non-functional requirements", "quote": "Associates sign in through the company's existing Okta single sign-on." },
+    { "title": "Log every grade change", "section": "Non-functional requirements", "quote": "Every grade change is logged with the associate, the time and the previous value." },
+    { "title": "Keep working through a 30-minute WMS outage and replay updates", "section": "Non-functional requirements", "quote": "The console keeps working for at least 30 minutes when the WMS is unreachable and replays the stock updates when it comes back." }
+  ],
+  "questions": [
+    { "about": "Rotterdam date", "quote": "Rotterdam, date to be confirmed after the Leeds review." },
+    { "about": "Who signs off grade D disposals", "quote": "Who signs off grade D disposals: the shift lead or a site manager?" },
+    { "about": "Photo retention", "quote": "Do we keep item photos after the refund is paid, and for how long?" },
+    { "about": "Associates seeing their own handling time", "quote": "Should associates see their own average handling time on the dashboard?" }
+  ]
+}

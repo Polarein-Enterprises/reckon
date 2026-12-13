@@ -1,0 +1,39 @@
+{
+  "document": "approvals.md",
+  "synthetic": true,
+  "style": "B2B SaaS feature, numbered sections and numbered requirements, explicit milestone table",
+  "labelled_by": "ai-engineer, by hand, before tuning the planners",
+  "notes": "One task per numbered requirement. 4.3.4 counts as a task (design the notification service for new channels); the Slack/Teams part is out of scope. Goals, users, success metrics and non-goals produce no tasks.",
+  "milestones": [
+    { "title": "M1 Private beta", "section": "Milestones", "due": "2027-02-15" },
+    { "title": "M2 General availability", "section": "Milestones", "due": "2027-03-31" }
+  ],
+  "tasks": [
+    { "title": "Create multi-step approval policies", "section": "Approval policies", "quote": "Admins must be able to create an approval policy with one or more steps." },
+    { "title": "Match policies on amount, supplier and cost centre", "section": "Approval policies", "quote": "A policy applies to a payment when all of its conditions match. Supported conditions: amount above a threshold, supplier is in a list, cost centre is in a list." },
+    { "title": "Pick the policy with the highest threshold when several match", "section": "Approval policies", "quote": "When more than one policy matches a payment, the policy with the highest amount threshold wins." },
+    { "title": "Preview which past payments a policy would match", "section": "Approval policies", "quote": "Admins should be able to preview which payments from the last 90 days a policy would have matched before they turn it on." },
+    { "title": "Keep waiting payments on the policy in force at submission", "section": "Approval policies", "quote": "Changing a policy must not affect payments that are already waiting for approval" },
+    { "title": "Approval inbox sorted by due date", "section": "Approval inbox", "quote": "Approvers must see a list of the payments waiting for their decision, sorted by due date, showing supplier, amount, cost centre and the invoice PDF." },
+    { "title": "Approve or reject a payment, with a comment on rejection", "section": "Approval inbox", "quote": "An approver must be able to approve or reject a payment. A rejection requires a comment, which is shown to the payer." },
+    { "title": "Bulk approve up to 50 payments", "section": "Approval inbox", "quote": "Approvers should be able to approve up to 50 payments at once from the list." },
+    { "title": "Block approving your own payments", "section": "Approval inbox", "quote": "An approver must not be able to approve a payment they submitted themselves." },
+    { "title": "Delegate approvals for a date range", "section": "Approval inbox", "quote": "Approvers can delegate their approvals to a colleague for a date range, for example while on leave." },
+    { "title": "Email the approver when a payment reaches their step", "section": "Notifications", "quote": "The system must email the approver when a payment reaches their step, with a link that opens the payment directly." },
+    { "title": "Daily digest of waiting payments at 09:00", "section": "Notifications", "quote": "The system should send a daily digest at 09:00 in the approver's time zone listing everything still waiting for them." },
+    { "title": "Notify the admin when a step waits more than 3 working days", "section": "Notifications", "quote": "If a step has been waiting for more than 3 working days, the system must notify the admin." },
+    { "title": "Build the notification service so new channels can be added", "section": "Notifications", "quote": "we should build the notification service so that new channels can be added without changing the approval logic" },
+    { "title": "Record approvals, rejections, delegations and policy changes", "section": "Audit log", "quote": "Every approval, rejection, delegation and policy change must be recorded with the user, a timestamp and the before and after values." },
+    { "title": "Filter the audit log and export it to CSV", "section": "Audit log", "quote": "Auditors must be able to filter the log by date range, user, supplier and policy, and export the filtered log to CSV." },
+    { "title": "Make audit entries immutable", "section": "Audit log", "quote": "Audit entries must be immutable." },
+    { "title": "Restrict policy editing to admins", "section": "Permissions and settings", "quote": "Only admins can create, edit or delete approval policies." },
+    { "title": "Workspace setting to turn approvals off", "section": "Permissions and settings", "quote": "A workspace setting must let admins turn approvals off entirely, in which case payments behave as they do today." }
+  ],
+  "questions": [
+    { "about": "Tie-break when two matching policies have the same threshold", "quote": "If two matching policies have the same threshold, TBD." },
+    { "about": "Whether the payer is also notified about stuck approvals", "quote": "Maybe also the payer?" },
+    { "about": "Audit retention period", "quote": "Retention period: 7 years, or whatever the customer's jurisdiction requires?" },
+    { "about": "Can approvers edit the amount", "quote": "Should approvers be able to edit the amount before approving, or only approve or reject?" },
+    { "about": "Per-approver approval limits", "quote": "Do we need an approval limit per approver, for example a budget holder who can approve up to $10,000?" }
+  ]
+}

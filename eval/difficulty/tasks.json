@@ -1,0 +1,1285 @@
+{
+  "version": 1,
+  "note": "Synthetic tasks written for evaluation, not real data. One labeller (the ai-engineer agent). The 48 'dev' tasks were labelled before any rule code existed, but the keyword rules were then written after reading all of them, so dev scores are optimistic. The 16 'holdout' tasks were written and labelled after the rules were frozen and scored once; no rule was changed after that run.",
+  "anchors": {
+    "scope": "1 trivial change (under an hour) ... 2 about a day ... 3 several days ... 4 one to two weeks ... 5 multi-week body of work",
+    "novelty": "1 done many times ... 3 some new territory ... 5 no precedent",
+    "skill": "1 anyone ... 3 competent professional ... 5 rare specialist",
+    "iteration": "1 one pass ... 3 a few review rounds ... 5 many manual revision rounds",
+    "coordination": "1 solo ... 3 a few people or teams ... 5 many people or dependencies",
+    "risk": "1 harmless ... 3 visible to customers ... 5 failure is costly or irreversible",
+    "ai_leverage": "none: tooling barely shortens it; partial: helps with parts; heavy: tooling or AI does most of the mechanical work"
+  },
+  "tasks": [
+    {
+      "id": "fe-01",
+      "domain": "frontend",
+      "split": "dev",
+      "input": {
+        "title": "Fix typo on pricing page",
+        "description": "'Anual' should be 'Annual' in the plan toggle.",
+        "category": "fix",
+        "estimateHours": 0.25
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 1,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "fe-02",
+      "domain": "frontend",
+      "split": "dev",
+      "input": {
+        "title": "Build settings page with profile form",
+        "description": "Name, avatar URL and timezone fields with validation; uses the existing form components.",
+        "category": "build",
+        "points": 3
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 2,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "fe-03",
+      "domain": "frontend",
+      "split": "dev",
+      "input": {
+        "title": "Make the dashboard keyboard accessible",
+        "description": "Audit focus order, add skip links, fix the chart tooltips for screen readers; WCAG 2.2 AA.",
+        "category": "build",
+        "size": "L"
+      },
+      "label": {
+        "scope": 4,
+        "novelty": 3,
+        "skill": 3,
+        "iteration": 2,
+        "coordination": 2,
+        "risk": 2,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "fe-04",
+      "domain": "frontend",
+      "split": "dev",
+      "input": {
+        "title": "Implement drag-and-drop board with optimistic updates",
+        "description": "Reorder cards across columns, roll back on server error, works with touch.",
+        "category": "build",
+        "points": 8,
+        "subtaskCount": 5
+      },
+      "label": {
+        "scope": 4,
+        "novelty": 3,
+        "skill": 3,
+        "iteration": 3,
+        "coordination": 2,
+        "risk": 2,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "fe-05",
+      "domain": "frontend",
+      "split": "dev",
+      "input": {
+        "title": "Landing page for spring campaign",
+        "description": "Static HTML/CSS from the approved Figma: hero, three feature blocks, signup form.",
+        "category": "build",
+        "estimateHours": 6
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 2,
+        "coordination": 2,
+        "risk": 2,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "fe-06",
+      "domain": "frontend",
+      "split": "dev",
+      "input": {
+        "title": "Offline mode for the mobile web app",
+        "description": "Service worker caching, queue writes while offline, conflict resolution on reconnect. Nobody on the team has built sync before.",
+        "category": "build",
+        "size": "XL"
+      },
+      "label": {
+        "scope": 5,
+        "novelty": 4,
+        "skill": 4,
+        "iteration": 3,
+        "coordination": 2,
+        "risk": 4,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "be-01",
+      "domain": "backend",
+      "split": "dev",
+      "input": {
+        "title": "Add created_at index to orders table",
+        "description": "Queries on recent orders are slow; add the index concurrently.",
+        "category": "build",
+        "estimateHours": 1
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 2,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "be-02",
+      "domain": "backend",
+      "split": "dev",
+      "input": {
+        "title": "CRUD endpoints for tags",
+        "description": "List, create, rename, delete tags; same pattern as labels.",
+        "category": "build",
+        "points": 2
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "be-03",
+      "domain": "backend",
+      "split": "dev",
+      "input": {
+        "title": "Integrate Stripe billing with proration",
+        "description": "Plans, upgrades and downgrades with proration, webhooks, invoices; finance must sign off.",
+        "category": "build",
+        "size": "L",
+        "subtaskCount": 6
+      },
+      "label": {
+        "scope": 4,
+        "novelty": 3,
+        "skill": 3,
+        "iteration": 2,
+        "coordination": 3,
+        "risk": 4,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "be-04",
+      "domain": "backend",
+      "split": "dev",
+      "input": {
+        "title": "Fix race condition in job queue that double-charges customers",
+        "description": "Under load two workers can pick the same payment job. Reproduce, fix with row locking, add a test.",
+        "category": "fix",
+        "points": 5
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 3,
+        "skill": 4,
+        "iteration": 2,
+        "coordination": 1,
+        "risk": 5,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "be-05",
+      "domain": "backend",
+      "split": "dev",
+      "input": {
+        "title": "Design and build multi-region data replication",
+        "description": "Active-passive replication across EU and US with failover; legal requires EU data to stay in the EU.",
+        "category": "build",
+        "size": "XL",
+        "subtaskCount": 10
+      },
+      "label": {
+        "scope": 5,
+        "novelty": 5,
+        "skill": 5,
+        "iteration": 3,
+        "coordination": 4,
+        "risk": 5,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "be-06",
+      "domain": "backend",
+      "split": "dev",
+      "input": {
+        "title": "Write migration to rename user.fullname to user.name",
+        "category": "build",
+        "estimateHours": 3
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 2,
+        "risk": 3,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "inf-01",
+      "domain": "infra",
+      "split": "dev",
+      "input": {
+        "title": "Rotate expired TLS certificate on staging",
+        "category": "operate",
+        "estimateHours": 0.5
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 2,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "inf-02",
+      "domain": "infra",
+      "split": "dev",
+      "input": {
+        "title": "Set up CI pipeline with lint, test and preview deploys",
+        "category": "operate",
+        "points": 3
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 3,
+        "iteration": 2,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "inf-03",
+      "domain": "infra",
+      "split": "dev",
+      "input": {
+        "title": "Migrate production database from Postgres 14 to 16",
+        "description": "Dry run on a copy, schedule a downtime window with support, rollback plan.",
+        "category": "operate",
+        "size": "L",
+        "subtaskCount": 7
+      },
+      "label": {
+        "scope": 4,
+        "novelty": 3,
+        "skill": 4,
+        "iteration": 2,
+        "coordination": 4,
+        "risk": 5,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "inf-04",
+      "domain": "infra",
+      "split": "dev",
+      "input": {
+        "title": "Move all services to Kubernetes",
+        "description": "Containerise 9 services, Helm charts, secrets, observability; first time running k8s.",
+        "category": "operate",
+        "size": "XL",
+        "subtaskCount": 12
+      },
+      "label": {
+        "scope": 5,
+        "novelty": 4,
+        "skill": 4,
+        "iteration": 3,
+        "coordination": 4,
+        "risk": 4,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "inf-05",
+      "domain": "infra",
+      "split": "dev",
+      "input": {
+        "title": "Add uptime alert for the API",
+        "category": "operate",
+        "estimateHours": 1
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "des-01",
+      "domain": "design",
+      "split": "dev",
+      "input": {
+        "title": "Export app icons in all sizes",
+        "category": "design",
+        "estimateHours": 1
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 1,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "des-02",
+      "domain": "design",
+      "split": "dev",
+      "input": {
+        "title": "Design onboarding flow for new users",
+        "description": "Five screens, empty states, copy with the writer, test with five users, two rounds of feedback from the founders.",
+        "category": "design",
+        "size": "L",
+        "subtaskCount": 4
+      },
+      "label": {
+        "scope": 4,
+        "novelty": 2,
+        "skill": 3,
+        "iteration": 4,
+        "coordination": 3,
+        "risk": 3,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "des-03",
+      "domain": "design",
+      "split": "dev",
+      "input": {
+        "title": "Create brand identity: logo, palette, type",
+        "description": "New company, no existing brand. Several concept rounds with the founders.",
+        "category": "design",
+        "size": "XL"
+      },
+      "label": {
+        "scope": 5,
+        "novelty": 4,
+        "skill": 4,
+        "iteration": 5,
+        "coordination": 3,
+        "risk": 3,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "des-04",
+      "domain": "design",
+      "split": "dev",
+      "input": {
+        "title": "Redline specs for the settings page",
+        "category": "design",
+        "estimateHours": 4
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 2,
+        "risk": 1,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "des-05",
+      "domain": "design",
+      "split": "dev",
+      "input": {
+        "title": "Update button colours to the new palette in the component library",
+        "category": "design",
+        "points": 1
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 1,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "des-06",
+      "domain": "design",
+      "split": "dev",
+      "input": {
+        "title": "Design data visualisation for forecast confidence intervals",
+        "description": "Show uncertainty clearly to non-technical founders; explore several chart options; review with the mathematician.",
+        "category": "design",
+        "points": 5
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 4,
+        "skill": 4,
+        "iteration": 4,
+        "coordination": 2,
+        "risk": 2,
+        "ai_leverage": "none"
+      }
+    },
+    {
+      "id": "des-07",
+      "domain": "design",
+      "split": "dev",
+      "input": {
+        "title": "Usability test the checkout with 6 customers",
+        "description": "Recruit, run sessions, synthesise findings.",
+        "category": "research",
+        "size": "M"
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 3,
+        "iteration": 1,
+        "coordination": 3,
+        "risk": 1,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "vid-01",
+      "domain": "video",
+      "split": "dev",
+      "input": {
+        "title": "Trim the webinar recording and upload to YouTube",
+        "description": "Cut the first 5 minutes, add the standard end card.",
+        "estimateHours": 1
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 1,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "vid-02",
+      "domain": "video",
+      "split": "dev",
+      "input": {
+        "title": "Edit 60-second product launch video",
+        "description": "From 3 hours of footage; music, captions, client review rounds until sign-off.",
+        "category": "video",
+        "size": "M"
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 3,
+        "iteration": 5,
+        "coordination": 3,
+        "risk": 3,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "vid-03",
+      "domain": "video",
+      "split": "dev",
+      "input": {
+        "title": "Colour grade the brand documentary",
+        "description": "Manual grade of 40 shots to match the director's look; two review sessions.",
+        "category": "video",
+        "estimateHours": 24
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 4,
+        "iteration": 4,
+        "coordination": 2,
+        "risk": 2,
+        "ai_leverage": "none"
+      }
+    },
+    {
+      "id": "vid-04",
+      "domain": "video",
+      "split": "dev",
+      "input": {
+        "title": "Add burned-in captions to five social clips",
+        "category": "video",
+        "estimateHours": 2
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 1,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "vid-05",
+      "domain": "video",
+      "split": "dev",
+      "input": {
+        "title": "Motion graphics intro sequence for the podcast",
+        "description": "Animated logo reveal, 8 seconds, After Effects; several rounds with the host.",
+        "category": "design",
+        "points": 5
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 3,
+        "skill": 4,
+        "iteration": 4,
+        "coordination": 2,
+        "risk": 1,
+        "ai_leverage": "none"
+      }
+    },
+    {
+      "id": "vid-06",
+      "domain": "video",
+      "split": "dev",
+      "input": {
+        "title": "Film and edit customer testimonial series (4 customers)",
+        "description": "Coordinate shoots at customer sites, crew of two, interviews, edit four 2-minute videos, legal releases.",
+        "category": "video",
+        "size": "XL",
+        "subtaskCount": 8
+      },
+      "label": {
+        "scope": 5,
+        "novelty": 2,
+        "skill": 4,
+        "iteration": 4,
+        "coordination": 5,
+        "risk": 3,
+        "ai_leverage": "none"
+      }
+    },
+    {
+      "id": "vid-07",
+      "domain": "video",
+      "split": "dev",
+      "input": {
+        "title": "Re-export the explainer video in 9:16 for Reels",
+        "category": "video",
+        "estimateHours": 1.5
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 2,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "wr-01",
+      "domain": "writing",
+      "split": "dev",
+      "input": {
+        "title": "Write release notes for v2.3",
+        "category": "write",
+        "estimateHours": 1
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 2,
+        "risk": 1,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "wr-02",
+      "domain": "writing",
+      "split": "dev",
+      "input": {
+        "title": "Write API reference documentation for the public API",
+        "description": "40 endpoints, examples in curl and TypeScript, reviewed by engineers.",
+        "category": "write",
+        "size": "L"
+      },
+      "label": {
+        "scope": 4,
+        "novelty": 2,
+        "skill": 3,
+        "iteration": 2,
+        "coordination": 3,
+        "risk": 2,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "wr-03",
+      "domain": "writing",
+      "split": "dev",
+      "input": {
+        "title": "Draft privacy policy update for GDPR",
+        "description": "Reflect new subprocessors; legal counsel must approve.",
+        "category": "write",
+        "size": "M"
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 4,
+        "iteration": 3,
+        "coordination": 3,
+        "risk": 5,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "wr-04",
+      "domain": "writing",
+      "split": "dev",
+      "input": {
+        "title": "Blog post: how we cut build times by 60%",
+        "description": "Interview the engineer, draft, one edit round.",
+        "category": "write",
+        "points": 2
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 2,
+        "skill": 2,
+        "iteration": 2,
+        "coordination": 2,
+        "risk": 1,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "wr-05",
+      "domain": "writing",
+      "split": "dev",
+      "input": {
+        "title": "Write grant application for the research fund",
+        "description": "First grant we have applied for; budget, impact case, letters of support from partners; fixed deadline.",
+        "category": "write",
+        "size": "L"
+      },
+      "label": {
+        "scope": 4,
+        "novelty": 4,
+        "skill": 3,
+        "iteration": 3,
+        "coordination": 4,
+        "risk": 4,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "wr-06",
+      "domain": "writing",
+      "split": "dev",
+      "input": {
+        "title": "Fix broken links in the help centre",
+        "category": "fix",
+        "estimateHours": 1
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 1,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "mkt-01",
+      "domain": "marketing",
+      "split": "dev",
+      "input": {
+        "title": "Schedule this week's social posts",
+        "estimateHours": 0.5
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 1,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "mkt-02",
+      "domain": "marketing",
+      "split": "dev",
+      "input": {
+        "title": "Plan and run the product launch campaign",
+        "description": "Press, email, social, Product Hunt, partner co-marketing; launch date fixed.",
+        "category": "marketing",
+        "size": "XL",
+        "subtaskCount": 9
+      },
+      "label": {
+        "scope": 5,
+        "novelty": 3,
+        "skill": 4,
+        "iteration": 3,
+        "coordination": 5,
+        "risk": 4,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "mkt-03",
+      "domain": "marketing",
+      "split": "dev",
+      "input": {
+        "title": "A/B test pricing page headline",
+        "description": "Two variants, set up in the experiment tool, run two weeks, report.",
+        "category": "marketing",
+        "points": 2
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 2,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 2,
+        "risk": 2,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "mkt-04",
+      "domain": "marketing",
+      "split": "dev",
+      "input": {
+        "title": "Write and send the monthly newsletter",
+        "category": "write",
+        "estimateHours": 3
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 2,
+        "coordination": 2,
+        "risk": 2,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "mkt-05",
+      "domain": "marketing",
+      "split": "dev",
+      "input": {
+        "title": "Negotiate sponsorship with the conference organisers",
+        "description": "Booth, speaking slot, budget approval from the CEO.",
+        "category": "other",
+        "size": "M"
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 3,
+        "skill": 3,
+        "iteration": 3,
+        "coordination": 3,
+        "risk": 3,
+        "ai_leverage": "none"
+      }
+    },
+    {
+      "id": "mkt-06",
+      "domain": "marketing",
+      "split": "dev",
+      "input": {
+        "title": "Set up Google Ads campaign for the new segment",
+        "description": "Keyword research, ad copy, budget caps, conversion tracking.",
+        "category": "marketing",
+        "points": 3
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 3,
+        "skill": 3,
+        "iteration": 2,
+        "coordination": 1,
+        "risk": 3,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ops-01",
+      "domain": "ops",
+      "split": "dev",
+      "input": {
+        "title": "Order new laptops for the two new hires",
+        "category": "operate",
+        "estimateHours": 1
+      },
+      "label": {
+        "scope": 1,
+        "novelty": 1,
+        "skill": 1,
+        "iteration": 1,
+        "coordination": 2,
+        "risk": 1,
+        "ai_leverage": "none"
+      }
+    },
+    {
+      "id": "ops-02",
+      "domain": "ops",
+      "split": "dev",
+      "input": {
+        "title": "Run the quarterly access review",
+        "description": "Check every account in 14 systems with team leads, remove stale access, record evidence for SOC 2.",
+        "category": "operate",
+        "size": "M"
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 4,
+        "risk": 4,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ops-03",
+      "domain": "ops",
+      "split": "dev",
+      "input": {
+        "title": "Choose and roll out a new payroll provider",
+        "description": "Compare three vendors, sign the contract, migrate employee data, parallel run for one month.",
+        "category": "operate",
+        "size": "XL",
+        "subtaskCount": 6
+      },
+      "label": {
+        "scope": 5,
+        "novelty": 3,
+        "skill": 3,
+        "iteration": 2,
+        "coordination": 4,
+        "risk": 5,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ops-04",
+      "domain": "ops",
+      "split": "dev",
+      "input": {
+        "title": "Clear the customer support ticket backlog",
+        "description": "About 30 tickets, mostly password resets and billing questions.",
+        "category": "support",
+        "estimateHours": 6
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 1,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 2,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "ops-05",
+      "domain": "ops",
+      "split": "dev",
+      "input": {
+        "title": "Organise the team offsite",
+        "description": "Venue, travel for 12 people, agenda, budget.",
+        "category": "other",
+        "size": "L"
+      },
+      "label": {
+        "scope": 4,
+        "novelty": 2,
+        "skill": 2,
+        "iteration": 2,
+        "coordination": 5,
+        "risk": 2,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ho-01",
+      "domain": "frontend",
+      "split": "holdout",
+      "input": {
+        "title": "Add dark mode toggle to the web app",
+        "description": "Theme tokens already exist; persist the choice per user; check contrast on all pages.",
+        "category": "build",
+        "points": 3
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 2,
+        "iteration": 2,
+        "coordination": 1,
+        "risk": 1,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "ho-02",
+      "domain": "frontend",
+      "split": "holdout",
+      "input": {
+        "title": "Replace the date picker library",
+        "description": "The current one is unmaintained; 23 forms use it.",
+        "category": "build",
+        "size": "M"
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 2,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "ho-03",
+      "domain": "backend",
+      "split": "holdout",
+      "input": {
+        "title": "Rate-limit the public API per key",
+        "description": "Token bucket in Redis, 429 with Retry-After, dashboard for abuse.",
+        "category": "build",
+        "points": 5
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 3,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 3,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ho-04",
+      "domain": "backend",
+      "split": "holdout",
+      "input": {
+        "title": "Investigate memory leak in the report worker",
+        "description": "Worker restarts every 6 hours in production; no repro locally yet.",
+        "category": "fix"
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 3,
+        "skill": 4,
+        "iteration": 2,
+        "coordination": 1,
+        "risk": 3,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ho-05",
+      "domain": "infra",
+      "split": "holdout",
+      "input": {
+        "title": "Set up nightly backups with a restore drill",
+        "description": "Encrypted backups to a second region, monthly restore test documented.",
+        "category": "operate",
+        "size": "M"
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 3,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 4,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ho-06",
+      "domain": "design",
+      "split": "holdout",
+      "input": {
+        "title": "Design empty states for the five main screens",
+        "description": "No illustrations; copy reviewed by the writer.",
+        "category": "design",
+        "estimateHours": 8
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 2,
+        "coordination": 2,
+        "risk": 1,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ho-07",
+      "domain": "design",
+      "split": "holdout",
+      "input": {
+        "title": "Rebrand the marketing site",
+        "description": "Apply the new identity across 30 pages, new photography direction, sign-off from the CEO and the agency.",
+        "category": "design",
+        "size": "XL",
+        "subtaskCount": 7
+      },
+      "label": {
+        "scope": 5,
+        "novelty": 3,
+        "skill": 4,
+        "iteration": 4,
+        "coordination": 4,
+        "risk": 3,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ho-08",
+      "domain": "video",
+      "split": "holdout",
+      "input": {
+        "title": "Cut a 15-second teaser from the launch film",
+        "description": "Three versions for the client to pick from, then fixes.",
+        "category": "video",
+        "estimateHours": 5
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 3,
+        "iteration": 3,
+        "coordination": 2,
+        "risk": 2,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ho-09",
+      "domain": "video",
+      "split": "holdout",
+      "input": {
+        "title": "Sound mix and noise clean-up for the interview series",
+        "description": "Six episodes recorded in noisy rooms; mix by ear to broadcast loudness.",
+        "category": "video",
+        "estimateHours": 20
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 4,
+        "iteration": 2,
+        "coordination": 1,
+        "risk": 2,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ho-10",
+      "domain": "writing",
+      "split": "holdout",
+      "input": {
+        "title": "Translate the help centre into German",
+        "description": "120 articles; a native speaker reviews.",
+        "category": "write",
+        "size": "L"
+      },
+      "label": {
+        "scope": 4,
+        "novelty": 2,
+        "skill": 3,
+        "iteration": 2,
+        "coordination": 2,
+        "risk": 2,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "ho-11",
+      "domain": "writing",
+      "split": "holdout",
+      "input": {
+        "title": "Proofread the annual report",
+        "category": "write",
+        "estimateHours": 3
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 1,
+        "risk": 2,
+        "ai_leverage": "heavy"
+      }
+    },
+    {
+      "id": "ho-12",
+      "domain": "marketing",
+      "split": "holdout",
+      "input": {
+        "title": "Run a customer webinar on the new reporting features",
+        "description": "Slides, demo, invite list, Q&A with the product lead.",
+        "category": "marketing",
+        "size": "M"
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 3,
+        "iteration": 2,
+        "coordination": 3,
+        "risk": 2,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ho-13",
+      "domain": "marketing",
+      "split": "holdout",
+      "input": {
+        "title": "Update the pricing on the website and in the app store listings",
+        "category": "marketing",
+        "estimateHours": 2
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 1,
+        "iteration": 1,
+        "coordination": 2,
+        "risk": 3,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ho-14",
+      "domain": "ops",
+      "split": "holdout",
+      "input": {
+        "title": "Renew the office lease",
+        "description": "Negotiate terms with the landlord; board approval needed.",
+        "category": "other"
+      },
+      "label": {
+        "scope": 3,
+        "novelty": 2,
+        "skill": 3,
+        "iteration": 3,
+        "coordination": 3,
+        "risk": 4,
+        "ai_leverage": "none"
+      }
+    },
+    {
+      "id": "ho-15",
+      "domain": "ops",
+      "split": "holdout",
+      "input": {
+        "title": "Onboard three contractors",
+        "description": "Contracts, accounts, laptops, first-week plan.",
+        "category": "operate",
+        "estimateHours": 6
+      },
+      "label": {
+        "scope": 2,
+        "novelty": 1,
+        "skill": 2,
+        "iteration": 1,
+        "coordination": 3,
+        "risk": 2,
+        "ai_leverage": "partial"
+      }
+    },
+    {
+      "id": "ho-16",
+      "domain": "ops",
+      "split": "holdout",
+      "input": {
+        "title": "Answer the security questionnaire from a prospective enterprise customer",
+        "description": "180 questions; answers need input from engineering and legal; the deal depends on it.",
+        "category": "support",
+        "size": "L"
+      },
+      "label": {
+        "scope": 4,
+        "novelty": 2,
+        "skill": 3,
+        "iteration": 2,
+        "coordination": 4,
+        "risk": 4,
+        "ai_leverage": "partial"
+      }
+    }
+  ]
+}

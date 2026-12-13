@@ -1,0 +1,33 @@
+{
+  "document": "holdout/foodbank.txt",
+  "synthetic": true,
+  "held_out": true,
+  "style": "Plain text as pasted from a PDF: numbered and ALL-CAPS headings, user stories, phases as plain lines (no list markers)",
+  "labelled_by": "ai-engineer, by hand, before any parser was run on this document; no code was changed after the first run",
+  "notes": "One task per user story and per requirement sentence in section 4. Under-18 guardian contact and certificate checks are one task each. Release phases are milestones.",
+  "milestones": [
+    { "title": "Phase 1 pilot at the north warehouse", "section": "Release plan", "due": null },
+    { "title": "Phase 2 all sites", "section": "Release plan", "due": null }
+  ],
+  "tasks": [
+    { "title": "Browse open shifts for the next four weeks", "section": "Volunteers", "quote": "As a volunteer, I want to see open shifts for the next four weeks at any site, so that I can pick ones that fit my week." },
+    { "title": "Sign up for a shift with text confirmation", "section": "Volunteers", "quote": "As a volunteer, I want to sign up for a shift in two taps and get a confirmation by text message, so that I know I am booked." },
+    { "title": "Cancel a shift up to 24 hours before", "section": "Volunteers", "quote": "As a volunteer, I want to cancel a shift up to 24 hours before it starts, so that the coordinator can find someone else." },
+    { "title": "Reminder the day before a shift", "section": "Volunteers", "quote": "As a volunteer, I want a reminder the day before my shift, so that I do not forget." },
+    { "title": "Create recurring shifts with places", "section": "Coordinators", "quote": "As a coordinator, I want to create recurring shifts (for example every Tuesday 9:00 to 12:00 at the north warehouse) with a number of places, so that I do not set up the same shifts every week." },
+    { "title": "Under-filled shifts view for the next 7 days", "section": "Coordinators", "quote": "As a coordinator, I want to see which shifts are under-filled for the next 7 days, so that I can act early." },
+    { "title": "Message recent site volunteers about an open shift", "section": "Coordinators", "quote": "As a coordinator, I want to message all volunteers who have worked at my site in the last 3 months about an open shift, so that gaps are filled quickly." },
+    { "title": "Tablet check-in at the door", "section": "Coordinators", "quote": "As a coordinator, I want to check volunteers in on a tablet at the door, so that we have an accurate record of who was there." },
+    { "title": "Monthly volunteer hours report by site", "section": "Volunteer manager", "quote": "As the volunteer manager, I want a monthly report of volunteer hours by site, so that I can include it in funding applications." },
+    { "title": "Require guardian contact for under-18s", "section": "Other requirements", "quote": "Volunteers under 18 must have a parent or guardian contact recorded before they can sign up" },
+    { "title": "Require certificates for forklift and driving shifts", "section": "Other requirements", "quote": "some shifts (forklift, driving) need a certificate on file" },
+    { "title": "Keep personal data in the UK or EU", "section": "Other requirements", "quote": "Personal data must stay in the UK or EU." },
+    { "title": "Self-service account deletion", "section": "Other requirements", "quote": "Volunteers should be able to delete their account themselves." },
+    { "title": "English and Polish languages", "section": "Other requirements", "quote": "The app should work in English and Polish; about a third of our volunteers speak Polish at home." }
+  ],
+  "questions": [
+    { "about": "How certificates are verified", "quote": "How do we verify certificates - upload a photo, or does a coordinator confirm in person?" },
+    { "about": "Who pays for text messages", "quote": "Text messages cost money; who pays for them, and is there a monthly budget?" },
+    { "about": "Further languages", "quote": "Other languages maybe later." }
+  ]
+}

@@ -1,0 +1,63 @@
+SYNTHETIC EVALUATION DOCUMENT - held out. Written for the Reckon PRD-parser evaluation set and labelled before any parser was run on it. Harbour Food Bank is fictional.
+
+VOLUNTEER SHIFT SCHEDULING
+
+Harbour Food Bank - product requirements
+Prepared by the operations committee, version 2
+
+1 Background
+
+Harbour Food Bank runs three warehouses and two weekly market stalls with about 350 active volunteers. Shifts are organised today through a shared calendar, a WhatsApp group per site and a paper sign-in sheet. Coordinators spend around 6 hours a week filling gaps, and about one shift in five starts short-staffed.
+
+2 Who uses it
+
+Volunteers sign up for shifts, mostly on their phones. Site coordinators (one per site) publish shifts and handle gaps. The volunteer manager looks at hours across all sites for funding reports.
+
+3 User stories
+
+3.1 Volunteers
+
+As a volunteer, I want to see open shifts for the next four weeks at any site, so that I can pick ones that fit my week.
+
+As a volunteer, I want to sign up for a shift in two taps and get a confirmation by text message, so that I know I am booked.
+
+As a volunteer, I want to cancel a shift up to 24 hours before it starts, so that the coordinator can find someone else.
+
+As a volunteer, I want a reminder the day before my shift, so that I do not forget.
+
+3.2 Coordinators
+
+As a coordinator, I want to create recurring shifts (for example every Tuesday 9:00 to 12:00 at the north warehouse) with a number of places, so that I do not set up the same shifts every week.
+
+As a coordinator, I want to see which shifts are under-filled for the next 7 days, so that I can act early.
+
+As a coordinator, I want to message all volunteers who have worked at my site in the last 3 months about an open shift, so that gaps are filled quickly.
+
+As a coordinator, I want to check volunteers in on a tablet at the door, so that we have an accurate record of who was there.
+
+3.3 Volunteer manager
+
+As the volunteer manager, I want a monthly report of volunteer hours by site, so that I can include it in funding applications.
+
+4 Other requirements
+
+Volunteers under 18 must have a parent or guardian contact recorded before they can sign up, and some shifts (forklift, driving) need a certificate on file. The system should block sign-ups that do not meet these rules.
+
+Personal data must stay in the UK or EU. Volunteers should be able to delete their account themselves.
+
+The app should work in English and Polish; about a third of our volunteers speak Polish at home. Other languages maybe later.
+
+RELEASE PLAN
+
+Phase 1 (pilot at the north warehouse): browsing, sign-up, cancellation, reminders and check-in.
+Phase 2 (all sites): recurring shifts, under-filled view, messaging and the hours report.
+
+OUT OF SCOPE
+
+Payroll or expenses for volunteers.
+Donor management.
+
+OPEN ISSUES
+
+How do we verify certificates - upload a photo, or does a coordinator confirm in person?
+Text messages cost money; who pays for them, and is there a monthly budget?
