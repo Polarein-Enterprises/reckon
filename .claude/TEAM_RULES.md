@@ -1,6 +1,6 @@
 # Team rules (every agent reads this first)
 
-- Repo: `/Users/aman/Desktop/reckon` (pnpm monorepo, macOS, **not a git repository**: several agents edit the same tree at once, so stay strictly inside the files your brief gives you). Product name: **Reckon**. Full brief: `BRIEF.md`. Decisions so far: `DECISIONS.md`. Plan: `PLAN.md`.
+- Repo: `/Users/aman/Desktop/reckon` (pnpm monorepo, macOS, git repository since 13 Dec 2026, remote `Polarein-Enterprises/reckon` (private), branch `main`; several agents edit the same tree at once, so stay strictly inside the files your brief gives you). Product name: **Reckon**. Full brief: `BRIEF.md`. Decisions so far: `DECISIONS.md`. Plan: `PLAN.md`.
 - Your role file is in `.claude/agents/<role>.md`. Follow its mission, file ownership, definition of done and review gate.
 - Stay inside the files you own. If you need a change in someone else's file, write it under "Requests" in your final report instead of editing.
 - Do **not** run `git commit` unless your instructions say you work in a worktree. The manager commits the main tree.
