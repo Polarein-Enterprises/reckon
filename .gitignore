@@ -1,0 +1,17 @@
+node_modules
+.next
+.env
+.env.local
+*.log
+coverage
+test-results
+playwright-report
+__pycache__
+.venv
+.DS_Store
+*.tsbuildinfo
+/screenshots/tmp
+.claude/worktrees/
+.claude/settings.local.json
+.next-*/
+**/e2e/.auth/

@@ -1,0 +1,26 @@
+# Keep secrets and build output out of the build context. Patterns without **/ match only at the
+# context root, so apps/web/.env.local (a developer's secrets) used to reach the build stage, the
+# worker image (COPY . .) and next build's env (review R4-3).
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/.next
+**/.next-*
+**/out
+**/coverage
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+**/__pycache__
+.venv
+.git
+.github
+.claude
+.agents
+screenshots
+research
+*.log
+.DS_Store
+Dockerfile
+docker-compose.yml

@@ -1,0 +1,160 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  PYTHON_VERSION: "3.13"
+  NEXT_TELEMETRY_DISABLED: "1"
+  # Non-secret test values; real secrets never live in CI for these jobs.
+  BETTER_AUTH_SECRET: ci-only-not-a-secret-ci-only-not-a-secret
+  BETTER_AUTH_URL: http://localhost:3000
+  APP_URL: http://localhost:3000
+  ENCRYPTION_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+  CRON_SECRET: ci-cron-secret
+  NOTION_WEBHOOK_VERIFICATION_TOKEN: secret_ci_webhook_token
+  FEATURE_PHASE2: "false"
+
+jobs:
+  checks:
+    name: Typecheck, lint, unit tests, audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -r typecheck
+      - run: pnpm -r lint
+      - run: pnpm -r test
+      - name: Metrics performance budget (500 tasks x 10,000 runs, median < 500 ms)
+        run: pnpm --filter @reckon/metrics bench
+        env:
+          BENCH: "1"
+      - name: Dependency audit (prod, high and above)
+        run: pnpm audit --prod --audit-level high
+
+  golden:
+    name: Python reference and golden values
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: math-ref/requirements.txt
+      - run: python3 -m pip install -r math-ref/requirements.txt
+      - name: Regenerate golden values and fail on drift
+        run: python3 -I math-ref/run_all.py && git diff --exit-code packages/metrics/test/golden
+
+  integration:
+    name: Integration tests (Postgres 16, RLS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      DATABASE_URL: postgres://reckon_app:app_dev_pw@localhost:5432/reckon_test
+      DATABASE_OWNER_URL: postgres://reckon_owner:owner_dev_pw@localhost:5432/reckon_test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Create roles and databases
+        run: bash docker/postgres/init.sh
+      - name: Migrate (owner role)
+        run: pnpm --filter @reckon/web db:migrate
+      - name: Integration tests (app role, forced RLS)
+        run: pnpm --filter @reckon/web run test:integration
+
+  e2e:
+    name: Playwright e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [checks]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      DATABASE_URL: postgres://reckon_app:app_dev_pw@localhost:5432/reckon
+      DATABASE_OWNER_URL: postgres://reckon_owner:owner_dev_pw@localhost:5432/reckon
+      # E2E uses mocked Notion/Anthropic and logs OTP codes instead of sending email.
+      E2E: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Chromium for Playwright 1.63
+        run: pnpm --filter @reckon/web exec playwright install --with-deps chromium
+      - run: bash docker/postgres/init.sh
+      - run: pnpm --filter @reckon/web db:migrate
+      - run: pnpm --filter @reckon/web db:seed
+      - run: pnpm --filter @reckon/web build
+      - run: pnpm --filter @reckon/web e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+          retention-days: 7
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compose file parses
+        run: docker compose config --quiet
+      - name: Build app and worker targets
+        run: |
+          docker build --target app -t reckon-app:ci .
+          docker build --target worker -t reckon-worker:ci .

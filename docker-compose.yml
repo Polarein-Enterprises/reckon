@@ -1,0 +1,75 @@
+# Local / single-host deployment (Vultr later): Postgres 16 + migrate + app + worker.
+#   cp .env.example .env   # fill BETTER_AUTH_SECRET, ENCRYPTION_KEY, CRON_SECRET at least
+#   docker compose up -d --build
+# Put a TLS proxy (Caddy/nginx with X-Accel-Buffering: no) in front for production.
+# Behind that proxy, set TRUST_PROXY=1 in .env (one proxy appending X-Forwarded-For); without it
+# rate limits cannot tell clients apart (see apps/web/.env.example and DECISIONS.md, RV2).
+
+x-app-env: &app-env
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    NODE_ENV: production
+    DATABASE_URL: postgres://reckon_app:${RECKON_APP_PASSWORD:-app_dev_pw}@db:5432/reckon
+    BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
+    APP_URL: ${APP_URL:-http://localhost:3000}
+    DATABASE_OWNER_URL: ""
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_dev_pw}
+      POSTGRES_DB: postgres
+      RECKON_OWNER_PASSWORD: ${RECKON_OWNER_PASSWORD:-owner_dev_pw}
+      RECKON_APP_PASSWORD: ${RECKON_APP_PASSWORD:-app_dev_pw}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sh:/docker-entrypoint-initdb.d/10-reckon-roles.sh:ro
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d reckon"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build:
+      context: .
+      target: worker
+    image: reckon-worker:local
+    command: ["pnpm", "db:migrate"]
+    environment:
+      DATABASE_OWNER_URL: postgres://reckon_owner:${RECKON_OWNER_PASSWORD:-owner_dev_pw}@db:5432/reckon
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      target: app
+    image: reckon-app:local
+    restart: unless-stopped
+    <<: *app-env
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    image: reckon-worker:local
+    restart: unless-stopped
+    <<: *app-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
