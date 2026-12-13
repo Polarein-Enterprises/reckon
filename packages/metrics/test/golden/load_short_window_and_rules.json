@@ -1,0 +1,207 @@
+{
+  "category": "load",
+  "description": "Project started 9 working days ago: W = 9. A Saturday completion counts on Friday and a holiday one on the day before; open subtasks, cancelled items and unassigned items do not count; an unestimated item takes the median (4 points); the completion before the window does not count. 9 x 700 / 600 = 21/2, half to even 10.",
+  "expected": {
+    "binding_project_id": "p5",
+    "days": "21/2",
+    "display": 10,
+    "open_items": 2,
+    "person_id": "u1",
+    "projects": [
+      {
+        "days": "21/2",
+        "display": 10,
+        "done_c": "600/1",
+        "open_c": "700/1",
+        "open_items": 2,
+        "project_id": "p5",
+        "text": "About 10 working days of work",
+        "window_days": 9
+      }
+    ],
+    "projects_with_open_work": 1,
+    "text": "About 10 working days of work",
+    "unpaced_projects": 0
+  },
+  "fn": "personLoad",
+  "id": "load_short_window_and_rules",
+  "input": {
+    "person_id": "u1",
+    "projects": [
+      {
+        "as_of": "2026-03-06",
+        "baseline": null,
+        "calendar": {
+          "holidays": [
+            "2026-01-26",
+            "2026-03-04"
+          ],
+          "working_weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "events": [],
+        "milestones": [],
+        "project": {
+          "id": "p5",
+          "progress_method": "effort",
+          "start_date": "2026-02-23",
+          "target_date": "2026-03-27"
+        },
+        "schema": "reckon.project.v1",
+        "settings": {},
+        "status_updates": [],
+        "tasks": [
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-28T16:00:00Z",
+            "completed_date": "2026-02-28",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "w1",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": "2026-02-24T10:00:00Z",
+            "started_date": "2026-02-24",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-04T16:00:00Z",
+            "completed_date": "2026-03-04",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "w2",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 400,
+            "size": null,
+            "started_at": "2026-03-02T10:00:00Z",
+            "started_date": "2026-03-02",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-20T16:00:00Z",
+            "completed_date": "2026-02-20",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "w3",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 600,
+            "size": null,
+            "started_at": "2026-02-16T10:00:00Z",
+            "started_date": "2026-02-16",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "w4",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "w5",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-02T10:00:00Z",
+            "started_date": "2026-03-02",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "w5a",
+            "milestone_id": null,
+            "parent_id": "w5",
+            "points_c": 800,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "w6",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 800,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "cancelled"
+          },
+          {
+            "assignees": [],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "w7",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 500,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          }
+        ]
+      }
+    ],
+    "schema": "reckon.load.v1"
+  },
+  "spec_version": "1.5.1"
+}

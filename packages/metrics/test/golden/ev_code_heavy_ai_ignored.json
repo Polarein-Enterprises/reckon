@@ -1,0 +1,95 @@
+{
+  "category": "effort_value",
+  "description": "Heavy AI: lines are cheap, so code is shown but not counted.",
+  "expected": {
+    "band": "standard",
+    "basis": "difficulty",
+    "difficulty_index": "1/1",
+    "difficulty_posterior": "1/1",
+    "difficulty_source": "lead",
+    "effort": "150/1",
+    "effort_cu": 150,
+    "evidence": {
+      "code_factor": "1/1",
+      "code_lines": 5000,
+      "code_reason": "ai_heavy",
+      "code_signal": null,
+      "cycle_days": 9,
+      "person_pace": null,
+      "time_factor": "1/1",
+      "time_reason": "no_pace",
+      "time_signal": null,
+      "time_surprise": null,
+      "time_weight": "1/4"
+    },
+    "evidence_factor": "1/1",
+    "multiplier_parts": {
+      "ai": "1/2",
+      "coordination": "1/1",
+      "iteration": "1/1",
+      "novelty": "1/1",
+      "risk": "1/1",
+      "scope": "1/1",
+      "skill": "1/1"
+    },
+    "prior": "1/2",
+    "prior_clamped": false
+  },
+  "fn": "effortValue",
+  "id": "ev_code_heavy_ai_ignored",
+  "input": {
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "code_baseline": "100",
+    "task": {
+      "ai_leverage": "heavy",
+      "assignees": [
+        "u1"
+      ],
+      "code": {
+        "u1": {
+          "additions": 5000,
+          "commits": 1,
+          "deletions": 0,
+          "files": 1,
+          "generated_lines": 0,
+          "prs_merged": 1
+        }
+      },
+      "completed_at": "2026-03-13T16:00:00Z",
+      "completed_date": "2026-03-13",
+      "created_at": "2026-03-02T09:00:00Z",
+      "created_date": "2026-03-02",
+      "difficulty": {
+        "coordination": 3,
+        "iteration": 3,
+        "novelty": 3,
+        "risk": 3,
+        "scope": 3,
+        "skill": 3
+      },
+      "difficulty_source": "lead",
+      "due_date": "2026-03-13",
+      "id": "t",
+      "milestone_id": null,
+      "parent_id": null,
+      "points_c": null,
+      "size": null,
+      "started_at": "2026-03-02T10:00:00Z",
+      "started_date": "2026-03-02",
+      "status": "done"
+    }
+  },
+  "spec_version": "1.5.1"
+}

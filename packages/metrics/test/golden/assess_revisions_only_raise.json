@@ -1,0 +1,79 @@
+{
+  "category": "task_assessment",
+  "description": "An entered revisions count of 3 above the 1 observed bounce: 3 rounds; a missing count would have left 1.",
+  "expected": {
+    "band_1_5": 2,
+    "bounces": 1,
+    "days_late": 1,
+    "done": true,
+    "due": "2026-03-06",
+    "excess_rounds": 3,
+    "expected_rounds": 0,
+    "not_scored": [],
+    "provisional": false,
+    "reopens": 0,
+    "revisions": 3,
+    "rework": 25,
+    "rounds": 3,
+    "score": "415/7",
+    "score_display": 59,
+    "timeline": 85
+  },
+  "fn": "taskAssessment",
+  "id": "assess_revisions_only_raise",
+  "input": {
+    "as_of": "2026-04-02",
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "project": {
+      "events": [
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-05T10:00:00Z",
+          "date": "2026-03-05",
+          "from": "in_review",
+          "task_id": "a",
+          "to": "in_progress",
+          "type": "status"
+        }
+      ],
+      "id": "p1",
+      "owner_id": "lead",
+      "tasks": [
+        {
+          "assignees": [
+            "u1"
+          ],
+          "completed_at": "2026-03-09T16:00:00Z",
+          "completed_date": "2026-03-09",
+          "created_at": "2026-03-02T09:00:00Z",
+          "created_date": "2026-03-02",
+          "due_date": "2026-03-06",
+          "id": "a",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "revisions": 3,
+          "size": null,
+          "started_at": "2026-03-03T10:00:00Z",
+          "started_date": "2026-03-03",
+          "status": "done"
+        }
+      ]
+    },
+    "task_id": "a"
+  },
+  "spec_version": "1.5.1"
+}

@@ -1,0 +1,84 @@
+{
+  "category": "effort_value",
+  "description": "A simple HTML page with heavy AI help: scope 2 (2/5), the other factors 1 (index 250000/1185921), heavy AI 1/2: 300 x 2/5 x 0.2108 x 1/2 = 12.65 -> 13 cu.",
+  "expected": {
+    "band": "very_light",
+    "basis": "difficulty",
+    "difficulty_index": "250000/1185921",
+    "difficulty_posterior": "250000/1185921",
+    "difficulty_source": "lead",
+    "effort": "5000000/395307",
+    "effort_cu": 13,
+    "evidence": {
+      "code_factor": "1/1",
+      "code_lines": 0,
+      "code_reason": "no_code",
+      "code_signal": null,
+      "cycle_days": 9,
+      "person_pace": null,
+      "time_factor": "1/1",
+      "time_reason": "no_pace",
+      "time_signal": null,
+      "time_surprise": null,
+      "time_weight": "1/4"
+    },
+    "evidence_factor": "1/1",
+    "multiplier_parts": {
+      "ai": "1/2",
+      "coordination": "100/121",
+      "iteration": "16/25",
+      "novelty": "25/36",
+      "risk": "100/121",
+      "scope": "2/5",
+      "skill": "25/36"
+    },
+    "prior": "50000/1185921",
+    "prior_clamped": false
+  },
+  "fn": "effortValue",
+  "id": "ev_html_page_heavy_ai",
+  "input": {
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "task": {
+      "ai_leverage": "heavy",
+      "assignees": [
+        "u1"
+      ],
+      "completed_at": "2026-03-13T16:00:00Z",
+      "completed_date": "2026-03-13",
+      "created_at": "2026-03-02T09:00:00Z",
+      "created_date": "2026-03-02",
+      "difficulty": {
+        "coordination": 1,
+        "iteration": 1,
+        "novelty": 1,
+        "risk": 1,
+        "scope": 2,
+        "skill": 1
+      },
+      "difficulty_source": "lead",
+      "due_date": "2026-03-13",
+      "id": "t",
+      "milestone_id": null,
+      "parent_id": null,
+      "points_c": null,
+      "size": null,
+      "started_at": "2026-03-02T10:00:00Z",
+      "started_date": "2026-03-02",
+      "status": "done"
+    }
+  },
+  "spec_version": "1.5.1"
+}

@@ -1,0 +1,326 @@
+{
+  "category": "ev_pace",
+  "description": "Thin history but a baseline: earned-value pace forecast is primary.",
+  "expected": {
+    "as_of": "2026-01-22",
+    "cycle_time": {
+      "excluded_never_started": 0,
+      "items": 2,
+      "p50_days": 5,
+      "p85_days": 7,
+      "values": [
+        5,
+        7
+      ]
+    },
+    "forecast": {
+      "ev_pace": {
+        "available": true,
+        "date": "2026-03-02",
+        "days": 26,
+        "finish_index": 40,
+        "forecast_duration_days": "119/3",
+        "pace_display": "0.86"
+      },
+      "ewma": {
+        "alpha": "1/10",
+        "available": true,
+        "date": "2026-03-06",
+        "days": 29,
+        "label": "rough estimate, not enough history yet",
+        "rate_c_per_day": "99684739838961/2800000000000"
+      },
+      "monte_carlo": {
+        "available": false,
+        "reason": "not_enough_history"
+      },
+      "primary": "ev_pace"
+    },
+    "health": {
+      "level": "at_risk",
+      "signal": "spi_t",
+      "spi_t": "6/7",
+      "stale": false
+    },
+    "progress": {
+      "bp": 3333,
+      "by_method": {
+        "count": "2/5",
+        "effort": "1/3",
+        "manual": null,
+        "milestone": "1/3"
+      },
+      "cancelled_items": 0,
+      "display": 33,
+      "done_c": 500,
+      "done_items": 2,
+      "imputation": "median",
+      "imputed_points_c": null,
+      "items": 5,
+      "manual_set_date": null,
+      "method": "effort",
+      "milestone_fallback_to_effort": true,
+      "milestone_unassigned_items": 0,
+      "remaining_c": 1000,
+      "text": "33%",
+      "total_c": 1500,
+      "unestimated_items": 0,
+      "value": "1/3"
+    },
+    "schedule": {
+      "actual_days": 14,
+      "available": true,
+      "bac_c": 1500,
+      "baseline_start": "2026-01-05",
+      "days_ahead": "-2/1",
+      "days_ahead_display": -2,
+      "days_ahead_text": "2 working days behind",
+      "descoped_baseline_items": 0,
+      "es_days": "12/1",
+      "ev_c": "500/1",
+      "planned_duration_days": 34,
+      "planned_finish": "2026-02-20",
+      "planned_progress": "8/15",
+      "planned_progress_display": {
+        "bp": 5333,
+        "display": 53,
+        "text": "53%"
+      },
+      "pv_c": "800/1",
+      "spi": "5/8",
+      "spi_display": "0.62",
+      "spi_t": "6/7",
+      "spi_t_display": "0.86",
+      "unplannable_baseline_items": 0
+    },
+    "schema": "reckon.report.v1",
+    "scope": {
+      "added_last_5_days_c": 0,
+      "baseline_total_c": 1500,
+      "current_total_c": 1500,
+      "growth": "0/1",
+      "growth_display": 0
+    },
+    "stale": {
+      "idle_working_days": 3,
+      "last_activity": "2026-01-19",
+      "stale": false,
+      "stale_after_days": 5
+    },
+    "throughput": {
+      "added_c": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_c": [
+        0,
+        0,
+        0,
+        0,
+        200,
+        0,
+        0,
+        0,
+        0,
+        300,
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_items": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_days": 14,
+      "items_per_week_display": "0.7",
+      "mean_daily_c": "250/7",
+      "points_per_week_display": "1.8",
+      "window_added_c": 0,
+      "window_days": 14,
+      "window_done_c": 500,
+      "window_done_items": 2,
+      "window_end": "2026-01-22",
+      "window_start": "2026-01-05"
+    }
+  },
+  "fn": "analyzeProject",
+  "id": "forecast_ev_pace",
+  "input": {
+    "as_of": "2026-01-22",
+    "baseline": {
+      "created_date": "2026-01-05",
+      "id": "b1",
+      "milestones": [],
+      "start_date": "2026-01-05",
+      "target_date": "2026-03-27",
+      "tasks": [
+        {
+          "due_date": "2026-01-09",
+          "milestone_id": null,
+          "points_c": 200,
+          "task_id": "a"
+        },
+        {
+          "due_date": "2026-01-14",
+          "milestone_id": null,
+          "points_c": 300,
+          "task_id": "b"
+        },
+        {
+          "due_date": "2026-01-21",
+          "milestone_id": null,
+          "points_c": 300,
+          "task_id": "c"
+        },
+        {
+          "due_date": "2026-02-06",
+          "milestone_id": null,
+          "points_c": 500,
+          "task_id": "d"
+        },
+        {
+          "due_date": "2026-02-20",
+          "milestone_id": null,
+          "points_c": 200,
+          "task_id": "e"
+        }
+      ]
+    },
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "events": [],
+    "milestones": [],
+    "project": {
+      "id": "p1",
+      "progress_method": "effort",
+      "start_date": "2026-01-05",
+      "target_date": "2026-03-27"
+    },
+    "schema": "reckon.project.v1",
+    "settings": {
+      "mc": {
+        "min_history_days": 20
+      }
+    },
+    "status_updates": [],
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": "2026-01-09T16:00:00Z",
+        "completed_date": "2026-01-09",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": "2026-01-09",
+        "id": "a",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 200,
+        "size": null,
+        "started_at": "2026-01-05T10:00:00Z",
+        "started_date": "2026-01-05",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-01-16T16:00:00Z",
+        "completed_date": "2026-01-16",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": "2026-01-14",
+        "id": "b",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 300,
+        "size": null,
+        "started_at": "2026-01-08T10:00:00Z",
+        "started_date": "2026-01-08",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": "2026-01-21",
+        "id": "c",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 300,
+        "size": null,
+        "started_at": "2026-01-19T10:00:00Z",
+        "started_date": "2026-01-19",
+        "status": "in_progress"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": "2026-02-06",
+        "id": "d",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 500,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": "2026-02-20",
+        "id": "e",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 200,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

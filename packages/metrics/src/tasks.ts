@@ -1,0 +1,669 @@
+/**
+ * Task- and project-level forecasting additions (MATH_SPEC.md section 19): per-task chance of finishing by the due
+ * date (Kaplan-Meier with Greenwood interval), ageing work in progress, per-milestone Monte Carlo, throughput
+ * predictability. Exact rationals; the milestone simulation consumes the project's own sfc32 stream in the draw order
+ * of 7.2, so every duration equals the Python reference.
+ */
+import { dayNum, isoDate, type DayNum } from "./calendar";
+import { P50, P85, P95 } from "./cycle-time";
+import { cmpStr, effortUnits, sizeClass } from "./effort";
+import { BEYOND_HORIZON, correctDurations, mcEligibility } from "./forecast/montecarlo";
+import { Project } from "./project";
+import {
+  Rational,
+  chanceDisplay,
+  fmt2,
+  quantileType1,
+  roundHalfEven,
+  sqrtFloor,
+  type ProbabilityDisplay,
+} from "./rational";
+import { Sfc32, mcSeed } from "./rng";
+import { history } from "./throughput";
+import type { MilestoneInput, ProjectInput } from "./types";
+
+export const LOOKBACK_DAYS = 180;
+/** Completions of the size class needed for a survival curve (19.1). */
+export const KM_MIN_COMPLETED = 10;
+/** Completions that took longer than the task's age (19.1). */
+export const KM_MIN_LONGER = 3;
+/** Completions of the size class needed for P50 / P85 (19.2). */
+export const AGEING_MIN_COMPLETED = 5;
+const Z95 = Rational.of(49, 25);
+/** Default conformal factor for milestone forecasts (19.3), from the task-level backtest. */
+export const MILESTONE_FACTOR = Rational.of(19, 10);
+/** Chance bands for task due dates (19.1): unlikely below 3/10, likely from 7/10. */
+export const CHANCE_BANDS = [Rational.of(3, 10), Rational.of(7, 10)] as const;
+export const PRED_MIN_WEEKS = 4;
+/** CV below: stable; at or above PRED_ERRATIC: erratic (19.4, thresholds from the backtest). */
+export const PRED_STABLE = Rational.of(1, 2);
+export const PRED_ERRATIC = Rational.of(1);
+
+// ------------------------------------------------------------------ samples per size class
+
+export interface TaskRiskInput {
+  schema?: "reckon.task_risk.v1";
+  /** The project whose open tasks are assessed; must be one of `projects`. */
+  project_id: string;
+  /** reckon.project.v1 inputs: the project and the workspace's other projects (fallback pool). */
+  projects: ProjectInput[];
+}
+
+interface ClassSample {
+  done: number[];
+  open: number[];
+}
+
+function parseProjects(inp: TaskRiskInput): { target: Project; all: Project[] } {
+  const all = inp.projects.map((p) => new Project(p));
+  const ids = new Set(all.map((p) => p.id));
+  if (ids.size !== all.length) throw new RangeError("duplicate project id");
+  const target = all.find((p) => p.id === inp.project_id);
+  if (!target) throw new RangeError("project_id is not among the projects");
+  return { target, all };
+}
+
+/**
+ * Per size class: cycle times of work items finished in the 180 calendar days up to as_of (events) and ages of open,
+ * started work items (censored).
+ */
+export function classSamples(pr: Project): Map<string, ClassSample> {
+  const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
+  const out = new Map<string, ClassSample>();
+  const lo = pr.asOf - LOOKBACK_DAYS;
+  const get = (cls: string): ClassSample => {
+    let s = out.get(cls);
+    if (!s) {
+      s = { done: [], open: [] };
+      out.set(cls, s);
+    }
+    return s;
+  };
+  for (const t of pr.items) {
+    if (!t.started_date) continue;
+    const cls = sizeClass(units[t.id] as number);
+    const s = dayNum(t.started_date);
+    if (t.status === "done") {
+      if (!t.completed_date) continue;
+      const cd = dayNum(t.completed_date);
+      if (cd < lo || cd > pr.asOf) continue;
+      get(cls).done.push(Math.max(1, pr.cal.index(s, cd)));
+    } else {
+      const age = pr.cal.index(s, pr.asOf);
+      if (age >= 1) get(cls).open.push(age);
+    }
+  }
+  return out;
+}
+
+type PoolSource = "project" | "workspace";
+
+function pool(
+  target: Project,
+  all: readonly Project[],
+  cls: string,
+  minimum: number,
+  cache: Map<string, Map<string, ClassSample>>,
+): { source: PoolSource | null; sample: ClassSample | null } {
+  for (const p of all) if (!cache.has(p.id)) cache.set(p.id, classSamples(p));
+  const own = (cache.get(target.id) as Map<string, ClassSample>).get(cls) ?? { done: [], open: [] };
+  if (own.done.length >= minimum) return { source: "project", sample: own };
+  const done: number[] = [];
+  const open: number[] = [];
+  for (const p of [...all].sort((a, b) => cmpStr(a.id, b.id))) {
+    const c = (cache.get(p.id) as Map<string, ClassSample>).get(cls);
+    if (c) {
+      done.push(...c.done);
+      open.push(...c.open);
+    }
+  }
+  if (done.length >= minimum) return { source: "workspace", sample: { done, open } };
+  return { source: null, sample: null };
+}
+
+// ------------------------------------------------------------------ 19.1 chance of finishing by the due date
+
+/**
+ * Kaplan-Meier: P(T <= age + horizon | T > age), its Greenwood variance, and the number of completions longer than
+ * age. At an event time t the risk set is every observation with time >= t (censored ones at t included).
+ */
+export function kmConditional(sample: ClassSample, age: number, horizon: number): { p: Rational; v: Rational; longer: number } {
+  const times = [...new Set(sample.done.filter((x) => x > age && x <= age + horizon))].sort((a, b) => a - b);
+  let cond = Rational.ONE;
+  let gsum = Rational.ZERO;
+  for (const tj of times) {
+    let nj = 0;
+    for (const x of sample.done) if (x >= tj) nj++;
+    for (const x of sample.open) if (x >= tj) nj++;
+    let dj = 0;
+    for (const x of sample.done) if (x === tj) dj++;
+    cond = cond.mul(Rational.ONE.sub(Rational.of(dj, nj)));
+    if (nj > dj) gsum = gsum.add(Rational.of(dj, nj * (nj - dj)));
+  }
+  let longer = 0;
+  for (const x of sample.done) if (x > age) longer++;
+  return { p: Rational.ONE.sub(cond), v: cond.mul(cond).mul(gsum), longer };
+}
+
+export type TaskChanceStatus =
+  | "estimated"
+  | "no_due_date"
+  | "overdue"
+  | "due_now"
+  | "not_enough_history"
+  | "older_than_history";
+
+export interface TaskChanceRow {
+  task_id: string;
+  size_class: string;
+  age_days: number;
+  due_date: string | null;
+  remaining_days: number | null;
+  source: PoolSource | null;
+  completed_in_sample: number | null;
+  open_in_sample: number | null;
+  longer_than_age: number | null;
+  chance: ProbabilityDisplay | null;
+  /** unlikely (< 3/10), toss_up (< 7/10), likely: the display leads with this (19.1). */
+  band: "unlikely" | "toss_up" | "likely" | null;
+  interval: { lo: string; hi: string; lo_display: number; hi_display: number } | null;
+  status: TaskChanceStatus;
+}
+
+export interface TaskChanceResult {
+  schema: "reckon.task_chance_result.v1";
+  project_id: string;
+  as_of: string;
+  tasks: TaskChanceRow[];
+}
+
+/** For each open, started work item: chance of finishing by its due date (19.1). */
+export function taskChance(inp: TaskRiskInput): TaskChanceResult {
+  const { target: pr, all } = parseProjects(inp);
+  const cache = new Map<string, Map<string, ClassSample>>();
+  const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
+  const rows: TaskChanceRow[] = [];
+  for (const t of [...pr.items].sort((a, b) => cmpStr(a.id, b.id))) {
+    if (t.status === "done" || !t.started_date) continue;
+    const cls = sizeClass(units[t.id] as number);
+    const age = pr.cal.index(dayNum(t.started_date), pr.asOf);
+    const due: DayNum | null = t.due_date ? dayNum(t.due_date) : null;
+    const { source, sample } = pool(pr, all, cls, KM_MIN_COMPLETED, cache);
+    const row: Omit<TaskChanceRow, "status"> = {
+      task_id: t.id,
+      size_class: cls,
+      age_days: age,
+      due_date: due === null ? null : isoDate(due),
+      remaining_days: null,
+      source,
+      completed_in_sample: sample === null ? null : sample.done.length,
+      open_in_sample: sample === null ? null : sample.open.length,
+      longer_than_age: null,
+      chance: null,
+      band: null,
+      interval: null,
+    };
+    if (due === null) {
+      rows.push({ ...row, status: "no_due_date" });
+      continue;
+    }
+    if (due < pr.asOf) {
+      rows.push({ ...row, status: "overdue" });
+      continue;
+    }
+    const r = pr.cal.between(pr.asOf, due);
+    row.remaining_days = r;
+    if (r === 0) {
+      rows.push({ ...row, status: "due_now" });
+      continue;
+    }
+    if (sample === null) {
+      rows.push({ ...row, status: "not_enough_history" });
+      continue;
+    }
+    const km = kmConditional(sample, age, r);
+    row.longer_than_age = km.longer;
+    if (km.longer < KM_MIN_LONGER) {
+      rows.push({ ...row, status: "older_than_history" });
+      continue;
+    }
+    const half = Z95.mul(sqrtFloor(km.v));
+    const lo0 = km.p.sub(half);
+    const hi0 = km.p.add(half);
+    const lo = lo0.lt(0) ? Rational.ZERO : lo0;
+    const hi = hi0.gt(1) ? Rational.ONE : hi0;
+    rows.push({
+      ...row,
+      status: "estimated",
+      chance: chanceDisplay(km.p),
+      band: km.p.lt(CHANCE_BANDS[0]) ? "unlikely" : km.p.lt(CHANCE_BANDS[1]) ? "toss_up" : "likely",
+      interval: {
+        lo: lo.toString(),
+        hi: hi.toString(),
+        lo_display: roundHalfEven(lo.mul(100)),
+        hi_display: roundHalfEven(hi.mul(100)),
+      },
+    });
+  }
+  return { schema: "reckon.task_chance_result.v1", project_id: pr.id, as_of: pr.asOfIso, tasks: rows };
+}
+
+// ------------------------------------------------------------------ 19.2 ageing work in progress
+
+export interface AgeingRow {
+  task_id: string;
+  status: string;
+  size_class: string;
+  age_days: number;
+  source: PoolSource | null;
+  p50_days: number | null;
+  p85_days: number | null;
+  band: "below_p50" | "p50_to_p85" | "above_p85" | null;
+  ageing: boolean;
+}
+
+export interface AgeingResult {
+  schema: "reckon.ageing_result.v1";
+  project_id: string;
+  as_of: string;
+  ageing_items: number;
+  tasks: AgeingRow[];
+}
+
+/** Open, started work items against P50 / P85 of finished items of the same size class; flagged above P85 (19.2). */
+export function ageingWip(inp: TaskRiskInput): AgeingResult {
+  const { target: pr, all } = parseProjects(inp);
+  const cache = new Map<string, Map<string, ClassSample>>();
+  const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
+  const rows: AgeingRow[] = [];
+  for (const t of [...pr.items].sort((a, b) => cmpStr(a.id, b.id))) {
+    if (t.status === "done" || !t.started_date) continue;
+    const cls = sizeClass(units[t.id] as number);
+    const age = pr.cal.index(dayNum(t.started_date), pr.asOf);
+    const { source, sample } = pool(pr, all, cls, AGEING_MIN_COMPLETED, cache);
+    if (sample === null) {
+      rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source: null, p50_days: null, p85_days: null, band: null, ageing: false });
+      continue;
+    }
+    const cts = [...sample.done].sort((a, b) => a - b);
+    const p50 = quantileType1(cts, P50);
+    const p85 = quantileType1(cts, P85);
+    const band = age > p85 ? "above_p85" : age > p50 ? "p50_to_p85" : "below_p50";
+    rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source, p50_days: p50, p85_days: p85, band, ageing: band === "above_p85" });
+  }
+  let ageing = 0;
+  for (const r of rows) if (r.ageing) ageing++;
+  return { schema: "reckon.ageing_result.v1", project_id: pr.id, as_of: pr.asOfIso, ageing_items: ageing, tasks: rows };
+}
+
+// ------------------------------------------------------------------ 19.3 per-milestone forecasts
+
+/**
+ * The project simulation of 7.2 (same seed, same draws, same stopping rule) that also records, per run, the first day
+ * cumulative completed points reach each threshold. Added scope (when sampled) goes after every milestone.
+ * Returns one Int32Array per threshold (BEYOND_HORIZON when not reached) and the project durations.
+ */
+export function simulateMilestones(p: {
+  remainingC: number;
+  doneC: readonly number[];
+  addedRecentC?: readonly number[] | null;
+  runs: number;
+  horizon: number;
+  seed: string;
+  thresholds: readonly number[];
+}): { milestones: Int32Array[]; project: Int32Array } {
+  const rng = new Sfc32(p.seed);
+  const w = p.doneC.length;
+  if (w === 0) throw new RangeError("empty throughput window");
+  const pool = Int32Array.from(p.doneC);
+  const recent = p.addedRecentC && p.addedRecentC.length > 0 ? Int32Array.from(p.addedRecentC) : null;
+  const nr = recent ? recent.length : 0;
+  const kn = p.thresholds.length;
+  const th = Float64Array.from(p.thresholds);
+  const out = Array.from({ length: kn }, () => new Int32Array(p.runs).fill(BEYOND_HORIZON));
+  const proj = new Int32Array(p.runs);
+  for (let run = 0; run < p.runs; run++) {
+    let r = p.remainingC;
+    let cum = 0;
+    let day = 0;
+    let k = 0;
+    let res = BEYOND_HORIZON;
+    for (;;) {
+      day += 1;
+      const x = pool[rng.index(w)] as number;
+      r -= x;
+      cum += x;
+      if (recent) r += recent[rng.index(nr)] as number;
+      while (k < kn && cum >= (th[k] as number)) {
+        (out[k] as Int32Array)[run] = day;
+        k++;
+      }
+      if (r <= 0) {
+        res = day;
+        break;
+      }
+      if (day >= p.horizon) break;
+    }
+    proj[run] = res;
+  }
+  return { milestones: out, project: proj };
+}
+
+export function stragglerSeed(projectId: string, asOfIso: string): string {
+  return `${projectId}|${asOfIso}|mc-stragglers`;
+}
+
+/**
+ * A milestone cannot finish before its slowest started task (19.3). Per run and milestone (in order), each open
+ * started work item of the milestone (by id) draws a cycle time from the project's completions of its size class
+ * longer than its age (ascending; index from the straggler stream); remaining = draw - age. A task older than every
+ * completion of its class sets no bound (no draw). Duration = max(throughput day, slowest remaining); beyond-horizon runs stay beyond. Modifies `durs`.
+ */
+export function stragglerBound(pr: Project, milestoneIds: readonly string[], durs: Int32Array[], runs: number): void {
+  const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
+  const samples = classSamples(pr);
+  const items = [...pr.items].sort((a, b) => cmpStr(a.id, b.id));
+  const perMs: { age: number; longer: number[] }[][] = milestoneIds.map((mid) => {
+    const out: { age: number; longer: number[] }[] = [];
+    for (const t of items) {
+      if (t.status === "done" || !t.started_date || t.milestone_id !== mid) continue;
+      const age = pr.cal.index(dayNum(t.started_date), pr.asOf);
+      const done = samples.get(sizeClass(units[t.id] as number))?.done ?? [];
+      out.push({ age, longer: done.filter((x) => x > age).sort((a, b) => a - b) });
+    }
+    return out;
+  });
+  if (perMs.every((x) => x.length === 0)) return;
+  const rng = new Sfc32(stragglerSeed(pr.id, pr.asOfIso));
+  for (let run = 0; run < runs; run++) {
+    for (let k = 0; k < perMs.length; k++) {
+      let tail = 0;
+      for (const it of perMs[k] as { age: number; longer: number[] }[]) {
+        const rem = it.longer.length > 0 ? (it.longer[rng.index(it.longer.length)] as number) - it.age : 0;
+        if (rem > tail) tail = rem;
+      }
+      const arr = durs[k] as Int32Array;
+      const x = arr[run] as number;
+      if (x !== BEYOND_HORIZON && tail > x) arr[run] = tail;
+    }
+  }
+}
+
+/** Due date ascending (no due date last), then `order` (missing last), then id. */
+export function milestoneOrder(ms: readonly MilestoneInput[]): MilestoneInput[] {
+  const big = 1e9;
+  return [...ms].sort((a, b) => {
+    const an = a.due_date === null || a.due_date === undefined;
+    const bn = b.due_date === null || b.due_date === undefined;
+    if (an !== bn) return an ? 1 : -1;
+    const c = cmpStr(a.due_date ?? "", b.due_date ?? "");
+    if (c !== 0) return c;
+    const ao = a.order ?? big;
+    const bo = b.order ?? big;
+    if (ao !== bo) return ao < bo ? -1 : 1;
+    return cmpStr(a.id, b.id);
+  });
+}
+
+export interface MilestoneForecastRow {
+  milestone_id: string;
+  name: string | null;
+  due_date: string | null;
+  position: number;
+  remaining_c: number;
+  cumulative_c: number;
+  status: "forecast" | "no_open_work";
+  unfinished_runs: number | null;
+  p50_days: number | null;
+  p50_date: string | null;
+  p85_days: number | null;
+  p85_date: string | null;
+  p95_days: number | null;
+  p95_date: string | null;
+  p85_days_raw: number | null;
+  target_days: number | null;
+  /** P85 later than the milestone's date (beyond the horizon counts as later); null without a date. */
+  p85_after_due: boolean | null;
+}
+
+export interface MilestoneForecastResult {
+  schema: "reckon.milestone_forecast_result.v1";
+  project_id: string;
+  as_of: string;
+  order_rule: "due_date";
+  available: boolean;
+  reason: string | null;
+  runs?: number;
+  seed?: string;
+  straggler_seed?: string;
+  calibration_factor?: string;
+  scope_sampling?: boolean;
+  remaining_c?: number;
+  unassigned_remaining_c?: number;
+  milestones: MilestoneForecastRow[];
+}
+
+const INF = 1_000_000_000;
+
+function sortedWithInf(xs: Int32Array): Int32Array {
+  const s = new Int32Array(xs.length);
+  for (let i = 0; i < xs.length; i++) {
+    const x = xs[i] as number;
+    s[i] = x === BEYOND_HORIZON ? INF : x;
+  }
+  s.sort();
+  return s;
+}
+
+/**
+ * Monte Carlo P50/P85/P95 and chance by due date per milestone; milestones done in sequence by due date, sharing the
+ * project's throughput (19.3).
+ */
+export function milestoneForecast(inp: ProjectInput): MilestoneForecastResult {
+  const pr = new Project(inp);
+  const base = {
+    schema: "reckon.milestone_forecast_result.v1" as const,
+    project_id: pr.id,
+    as_of: pr.asOfIso,
+    order_rule: "due_date" as const,
+  };
+  if (pr.milestones.length === 0) return { ...base, available: false, reason: "no_milestones", milestones: [] };
+  if (pr.items.length === 0) return { ...base, available: false, reason: "no_tasks", milestones: [] };
+  if (pr.allDone()) return { ...base, available: false, reason: "done", milestones: [] };
+  const h = history(pr);
+  let doneItems = 0;
+  for (const t of pr.items) if (t.status === "done") doneItems++;
+  const el = mcEligibility(pr, h, doneItems);
+  if (!el.ok) return { ...base, available: false, reason: el.reason, milestones: [] };
+  const s = pr.settings.mc;
+  const mf = inp.settings?.mc?.milestone_factor;
+  const factor = mf === undefined || mf === null ? MILESTONE_FACTOR : Rational.from(mf);
+  const recent = s.scope_mode === "recent" ? h.addedC.slice(-s.scope_recent_days) : [];
+  let recentSum = 0;
+  for (const x of recent) recentSum += x;
+  const useScope = recentSum > 0;
+  const ordered = milestoneOrder(pr.milestones);
+  const rem = new Map<string, number>();
+  for (const m of ordered) rem.set(m.id, 0);
+  let unassigned = 0;
+  let total = 0;
+  for (const t of pr.items) {
+    if (t.status === "done") continue;
+    const pts = pr.pts(t);
+    total += pts;
+    const mid = t.milestone_id ?? null;
+    if (mid !== null && rem.has(mid)) rem.set(mid, (rem.get(mid) as number) + pts);
+    else unassigned += pts;
+  }
+  const thresholds: number[] = [];
+  const which = new Map<number, number>();
+  let cum = 0;
+  ordered.forEach((m, i) => {
+    const r = rem.get(m.id) as number;
+    cum += r;
+    if (r > 0) {
+      which.set(i, thresholds.length);
+      thresholds.push(cum);
+    }
+  });
+  const seed = mcSeed(pr.id, pr.asOfIso);
+  const sim = simulateMilestones({
+    remainingC: total,
+    doneC: h.doneC,
+    addedRecentC: useScope ? recent : null,
+    runs: s.runs,
+    horizon: s.horizon,
+    seed,
+    thresholds,
+  });
+  const msIds: string[] = [];
+  ordered.forEach((m, i) => {
+    if (which.has(i)) msIds.push(m.id);
+  });
+  stragglerBound(pr, msIds, sim.milestones, s.runs);
+  if (factor.lt(1)) throw new RangeError("milestone_factor must be >= 1");
+  const rows: MilestoneForecastRow[] = [];
+  cum = 0;
+  ordered.forEach((m, i) => {
+    const r = rem.get(m.id) as number;
+    cum += r;
+    const due = m.due_date ? dayNum(m.due_date) : null;
+    const row = {
+      milestone_id: m.id,
+      name: m.name ?? null,
+      due_date: due === null ? null : isoDate(due),
+      position: i + 1,
+      remaining_c: r,
+      cumulative_c: cum,
+    };
+    if (r === 0) {
+      rows.push({
+        ...row,
+        status: "no_open_work",
+        unfinished_runs: null,
+        p50_days: null,
+        p50_date: null,
+        p85_days: null,
+        p85_date: null,
+        p95_days: null,
+        p95_date: null,
+        p85_days_raw: null,
+        target_days: null,
+        p85_after_due: null,
+      });
+      return;
+    }
+    const raw = sim.milestones[which.get(i) as number] as Int32Array;
+    const cor = correctDurations(raw, factor);
+    const srt = sortedWithInf(cor);
+    const srtRaw = sortedWithInf(raw);
+    let unfinished = 0;
+    for (let j = 0; j < raw.length; j++) if (raw[j] === BEYOND_HORIZON) unfinished++;
+    const q = (sorted: Int32Array, p: Rational): number | null => {
+      const v = quantileType1(sorted, p);
+      return v === INF ? null : v;
+    };
+    const dateOf = (k: number | null): string | null => (k === null ? null : isoDate(pr.cal.add(pr.asOf, k)));
+    const p50 = q(srt, P50);
+    const p85 = q(srt, P85);
+    const p95 = q(srt, P95);
+    // No chance by the milestone date: it was worse than a constant in the backtest (19.3).
+    let targetDays: number | null = null;
+    let after: boolean | null = null;
+    if (due !== null) {
+      targetDays = pr.cal.between(pr.asOf, due);
+      after = p85 === null || p85 > targetDays;
+    }
+    rows.push({
+      ...row,
+      status: "forecast",
+      unfinished_runs: unfinished,
+      p50_days: p50,
+      p50_date: dateOf(p50),
+      p85_days: p85,
+      p85_date: dateOf(p85),
+      p95_days: p95,
+      p95_date: dateOf(p95),
+      p85_days_raw: q(srtRaw, P85),
+      target_days: targetDays,
+      p85_after_due: after,
+    });
+  });
+  return {
+    ...base,
+    available: true,
+    reason: null,
+    runs: s.runs,
+    seed,
+    straggler_seed: stragglerSeed(pr.id, pr.asOfIso),
+    calibration_factor: factor.toString(),
+    scope_sampling: useScope,
+    remaining_c: total,
+    unassigned_remaining_c: unassigned,
+    milestones: rows,
+  };
+}
+
+// ------------------------------------------------------------------ 19.4 throughput predictability
+
+export interface PredictabilityResult {
+  schema: "reckon.predictability_result.v1";
+  project_id: string;
+  as_of: string;
+  window_days: number;
+  week_days: number;
+  weeks: number[];
+  thresholds: { stable_below: string; erratic_from: string };
+  available: boolean;
+  reason: "not_enough_history" | "no_completions_in_window" | null;
+  mean_c: string | null;
+  cv_squared: string | null;
+  cv_display: string | null;
+  label: "stable" | "variable" | "erratic" | null;
+}
+
+/** Coefficient of variation of weekly completed points over the throughput window (19.4). */
+export function throughputPredictability(inp: ProjectInput): PredictabilityResult {
+  const pr = new Project(inp);
+  const h = history(pr);
+  const w = h.doneC.length;
+  const per = pr.cal.workingDaysPerWeek;
+  const k = Math.floor(w / per);
+  const weeks: number[] = [];
+  for (let j = k - 1; j >= 0; j--) {
+    let sum = 0;
+    for (let i = w - (j + 1) * per; i < w - j * per; i++) sum += h.doneC[i] as number;
+    weeks.push(sum);
+  }
+  const base = {
+    schema: "reckon.predictability_result.v1" as const,
+    project_id: pr.id,
+    as_of: pr.asOfIso,
+    window_days: w,
+    week_days: per,
+    weeks,
+    thresholds: { stable_below: PRED_STABLE.toString(), erratic_from: PRED_ERRATIC.toString() },
+  };
+  const none = { mean_c: null, cv_squared: null, cv_display: null, label: null };
+  if (k < PRED_MIN_WEEKS) return { ...base, ...none, available: false, reason: "not_enough_history" };
+  let total = 0;
+  for (const x of weeks) total += x;
+  const mean = Rational.of(total, k);
+  if (mean.isZero()) return { ...base, ...none, available: false, reason: "no_completions_in_window" };
+  let ss = Rational.ZERO;
+  for (const x of weeks) {
+    const dv = Rational.of(x).sub(mean);
+    ss = ss.add(dv.mul(dv));
+  }
+  const cv2 = ss.div(k - 1).div(mean.mul(mean));
+  const label = cv2.lt(PRED_STABLE.mul(PRED_STABLE)) ? "stable" : cv2.lt(PRED_ERRATIC.mul(PRED_ERRATIC)) ? "variable" : "erratic";
+  return {
+    ...base,
+    available: true,
+    reason: null,
+    mean_c: mean.toString(),
+    cv_squared: cv2.toString(),
+    cv_display: fmt2(sqrtFloor(cv2)),
+    label,
+  };
+}

@@ -1,0 +1,224 @@
+{
+  "category": "throughput",
+  "description": "Completions on a Saturday and on a holiday count on the previous working day; holiday excluded from the window.",
+  "expected": {
+    "as_of": "2026-01-28",
+    "cycle_time": {
+      "excluded_never_started": 0,
+      "items": 3,
+      "p50_days": 2,
+      "p85_days": 4,
+      "values": [
+        1,
+        2,
+        4
+      ]
+    },
+    "forecast": {
+      "ev_pace": {
+        "available": false,
+        "reason": "no_baseline"
+      },
+      "ewma": {
+        "alpha": "1/10",
+        "available": true,
+        "date": "2026-02-03",
+        "days": 4,
+        "label": "rough estimate, not enough history yet",
+        "rate_c_per_day": "31673907/350000"
+      },
+      "monte_carlo": {
+        "available": false,
+        "reason": "not_enough_history"
+      },
+      "primary": "ewma"
+    },
+    "health": {
+      "level": "on_track",
+      "overrun_days": -37,
+      "planned_days": 48,
+      "signal": "ewma_vs_target",
+      "stale": false,
+      "target": "2026-03-27"
+    },
+    "progress": {
+      "bp": 6666,
+      "by_method": {
+        "count": "3/4",
+        "effort": "2/3",
+        "manual": null,
+        "milestone": "2/3"
+      },
+      "cancelled_items": 0,
+      "display": 66,
+      "done_c": 600,
+      "done_items": 3,
+      "imputation": "median",
+      "imputed_points_c": null,
+      "items": 4,
+      "manual_set_date": null,
+      "method": "effort",
+      "milestone_fallback_to_effort": true,
+      "milestone_unassigned_items": 0,
+      "remaining_c": 300,
+      "text": "66%",
+      "total_c": 900,
+      "unestimated_items": 0,
+      "value": "2/3"
+    },
+    "schedule": {
+      "available": false,
+      "reason": "no_baseline"
+    },
+    "schema": "reckon.report.v1",
+    "scope": {
+      "added_last_5_days_c": 0,
+      "baseline_total_c": null,
+      "current_total_c": 900,
+      "growth": null,
+      "growth_display": null
+    },
+    "stale": {
+      "idle_working_days": 1,
+      "last_activity": "2026-01-27",
+      "stale": false,
+      "stale_after_days": 5
+    },
+    "throughput": {
+      "added_c": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_c": [
+        0,
+        0,
+        0,
+        0,
+        500,
+        100,
+        0
+      ],
+      "done_items": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "history_days": 7,
+      "items_per_week_display": "2.1",
+      "mean_daily_c": "600/7",
+      "points_per_week_display": "4.3",
+      "window_added_c": 0,
+      "window_days": 7,
+      "window_done_c": 600,
+      "window_done_items": 3,
+      "window_end": "2026-01-28",
+      "window_start": "2026-01-19"
+    }
+  },
+  "fn": "analyzeProject",
+  "id": "throughput_weekend_holiday",
+  "input": {
+    "as_of": "2026-01-28",
+    "baseline": null,
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "events": [],
+    "milestones": [],
+    "project": {
+      "id": "p1",
+      "progress_method": "effort",
+      "start_date": "2026-01-19",
+      "target_date": "2026-03-27"
+    },
+    "schema": "reckon.project.v1",
+    "settings": {},
+    "status_updates": [],
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": "2026-01-24T16:00:00Z",
+        "completed_date": "2026-01-24",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "a",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 300,
+        "size": null,
+        "started_at": "2026-01-20T10:00:00Z",
+        "started_date": "2026-01-20",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-01-26T16:00:00Z",
+        "completed_date": "2026-01-26",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "b",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 200,
+        "size": null,
+        "started_at": "2026-01-22T10:00:00Z",
+        "started_date": "2026-01-22",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-01-27T16:00:00Z",
+        "completed_date": "2026-01-27",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "c",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": "2026-01-27T10:00:00Z",
+        "started_date": "2026-01-27",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "d",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 300,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

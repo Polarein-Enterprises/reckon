@@ -1,0 +1,314 @@
+{
+  "category": "focus",
+  "description": "Same without categories: the category mix is not available (no_categories); the project mix is.",
+  "expected": {
+    "delivered_items": 5,
+    "mix_by_category": {
+      "areas": 1,
+      "available": false,
+      "effective_areas": null,
+      "effective_display": null,
+      "evenness": null,
+      "hhi": null,
+      "reason": "no_categories",
+      "text": null
+    },
+    "mix_by_project": {
+      "areas": 2,
+      "available": true,
+      "effective_areas": "9/5",
+      "effective_display": "1.8",
+      "evenness": "9/10",
+      "hhi": "5/9",
+      "reason": null,
+      "text": "Delivered work spread across about 1.8 of 2 projects"
+    },
+    "person_id": "u1",
+    "schema": "reckon.focus_result.v1",
+    "switching": {
+      "active_weeks": 2,
+      "available": true,
+      "display": "1.5",
+      "max": 2,
+      "mean": "3/2",
+      "text": "Worked on 1.5 projects in a typical active week",
+      "weeks": [
+        {
+          "projects": 2,
+          "week_start": "2026-03-09"
+        },
+        {
+          "projects": 1,
+          "week_start": "2026-03-16"
+        }
+      ]
+    },
+    "window_days": 14,
+    "wip": {
+      "available": true,
+      "display": "2.2",
+      "max": 3,
+      "mean": "11/5",
+      "text": "2.2 tasks in progress at once on a typical working day"
+    },
+    "working_days": 10
+  },
+  "fn": "focus",
+  "id": "focus_no_categories",
+  "input": {
+    "as_of": "2026-03-20",
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "projects": [
+      {
+        "events": [
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-09T09:00:00Z",
+            "date": "2026-03-09",
+            "from": "todo",
+            "task_id": "x1",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-11T15:00:00Z",
+            "date": "2026-03-11",
+            "from": "in_progress",
+            "task_id": "x1",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-09T09:30:00Z",
+            "date": "2026-03-09",
+            "from": "todo",
+            "task_id": "x2",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-13T15:00:00Z",
+            "date": "2026-03-13",
+            "from": "in_progress",
+            "task_id": "x2",
+            "to": "done",
+            "type": "status"
+          }
+        ],
+        "id": "p1",
+        "tasks": [
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-11T16:00:00Z",
+            "completed_date": "2026-03-11",
+            "created_at": "2026-03-02T09:00:00Z",
+            "created_date": "2026-03-02",
+            "due_date": null,
+            "id": "x1",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": "2026-03-09T10:00:00Z",
+            "started_date": "2026-03-09",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-13T16:00:00Z",
+            "completed_date": "2026-03-13",
+            "created_at": "2026-03-02T09:00:00Z",
+            "created_date": "2026-03-02",
+            "due_date": null,
+            "id": "x2",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 400,
+            "size": null,
+            "started_at": "2026-03-09T10:00:00Z",
+            "started_date": "2026-03-09",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-02T09:00:00Z",
+            "created_date": "2026-03-02",
+            "due_date": null,
+            "id": "x3",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-16T10:00:00Z",
+            "started_date": "2026-03-16",
+            "status": "in_progress"
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-12T09:00:00Z",
+            "date": "2026-03-12",
+            "from": "todo",
+            "task_id": "y1",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-17T15:00:00Z",
+            "date": "2026-03-17",
+            "from": "in_progress",
+            "task_id": "y1",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-16T09:00:00Z",
+            "date": "2026-03-16",
+            "from": "todo",
+            "task_id": "y2",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-18T15:00:00Z",
+            "date": "2026-03-18",
+            "from": "in_progress",
+            "task_id": "y2",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-19T09:00:00Z",
+            "date": "2026-03-19",
+            "from": "todo",
+            "task_id": "y3",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-20T15:00:00Z",
+            "date": "2026-03-20",
+            "from": "in_progress",
+            "task_id": "y3",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-20T16:00:00Z",
+            "date": "2026-03-20",
+            "from": "done",
+            "task_id": "y3",
+            "to": "done",
+            "type": "status"
+          }
+        ],
+        "id": "p2",
+        "tasks": [
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-17T16:00:00Z",
+            "completed_date": "2026-03-17",
+            "created_at": "2026-03-02T09:00:00Z",
+            "created_date": "2026-03-02",
+            "due_date": null,
+            "id": "y1",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-12T10:00:00Z",
+            "started_date": "2026-03-12",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-18T16:00:00Z",
+            "completed_date": "2026-03-18",
+            "created_at": "2026-03-02T09:00:00Z",
+            "created_date": "2026-03-02",
+            "due_date": null,
+            "id": "y2",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-16T10:00:00Z",
+            "started_date": "2026-03-16",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-20T16:00:00Z",
+            "completed_date": "2026-03-20",
+            "created_at": "2026-03-02T09:00:00Z",
+            "created_date": "2026-03-02",
+            "due_date": null,
+            "id": "y3",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 600,
+            "size": null,
+            "started_at": "2026-03-19T10:00:00Z",
+            "started_date": "2026-03-19",
+            "status": "done"
+          }
+        ]
+      }
+    ],
+    "schema": "reckon.person_tasks.v1",
+    "subject": {
+      "person_id": "u1"
+    },
+    "window_days": 14
+  },
+  "spec_version": "1.5.1"
+}

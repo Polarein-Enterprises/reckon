@@ -1,0 +1,33 @@
+{
+  "category": "workload_balance",
+  "description": "Two people with a pace: not enough people.",
+  "expected": {
+    "available": false,
+    "gini": null,
+    "gini_display": null,
+    "label": null,
+    "max_possible": null,
+    "mean_days": null,
+    "most_loaded": null,
+    "people_counted": 2,
+    "people_without_pace": [],
+    "reason": "not_enough_people",
+    "schema": "reckon.workload_balance_result.v1"
+  },
+  "fn": "workloadBalance",
+  "id": "workload_too_few",
+  "input": {
+    "people": [
+      {
+        "load_days": "3/1",
+        "person_id": "u1"
+      },
+      {
+        "load_days": "1/1",
+        "person_id": "u2"
+      }
+    ],
+    "schema": "reckon.workload_balance.v1"
+  },
+  "spec_version": "1.5.1"
+}

@@ -1,0 +1,176 @@
+{
+  "category": "progress",
+  "description": "0.33% displays as '<1%', not 0%.",
+  "expected": {
+    "as_of": "2026-01-07",
+    "cycle_time": {
+      "excluded_never_started": 1,
+      "items": 0,
+      "p50_days": null,
+      "p85_days": null,
+      "values": []
+    },
+    "forecast": {
+      "ev_pace": {
+        "available": false,
+        "reason": "no_baseline"
+      },
+      "ewma": {
+        "alpha": "1/10",
+        "available": true,
+        "date": "2029-06-25",
+        "days": 901,
+        "label": "rough estimate, not enough history yet",
+        "rate_c_per_day": "333/10"
+      },
+      "monte_carlo": {
+        "available": false,
+        "reason": "history_too_short"
+      },
+      "primary": "ewma"
+    },
+    "health": {
+      "level": "off_track",
+      "overrun_days": 846,
+      "planned_days": 58,
+      "signal": "ewma_vs_target",
+      "stale": false,
+      "target": "2026-03-27"
+    },
+    "progress": {
+      "bp": 33,
+      "by_method": {
+        "count": "1/2",
+        "effort": "1/301",
+        "manual": null,
+        "milestone": "1/301"
+      },
+      "cancelled_items": 0,
+      "display": 0,
+      "done_c": 100,
+      "done_items": 1,
+      "imputation": "median",
+      "imputed_points_c": null,
+      "items": 2,
+      "manual_set_date": null,
+      "method": "effort",
+      "milestone_fallback_to_effort": true,
+      "milestone_unassigned_items": 0,
+      "remaining_c": 30000,
+      "text": "<1%",
+      "total_c": 30100,
+      "unestimated_items": 0,
+      "value": "1/301"
+    },
+    "schedule": {
+      "available": false,
+      "reason": "no_baseline"
+    },
+    "schema": "reckon.report.v1",
+    "scope": {
+      "added_last_5_days_c": 0,
+      "baseline_total_c": null,
+      "current_total_c": 30100,
+      "growth": null,
+      "growth_display": null
+    },
+    "stale": {
+      "idle_working_days": 1,
+      "last_activity": "2026-01-06",
+      "stale": false,
+      "stale_after_days": 5
+    },
+    "throughput": {
+      "added_c": [
+        0,
+        0,
+        0
+      ],
+      "done_c": [
+        0,
+        100,
+        0
+      ],
+      "done_items": [
+        0,
+        1,
+        0
+      ],
+      "history_days": 3,
+      "items_per_week_display": "1.7",
+      "mean_daily_c": "100/3",
+      "points_per_week_display": "1.7",
+      "window_added_c": 0,
+      "window_days": 3,
+      "window_done_c": 100,
+      "window_done_items": 1,
+      "window_end": "2026-01-07",
+      "window_start": "2026-01-05"
+    }
+  },
+  "fn": "analyzeProject",
+  "id": "progress_below_one_percent",
+  "input": {
+    "as_of": "2026-01-07",
+    "baseline": null,
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "events": [],
+    "milestones": [],
+    "project": {
+      "id": "p1",
+      "progress_method": "effort",
+      "start_date": "2026-01-05",
+      "target_date": "2026-03-27"
+    },
+    "schema": "reckon.project.v1",
+    "settings": {},
+    "status_updates": [],
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": "2026-01-06T16:00:00Z",
+        "completed_date": "2026-01-06",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "a",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "b",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 30000,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

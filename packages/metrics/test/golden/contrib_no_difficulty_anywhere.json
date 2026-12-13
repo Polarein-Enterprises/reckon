@@ -1,0 +1,504 @@
+{
+  "category": "contribution",
+  "description": "No task has a difficulty: effort is the section 10 units (median 3 points = 3 units), shares are units / total.",
+  "expected": {
+    "available": true,
+    "people": [
+      {
+        "by_difficulty_band": {
+          "hard": 0,
+          "light": 0,
+          "standard": 0,
+          "unrated": 800,
+          "very_hard": 0,
+          "very_light": 0
+        },
+        "confidence": "low",
+        "earned_cu": 800,
+        "evidence": {
+          "code": {
+            "additions": 0,
+            "commits": 0,
+            "deletions": 0,
+            "files": 0,
+            "generated_lines": 0,
+            "hand_lines": 0,
+            "prs_merged": 0
+          },
+          "code_unlinked": {
+            "additions": 0,
+            "commits": 0,
+            "deletions": 0,
+            "files": 0,
+            "generated_lines": 0,
+            "hand_lines": 0,
+            "prs_merged": 0
+          },
+          "rework_rounds": 0
+        },
+        "expected_percent": 36,
+        "expected_share": "4/11",
+        "pace": {
+          "check": null,
+          "days_per_typical_task": null,
+          "tasks": 0,
+          "vs_workspace": null
+        },
+        "percent": 42,
+        "person_id": "u2",
+        "planned_cu": 800,
+        "rated_cu": 0,
+        "share": "8/19",
+        "tasks_done": 2,
+        "unlinked_code_bonus_cu": 0
+      },
+      {
+        "by_difficulty_band": {
+          "hard": 0,
+          "light": 0,
+          "standard": 0,
+          "unrated": 800,
+          "very_hard": 0,
+          "very_light": 0
+        },
+        "confidence": "low",
+        "earned_cu": 800,
+        "evidence": {
+          "code": {
+            "additions": 0,
+            "commits": 0,
+            "deletions": 0,
+            "files": 0,
+            "generated_lines": 0,
+            "hand_lines": 0,
+            "prs_merged": 0
+          },
+          "code_unlinked": {
+            "additions": 0,
+            "commits": 0,
+            "deletions": 0,
+            "files": 0,
+            "generated_lines": 0,
+            "hand_lines": 0,
+            "prs_merged": 0
+          },
+          "rework_rounds": 0
+        },
+        "expected_percent": 50,
+        "expected_share": "1/2",
+        "pace": {
+          "check": null,
+          "days_per_typical_task": null,
+          "tasks": 0,
+          "vs_workspace": null
+        },
+        "percent": 42,
+        "person_id": "u3",
+        "planned_cu": 1100,
+        "rated_cu": 0,
+        "share": "8/19",
+        "tasks_done": 1,
+        "unlinked_code_bonus_cu": 0
+      },
+      {
+        "by_difficulty_band": {
+          "hard": 0,
+          "light": 0,
+          "standard": 0,
+          "unrated": 300,
+          "very_hard": 0,
+          "very_light": 0
+        },
+        "confidence": "low",
+        "earned_cu": 300,
+        "evidence": {
+          "code": {
+            "additions": 0,
+            "commits": 0,
+            "deletions": 0,
+            "files": 0,
+            "generated_lines": 0,
+            "hand_lines": 0,
+            "prs_merged": 0
+          },
+          "code_unlinked": {
+            "additions": 0,
+            "commits": 0,
+            "deletions": 0,
+            "files": 0,
+            "generated_lines": 0,
+            "hand_lines": 0,
+            "prs_merged": 0
+          },
+          "rework_rounds": 0
+        },
+        "expected_percent": 14,
+        "expected_share": "3/22",
+        "pace": {
+          "check": null,
+          "days_per_typical_task": null,
+          "tasks": 0,
+          "vs_workspace": null
+        },
+        "percent": 16,
+        "person_id": "u1",
+        "planned_cu": 300,
+        "rated_cu": 0,
+        "share": "3/19",
+        "tasks_done": 2,
+        "unlinked_code_bonus_cu": 0
+      }
+    ],
+    "project_id": "p1",
+    "reason": null,
+    "schema": "reckon.contribution_result.v1",
+    "tasks": [
+      {
+        "assessment": {
+          "band_1_5": 5,
+          "bounces": 0,
+          "days_late": 0,
+          "done": true,
+          "due": "2026-03-12",
+          "excess_rounds": 0,
+          "expected_rounds": 0,
+          "not_scored": [],
+          "provisional": false,
+          "reopens": 0,
+          "revisions": null,
+          "rework": 100,
+          "rounds": 0,
+          "score": "100/1",
+          "score_display": 100,
+          "timeline": 100
+        },
+        "assignees": [
+          "u1"
+        ],
+        "effort": {
+          "band": "unrated",
+          "basis": "units",
+          "difficulty_index": null,
+          "difficulty_posterior": null,
+          "difficulty_source": "absent",
+          "effort": "100/1",
+          "effort_cu": 100,
+          "evidence": null,
+          "evidence_factor": null,
+          "multiplier_parts": null,
+          "prior": null,
+          "prior_clamped": false
+        },
+        "task_id": "a"
+      },
+      {
+        "assessment": {
+          "band_1_5": 5,
+          "bounces": 0,
+          "days_late": 0,
+          "done": true,
+          "due": "2026-03-12",
+          "excess_rounds": 0,
+          "expected_rounds": 0,
+          "not_scored": [],
+          "provisional": false,
+          "reopens": 0,
+          "revisions": null,
+          "rework": 100,
+          "rounds": 0,
+          "score": "100/1",
+          "score_display": 100,
+          "timeline": 100
+        },
+        "assignees": [
+          "u1"
+        ],
+        "effort": {
+          "band": "unrated",
+          "basis": "units",
+          "difficulty_index": null,
+          "difficulty_posterior": null,
+          "difficulty_source": "absent",
+          "effort": "200/1",
+          "effort_cu": 200,
+          "evidence": null,
+          "evidence_factor": null,
+          "multiplier_parts": null,
+          "prior": null,
+          "prior_clamped": false
+        },
+        "task_id": "b"
+      },
+      {
+        "assessment": {
+          "band_1_5": 5,
+          "bounces": 0,
+          "days_late": 0,
+          "done": true,
+          "due": "2026-03-12",
+          "excess_rounds": 0,
+          "expected_rounds": 0,
+          "not_scored": [],
+          "provisional": false,
+          "reopens": 0,
+          "revisions": null,
+          "rework": 100,
+          "rounds": 0,
+          "score": "100/1",
+          "score_display": 100,
+          "timeline": 100
+        },
+        "assignees": [
+          "u2"
+        ],
+        "effort": {
+          "band": "unrated",
+          "basis": "units",
+          "difficulty_index": null,
+          "difficulty_posterior": null,
+          "difficulty_source": "absent",
+          "effort": "300/1",
+          "effort_cu": 300,
+          "evidence": null,
+          "evidence_factor": null,
+          "multiplier_parts": null,
+          "prior": null,
+          "prior_clamped": false
+        },
+        "task_id": "c"
+      },
+      {
+        "assessment": {
+          "band_1_5": 5,
+          "bounces": 0,
+          "days_late": 0,
+          "done": true,
+          "due": "2026-03-12",
+          "excess_rounds": 0,
+          "expected_rounds": 0,
+          "not_scored": [],
+          "provisional": false,
+          "reopens": 0,
+          "revisions": null,
+          "rework": 100,
+          "rounds": 0,
+          "score": "100/1",
+          "score_display": 100,
+          "timeline": 100
+        },
+        "assignees": [
+          "u2"
+        ],
+        "effort": {
+          "band": "unrated",
+          "basis": "units",
+          "difficulty_index": null,
+          "difficulty_posterior": null,
+          "difficulty_source": "absent",
+          "effort": "500/1",
+          "effort_cu": 500,
+          "evidence": null,
+          "evidence_factor": null,
+          "multiplier_parts": null,
+          "prior": null,
+          "prior_clamped": false
+        },
+        "task_id": "d"
+      },
+      {
+        "assessment": {
+          "band_1_5": 5,
+          "bounces": 0,
+          "days_late": 0,
+          "done": true,
+          "due": "2026-03-12",
+          "excess_rounds": 0,
+          "expected_rounds": 0,
+          "not_scored": [],
+          "provisional": false,
+          "reopens": 0,
+          "revisions": null,
+          "rework": 100,
+          "rounds": 0,
+          "score": "100/1",
+          "score_display": 100,
+          "timeline": 100
+        },
+        "assignees": [
+          "u3"
+        ],
+        "effort": {
+          "band": "unrated",
+          "basis": "units",
+          "difficulty_index": null,
+          "difficulty_posterior": null,
+          "difficulty_source": "absent",
+          "effort": "800/1",
+          "effort_cu": 800,
+          "evidence": null,
+          "evidence_factor": null,
+          "multiplier_parts": null,
+          "prior": null,
+          "prior_clamped": false
+        },
+        "task_id": "e"
+      }
+    ],
+    "totals": {
+      "by_difficulty_band": {
+        "hard": 0,
+        "light": 0,
+        "standard": 0,
+        "unrated": 1900,
+        "very_hard": 0,
+        "very_light": 0
+      },
+      "code_baseline": null,
+      "code_baseline_tasks": 0,
+      "pace_tasks": 0,
+      "planned_cu": 2200,
+      "rated_cu": 0,
+      "rated_tasks": 0,
+      "tasks_done": 5,
+      "total_cu": 1900,
+      "unassigned_cu": 0,
+      "workspace_pace": null
+    },
+    "waiting_24h": []
+  },
+  "fn": "projectContribution",
+  "id": "contrib_no_difficulty_anywhere",
+  "input": {
+    "as_of": "2026-04-02",
+    "as_of_at": "2026-04-02T12:00:00Z",
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "project": {
+      "events": [],
+      "id": "p1",
+      "owner_id": "lead",
+      "tasks": [
+        {
+          "assignees": [
+            "u1"
+          ],
+          "completed_at": "2026-03-10T16:00:00Z",
+          "completed_date": "2026-03-10",
+          "created_at": "2026-03-02T09:00:00Z",
+          "created_date": "2026-03-02",
+          "due_date": "2026-03-12",
+          "id": "a",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": 100,
+          "size": null,
+          "started_at": "2026-03-03T10:00:00Z",
+          "started_date": "2026-03-03",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u1"
+          ],
+          "completed_at": "2026-03-10T16:00:00Z",
+          "completed_date": "2026-03-10",
+          "created_at": "2026-03-02T09:00:00Z",
+          "created_date": "2026-03-02",
+          "due_date": "2026-03-12",
+          "id": "b",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": 200,
+          "size": null,
+          "started_at": "2026-03-03T10:00:00Z",
+          "started_date": "2026-03-03",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u2"
+          ],
+          "completed_at": "2026-03-10T16:00:00Z",
+          "completed_date": "2026-03-10",
+          "created_at": "2026-03-02T09:00:00Z",
+          "created_date": "2026-03-02",
+          "due_date": "2026-03-12",
+          "id": "c",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": 300,
+          "size": null,
+          "started_at": "2026-03-03T10:00:00Z",
+          "started_date": "2026-03-03",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u2"
+          ],
+          "completed_at": "2026-03-10T16:00:00Z",
+          "completed_date": "2026-03-10",
+          "created_at": "2026-03-02T09:00:00Z",
+          "created_date": "2026-03-02",
+          "due_date": "2026-03-12",
+          "id": "d",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": 500,
+          "size": null,
+          "started_at": "2026-03-03T10:00:00Z",
+          "started_date": "2026-03-03",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u3"
+          ],
+          "completed_at": "2026-03-10T16:00:00Z",
+          "completed_date": "2026-03-10",
+          "created_at": "2026-03-02T09:00:00Z",
+          "created_date": "2026-03-02",
+          "due_date": "2026-03-12",
+          "id": "e",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": 800,
+          "size": null,
+          "started_at": "2026-03-03T10:00:00Z",
+          "started_date": "2026-03-03",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u3"
+          ],
+          "completed_at": null,
+          "completed_date": null,
+          "created_at": "2026-03-02T09:00:00Z",
+          "created_date": "2026-03-02",
+          "due_date": "2026-03-12",
+          "id": "f",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": null,
+          "started_at": null,
+          "started_date": null,
+          "status": "todo"
+        }
+      ]
+    }
+  },
+  "spec_version": "1.5.1"
+}

@@ -1,0 +1,284 @@
+{
+  "category": "critical_path",
+  "description": "Only 4 finished M tasks but 5 finished tasks overall: every duration uses the project median.",
+  "expected": {
+    "as_of": "2026-03-13",
+    "available": true,
+    "chain": [
+      "a",
+      "b",
+      "c"
+    ],
+    "critical_task_ids": [
+      "a",
+      "b",
+      "c"
+    ],
+    "duration_source": "project",
+    "edges_ignored": 1,
+    "edges_used": 3,
+    "finish_date": "2026-03-27",
+    "length_days": "10/1",
+    "length_display": 10,
+    "project_id": "p1",
+    "reason": null,
+    "schema": "reckon.critical_path_result.v1",
+    "tasks": [
+      {
+        "duration_days": "2/1",
+        "duration_source": "project",
+        "earliest_finish": "2/1",
+        "earliest_start": "0/1",
+        "slack_days": "0/1",
+        "task_id": "a"
+      },
+      {
+        "duration_days": "4/1",
+        "duration_source": "project",
+        "earliest_finish": "6/1",
+        "earliest_start": "2/1",
+        "slack_days": "0/1",
+        "task_id": "b"
+      },
+      {
+        "duration_days": "4/1",
+        "duration_source": "project",
+        "earliest_finish": "10/1",
+        "earliest_start": "6/1",
+        "slack_days": "0/1",
+        "task_id": "c"
+      },
+      {
+        "duration_days": "4/1",
+        "duration_source": "project",
+        "earliest_finish": "6/1",
+        "earliest_start": "2/1",
+        "slack_days": "4/1",
+        "task_id": "d"
+      },
+      {
+        "duration_days": "4/1",
+        "duration_source": "project",
+        "earliest_finish": "4/1",
+        "earliest_start": "0/1",
+        "slack_days": "6/1",
+        "task_id": "e"
+      }
+    ]
+  },
+  "fn": "criticalPath",
+  "id": "critical_path_project_median",
+  "input": {
+    "as_of": "2026-03-13",
+    "baseline": null,
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "dependencies": [
+      {
+        "depends_on_task_id": "a",
+        "task_id": "b"
+      },
+      {
+        "depends_on_task_id": "b",
+        "task_id": "c"
+      },
+      {
+        "depends_on_task_id": "a",
+        "task_id": "d"
+      },
+      {
+        "depends_on_task_id": "h0",
+        "task_id": "a"
+      },
+      {
+        "depends_on_task_id": "a",
+        "task_id": "b"
+      }
+    ],
+    "events": [],
+    "milestones": [],
+    "project": {
+      "id": "p1",
+      "progress_method": "effort",
+      "start_date": "2026-01-05",
+      "target_date": "2026-03-27"
+    },
+    "schema": "reckon.project.v1",
+    "settings": {},
+    "status_updates": [],
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": "2026-02-04T16:00:00Z",
+        "completed_date": "2026-02-04",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "h0",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": "M",
+        "started_at": "2026-02-02T10:00:00Z",
+        "started_date": "2026-02-02",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-02-05T16:00:00Z",
+        "completed_date": "2026-02-05",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "h1",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": "M",
+        "started_at": "2026-02-02T10:00:00Z",
+        "started_date": "2026-02-02",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-02-05T16:00:00Z",
+        "completed_date": "2026-02-05",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "h2",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": "M",
+        "started_at": "2026-02-02T10:00:00Z",
+        "started_date": "2026-02-02",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-02-06T16:00:00Z",
+        "completed_date": "2026-02-06",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "h3",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": "M",
+        "started_at": "2026-02-02T10:00:00Z",
+        "started_date": "2026-02-02",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-02-02T16:00:00Z",
+        "completed_date": "2026-02-02",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "hs",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": "S",
+        "started_at": "2026-02-02T10:00:00Z",
+        "started_date": "2026-02-02",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "a",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": "M",
+        "started_at": "2026-03-12T10:00:00Z",
+        "started_date": "2026-03-12",
+        "status": "in_progress"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "b",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": "M",
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "c",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": "M",
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "d",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": "M",
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "e",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": "M",
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

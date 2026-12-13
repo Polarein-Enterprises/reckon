@@ -1,0 +1,163 @@
+{
+  "category": "progress",
+  "description": "Manual check-in of 100% with no work items (the only task is cancelled): no work item is open, so the display is 100% (spec 1.1, PROP1); health stays unknown, so the dial does not show the done state.",
+  "expected": {
+    "as_of": "2026-01-08",
+    "cycle_time": {
+      "excluded_never_started": 0,
+      "items": 0,
+      "p50_days": null,
+      "p85_days": null,
+      "values": []
+    },
+    "forecast": {
+      "ev_pace": {
+        "available": false,
+        "reason": "no_tasks"
+      },
+      "ewma": {
+        "available": false,
+        "reason": "no_tasks"
+      },
+      "monte_carlo": {
+        "available": false,
+        "reason": "no_tasks"
+      },
+      "primary": "none"
+    },
+    "health": {
+      "level": "unknown",
+      "signal": "no_tasks",
+      "stale": false
+    },
+    "progress": {
+      "bp": 10000,
+      "by_method": {
+        "count": null,
+        "effort": null,
+        "manual": "1/1",
+        "milestone": null
+      },
+      "cancelled_items": 1,
+      "display": 100,
+      "done_c": 0,
+      "done_items": 0,
+      "imputation": "unit",
+      "imputed_points_c": null,
+      "items": 0,
+      "manual_set_date": "2026-01-07",
+      "method": "manual",
+      "milestone_fallback_to_effort": true,
+      "milestone_unassigned_items": 0,
+      "remaining_c": 0,
+      "text": "100%",
+      "total_c": 0,
+      "unestimated_items": 0,
+      "value": "1/1"
+    },
+    "schedule": {
+      "available": false,
+      "reason": "no_baseline"
+    },
+    "schema": "reckon.report.v1",
+    "scope": {
+      "added_last_5_days_c": 0,
+      "baseline_total_c": null,
+      "current_total_c": 0,
+      "growth": null,
+      "growth_display": null
+    },
+    "stale": {
+      "idle_working_days": 1,
+      "last_activity": "2026-01-07",
+      "stale": false,
+      "stale_after_days": 5
+    },
+    "throughput": {
+      "added_c": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_c": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_items": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_days": 4,
+      "items_per_week_display": "0.0",
+      "mean_daily_c": "0/1",
+      "points_per_week_display": "0.0",
+      "window_added_c": 0,
+      "window_days": 4,
+      "window_done_c": 0,
+      "window_done_items": 0,
+      "window_end": "2026-01-08",
+      "window_start": "2026-01-05"
+    }
+  },
+  "fn": "analyzeProject",
+  "id": "progress_manual_100_no_tasks",
+  "input": {
+    "as_of": "2026-01-08",
+    "baseline": null,
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "events": [],
+    "milestones": [],
+    "project": {
+      "id": "p1",
+      "progress_method": "manual",
+      "start_date": "2026-01-05",
+      "target_date": "2026-03-27"
+    },
+    "schema": "reckon.project.v1",
+    "settings": {},
+    "status_updates": [
+      {
+        "at": "2026-01-07T10:00:00Z",
+        "author_id": "u1",
+        "date": "2026-01-07",
+        "progress_pct": 100
+      }
+    ],
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "x",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 300,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "cancelled"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

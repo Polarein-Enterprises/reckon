@@ -1,0 +1,71 @@
+{
+  "category": "changepoint",
+  "description": "Twenty days at 3 then ten at 1: a drop to a third at day 20.",
+  "expected": {
+    "change_points": [
+      20
+    ],
+    "days": 30,
+    "dispersion": "1/1",
+    "last_shift": {
+      "after_mean": "1/1",
+      "before_mean": "3/1",
+      "direction": "drop",
+      "index": 20,
+      "ratio": "1/3"
+    },
+    "min_segment": 5,
+    "penalty": 6.802394763324311,
+    "schema": "reckon.changepoint_result.v1",
+    "segments": [
+      {
+        "end": 20,
+        "mean": "3/1",
+        "start": 0
+      },
+      {
+        "end": 30,
+        "mean": "1/1",
+        "start": 20
+      }
+    ]
+  },
+  "fn": "changePoints",
+  "id": "changepoint_halving",
+  "input": {
+    "counts": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "schema": "reckon.changepoint.v1"
+  },
+  "spec_version": "1.5.1"
+}

@@ -1,0 +1,85 @@
+{
+  "category": "control_chart",
+  "description": "Eight months in a row below the centre line without any beyond the limits (rule 4); a month with no score is skipped.",
+  "expected": {
+    "available": true,
+    "centre": "837/11",
+    "direction": "down",
+    "latest": "74/1",
+    "latest_period": "2027-01",
+    "limits_display": [
+      64,
+      89
+    ],
+    "lower_limit": "349739/5500",
+    "mean_moving_range": "47/10",
+    "months": 12,
+    "rule_1": false,
+    "rule_4": true,
+    "schema": "reckon.xmr_result.v1",
+    "skipped_months": 1,
+    "text": "A real change: 8 months in a row below the usual level of 76",
+    "upper_limit": "487261/5500",
+    "verdict": "real_change"
+  },
+  "fn": "scoreControlChart",
+  "id": "xmr_rule_4",
+  "input": {
+    "points": [
+      {
+        "period": "2026-01",
+        "value": "80/1"
+      },
+      {
+        "period": "2026-02",
+        "value": "84/1"
+      },
+      {
+        "period": "2026-03",
+        "value": "79/1"
+      },
+      {
+        "period": "2026-04",
+        "value": "83/1"
+      },
+      {
+        "period": "2026-05",
+        "value": null
+      },
+      {
+        "period": "2026-06",
+        "value": "70/1"
+      },
+      {
+        "period": "2026-07",
+        "value": "74/1"
+      },
+      {
+        "period": "2026-08",
+        "value": "71/1"
+      },
+      {
+        "period": "2026-09",
+        "value": "75/1"
+      },
+      {
+        "period": "2026-10",
+        "value": "72/1"
+      },
+      {
+        "period": "2026-11",
+        "value": "76/1"
+      },
+      {
+        "period": "2026-12",
+        "value": "73/1"
+      },
+      {
+        "period": "2027-01",
+        "value": "74/1"
+      }
+    ],
+    "schema": "reckon.xmr.v1"
+  },
+  "spec_version": "1.5.1"
+}

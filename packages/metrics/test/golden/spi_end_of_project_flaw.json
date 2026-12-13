@@ -1,0 +1,863 @@
+{
+  "category": "planned_value",
+  "description": "Past the planned finish with one task left: classic SPI = 0.87 drifts toward 1, SPI(t) shows the real pace.",
+  "expected": {
+    "as_of": "2026-03-20",
+    "cycle_time": {
+      "excluded_never_started": 0,
+      "items": 4,
+      "p50_days": 17,
+      "p85_days": 29,
+      "values": [
+        10,
+        17,
+        22,
+        29
+      ]
+    },
+    "forecast": {
+      "ev_pace": {
+        "available": true,
+        "date": "2026-03-24",
+        "days": 2,
+        "finish_index": 55,
+        "forecast_duration_days": "1802/33",
+        "pace_display": "0.62"
+      },
+      "ewma": {
+        "alpha": "1/10",
+        "available": true,
+        "date": "2026-03-30",
+        "days": 6,
+        "label": "rough estimate, not enough history yet",
+        "rate_c_per_day": "1815742452459080476633824890022907855740217546986003477/53000000000000000000000000000000000000000000000000000"
+      },
+      "monte_carlo": {
+        "available": true,
+        "calibration_factor": "9/8",
+        "histogram": [
+          [
+            2,
+            731
+          ],
+          [
+            3,
+            761
+          ],
+          [
+            4,
+            637
+          ],
+          [
+            5,
+            587
+          ],
+          [
+            6,
+            556
+          ],
+          [
+            7,
+            556
+          ],
+          [
+            8,
+            437
+          ],
+          [
+            9,
+            441
+          ],
+          [
+            11,
+            392
+          ],
+          [
+            12,
+            364
+          ],
+          [
+            13,
+            338
+          ],
+          [
+            14,
+            311
+          ],
+          [
+            15,
+            287
+          ],
+          [
+            16,
+            293
+          ],
+          [
+            17,
+            250
+          ],
+          [
+            18,
+            243
+          ],
+          [
+            20,
+            204
+          ],
+          [
+            21,
+            226
+          ],
+          [
+            22,
+            208
+          ],
+          [
+            23,
+            176
+          ],
+          [
+            24,
+            155
+          ],
+          [
+            25,
+            129
+          ],
+          [
+            26,
+            130
+          ],
+          [
+            27,
+            128
+          ],
+          [
+            29,
+            107
+          ],
+          [
+            30,
+            104
+          ],
+          [
+            31,
+            91
+          ],
+          [
+            32,
+            90
+          ],
+          [
+            33,
+            90
+          ],
+          [
+            34,
+            65
+          ],
+          [
+            35,
+            67
+          ],
+          [
+            36,
+            66
+          ],
+          [
+            38,
+            57
+          ],
+          [
+            39,
+            49
+          ],
+          [
+            40,
+            47
+          ],
+          [
+            41,
+            67
+          ],
+          [
+            42,
+            46
+          ],
+          [
+            43,
+            41
+          ],
+          [
+            44,
+            34
+          ],
+          [
+            45,
+            29
+          ],
+          [
+            47,
+            33
+          ],
+          [
+            48,
+            28
+          ],
+          [
+            49,
+            24
+          ],
+          [
+            50,
+            23
+          ],
+          [
+            51,
+            12
+          ],
+          [
+            52,
+            26
+          ],
+          [
+            53,
+            22
+          ],
+          [
+            54,
+            15
+          ],
+          [
+            56,
+            24
+          ],
+          [
+            57,
+            15
+          ],
+          [
+            58,
+            12
+          ],
+          [
+            59,
+            11
+          ],
+          [
+            60,
+            11
+          ],
+          [
+            61,
+            12
+          ],
+          [
+            62,
+            7
+          ],
+          [
+            63,
+            8
+          ],
+          [
+            65,
+            10
+          ],
+          [
+            66,
+            6
+          ],
+          [
+            67,
+            5
+          ],
+          [
+            68,
+            8
+          ],
+          [
+            69,
+            8
+          ],
+          [
+            70,
+            7
+          ],
+          [
+            71,
+            8
+          ],
+          [
+            72,
+            4
+          ],
+          [
+            74,
+            3
+          ],
+          [
+            75,
+            5
+          ],
+          [
+            76,
+            7
+          ],
+          [
+            77,
+            4
+          ],
+          [
+            78,
+            1
+          ],
+          [
+            79,
+            2
+          ],
+          [
+            80,
+            8
+          ],
+          [
+            81,
+            1
+          ],
+          [
+            83,
+            1
+          ],
+          [
+            84,
+            2
+          ],
+          [
+            85,
+            3
+          ],
+          [
+            86,
+            4
+          ],
+          [
+            87,
+            1
+          ],
+          [
+            88,
+            2
+          ],
+          [
+            89,
+            2
+          ],
+          [
+            93,
+            1
+          ],
+          [
+            94,
+            3
+          ],
+          [
+            95,
+            1
+          ],
+          [
+            96,
+            1
+          ],
+          [
+            97,
+            1
+          ],
+          [
+            98,
+            1
+          ],
+          [
+            101,
+            1
+          ],
+          [
+            105,
+            1
+          ],
+          [
+            106,
+            1
+          ],
+          [
+            108,
+            2
+          ],
+          [
+            111,
+            1
+          ],
+          [
+            112,
+            2
+          ],
+          [
+            113,
+            2
+          ],
+          [
+            115,
+            1
+          ],
+          [
+            119,
+            1
+          ],
+          [
+            122,
+            1
+          ],
+          [
+            125,
+            1
+          ],
+          [
+            128,
+            1
+          ],
+          [
+            140,
+            1
+          ],
+          [
+            157,
+            1
+          ]
+        ],
+        "horizon_days": 2000,
+        "p50_date": "2026-04-06",
+        "p50_days": 11,
+        "p50_days_raw": 9,
+        "p85_date": "2026-04-28",
+        "p85_days": 27,
+        "p85_days_raw": 24,
+        "p95_date": "2026-05-20",
+        "p95_days": 43,
+        "p95_days_raw": 38,
+        "prob_by_target": {
+          "display": 27,
+          "exact": "679/2500",
+          "text": "27%"
+        },
+        "runs": 10000,
+        "scope_mode": "none",
+        "scope_sampling": false,
+        "seed": "p1|2026-03-20|mc",
+        "target_days": 5,
+        "unfinished_runs": 0,
+        "window_days": 53
+      },
+      "primary": "monte_carlo"
+    },
+    "health": {
+      "level": "off_track",
+      "overrun_days": 22,
+      "planned_days": 58,
+      "signal": "p85_vs_target",
+      "stale": true,
+      "target": "2026-03-27"
+    },
+    "progress": {
+      "bp": 8666,
+      "by_method": {
+        "count": "4/5",
+        "effort": "13/15",
+        "manual": null,
+        "milestone": "13/15"
+      },
+      "cancelled_items": 0,
+      "display": 86,
+      "done_c": 1300,
+      "done_items": 4,
+      "imputation": "median",
+      "imputed_points_c": null,
+      "items": 5,
+      "manual_set_date": null,
+      "method": "effort",
+      "milestone_fallback_to_effort": true,
+      "milestone_unassigned_items": 0,
+      "remaining_c": 200,
+      "text": "86%",
+      "total_c": 1500,
+      "unestimated_items": 0,
+      "value": "13/15"
+    },
+    "schedule": {
+      "actual_days": 53,
+      "available": true,
+      "bac_c": 1500,
+      "baseline_start": "2026-01-05",
+      "days_ahead": "-20/1",
+      "days_ahead_display": -20,
+      "days_ahead_text": "20 working days behind",
+      "descoped_baseline_items": 0,
+      "es_days": "33/1",
+      "ev_c": "1300/1",
+      "planned_duration_days": 34,
+      "planned_finish": "2026-02-20",
+      "planned_progress": "1/1",
+      "planned_progress_display": {
+        "bp": 10000,
+        "display": 100,
+        "text": "100%"
+      },
+      "pv_c": "1500/1",
+      "spi": "13/15",
+      "spi_display": "0.87",
+      "spi_t": "33/53",
+      "spi_t_display": "0.62",
+      "unplannable_baseline_items": 0
+    },
+    "schema": "reckon.report.v1",
+    "scope": {
+      "added_last_5_days_c": 0,
+      "baseline_total_c": 1500,
+      "current_total_c": 1500,
+      "growth": "0/1",
+      "growth_display": 0
+    },
+    "stale": {
+      "idle_working_days": 5,
+      "last_activity": "2026-03-13",
+      "stale": true,
+      "stale_after_days": 5
+    },
+    "throughput": {
+      "added_c": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_c": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        200,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        300,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        300,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        500,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_items": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_days": 53,
+      "items_per_week_display": "0.4",
+      "mean_daily_c": "1300/53",
+      "points_per_week_display": "1.2",
+      "window_added_c": 0,
+      "window_days": 53,
+      "window_done_c": 1300,
+      "window_done_items": 4,
+      "window_end": "2026-03-20",
+      "window_start": "2026-01-05"
+    }
+  },
+  "fn": "analyzeProject",
+  "id": "spi_end_of_project_flaw",
+  "input": {
+    "as_of": "2026-03-20",
+    "baseline": {
+      "created_date": "2026-01-05",
+      "id": "b1",
+      "milestones": [],
+      "start_date": "2026-01-05",
+      "target_date": "2026-03-27",
+      "tasks": [
+        {
+          "due_date": "2026-01-09",
+          "milestone_id": null,
+          "points_c": 200,
+          "task_id": "a"
+        },
+        {
+          "due_date": "2026-01-14",
+          "milestone_id": null,
+          "points_c": 300,
+          "task_id": "b"
+        },
+        {
+          "due_date": "2026-01-21",
+          "milestone_id": null,
+          "points_c": 300,
+          "task_id": "c"
+        },
+        {
+          "due_date": "2026-02-06",
+          "milestone_id": null,
+          "points_c": 500,
+          "task_id": "d"
+        },
+        {
+          "due_date": "2026-02-20",
+          "milestone_id": null,
+          "points_c": 200,
+          "task_id": "e"
+        }
+      ]
+    },
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "events": [],
+    "milestones": [],
+    "project": {
+      "id": "p1",
+      "progress_method": "effort",
+      "start_date": "2026-01-05",
+      "target_date": "2026-03-27"
+    },
+    "schema": "reckon.project.v1",
+    "settings": {},
+    "status_updates": [],
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": "2026-01-16T16:00:00Z",
+        "completed_date": "2026-01-16",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": "2026-01-09",
+        "id": "a",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 200,
+        "size": null,
+        "started_at": "2026-01-05T10:00:00Z",
+        "started_date": "2026-01-05",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-02-04T16:00:00Z",
+        "completed_date": "2026-02-04",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": "2026-01-14",
+        "id": "b",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 300,
+        "size": null,
+        "started_at": "2026-01-12T10:00:00Z",
+        "started_date": "2026-01-12",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-02-18T16:00:00Z",
+        "completed_date": "2026-02-18",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": "2026-01-21",
+        "id": "c",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 300,
+        "size": null,
+        "started_at": "2026-01-19T10:00:00Z",
+        "started_date": "2026-01-19",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-03-13T16:00:00Z",
+        "completed_date": "2026-03-13",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": "2026-02-06",
+        "id": "d",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 500,
+        "size": null,
+        "started_at": "2026-02-02T10:00:00Z",
+        "started_date": "2026-02-02",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": "2026-02-20",
+        "id": "e",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 200,
+        "size": null,
+        "started_at": "2026-03-02T10:00:00Z",
+        "started_date": "2026-03-02",
+        "status": "in_progress"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

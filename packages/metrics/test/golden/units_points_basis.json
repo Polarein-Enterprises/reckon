@@ -1,0 +1,139 @@
+{
+  "category": "effort_units",
+  "description": "Points basis: median task = 3 units; 40-point task capped at 13; unestimated = 3.",
+  "expected": {
+    "basis": "points",
+    "capped": [
+      "e"
+    ],
+    "scale_c": "200/1",
+    "units_cu": {
+      "a": 150,
+      "b": 300,
+      "c": 300,
+      "d": 750,
+      "e": 1300,
+      "f": 300
+    }
+  },
+  "fn": "effortUnits",
+  "id": "units_points_basis",
+  "input": {
+    "id": "p1",
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "a",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "b",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 200,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "c",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 200,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "d",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 500,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "e",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 4000,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "f",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "g",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 9900,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "cancelled"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

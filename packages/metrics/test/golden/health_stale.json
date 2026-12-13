@@ -1,0 +1,196 @@
+{
+  "category": "health",
+  "description": "No change for 6 working days: stale flag set (default threshold 5).",
+  "expected": {
+    "as_of": "2026-01-15",
+    "cycle_time": {
+      "excluded_never_started": 0,
+      "items": 1,
+      "p50_days": 3,
+      "p85_days": 3,
+      "values": [
+        3
+      ]
+    },
+    "forecast": {
+      "ev_pace": {
+        "available": false,
+        "reason": "no_baseline"
+      },
+      "ewma": {
+        "alpha": "1/10",
+        "available": true,
+        "date": "2026-02-02",
+        "days": 11,
+        "label": "rough estimate, not enough history yet",
+        "rate_c_per_day": "288572463/10000000"
+      },
+      "monte_carlo": {
+        "available": false,
+        "reason": "not_enough_history"
+      },
+      "primary": "ewma"
+    },
+    "health": {
+      "level": "on_track",
+      "overrun_days": -38,
+      "planned_days": 58,
+      "signal": "ewma_vs_target",
+      "stale": true,
+      "target": "2026-03-27"
+    },
+    "progress": {
+      "bp": 5000,
+      "by_method": {
+        "count": "1/2",
+        "effort": "1/2",
+        "manual": null,
+        "milestone": "1/2"
+      },
+      "cancelled_items": 0,
+      "display": 50,
+      "done_c": 300,
+      "done_items": 1,
+      "imputation": "median",
+      "imputed_points_c": null,
+      "items": 2,
+      "manual_set_date": null,
+      "method": "effort",
+      "milestone_fallback_to_effort": true,
+      "milestone_unassigned_items": 0,
+      "remaining_c": 300,
+      "text": "50%",
+      "total_c": 600,
+      "unestimated_items": 0,
+      "value": "1/2"
+    },
+    "schedule": {
+      "available": false,
+      "reason": "no_baseline"
+    },
+    "schema": "reckon.report.v1",
+    "scope": {
+      "added_last_5_days_c": 0,
+      "baseline_total_c": null,
+      "current_total_c": 600,
+      "growth": null,
+      "growth_display": null
+    },
+    "stale": {
+      "idle_working_days": 6,
+      "last_activity": "2026-01-07",
+      "stale": true,
+      "stale_after_days": 5
+    },
+    "throughput": {
+      "added_c": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_c": [
+        0,
+        0,
+        300,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_items": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_days": 9,
+      "items_per_week_display": "0.6",
+      "mean_daily_c": "100/3",
+      "points_per_week_display": "1.7",
+      "window_added_c": 0,
+      "window_days": 9,
+      "window_done_c": 300,
+      "window_done_items": 1,
+      "window_end": "2026-01-15",
+      "window_start": "2026-01-05"
+    }
+  },
+  "fn": "analyzeProject",
+  "id": "health_stale",
+  "input": {
+    "as_of": "2026-01-15",
+    "baseline": null,
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "events": [],
+    "milestones": [],
+    "project": {
+      "id": "p1",
+      "progress_method": "effort",
+      "start_date": "2026-01-05",
+      "target_date": "2026-03-27"
+    },
+    "schema": "reckon.project.v1",
+    "settings": {},
+    "status_updates": [],
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": "2026-01-07T16:00:00Z",
+        "completed_date": "2026-01-07",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "a",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 300,
+        "size": null,
+        "started_at": "2026-01-05T10:00:00Z",
+        "started_date": "2026-01-05",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "b",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 300,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

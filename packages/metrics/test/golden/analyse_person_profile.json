@@ -1,0 +1,5390 @@
+{
+  "category": "profile",
+  "description": "Every person-level measure for u1 over three synthetic projects (one sized in points with categories, one in hours, one with recurring tasks): the composition of the functions of 11, 17, 18 and 21-23, each with its minimum-data status and text.",
+  "expected": {
+    "as_of": "2026-03-27",
+    "comparable_across_people": false,
+    "measures": {
+      "collaboration": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "betweenness": "0/1",
+          "connector": false,
+          "edges": [
+            {
+              "blockers_cleared": 0,
+              "co_assigned_units": "3/2",
+              "from": "u1",
+              "reviews": 1,
+              "to": "u2",
+              "weight": "5/2"
+            },
+            {
+              "blockers_cleared": 1,
+              "co_assigned_units": "0/1",
+              "from": "u1",
+              "reviews": 5,
+              "to": "u3",
+              "weight": "6/1"
+            },
+            {
+              "blockers_cleared": 1,
+              "co_assigned_units": "0/1",
+              "from": "u1",
+              "reviews": 2,
+              "to": "u4",
+              "weight": "3/1"
+            },
+            {
+              "blockers_cleared": 2,
+              "co_assigned_units": "3/2",
+              "from": "u2",
+              "reviews": 2,
+              "to": "u1",
+              "weight": "11/2"
+            },
+            {
+              "blockers_cleared": 3,
+              "co_assigned_units": "0/1",
+              "from": "u3",
+              "reviews": 0,
+              "to": "u1",
+              "weight": "3/1"
+            },
+            {
+              "blockers_cleared": 2,
+              "co_assigned_units": "0/1",
+              "from": "u4",
+              "reviews": 6,
+              "to": "u1",
+              "weight": "8/1"
+            }
+          ],
+          "help_given": "23/2",
+          "help_received": "33/2",
+          "helped_by": 3,
+          "people_helped": 3,
+          "person_id": "u1",
+          "reciprocity": "17/23",
+          "text": "Helped 3 people, helped by 3"
+        },
+        "section": "23.2",
+        "text": "Helped 3 people, helped by 3"
+      },
+      "commitment": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "available": true,
+          "display": 39,
+          "done_cu": 2250,
+          "due_cu": 5700,
+          "due_items": 14,
+          "earlier_ratio": "15/64",
+          "ratio": "15/38",
+          "reason": null,
+          "recent_ratio": "3/5",
+          "schema": "reckon.commitment_result.v1",
+          "subject": {
+            "person_id": "u1"
+          },
+          "text": "Finished 39% of the work due each week over the last 8 weeks",
+          "trend": "up",
+          "weeks": [
+            {
+              "descoped_items": 0,
+              "display": 0,
+              "done_cu": 0,
+              "done_items": 0,
+              "due_cu": 1200,
+              "due_items": 1,
+              "ratio": "0/1",
+              "week_start": "2026-01-26"
+            },
+            {
+              "descoped_items": 0,
+              "display": 0,
+              "done_cu": 0,
+              "done_items": 0,
+              "due_cu": 250,
+              "due_items": 3,
+              "ratio": "0/1",
+              "week_start": "2026-02-02"
+            },
+            {
+              "descoped_items": 0,
+              "display": 0,
+              "done_cu": 0,
+              "done_items": 0,
+              "due_cu": 400,
+              "due_items": 2,
+              "ratio": "0/1",
+              "week_start": "2026-02-09"
+            },
+            {
+              "descoped_items": 0,
+              "display": 56,
+              "done_cu": 750,
+              "done_items": 1,
+              "due_cu": 1350,
+              "due_items": 3,
+              "ratio": "5/9",
+              "week_start": "2026-02-16"
+            },
+            {
+              "descoped_items": 0,
+              "display": 43,
+              "done_cu": 300,
+              "done_items": 1,
+              "due_cu": 700,
+              "due_items": 2,
+              "ratio": "3/7",
+              "week_start": "2026-02-23"
+            },
+            {
+              "descoped_items": 0,
+              "display": 0,
+              "done_cu": 0,
+              "done_items": 0,
+              "due_cu": 300,
+              "due_items": 1,
+              "ratio": "0/1",
+              "week_start": "2026-03-02"
+            },
+            {
+              "descoped_items": 0,
+              "display": null,
+              "done_cu": 0,
+              "done_items": 0,
+              "due_cu": 0,
+              "due_items": 0,
+              "ratio": null,
+              "week_start": "2026-03-09"
+            },
+            {
+              "descoped_items": 0,
+              "display": 80,
+              "done_cu": 1200,
+              "done_items": 1,
+              "due_cu": 1500,
+              "due_items": 2,
+              "ratio": "4/5",
+              "week_start": "2026-03-16"
+            }
+          ]
+        },
+        "section": "22.6",
+        "text": "Finished 39% of the work due each week over the last 8 weeks"
+      },
+      "control_chart": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "available": true,
+          "centre": "319/5",
+          "direction": null,
+          "latest": "67/1",
+          "latest_period": "2026-02",
+          "limits_display": [
+            43,
+            84
+          ],
+          "lower_limit": "8637/200",
+          "mean_moving_range": "31/4",
+          "months": 6,
+          "rule_1": false,
+          "rule_4": false,
+          "schema": "reckon.xmr_result.v1",
+          "skipped_months": 0,
+          "text": "Within normal variation: the usual range is 43–84",
+          "upper_limit": "16883/200",
+          "verdict": "normal_variation"
+        },
+        "section": "18.5",
+        "text": "Within normal variation: the usual range is 43–84"
+      },
+      "effort_basis": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "projects": [
+            {
+              "basis": "points",
+              "categories": {
+                "build": {
+                  "items": 7,
+                  "scale_c": "300/1",
+                  "sized_items": 7,
+                  "source": "category"
+                },
+                "design": {
+                  "items": 11,
+                  "scale_c": "200/1",
+                  "sized_items": 11,
+                  "source": "category"
+                },
+                "fix": {
+                  "items": 5,
+                  "scale_c": "300/1",
+                  "sized_items": 5,
+                  "source": "category"
+                },
+                "review": {
+                  "items": 8,
+                  "scale_c": "400/1",
+                  "sized_items": 8,
+                  "source": "category"
+                },
+                "write": {
+                  "items": 9,
+                  "scale_c": "300/1",
+                  "sized_items": 9,
+                  "source": "category"
+                }
+              },
+              "project_id": "w1",
+              "scale_c": "300/1"
+            },
+            {
+              "basis": "hours",
+              "categories": {
+                "operate": {
+                  "items": 16,
+                  "scale_c": "200/1",
+                  "sized_items": 12,
+                  "source": "category"
+                },
+                "support": {
+                  "items": 24,
+                  "scale_c": "400/1",
+                  "sized_items": 19,
+                  "source": "category"
+                }
+              },
+              "project_id": "w2",
+              "scale_c": "200/1"
+            },
+            {
+              "basis": "size",
+              "categories": {
+                "write": {
+                  "items": 12,
+                  "scale_c": "200/1",
+                  "sized_items": 12,
+                  "source": "category"
+                }
+              },
+              "project_id": "w3",
+              "scale_c": "200/1"
+            }
+          ],
+          "schema": "reckon.effort_basis_result.v1",
+          "text": "Effort measured in hours (1 project), points (1 project), sizes (1 project)"
+        },
+        "section": "21",
+        "text": "Effort measured in hours (1 project), points (1 project), sizes (1 project)"
+      },
+      "effort_mix": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "available": true,
+          "by_category": [
+            {
+              "key": "design",
+              "percent": 36,
+              "share": "35/99",
+              "units_cu": 2625
+            },
+            {
+              "key": "write",
+              "percent": 32,
+              "share": "32/99",
+              "units_cu": 2400
+            },
+            {
+              "key": "operate",
+              "percent": 24,
+              "share": "8/33",
+              "units_cu": 1800
+            },
+            {
+              "key": "fix",
+              "percent": 4,
+              "share": "4/99",
+              "units_cu": 300
+            },
+            {
+              "key": "review",
+              "percent": 3,
+              "share": "1/33",
+              "units_cu": 225
+            },
+            {
+              "key": "support",
+              "percent": 1,
+              "share": "1/99",
+              "units_cu": 75
+            }
+          ],
+          "by_project": [
+            {
+              "key": "w1",
+              "percent": 43,
+              "share": "14/33",
+              "units_cu": 3150
+            },
+            {
+              "key": "w3",
+              "percent": 32,
+              "share": "32/99",
+              "units_cu": 2400
+            },
+            {
+              "key": "w2",
+              "percent": 25,
+              "share": "25/99",
+              "units_cu": 1875
+            }
+          ],
+          "items": 21,
+          "low_confidence": false,
+          "reason": null,
+          "schema": "reckon.effort_mix_result.v1",
+          "subject": {
+            "person_id": "u1"
+          },
+          "text": "43% of delivered work went to w1",
+          "total_cu": 7425,
+          "window_days": 90
+        },
+        "section": "23.1",
+        "text": "43% of delivered work went to w1"
+      },
+      "estimation_bias": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "available": true,
+          "direction": "slower",
+          "excluded_no_typical": 4,
+          "factor_display": "1.1",
+          "factor_squared": "100/81",
+          "ratio_high": "10/9",
+          "ratio_low": "10/9",
+          "reason": null,
+          "rows": [
+            {
+              "cycle_days": 6,
+              "project_id": "w1",
+              "ratio": "4/3",
+              "size_class": "M",
+              "task_id": "w1-10",
+              "typical_days": "9/2"
+            },
+            {
+              "cycle_days": 4,
+              "project_id": "w1",
+              "ratio": "4/5",
+              "size_class": "XS",
+              "task_id": "w1-22",
+              "typical_days": "5/1"
+            },
+            {
+              "cycle_days": 6,
+              "project_id": "w1",
+              "ratio": "4/3",
+              "size_class": "M",
+              "task_id": "w1-26",
+              "typical_days": "9/2"
+            },
+            {
+              "cycle_days": 4,
+              "project_id": "w1",
+              "ratio": "8/9",
+              "size_class": "M",
+              "task_id": "w1-28",
+              "typical_days": "9/2"
+            },
+            {
+              "cycle_days": 3,
+              "project_id": "w2",
+              "ratio": "2/3",
+              "size_class": "M",
+              "task_id": "w2-01",
+              "typical_days": "9/2"
+            },
+            {
+              "cycle_days": 7,
+              "project_id": "w2",
+              "ratio": "7/5",
+              "size_class": "XS",
+              "task_id": "w2-03",
+              "typical_days": "5/1"
+            },
+            {
+              "cycle_days": 2,
+              "project_id": "w2",
+              "ratio": "2/5",
+              "size_class": "XS",
+              "task_id": "w2-06",
+              "typical_days": "5/1"
+            },
+            {
+              "cycle_days": 5,
+              "project_id": "w2",
+              "ratio": "1/1",
+              "size_class": "XS",
+              "task_id": "w2-09",
+              "typical_days": "5/1"
+            },
+            {
+              "cycle_days": 6,
+              "project_id": "w2",
+              "ratio": "6/5",
+              "size_class": "XS",
+              "task_id": "w2-34",
+              "typical_days": "5/1"
+            },
+            {
+              "cycle_days": 4,
+              "project_id": "w3",
+              "ratio": "8/9",
+              "size_class": "M",
+              "task_id": "w3-00",
+              "typical_days": "9/2"
+            },
+            {
+              "cycle_days": 8,
+              "project_id": "w3",
+              "ratio": "16/9",
+              "size_class": "M",
+              "task_id": "w3-01",
+              "typical_days": "9/2"
+            },
+            {
+              "cycle_days": 6,
+              "project_id": "w3",
+              "ratio": "4/3",
+              "size_class": "M",
+              "task_id": "w3-02",
+              "typical_days": "9/2"
+            },
+            {
+              "cycle_days": 5,
+              "project_id": "w3",
+              "ratio": "10/9",
+              "size_class": "M",
+              "task_id": "w3-05",
+              "typical_days": "9/2"
+            },
+            {
+              "cycle_days": 8,
+              "project_id": "w3",
+              "ratio": "16/9",
+              "size_class": "M",
+              "task_id": "w3-06",
+              "typical_days": "9/2"
+            },
+            {
+              "cycle_days": 5,
+              "project_id": "w3",
+              "ratio": "10/9",
+              "size_class": "M",
+              "task_id": "w3-07",
+              "typical_days": "9/2"
+            },
+            {
+              "cycle_days": 7,
+              "project_id": "w3",
+              "ratio": "14/9",
+              "size_class": "M",
+              "task_id": "w3-10",
+              "typical_days": "9/2"
+            },
+            {
+              "cycle_days": 2,
+              "project_id": "w3",
+              "ratio": "4/9",
+              "size_class": "M",
+              "task_id": "w3-11",
+              "typical_days": "9/2"
+            }
+          ],
+          "schema": "reckon.bias_result.v1",
+          "subject": {
+            "person_id": "u1"
+          },
+          "tasks": 17,
+          "text": "Your tasks usually take 1.1× the typical time for their size",
+          "typical_cycle_days": {
+            "L": "4/1",
+            "M": "9/2",
+            "XS": "5/1"
+          },
+          "window_days": 90
+        },
+        "section": "18.3",
+        "text": "Your tasks usually take 1.1× the typical time for their size"
+      },
+      "flow_efficiency": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "available": true,
+          "blocked_share": "0/1",
+          "efficiency": "91/106",
+          "efficiency_display": 86,
+          "excluded_no_events": 0,
+          "other_share": "0/1",
+          "reason": null,
+          "review_share": "15/106",
+          "rows": [
+            {
+              "active_days": 4,
+              "blocked_days": 0,
+              "cycle_days": 5,
+              "other_days": 0,
+              "project_id": "w1",
+              "review_days": 1,
+              "task_id": "w1-01"
+            },
+            {
+              "active_days": 6,
+              "blocked_days": 0,
+              "cycle_days": 6,
+              "other_days": 0,
+              "project_id": "w1",
+              "review_days": 0,
+              "task_id": "w1-10"
+            },
+            {
+              "active_days": 4,
+              "blocked_days": 0,
+              "cycle_days": 4,
+              "other_days": 0,
+              "project_id": "w1",
+              "review_days": 0,
+              "task_id": "w1-13"
+            },
+            {
+              "active_days": 6,
+              "blocked_days": 0,
+              "cycle_days": 7,
+              "other_days": 0,
+              "project_id": "w1",
+              "review_days": 1,
+              "task_id": "w1-14"
+            },
+            {
+              "active_days": 3,
+              "blocked_days": 0,
+              "cycle_days": 4,
+              "other_days": 0,
+              "project_id": "w1",
+              "review_days": 1,
+              "task_id": "w1-22"
+            },
+            {
+              "active_days": 5,
+              "blocked_days": 0,
+              "cycle_days": 6,
+              "other_days": 0,
+              "project_id": "w1",
+              "review_days": 1,
+              "task_id": "w1-26"
+            },
+            {
+              "active_days": 3,
+              "blocked_days": 0,
+              "cycle_days": 4,
+              "other_days": 0,
+              "project_id": "w1",
+              "review_days": 1,
+              "task_id": "w1-28"
+            },
+            {
+              "active_days": 2,
+              "blocked_days": 0,
+              "cycle_days": 3,
+              "other_days": 0,
+              "project_id": "w2",
+              "review_days": 1,
+              "task_id": "w2-01"
+            },
+            {
+              "active_days": 6,
+              "blocked_days": 0,
+              "cycle_days": 7,
+              "other_days": 0,
+              "project_id": "w2",
+              "review_days": 1,
+              "task_id": "w2-03"
+            },
+            {
+              "active_days": 2,
+              "blocked_days": 0,
+              "cycle_days": 2,
+              "other_days": 0,
+              "project_id": "w2",
+              "review_days": 0,
+              "task_id": "w2-06"
+            },
+            {
+              "active_days": 5,
+              "blocked_days": 0,
+              "cycle_days": 5,
+              "other_days": 0,
+              "project_id": "w2",
+              "review_days": 0,
+              "task_id": "w2-09"
+            },
+            {
+              "active_days": 1,
+              "blocked_days": 0,
+              "cycle_days": 2,
+              "other_days": 0,
+              "project_id": "w2",
+              "review_days": 1,
+              "task_id": "w2-21"
+            },
+            {
+              "active_days": 5,
+              "blocked_days": 0,
+              "cycle_days": 6,
+              "other_days": 0,
+              "project_id": "w2",
+              "review_days": 1,
+              "task_id": "w2-34"
+            },
+            {
+              "active_days": 4,
+              "blocked_days": 0,
+              "cycle_days": 4,
+              "other_days": 0,
+              "project_id": "w3",
+              "review_days": 0,
+              "task_id": "w3-00"
+            },
+            {
+              "active_days": 7,
+              "blocked_days": 0,
+              "cycle_days": 8,
+              "other_days": 0,
+              "project_id": "w3",
+              "review_days": 1,
+              "task_id": "w3-01"
+            },
+            {
+              "active_days": 5,
+              "blocked_days": 0,
+              "cycle_days": 6,
+              "other_days": 0,
+              "project_id": "w3",
+              "review_days": 1,
+              "task_id": "w3-02"
+            },
+            {
+              "active_days": 5,
+              "blocked_days": 0,
+              "cycle_days": 5,
+              "other_days": 0,
+              "project_id": "w3",
+              "review_days": 0,
+              "task_id": "w3-05"
+            },
+            {
+              "active_days": 7,
+              "blocked_days": 0,
+              "cycle_days": 8,
+              "other_days": 0,
+              "project_id": "w3",
+              "review_days": 1,
+              "task_id": "w3-06"
+            },
+            {
+              "active_days": 4,
+              "blocked_days": 0,
+              "cycle_days": 5,
+              "other_days": 0,
+              "project_id": "w3",
+              "review_days": 1,
+              "task_id": "w3-07"
+            },
+            {
+              "active_days": 6,
+              "blocked_days": 0,
+              "cycle_days": 7,
+              "other_days": 0,
+              "project_id": "w3",
+              "review_days": 1,
+              "task_id": "w3-10"
+            },
+            {
+              "active_days": 1,
+              "blocked_days": 0,
+              "cycle_days": 2,
+              "other_days": 0,
+              "project_id": "w3",
+              "review_days": 1,
+              "task_id": "w3-11"
+            }
+          ],
+          "schema": "reckon.flow_result.v1",
+          "subject": {
+            "person_id": "u1"
+          },
+          "tasks": 21,
+          "text": "Worked on 86% of the days tasks were open",
+          "totals": {
+            "active_days": 91,
+            "blocked_days": 0,
+            "cycle_days": 106,
+            "other_days": 0,
+            "review_days": 15
+          },
+          "window_days": 90
+        },
+        "section": "18.4",
+        "text": "Worked on 86% of the days tasks were open"
+      },
+      "focus": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "delivered_items": 21,
+          "mix_by_category": {
+            "areas": 6,
+            "available": true,
+            "effective_areas": "9801/2851",
+            "effective_display": "3.4",
+            "evenness": "3267/5702",
+            "hhi": "2851/9801",
+            "reason": null,
+            "text": "Delivered work spread across about 3.4 of 6 categories"
+          },
+          "mix_by_project": {
+            "areas": 3,
+            "available": true,
+            "effective_areas": "9801/3413",
+            "effective_display": "2.9",
+            "evenness": "3267/3413",
+            "hhi": "3413/9801",
+            "reason": null,
+            "text": "Delivered work spread across about 2.9 of 3 projects"
+          },
+          "person_id": "u1",
+          "schema": "reckon.focus_result.v1",
+          "switching": {
+            "active_weeks": 12,
+            "available": true,
+            "display": "2.4",
+            "max": 3,
+            "mean": "29/12",
+            "text": "Worked on 2.4 projects in a typical active week",
+            "weeks": [
+              {
+                "projects": 2,
+                "week_start": "2026-01-05"
+              },
+              {
+                "projects": 3,
+                "week_start": "2026-01-12"
+              },
+              {
+                "projects": 3,
+                "week_start": "2026-01-19"
+              },
+              {
+                "projects": 2,
+                "week_start": "2026-01-26"
+              },
+              {
+                "projects": 2,
+                "week_start": "2026-02-02"
+              },
+              {
+                "projects": 3,
+                "week_start": "2026-02-09"
+              },
+              {
+                "projects": 3,
+                "week_start": "2026-02-16"
+              },
+              {
+                "projects": 2,
+                "week_start": "2026-02-23"
+              },
+              {
+                "projects": 2,
+                "week_start": "2026-03-02"
+              },
+              {
+                "projects": 2,
+                "week_start": "2026-03-09"
+              },
+              {
+                "projects": 3,
+                "week_start": "2026-03-16"
+              },
+              {
+                "projects": 2,
+                "week_start": "2026-03-23"
+              }
+            ]
+          },
+          "window_days": 90,
+          "wip": {
+            "available": true,
+            "display": "3.3",
+            "max": 7,
+            "mean": "208/63",
+            "text": "3.3 tasks in progress at once on a typical working day"
+          },
+          "working_days": 63
+        },
+        "section": "22.5",
+        "text": "3.3 tasks in progress at once on a typical working day"
+      },
+      "load": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "binding_project_id": "w1",
+          "days": "30/1",
+          "display": 30,
+          "open_items": 10,
+          "person_id": "u1",
+          "projects": [
+            {
+              "days": "30/1",
+              "display": 30,
+              "done_c": "1700/1",
+              "open_c": "1700/1",
+              "open_items": 5,
+              "project_id": "w1",
+              "text": "About 30 working days of work",
+              "window_days": 30
+            },
+            {
+              "days": "15/1",
+              "display": 15,
+              "done_c": "200/1",
+              "open_c": "100/1",
+              "open_items": 1,
+              "project_id": "w2",
+              "text": "About 15 working days of work",
+              "window_days": 30
+            },
+            {
+              "days": "24/1",
+              "display": 24,
+              "done_c": "500/1",
+              "open_c": "400/1",
+              "open_items": 4,
+              "project_id": "w3",
+              "text": "About 24 working days of work",
+              "window_days": 30
+            }
+          ],
+          "projects_with_open_work": 3,
+          "text": "About 30 working days of work",
+          "unpaced_projects": 0
+        },
+        "section": "17",
+        "text": "About 30 working days of work"
+      },
+      "score": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "components": {
+            "collaboration": "3575/54",
+            "delivery": "325/4",
+            "estimate_accuracy": "4289/63",
+            "quality": "100/1",
+            "reliability": "300/7"
+          },
+          "components_display": {
+            "collaboration": 66,
+            "delivery": 81,
+            "estimate_accuracy": 68,
+            "quality": 100,
+            "reliability": 43
+          },
+          "confidence": "normal",
+          "counts_through": "2026-03-26",
+          "headline": "shown",
+          "in_flight": [],
+          "late": [
+            {
+              "due": "2026-03-18",
+              "reason": "finished_after_due",
+              "task_id": "w1-14"
+            },
+            {
+              "due": "2026-03-03",
+              "reason": "not_finished_by_due",
+              "task_id": "w1-21"
+            },
+            {
+              "due": "2026-03-17",
+              "reason": "not_finished_by_due",
+              "task_id": "w3-08"
+            },
+            {
+              "due": "2026-03-25",
+              "reason": "not_finished_by_due",
+              "task_id": "w3-09"
+            },
+            {
+              "due": "2026-03-24",
+              "reason": "finished_after_due",
+              "task_id": "w3-10"
+            }
+          ],
+          "period_elapsed": "27/31",
+          "period_state": "in_progress",
+          "person_id": "u1",
+          "schema": "reckon.score_result.v1",
+          "score": "38687/540",
+          "score_display": 72,
+          "tasks": [
+            {
+              "completed": "2026-03-18",
+              "delivered": true,
+              "due": "2026-03-25",
+              "project_id": "w1",
+              "task_id": "w1-10",
+              "units_cu": 300
+            },
+            {
+              "completed": "2026-03-19",
+              "delivered": true,
+              "due": "2026-03-18",
+              "project_id": "w1",
+              "task_id": "w1-14",
+              "units_cu": 1200
+            },
+            {
+              "completed": null,
+              "delivered": false,
+              "due": "2026-03-03",
+              "project_id": "w1",
+              "task_id": "w1-21",
+              "units_cu": 300
+            },
+            {
+              "completed": "2026-03-13",
+              "delivered": true,
+              "due": "2026-03-17",
+              "project_id": "w2",
+              "task_id": "w2-01",
+              "units_cu": 300
+            },
+            {
+              "completed": "2026-03-19",
+              "delivered": true,
+              "due": "2026-03-19",
+              "project_id": "w2",
+              "task_id": "w2-21",
+              "units_cu": 1200
+            },
+            {
+              "completed": "2026-03-06",
+              "delivered": true,
+              "due": "2026-02-27",
+              "project_id": "w3",
+              "task_id": "w3-07",
+              "units_cu": 300
+            },
+            {
+              "completed": null,
+              "delivered": false,
+              "due": "2026-03-17",
+              "project_id": "w3",
+              "task_id": "w3-08",
+              "units_cu": 300
+            },
+            {
+              "completed": null,
+              "delivered": false,
+              "due": "2026-03-25",
+              "project_id": "w3",
+              "task_id": "w3-09",
+              "units_cu": 300
+            },
+            {
+              "completed": "2026-03-26",
+              "delivered": true,
+              "due": "2026-03-24",
+              "project_id": "w3",
+              "task_id": "w3-10",
+              "units_cu": 300
+            },
+            {
+              "completed": "2026-03-26",
+              "delivered": true,
+              "due": "2026-04-08",
+              "project_id": "w3",
+              "task_id": "w3-11",
+              "units_cu": 300
+            }
+          ],
+          "tasks_counted": 10,
+          "typical_cycle_days": {
+            "L": "4/1",
+            "M": "9/2",
+            "XS": "5/1"
+          },
+          "units": {
+            "assigned_cu": 4800,
+            "delivered_cu": 3900,
+            "due_cu": 4200,
+            "in_flight_cu": 0,
+            "never_reopened_cu": 3900,
+            "on_time_cu": 1800
+          },
+          "waiting_24h": [],
+          "weights": {
+            "collaboration": 10,
+            "delivery": 40,
+            "estimate_accuracy": 10,
+            "quality": 15,
+            "reliability": 25
+          }
+        },
+        "section": "11",
+        "text": "72 out of 100 so far"
+      },
+      "score_interval": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "available": true,
+          "degenerate_draws": 0,
+          "draws": 200,
+          "hi": "77005042047272719469722288287979/950427139364298964843370208972",
+          "hi_display": 81,
+          "level": "4/5",
+          "lo": "12974303356023156539950354247123/210882201549616011110470637940",
+          "lo_display": 62,
+          "person_id": "u1",
+          "reason": null,
+          "schema": "reckon.score_interval_result.v1",
+          "score": "38687/540",
+          "score_display": 72,
+          "seed": "u1|2026-03-01|2026-03-27|score-ci",
+          "tasks_counted": 10,
+          "text": "72 (likely 62–81)"
+        },
+        "section": "18.1",
+        "text": "72 (likely 62–81)"
+      },
+      "throughput_per_active_day": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "active_days": 10,
+          "comparable_across_people": false,
+          "confidence": "normal",
+          "delivered_cu": 3900,
+          "display": "3.9",
+          "period": {
+            "end": "2026-03-31",
+            "start": "2026-03-01"
+          },
+          "person_id": "u1",
+          "schema": "reckon.person_throughput_result.v1",
+          "text": "3.9 units per active day",
+          "units_per_active_day": "39/10"
+        },
+        "section": "18.6",
+        "text": "3.9 units per active day"
+      },
+      "time_in_status": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "available": true,
+          "bottleneck": "waiting",
+          "bottleneck_reason": null,
+          "bottleneck_share_of_waiting": "14/33",
+          "excluded_never_started": 0,
+          "excluded_no_events": 0,
+          "items": 21,
+          "reason": null,
+          "rows": [
+            {
+              "blocked_days": 0,
+              "in_progress_days": 4,
+              "in_review_days": 1,
+              "lead_days": 5,
+              "other_days": 0,
+              "project_id": "w1",
+              "ready_date": "2026-02-12",
+              "task_id": "w1-01",
+              "waiting_days": 0
+            },
+            {
+              "blocked_days": 4,
+              "in_progress_days": 2,
+              "in_review_days": 0,
+              "lead_days": 6,
+              "other_days": 0,
+              "project_id": "w1",
+              "ready_date": "2026-03-11",
+              "task_id": "w1-10",
+              "waiting_days": 0
+            },
+            {
+              "blocked_days": 2,
+              "in_progress_days": 2,
+              "in_review_days": 0,
+              "lead_days": 5,
+              "other_days": 0,
+              "project_id": "w1",
+              "ready_date": "2026-01-13",
+              "task_id": "w1-13",
+              "waiting_days": 1
+            },
+            {
+              "blocked_days": 5,
+              "in_progress_days": 1,
+              "in_review_days": 1,
+              "lead_days": 9,
+              "other_days": 0,
+              "project_id": "w1",
+              "ready_date": "2026-03-09",
+              "task_id": "w1-14",
+              "waiting_days": 2
+            },
+            {
+              "blocked_days": 2,
+              "in_progress_days": 1,
+              "in_review_days": 1,
+              "lead_days": 4,
+              "other_days": 0,
+              "project_id": "w1",
+              "ready_date": "2026-01-14",
+              "task_id": "w1-22",
+              "waiting_days": 0
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 5,
+              "in_review_days": 1,
+              "lead_days": 9,
+              "other_days": 0,
+              "project_id": "w1",
+              "ready_date": "2026-02-17",
+              "task_id": "w1-26",
+              "waiting_days": 3
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 3,
+              "in_review_days": 1,
+              "lead_days": 4,
+              "other_days": 0,
+              "project_id": "w1",
+              "ready_date": "2026-01-08",
+              "task_id": "w1-28",
+              "waiting_days": 0
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 2,
+              "in_review_days": 1,
+              "lead_days": 5,
+              "other_days": 0,
+              "project_id": "w2",
+              "ready_date": "2026-03-09",
+              "task_id": "w2-01",
+              "waiting_days": 2
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 6,
+              "in_review_days": 1,
+              "lead_days": 8,
+              "other_days": 0,
+              "project_id": "w2",
+              "ready_date": "2026-01-30",
+              "task_id": "w2-03",
+              "waiting_days": 1
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 2,
+              "in_review_days": 0,
+              "lead_days": 5,
+              "other_days": 0,
+              "project_id": "w2",
+              "ready_date": "2026-02-06",
+              "task_id": "w2-06",
+              "waiting_days": 3
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 5,
+              "in_review_days": 0,
+              "lead_days": 7,
+              "other_days": 0,
+              "project_id": "w2",
+              "ready_date": "2026-01-30",
+              "task_id": "w2-09",
+              "waiting_days": 2
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 1,
+              "in_review_days": 1,
+              "lead_days": 4,
+              "other_days": 0,
+              "project_id": "w2",
+              "ready_date": "2026-03-16",
+              "task_id": "w2-21",
+              "waiting_days": 2
+            },
+            {
+              "blocked_days": 4,
+              "in_progress_days": 1,
+              "in_review_days": 1,
+              "lead_days": 7,
+              "other_days": 0,
+              "project_id": "w2",
+              "ready_date": "2026-01-09",
+              "task_id": "w2-34",
+              "waiting_days": 1
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 4,
+              "in_review_days": 0,
+              "lead_days": 6,
+              "other_days": 0,
+              "project_id": "w3",
+              "ready_date": "2026-01-05",
+              "task_id": "w3-00",
+              "waiting_days": 2
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 7,
+              "in_review_days": 1,
+              "lead_days": 10,
+              "other_days": 0,
+              "project_id": "w3",
+              "ready_date": "2026-01-12",
+              "task_id": "w3-01",
+              "waiting_days": 2
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 5,
+              "in_review_days": 1,
+              "lead_days": 8,
+              "other_days": 0,
+              "project_id": "w3",
+              "ready_date": "2026-01-19",
+              "task_id": "w3-02",
+              "waiting_days": 2
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 5,
+              "in_review_days": 0,
+              "lead_days": 7,
+              "other_days": 0,
+              "project_id": "w3",
+              "ready_date": "2026-02-10",
+              "task_id": "w3-05",
+              "waiting_days": 2
+            },
+            {
+              "blocked_days": 6,
+              "in_progress_days": 1,
+              "in_review_days": 1,
+              "lead_days": 8,
+              "other_days": 0,
+              "project_id": "w3",
+              "ready_date": "2026-02-17",
+              "task_id": "w3-06",
+              "waiting_days": 0
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 4,
+              "in_review_days": 1,
+              "lead_days": 8,
+              "other_days": 0,
+              "project_id": "w3",
+              "ready_date": "2026-02-24",
+              "task_id": "w3-07",
+              "waiting_days": 3
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 6,
+              "in_review_days": 1,
+              "lead_days": 7,
+              "other_days": 0,
+              "project_id": "w3",
+              "ready_date": "2026-03-18",
+              "task_id": "w3-10",
+              "waiting_days": 0
+            },
+            {
+              "blocked_days": 0,
+              "in_progress_days": 1,
+              "in_review_days": 1,
+              "lead_days": 2,
+              "other_days": 0,
+              "project_id": "w3",
+              "ready_date": "2026-03-25",
+              "task_id": "w3-11",
+              "waiting_days": 0
+            }
+          ],
+          "schema": "reckon.time_in_status_result.v1",
+          "shares": {
+            "blocked": "23/134",
+            "in_progress": "34/67",
+            "in_review": "15/134",
+            "other": "0/1",
+            "waiting": "14/67"
+          },
+          "shares_display": {
+            "blocked": 17,
+            "in_progress": 51,
+            "in_review": 11,
+            "other": 0,
+            "waiting": 21
+          },
+          "subject": {
+            "person_id": "u1"
+          },
+          "text": "Most waiting happens before work starts: 42% of the time items were not being worked on",
+          "totals": {
+            "blocked_days": 23,
+            "in_progress_days": 68,
+            "in_review_days": 15,
+            "lead_days": 134,
+            "other_days": 0,
+            "waiting_days": 28,
+            "waiting_total_days": 66
+          },
+          "window_days": 90
+        },
+        "section": "22.1",
+        "text": "Most waiting happens before work starts: 42% of the time items were not being worked on"
+      },
+      "wait_times": {
+        "available": true,
+        "reason": null,
+        "result": {
+          "available": true,
+          "blocked": {
+            "available": true,
+            "n": 8,
+            "p50_days": 2,
+            "p85_days": 5,
+            "text": "Half are unblocked within 2 working days, 85% within 5 working days"
+          },
+          "excluded_recurring": 8,
+          "open_blocks": 0,
+          "open_reviews": 0,
+          "pickup": {
+            "available": true,
+            "n": 16,
+            "p50_days": 1,
+            "p85_days": 3,
+            "text": "Half are picked up within 1 working day, 85% within 3 working days"
+          },
+          "review": {
+            "available": true,
+            "n": 15,
+            "p50_days": 0,
+            "p85_days": 0,
+            "text": "Half are reviewed within the same working day, 85% within the same working day"
+          },
+          "schema": "reckon.wait_times_result.v1",
+          "subject": {
+            "person_id": "u1"
+          },
+          "window_days": 90
+        },
+        "section": "22.4",
+        "text": "Half are picked up within 1 working day, 85% within 3 working days"
+      }
+    },
+    "person_id": "u1",
+    "schema": "reckon.person_analysis_result.v1",
+    "window_days": 90
+  },
+  "fn": "analysePerson",
+  "id": "analyse_person_profile",
+  "input": {
+    "as_of": "2026-03-27",
+    "as_of_at": "2026-03-27T18:00:00Z",
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "collaboration": {
+      "checkins_expected": 4,
+      "checkins_on_time": 3,
+      "reviews_for_others": 2
+    },
+    "draws": 200,
+    "period": {
+      "end": "2026-03-31",
+      "start": "2026-03-01"
+    },
+    "person_id": "u1",
+    "projects": [
+      {
+        "as_of": "2026-03-27",
+        "baseline": null,
+        "calendar": {
+          "holidays": [
+            "2026-01-26",
+            "2026-03-04"
+          ],
+          "working_weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "events": [
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-06T09:00:00Z",
+            "date": "2026-01-06",
+            "from": "todo",
+            "task_id": "w1-15",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-07T10:00:00Z",
+            "date": "2026-01-07",
+            "from": null,
+            "task_id": "w1-15",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-08T08:00:00Z",
+            "date": "2026-01-08",
+            "from": "Waiting",
+            "task_id": "w1-15",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-08T09:00:00Z",
+            "date": "2026-01-08",
+            "from": "todo",
+            "task_id": "w1-28",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-13T11:00:00Z",
+            "date": "2026-01-13",
+            "from": "in_progress",
+            "task_id": "w1-28",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-13T16:00:00Z",
+            "date": "2026-01-13",
+            "from": "in_review",
+            "task_id": "w1-28",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-14T09:00:00Z",
+            "date": "2026-01-14",
+            "from": "todo",
+            "task_id": "w1-13",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-14T09:00:00Z",
+            "date": "2026-01-14",
+            "from": "todo",
+            "task_id": "w1-22",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-15T09:00:00Z",
+            "date": "2026-01-15",
+            "from": "todo",
+            "task_id": "w1-20",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-15T10:00:00Z",
+            "date": "2026-01-15",
+            "from": null,
+            "task_id": "w1-13",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-15T10:00:00Z",
+            "date": "2026-01-15",
+            "from": null,
+            "task_id": "w1-22",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-01-19T08:00:00Z",
+            "date": "2026-01-19",
+            "from": "Waiting",
+            "task_id": "w1-13",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-19T08:00:00Z",
+            "date": "2026-01-19",
+            "from": "Waiting",
+            "task_id": "w1-22",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-19T11:00:00Z",
+            "date": "2026-01-19",
+            "from": "in_progress",
+            "task_id": "w1-22",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-19T16:00:00Z",
+            "date": "2026-01-19",
+            "from": "in_progress",
+            "task_id": "w1-13",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-19T16:00:00Z",
+            "date": "2026-01-19",
+            "from": "in_review",
+            "task_id": "w1-22",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-01-20T09:00:00Z",
+            "date": "2026-01-20",
+            "from": "todo",
+            "task_id": "w1-23",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-20T09:00:00Z",
+            "date": "2026-01-20",
+            "from": "todo",
+            "task_id": "w1-37",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-21T10:00:00Z",
+            "date": "2026-01-21",
+            "from": null,
+            "task_id": "w1-37",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-01-22T08:00:00Z",
+            "date": "2026-01-22",
+            "from": "Waiting",
+            "task_id": "w1-37",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-23T16:00:00Z",
+            "date": "2026-01-23",
+            "from": "in_progress",
+            "task_id": "w1-20",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-01-27T09:00:00Z",
+            "date": "2026-01-27",
+            "from": "todo",
+            "task_id": "w1-38",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-01-28T09:00:00Z",
+            "date": "2026-01-28",
+            "from": "todo",
+            "task_id": "w1-11",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-01-28T11:00:00Z",
+            "date": "2026-01-28",
+            "from": "in_progress",
+            "task_id": "w1-23",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-28T16:00:00Z",
+            "date": "2026-01-28",
+            "from": "in_review",
+            "task_id": "w1-23",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-01-29T10:00:00Z",
+            "date": "2026-01-29",
+            "from": null,
+            "task_id": "w1-11",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-02T09:00:00Z",
+            "date": "2026-02-02",
+            "from": "todo",
+            "task_id": "w1-17",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-03T08:00:00Z",
+            "date": "2026-02-03",
+            "from": "Waiting",
+            "task_id": "w1-11",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-03T11:00:00Z",
+            "date": "2026-02-03",
+            "from": "in_progress",
+            "task_id": "w1-11",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-03T16:00:00Z",
+            "date": "2026-02-03",
+            "from": "in_review",
+            "task_id": "w1-11",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-04T09:00:00Z",
+            "date": "2026-02-04",
+            "from": "todo",
+            "task_id": "w1-08",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-04T16:00:00Z",
+            "date": "2026-02-04",
+            "from": "in_progress",
+            "task_id": "w1-17",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-04T16:00:00Z",
+            "date": "2026-02-04",
+            "from": "in_progress",
+            "task_id": "w1-38",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-06T09:00:00Z",
+            "date": "2026-02-06",
+            "from": "todo",
+            "task_id": "w1-29",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-10T09:00:00Z",
+            "date": "2026-02-10",
+            "from": "todo",
+            "task_id": "w1-33",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-10T16:00:00Z",
+            "date": "2026-02-10",
+            "from": "in_progress",
+            "task_id": "w1-29",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-11T09:00:00Z",
+            "date": "2026-02-11",
+            "from": "todo",
+            "task_id": "w1-07",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-12T09:00:00Z",
+            "date": "2026-02-12",
+            "from": "todo",
+            "task_id": "w1-01",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-12T10:00:00Z",
+            "date": "2026-02-12",
+            "from": null,
+            "task_id": "w1-07",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-13T11:00:00Z",
+            "date": "2026-02-13",
+            "from": "in_progress",
+            "task_id": "w1-08",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-13T11:00:00Z",
+            "date": "2026-02-13",
+            "from": "in_progress",
+            "task_id": "w1-33",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-13T16:00:00Z",
+            "date": "2026-02-13",
+            "from": "in_review",
+            "task_id": "w1-08",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-13T16:00:00Z",
+            "date": "2026-02-13",
+            "from": "in_review",
+            "task_id": "w1-33",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-17T09:00:00Z",
+            "date": "2026-02-17",
+            "from": "todo",
+            "task_id": "w1-25",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-17T09:00:00Z",
+            "date": "2026-02-17",
+            "from": "todo",
+            "task_id": "w1-34",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-18T08:00:00Z",
+            "date": "2026-02-18",
+            "from": "Waiting",
+            "task_id": "w1-07",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-18T09:00:00Z",
+            "date": "2026-02-18",
+            "from": "todo",
+            "task_id": "w1-04",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-18T10:00:00Z",
+            "date": "2026-02-18",
+            "from": null,
+            "task_id": "w1-34",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-18T11:00:00Z",
+            "date": "2026-02-18",
+            "from": "in_progress",
+            "task_id": "w1-01",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-18T16:00:00Z",
+            "date": "2026-02-18",
+            "from": "in_review",
+            "task_id": "w1-01",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-18T16:00:00Z",
+            "date": "2026-02-18",
+            "from": "in_progress",
+            "task_id": "w1-07",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-19T09:00:00Z",
+            "date": "2026-02-19",
+            "from": "todo",
+            "task_id": "w1-21",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-20T08:00:00Z",
+            "date": "2026-02-20",
+            "from": "Waiting",
+            "task_id": "w1-34",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-20T09:00:00Z",
+            "date": "2026-02-20",
+            "from": "todo",
+            "task_id": "w1-26",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-20T11:00:00Z",
+            "date": "2026-02-20",
+            "from": "in_progress",
+            "task_id": "w1-25",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-20T11:00:00Z",
+            "date": "2026-02-20",
+            "from": "in_progress",
+            "task_id": "w1-34",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-20T16:00:00Z",
+            "date": "2026-02-20",
+            "from": "in_review",
+            "task_id": "w1-25",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-20T16:00:00Z",
+            "date": "2026-02-20",
+            "from": "in_review",
+            "task_id": "w1-34",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-25T09:00:00Z",
+            "date": "2026-02-25",
+            "from": "todo",
+            "task_id": "w1-30",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-26T09:00:00Z",
+            "date": "2026-02-26",
+            "from": "todo",
+            "task_id": "w1-00",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-26T10:00:00Z",
+            "date": "2026-02-26",
+            "from": null,
+            "task_id": "w1-30",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-27T10:00:00Z",
+            "date": "2026-02-27",
+            "from": null,
+            "task_id": "w1-00",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-27T11:00:00Z",
+            "date": "2026-02-27",
+            "from": "in_progress",
+            "task_id": "w1-26",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-27T16:00:00Z",
+            "date": "2026-02-27",
+            "from": "in_review",
+            "task_id": "w1-26",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-02T08:00:00Z",
+            "date": "2026-03-02",
+            "from": "Waiting",
+            "task_id": "w1-00",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-03T08:00:00Z",
+            "date": "2026-03-03",
+            "from": "Waiting",
+            "task_id": "w1-30",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-03T11:00:00Z",
+            "date": "2026-03-03",
+            "from": "in_progress",
+            "task_id": "w1-30",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-03T16:00:00Z",
+            "date": "2026-03-03",
+            "from": "in_review",
+            "task_id": "w1-30",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-05T09:00:00Z",
+            "date": "2026-03-05",
+            "from": "todo",
+            "task_id": "w1-02",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-06T09:00:00Z",
+            "date": "2026-03-06",
+            "from": "todo",
+            "task_id": "w1-09",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-10T11:00:00Z",
+            "date": "2026-03-10",
+            "from": "in_progress",
+            "task_id": "w1-09",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-10T16:00:00Z",
+            "date": "2026-03-10",
+            "from": "in_review",
+            "task_id": "w1-09",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-11T09:00:00Z",
+            "date": "2026-03-11",
+            "from": "todo",
+            "task_id": "w1-10",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-11T09:00:00Z",
+            "date": "2026-03-11",
+            "from": "todo",
+            "task_id": "w1-14",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-11T09:00:00Z",
+            "date": "2026-03-11",
+            "from": "todo",
+            "task_id": "w1-19",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-12T10:00:00Z",
+            "date": "2026-03-12",
+            "from": null,
+            "task_id": "w1-10",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-12T10:00:00Z",
+            "date": "2026-03-12",
+            "from": null,
+            "task_id": "w1-14",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-17T11:00:00Z",
+            "date": "2026-03-17",
+            "from": "in_progress",
+            "task_id": "w1-19",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-17T16:00:00Z",
+            "date": "2026-03-17",
+            "from": "in_review",
+            "task_id": "w1-19",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-03-18T08:00:00Z",
+            "date": "2026-03-18",
+            "from": "Waiting",
+            "task_id": "w1-10",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-18T09:00:00Z",
+            "date": "2026-03-18",
+            "from": "todo",
+            "task_id": "w1-12",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-18T16:00:00Z",
+            "date": "2026-03-18",
+            "from": "in_progress",
+            "task_id": "w1-10",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-19T08:00:00Z",
+            "date": "2026-03-19",
+            "from": "Waiting",
+            "task_id": "w1-14",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-19T09:00:00Z",
+            "date": "2026-03-19",
+            "from": "todo",
+            "task_id": "w1-06",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-19T10:00:00Z",
+            "date": "2026-03-19",
+            "from": null,
+            "task_id": "w1-12",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-19T11:00:00Z",
+            "date": "2026-03-19",
+            "from": "in_progress",
+            "task_id": "w1-14",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-19T16:00:00Z",
+            "date": "2026-03-19",
+            "from": "in_review",
+            "task_id": "w1-14",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-23T08:00:00Z",
+            "date": "2026-03-23",
+            "from": "Waiting",
+            "task_id": "w1-12",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-23T09:00:00Z",
+            "date": "2026-03-23",
+            "from": "todo",
+            "task_id": "w1-24",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-23T16:00:00Z",
+            "date": "2026-03-23",
+            "from": "in_progress",
+            "task_id": "w1-12",
+            "to": "done",
+            "type": "status"
+          }
+        ],
+        "milestones": [],
+        "project": {
+          "id": "w1",
+          "owner_id": "u3",
+          "progress_method": "effort",
+          "start_date": "2026-01-05",
+          "target_date": null
+        },
+        "schema": "reckon.project.v1",
+        "settings": {
+          "mc": {
+            "runs": 200
+          }
+        },
+        "status_updates": [],
+        "tasks": [
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "review",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-26T09:00:00Z",
+            "created_date": "2026-02-26",
+            "due_date": "2026-03-11",
+            "id": "w1-00",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 100,
+            "size": null,
+            "started_at": "2026-02-26T10:00:00Z",
+            "started_date": "2026-02-26",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "design",
+            "completed_at": "2026-02-18T16:00:00Z",
+            "completed_date": "2026-02-18",
+            "created_at": "2026-02-12T09:00:00Z",
+            "created_date": "2026-02-12",
+            "due_date": "2026-02-19",
+            "id": "w1-01",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 500,
+            "size": null,
+            "started_at": "2026-02-12T10:00:00Z",
+            "started_date": "2026-02-12",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "design",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-02T09:00:00Z",
+            "created_date": "2026-03-02",
+            "due_date": "2026-03-16",
+            "id": "w1-02",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 100,
+            "size": null,
+            "started_at": "2026-03-05T10:00:00Z",
+            "started_date": "2026-03-05",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "write",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-04T09:00:00Z",
+            "created_date": "2026-02-04",
+            "due_date": "2026-02-09",
+            "id": "w1-03",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "build",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-17T09:00:00Z",
+            "created_date": "2026-02-17",
+            "due_date": "2026-02-27",
+            "id": "w1-04",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": "2026-02-18T10:00:00Z",
+            "started_date": "2026-02-18",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "build",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-11T09:00:00Z",
+            "created_date": "2026-03-11",
+            "due_date": "2026-03-25",
+            "id": "w1-05",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "fix",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-18T09:00:00Z",
+            "created_date": "2026-03-18",
+            "due_date": "2026-04-01",
+            "id": "w1-06",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-19T10:00:00Z",
+            "started_date": "2026-03-19",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "design",
+            "completed_at": "2026-02-18T16:00:00Z",
+            "completed_date": "2026-02-18",
+            "created_at": "2026-02-09T09:00:00Z",
+            "created_date": "2026-02-09",
+            "due_date": "2026-02-23",
+            "id": "w1-07",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 100,
+            "size": null,
+            "started_at": "2026-02-11T10:00:00Z",
+            "started_date": "2026-02-11",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "write",
+            "completed_at": "2026-02-13T16:00:00Z",
+            "completed_date": "2026-02-13",
+            "created_at": "2026-02-02T09:00:00Z",
+            "created_date": "2026-02-02",
+            "due_date": "2026-02-11",
+            "id": "w1-08",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": "2026-02-04T10:00:00Z",
+            "started_date": "2026-02-04",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "design",
+            "completed_at": "2026-03-10T16:00:00Z",
+            "completed_date": "2026-03-10",
+            "created_at": "2026-03-06T09:00:00Z",
+            "created_date": "2026-03-06",
+            "due_date": "2026-03-16",
+            "id": "w1-09",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": "2026-03-06T10:00:00Z",
+            "started_date": "2026-03-06",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "design",
+            "completed_at": "2026-03-18T16:00:00Z",
+            "completed_date": "2026-03-18",
+            "created_at": "2026-03-11T09:00:00Z",
+            "created_date": "2026-03-11",
+            "due_date": "2026-03-25",
+            "id": "w1-10",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": "2026-03-11T10:00:00Z",
+            "started_date": "2026-03-11",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "build",
+            "completed_at": "2026-02-03T16:00:00Z",
+            "completed_date": "2026-02-03",
+            "created_at": "2026-01-22T09:00:00Z",
+            "created_date": "2026-01-22",
+            "due_date": "2026-02-10",
+            "id": "w1-11",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 500,
+            "size": null,
+            "started_at": "2026-01-28T10:00:00Z",
+            "started_date": "2026-01-28",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "write",
+            "completed_at": "2026-03-23T16:00:00Z",
+            "completed_date": "2026-03-23",
+            "created_at": "2026-03-16T09:00:00Z",
+            "created_date": "2026-03-16",
+            "due_date": "2026-03-25",
+            "id": "w1-12",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 500,
+            "size": null,
+            "started_at": "2026-03-18T10:00:00Z",
+            "started_date": "2026-03-18",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "review",
+            "completed_at": "2026-01-19T16:00:00Z",
+            "completed_date": "2026-01-19",
+            "created_at": "2026-01-13T09:00:00Z",
+            "created_date": "2026-01-13",
+            "due_date": "2026-01-22",
+            "id": "w1-13",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-14T10:00:00Z",
+            "started_date": "2026-01-14",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "design",
+            "completed_at": "2026-03-19T16:00:00Z",
+            "completed_date": "2026-03-19",
+            "created_at": "2026-03-09T09:00:00Z",
+            "created_date": "2026-03-09",
+            "due_date": "2026-03-18",
+            "id": "w1-14",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 800,
+            "size": null,
+            "started_at": "2026-03-11T10:00:00Z",
+            "started_date": "2026-03-11",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "review",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": "2026-01-19",
+            "id": "w1-15",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": "2026-01-06T10:00:00Z",
+            "started_date": "2026-01-06",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "build",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-20T09:00:00Z",
+            "created_date": "2026-01-20",
+            "due_date": "2026-02-04",
+            "id": "w1-16",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 100,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "review",
+            "completed_at": "2026-02-04T16:00:00Z",
+            "completed_date": "2026-02-04",
+            "created_at": "2026-02-02T09:00:00Z",
+            "created_date": "2026-02-02",
+            "due_date": "2026-02-18",
+            "id": "w1-17",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 800,
+            "size": null,
+            "started_at": "2026-02-02T10:00:00Z",
+            "started_date": "2026-02-02",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "fix",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-30T09:00:00Z",
+            "created_date": "2026-01-30",
+            "due_date": "2026-02-12",
+            "id": "w1-18",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 100,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "fix",
+            "completed_at": "2026-03-17T16:00:00Z",
+            "completed_date": "2026-03-17",
+            "created_at": "2026-03-09T09:00:00Z",
+            "created_date": "2026-03-09",
+            "due_date": "2026-03-18",
+            "id": "w1-19",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 100,
+            "size": null,
+            "started_at": "2026-03-11T10:00:00Z",
+            "started_date": "2026-03-11",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "write",
+            "completed_at": "2026-01-23T16:00:00Z",
+            "completed_date": "2026-01-23",
+            "created_at": "2026-01-15T09:00:00Z",
+            "created_date": "2026-01-15",
+            "due_date": "2026-01-21",
+            "id": "w1-20",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 100,
+            "size": null,
+            "started_at": "2026-01-15T10:00:00Z",
+            "started_date": "2026-01-15",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-18T09:00:00Z",
+            "created_date": "2026-02-18",
+            "due_date": "2026-03-03",
+            "id": "w1-21",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-19T10:00:00Z",
+            "started_date": "2026-02-19",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u1",
+              "u2"
+            ],
+            "category": "design",
+            "completed_at": "2026-01-19T16:00:00Z",
+            "completed_date": "2026-01-19",
+            "created_at": "2026-01-14T09:00:00Z",
+            "created_date": "2026-01-14",
+            "due_date": "2026-01-23",
+            "id": "w1-22",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 100,
+            "size": null,
+            "started_at": "2026-01-14T10:00:00Z",
+            "started_date": "2026-01-14",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "review",
+            "completed_at": "2026-01-28T16:00:00Z",
+            "completed_date": "2026-01-28",
+            "created_at": "2026-01-20T09:00:00Z",
+            "created_date": "2026-01-20",
+            "due_date": "2026-01-29",
+            "id": "w1-23",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 800,
+            "size": null,
+            "started_at": "2026-01-20T10:00:00Z",
+            "started_date": "2026-01-20",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "write",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-18T09:00:00Z",
+            "created_date": "2026-03-18",
+            "due_date": "2026-04-01",
+            "id": "w1-24",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": "2026-03-23T10:00:00Z",
+            "started_date": "2026-03-23",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "write",
+            "completed_at": "2026-02-20T16:00:00Z",
+            "completed_date": "2026-02-20",
+            "created_at": "2026-02-16T09:00:00Z",
+            "created_date": "2026-02-16",
+            "due_date": "2026-02-26",
+            "id": "w1-25",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 100,
+            "size": null,
+            "started_at": "2026-02-17T10:00:00Z",
+            "started_date": "2026-02-17",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "design",
+            "completed_at": "2026-02-27T16:00:00Z",
+            "completed_date": "2026-02-27",
+            "created_at": "2026-02-17T09:00:00Z",
+            "created_date": "2026-02-17",
+            "due_date": "2026-02-26",
+            "id": "w1-26",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": "2026-02-20T10:00:00Z",
+            "started_date": "2026-02-20",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "design",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-25T09:00:00Z",
+            "created_date": "2026-02-25",
+            "due_date": "2026-03-06",
+            "id": "w1-27",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "fix",
+            "completed_at": "2026-01-13T16:00:00Z",
+            "completed_date": "2026-01-13",
+            "created_at": "2026-01-08T09:00:00Z",
+            "created_date": "2026-01-08",
+            "due_date": "2026-01-22",
+            "id": "w1-28",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-08T10:00:00Z",
+            "started_date": "2026-01-08",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "write",
+            "completed_at": "2026-02-10T16:00:00Z",
+            "completed_date": "2026-02-10",
+            "created_at": "2026-02-06T09:00:00Z",
+            "created_date": "2026-02-06",
+            "due_date": "2026-02-18",
+            "id": "w1-29",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 500,
+            "size": null,
+            "started_at": "2026-02-06T10:00:00Z",
+            "started_date": "2026-02-06",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "build",
+            "completed_at": "2026-03-03T16:00:00Z",
+            "completed_date": "2026-03-03",
+            "created_at": "2026-02-24T09:00:00Z",
+            "created_date": "2026-02-24",
+            "due_date": "2026-03-11",
+            "id": "w1-30",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": "2026-02-25T10:00:00Z",
+            "started_date": "2026-02-25",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "review",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-07T09:00:00Z",
+            "created_date": "2026-01-07",
+            "due_date": "2026-01-22",
+            "id": "w1-31",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 800,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "write",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-13T09:00:00Z",
+            "created_date": "2026-01-13",
+            "due_date": "2026-01-21",
+            "id": "w1-32",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 500,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "build",
+            "completed_at": "2026-02-13T16:00:00Z",
+            "completed_date": "2026-02-13",
+            "created_at": "2026-02-10T09:00:00Z",
+            "created_date": "2026-02-10",
+            "due_date": "2026-02-16",
+            "id": "w1-33",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 800,
+            "size": null,
+            "started_at": "2026-02-10T10:00:00Z",
+            "started_date": "2026-02-10",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "review",
+            "completed_at": "2026-02-20T16:00:00Z",
+            "completed_date": "2026-02-20",
+            "created_at": "2026-02-12T09:00:00Z",
+            "created_date": "2026-02-12",
+            "due_date": "2026-02-25",
+            "id": "w1-34",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 200,
+            "size": null,
+            "started_at": "2026-02-17T10:00:00Z",
+            "started_date": "2026-02-17",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "build",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-21T09:00:00Z",
+            "created_date": "2026-01-21",
+            "due_date": "2026-02-09",
+            "id": "w1-35",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 500,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1",
+              "u3"
+            ],
+            "category": "fix",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-09T09:00:00Z",
+            "created_date": "2026-02-09",
+            "due_date": "2026-02-24",
+            "id": "w1-36",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 800,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "design",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-16T09:00:00Z",
+            "created_date": "2026-01-16",
+            "due_date": "2026-01-30",
+            "id": "w1-37",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 800,
+            "size": null,
+            "started_at": "2026-01-20T10:00:00Z",
+            "started_date": "2026-01-20",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "design",
+            "completed_at": "2026-02-04T16:00:00Z",
+            "completed_date": "2026-02-04",
+            "created_at": "2026-01-21T09:00:00Z",
+            "created_date": "2026-01-21",
+            "due_date": "2026-02-03",
+            "id": "w1-38",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-27T10:00:00Z",
+            "started_date": "2026-01-27",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "review",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-02T09:00:00Z",
+            "created_date": "2026-03-02",
+            "due_date": "2026-03-13",
+            "id": "w1-39",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 500,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          }
+        ]
+      },
+      {
+        "as_of": "2026-03-27",
+        "baseline": null,
+        "calendar": {
+          "holidays": [
+            "2026-01-26",
+            "2026-03-04"
+          ],
+          "working_weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "events": [
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-08T09:00:00Z",
+            "date": "2026-01-08",
+            "from": "todo",
+            "task_id": "w2-24",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-12T09:00:00Z",
+            "date": "2026-01-12",
+            "from": "todo",
+            "task_id": "w2-34",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-13T10:00:00Z",
+            "date": "2026-01-13",
+            "from": null,
+            "task_id": "w2-34",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-13T16:00:00Z",
+            "date": "2026-01-13",
+            "from": "in_progress",
+            "task_id": "w2-24",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-15T09:00:00Z",
+            "date": "2026-01-15",
+            "from": "todo",
+            "task_id": "w2-27",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-01-19T08:00:00Z",
+            "date": "2026-01-19",
+            "from": "Waiting",
+            "task_id": "w2-34",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-19T11:00:00Z",
+            "date": "2026-01-19",
+            "from": "in_progress",
+            "task_id": "w2-34",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-19T16:00:00Z",
+            "date": "2026-01-19",
+            "from": "in_progress",
+            "task_id": "w2-27",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-19T16:00:00Z",
+            "date": "2026-01-19",
+            "from": "in_review",
+            "task_id": "w2-34",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-01-20T09:00:00Z",
+            "date": "2026-01-20",
+            "from": "todo",
+            "task_id": "w2-00",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-20T09:00:00Z",
+            "date": "2026-01-20",
+            "from": "todo",
+            "task_id": "w2-23",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-20T09:00:00Z",
+            "date": "2026-01-20",
+            "from": "todo",
+            "task_id": "w2-28",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-21T11:00:00Z",
+            "date": "2026-01-21",
+            "from": "in_progress",
+            "task_id": "w2-28",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-01-21T16:00:00Z",
+            "date": "2026-01-21",
+            "from": "in_review",
+            "task_id": "w2-28",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-27T09:00:00Z",
+            "date": "2026-01-27",
+            "from": "todo",
+            "task_id": "w2-04",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-01-27T11:00:00Z",
+            "date": "2026-01-27",
+            "from": "in_progress",
+            "task_id": "w2-00",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-27T16:00:00Z",
+            "date": "2026-01-27",
+            "from": "in_review",
+            "task_id": "w2-00",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-29T09:00:00Z",
+            "date": "2026-01-29",
+            "from": "todo",
+            "task_id": "w2-22",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-30T10:00:00Z",
+            "date": "2026-01-30",
+            "from": null,
+            "task_id": "w2-22",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-02T08:00:00Z",
+            "date": "2026-02-02",
+            "from": "Waiting",
+            "task_id": "w2-22",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-02T09:00:00Z",
+            "date": "2026-02-02",
+            "from": "todo",
+            "task_id": "w2-03",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-02T11:00:00Z",
+            "date": "2026-02-02",
+            "from": "in_progress",
+            "task_id": "w2-22",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-02T16:00:00Z",
+            "date": "2026-02-02",
+            "from": "in_review",
+            "task_id": "w2-22",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-03T09:00:00Z",
+            "date": "2026-02-03",
+            "from": "todo",
+            "task_id": "w2-09",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-03T09:00:00Z",
+            "date": "2026-02-03",
+            "from": "todo",
+            "task_id": "w2-12",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-03T09:00:00Z",
+            "date": "2026-02-03",
+            "from": "todo",
+            "task_id": "w2-14",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-04T09:00:00Z",
+            "date": "2026-02-04",
+            "from": "todo",
+            "task_id": "w2-10",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-09T09:00:00Z",
+            "date": "2026-02-09",
+            "from": "todo",
+            "task_id": "w2-13",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-09T16:00:00Z",
+            "date": "2026-02-09",
+            "from": "in_progress",
+            "task_id": "w2-09",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-09T16:00:00Z",
+            "date": "2026-02-09",
+            "from": "in_progress",
+            "task_id": "w2-10",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-10T09:00:00Z",
+            "date": "2026-02-10",
+            "from": "todo",
+            "task_id": "w2-08",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-10T10:00:00Z",
+            "date": "2026-02-10",
+            "from": null,
+            "task_id": "w2-13",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-10T11:00:00Z",
+            "date": "2026-02-10",
+            "from": "in_progress",
+            "task_id": "w2-03",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-10T16:00:00Z",
+            "date": "2026-02-10",
+            "from": "in_review",
+            "task_id": "w2-03",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-10T16:00:00Z",
+            "date": "2026-02-10",
+            "from": "in_progress",
+            "task_id": "w2-14",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-11T09:00:00Z",
+            "date": "2026-02-11",
+            "from": "todo",
+            "task_id": "w2-06",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-11T16:00:00Z",
+            "date": "2026-02-11",
+            "from": "in_progress",
+            "task_id": "w2-08",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-02-12T11:00:00Z",
+            "date": "2026-02-12",
+            "from": "in_progress",
+            "task_id": "w2-12",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-12T16:00:00Z",
+            "date": "2026-02-12",
+            "from": "in_progress",
+            "task_id": "w2-06",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-12T16:00:00Z",
+            "date": "2026-02-12",
+            "from": "in_review",
+            "task_id": "w2-12",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-13T09:00:00Z",
+            "date": "2026-02-13",
+            "from": "todo",
+            "task_id": "w2-32",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-16T09:00:00Z",
+            "date": "2026-02-16",
+            "from": "todo",
+            "task_id": "w2-18",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-16T09:00:00Z",
+            "date": "2026-02-16",
+            "from": "todo",
+            "task_id": "w2-35",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-17T09:00:00Z",
+            "date": "2026-02-17",
+            "from": "todo",
+            "task_id": "w2-38",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-17T10:00:00Z",
+            "date": "2026-02-17",
+            "from": null,
+            "task_id": "w2-35",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-18T08:00:00Z",
+            "date": "2026-02-18",
+            "from": "Waiting",
+            "task_id": "w2-13",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-18T08:00:00Z",
+            "date": "2026-02-18",
+            "from": "Waiting",
+            "task_id": "w2-35",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-18T09:00:00Z",
+            "date": "2026-02-18",
+            "from": "todo",
+            "task_id": "w2-19",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-18T09:00:00Z",
+            "date": "2026-02-18",
+            "from": "todo",
+            "task_id": "w2-39",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-18T16:00:00Z",
+            "date": "2026-02-18",
+            "from": "in_progress",
+            "task_id": "w2-13",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-19T11:00:00Z",
+            "date": "2026-02-19",
+            "from": "in_progress",
+            "task_id": "w2-38",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-19T16:00:00Z",
+            "date": "2026-02-19",
+            "from": "in_progress",
+            "task_id": "w2-18",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-19T16:00:00Z",
+            "date": "2026-02-19",
+            "from": "in_review",
+            "task_id": "w2-38",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-24T16:00:00Z",
+            "date": "2026-02-24",
+            "from": "in_progress",
+            "task_id": "w2-32",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-25T11:00:00Z",
+            "date": "2026-02-25",
+            "from": "in_progress",
+            "task_id": "w2-39",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-02-25T16:00:00Z",
+            "date": "2026-02-25",
+            "from": "in_review",
+            "task_id": "w2-39",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-03T09:00:00Z",
+            "date": "2026-03-03",
+            "from": "todo",
+            "task_id": "w2-26",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-03T09:00:00Z",
+            "date": "2026-03-03",
+            "from": "todo",
+            "task_id": "w2-33",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-05T11:00:00Z",
+            "date": "2026-03-05",
+            "from": "in_progress",
+            "task_id": "w2-33",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-05T16:00:00Z",
+            "date": "2026-03-05",
+            "from": "in_review",
+            "task_id": "w2-33",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-09T09:00:00Z",
+            "date": "2026-03-09",
+            "from": "todo",
+            "task_id": "w2-29",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-10T09:00:00Z",
+            "date": "2026-03-10",
+            "from": "todo",
+            "task_id": "w2-30",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-03-10T09:00:00Z",
+            "date": "2026-03-10",
+            "from": "todo",
+            "task_id": "w2-36",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-10T16:00:00Z",
+            "date": "2026-03-10",
+            "from": "in_progress",
+            "task_id": "w2-26",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-11T09:00:00Z",
+            "date": "2026-03-11",
+            "from": "todo",
+            "task_id": "w2-01",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-13T11:00:00Z",
+            "date": "2026-03-13",
+            "from": "in_progress",
+            "task_id": "w2-01",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-13T16:00:00Z",
+            "date": "2026-03-13",
+            "from": "in_review",
+            "task_id": "w2-01",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-13T16:00:00Z",
+            "date": "2026-03-13",
+            "from": "in_progress",
+            "task_id": "w2-30",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-17T09:00:00Z",
+            "date": "2026-03-17",
+            "from": "todo",
+            "task_id": "w2-31",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-18T09:00:00Z",
+            "date": "2026-03-18",
+            "from": "todo",
+            "task_id": "w2-21",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-18T16:00:00Z",
+            "date": "2026-03-18",
+            "from": "in_progress",
+            "task_id": "w2-29",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-03-19T09:00:00Z",
+            "date": "2026-03-19",
+            "from": "todo",
+            "task_id": "w2-15",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-03-19T09:00:00Z",
+            "date": "2026-03-19",
+            "from": "todo",
+            "task_id": "w2-37",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-19T11:00:00Z",
+            "date": "2026-03-19",
+            "from": "in_progress",
+            "task_id": "w2-21",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-19T16:00:00Z",
+            "date": "2026-03-19",
+            "from": "in_review",
+            "task_id": "w2-21",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-20T09:00:00Z",
+            "date": "2026-03-20",
+            "from": "todo",
+            "task_id": "w2-25",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-03-20T10:00:00Z",
+            "date": "2026-03-20",
+            "from": null,
+            "task_id": "w2-15",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-03-20T10:00:00Z",
+            "date": "2026-03-20",
+            "from": null,
+            "task_id": "w2-37",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-23T16:00:00Z",
+            "date": "2026-03-23",
+            "from": "in_progress",
+            "task_id": "w2-25",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-24T08:00:00Z",
+            "date": "2026-03-24",
+            "from": "Waiting",
+            "task_id": "w2-15",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-03-24T11:00:00Z",
+            "date": "2026-03-24",
+            "from": "in_progress",
+            "task_id": "w2-15",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-24T16:00:00Z",
+            "date": "2026-03-24",
+            "from": "in_review",
+            "task_id": "w2-15",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-27T08:00:00Z",
+            "date": "2026-03-27",
+            "from": "Waiting",
+            "task_id": "w2-37",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-03-27T11:00:00Z",
+            "date": "2026-03-27",
+            "from": "in_progress",
+            "task_id": "w2-37",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-27T16:00:00Z",
+            "date": "2026-03-27",
+            "from": "in_review",
+            "task_id": "w2-37",
+            "to": "done",
+            "type": "status"
+          }
+        ],
+        "milestones": [],
+        "project": {
+          "id": "w2",
+          "owner_id": "u3",
+          "progress_method": "effort",
+          "start_date": "2026-01-05",
+          "target_date": null
+        },
+        "schema": "reckon.project.v1",
+        "settings": {
+          "mc": {
+            "runs": 200
+          }
+        },
+        "status_updates": [],
+        "tasks": [
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "support",
+            "completed_at": "2026-01-27T16:00:00Z",
+            "completed_date": "2026-01-27",
+            "created_at": "2026-01-19T09:00:00Z",
+            "created_date": "2026-01-19",
+            "due_date": "2026-01-27",
+            "estimate_hours_c": 800,
+            "id": "w2-00",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-01-20T10:00:00Z",
+            "started_date": "2026-01-20",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "operate",
+            "completed_at": "2026-03-13T16:00:00Z",
+            "completed_date": "2026-03-13",
+            "created_at": "2026-03-09T09:00:00Z",
+            "created_date": "2026-03-09",
+            "due_date": "2026-03-17",
+            "estimate_hours_c": null,
+            "id": "w2-01",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-11T10:00:00Z",
+            "started_date": "2026-03-11",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "support",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-03T09:00:00Z",
+            "created_date": "2026-03-03",
+            "due_date": "2026-03-09",
+            "estimate_hours_c": 400,
+            "id": "w2-02",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1",
+              "u2"
+            ],
+            "category": "operate",
+            "completed_at": "2026-02-10T16:00:00Z",
+            "completed_date": "2026-02-10",
+            "created_at": "2026-01-30T09:00:00Z",
+            "created_date": "2026-01-30",
+            "due_date": "2026-02-06",
+            "estimate_hours_c": 100,
+            "id": "w2-03",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-02T10:00:00Z",
+            "started_date": "2026-02-02",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "support",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-23T09:00:00Z",
+            "created_date": "2026-01-23",
+            "due_date": "2026-02-04",
+            "estimate_hours_c": 800,
+            "id": "w2-04",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-01-27T10:00:00Z",
+            "started_date": "2026-01-27",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "support",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-18T09:00:00Z",
+            "created_date": "2026-03-18",
+            "due_date": "2026-04-01",
+            "estimate_hours_c": 400,
+            "id": "w2-05",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "operate",
+            "completed_at": "2026-02-12T16:00:00Z",
+            "completed_date": "2026-02-12",
+            "created_at": "2026-02-06T09:00:00Z",
+            "created_date": "2026-02-06",
+            "due_date": "2026-02-18",
+            "estimate_hours_c": 100,
+            "id": "w2-06",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-11T10:00:00Z",
+            "started_date": "2026-02-11",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "support",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-18T09:00:00Z",
+            "created_date": "2026-03-18",
+            "due_date": "2026-03-25",
+            "estimate_hours_c": 50,
+            "id": "w2-07",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "operate",
+            "completed_at": "2026-02-11T16:00:00Z",
+            "completed_date": "2026-02-11",
+            "created_at": "2026-02-09T09:00:00Z",
+            "created_date": "2026-02-09",
+            "due_date": "2026-02-23",
+            "estimate_hours_c": 400,
+            "id": "w2-08",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-10T10:00:00Z",
+            "started_date": "2026-02-10",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "support",
+            "completed_at": "2026-02-09T16:00:00Z",
+            "completed_date": "2026-02-09",
+            "created_at": "2026-01-30T09:00:00Z",
+            "created_date": "2026-01-30",
+            "due_date": "2026-02-05",
+            "estimate_hours_c": 100,
+            "id": "w2-09",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-03T10:00:00Z",
+            "started_date": "2026-02-03",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "operate",
+            "completed_at": "2026-02-09T16:00:00Z",
+            "completed_date": "2026-02-09",
+            "created_at": "2026-01-30T09:00:00Z",
+            "created_date": "2026-01-30",
+            "due_date": "2026-02-16",
+            "estimate_hours_c": 200,
+            "id": "w2-10",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-04T10:00:00Z",
+            "started_date": "2026-02-04",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "support",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-29T09:00:00Z",
+            "created_date": "2026-01-29",
+            "due_date": "2026-02-04",
+            "estimate_hours_c": 800,
+            "id": "w2-11",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "operate",
+            "completed_at": "2026-02-12T16:00:00Z",
+            "completed_date": "2026-02-12",
+            "created_at": "2026-02-03T09:00:00Z",
+            "created_date": "2026-02-03",
+            "due_date": "2026-02-13",
+            "estimate_hours_c": 400,
+            "id": "w2-12",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-03T10:00:00Z",
+            "started_date": "2026-02-03",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "support",
+            "completed_at": "2026-02-18T16:00:00Z",
+            "completed_date": "2026-02-18",
+            "created_at": "2026-02-04T09:00:00Z",
+            "created_date": "2026-02-04",
+            "due_date": "2026-02-09",
+            "estimate_hours_c": 800,
+            "id": "w2-13",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-09T10:00:00Z",
+            "started_date": "2026-02-09",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "support",
+            "completed_at": "2026-02-10T16:00:00Z",
+            "completed_date": "2026-02-10",
+            "created_at": "2026-02-02T09:00:00Z",
+            "created_date": "2026-02-02",
+            "due_date": "2026-02-12",
+            "estimate_hours_c": 50,
+            "id": "w2-14",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-03T10:00:00Z",
+            "started_date": "2026-02-03",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "support",
+            "completed_at": "2026-03-24T16:00:00Z",
+            "completed_date": "2026-03-24",
+            "created_at": "2026-03-19T09:00:00Z",
+            "created_date": "2026-03-19",
+            "due_date": "2026-04-02",
+            "estimate_hours_c": null,
+            "id": "w2-15",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-19T10:00:00Z",
+            "started_date": "2026-03-19",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "support",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-26T09:00:00Z",
+            "created_date": "2026-02-26",
+            "due_date": "2026-03-17",
+            "estimate_hours_c": 100,
+            "id": "w2-16",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u2",
+              "u3"
+            ],
+            "category": "operate",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-16T09:00:00Z",
+            "created_date": "2026-02-16",
+            "due_date": "2026-02-27",
+            "estimate_hours_c": 800,
+            "id": "w2-17",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u2",
+              "u4"
+            ],
+            "category": "operate",
+            "completed_at": "2026-02-19T16:00:00Z",
+            "completed_date": "2026-02-19",
+            "created_at": "2026-02-11T09:00:00Z",
+            "created_date": "2026-02-11",
+            "due_date": "2026-02-23",
+            "estimate_hours_c": 50,
+            "id": "w2-18",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-16T10:00:00Z",
+            "started_date": "2026-02-16",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "support",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-17T09:00:00Z",
+            "created_date": "2026-02-17",
+            "due_date": "2026-02-25",
+            "estimate_hours_c": null,
+            "id": "w2-19",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-18T10:00:00Z",
+            "started_date": "2026-02-18",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "support",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-28T09:00:00Z",
+            "created_date": "2026-01-28",
+            "due_date": "2026-02-05",
+            "estimate_hours_c": 800,
+            "id": "w2-20",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "operate",
+            "completed_at": "2026-03-19T16:00:00Z",
+            "completed_date": "2026-03-19",
+            "created_at": "2026-03-16T09:00:00Z",
+            "created_date": "2026-03-16",
+            "due_date": "2026-03-19",
+            "estimate_hours_c": 800,
+            "id": "w2-21",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-18T10:00:00Z",
+            "started_date": "2026-03-18",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "operate",
+            "completed_at": "2026-02-02T16:00:00Z",
+            "completed_date": "2026-02-02",
+            "created_at": "2026-01-29T09:00:00Z",
+            "created_date": "2026-01-29",
+            "due_date": "2026-02-09",
+            "estimate_hours_c": 400,
+            "id": "w2-22",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-01-29T10:00:00Z",
+            "started_date": "2026-01-29",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "operate",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-19T09:00:00Z",
+            "created_date": "2026-01-19",
+            "due_date": "2026-01-22",
+            "estimate_hours_c": null,
+            "id": "w2-23",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-01-20T10:00:00Z",
+            "started_date": "2026-01-20",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "support",
+            "completed_at": "2026-01-13T16:00:00Z",
+            "completed_date": "2026-01-13",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": "2026-01-20",
+            "estimate_hours_c": 100,
+            "id": "w2-24",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-01-08T10:00:00Z",
+            "started_date": "2026-01-08",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "support",
+            "completed_at": "2026-03-23T16:00:00Z",
+            "completed_date": "2026-03-23",
+            "created_at": "2026-03-20T09:00:00Z",
+            "created_date": "2026-03-20",
+            "due_date": "2026-03-26",
+            "estimate_hours_c": null,
+            "id": "w2-25",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-20T10:00:00Z",
+            "started_date": "2026-03-20",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "support",
+            "completed_at": "2026-03-10T16:00:00Z",
+            "completed_date": "2026-03-10",
+            "created_at": "2026-02-26T09:00:00Z",
+            "created_date": "2026-02-26",
+            "due_date": "2026-03-05",
+            "estimate_hours_c": 200,
+            "id": "w2-26",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-03T10:00:00Z",
+            "started_date": "2026-03-03",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "operate",
+            "completed_at": "2026-01-19T16:00:00Z",
+            "completed_date": "2026-01-19",
+            "created_at": "2026-01-13T09:00:00Z",
+            "created_date": "2026-01-13",
+            "due_date": "2026-01-22",
+            "estimate_hours_c": null,
+            "id": "w2-27",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-01-15T10:00:00Z",
+            "started_date": "2026-01-15",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "support",
+            "completed_at": "2026-01-21T16:00:00Z",
+            "completed_date": "2026-01-21",
+            "created_at": "2026-01-16T09:00:00Z",
+            "created_date": "2026-01-16",
+            "due_date": "2026-01-22",
+            "estimate_hours_c": 800,
+            "id": "w2-28",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-01-20T10:00:00Z",
+            "started_date": "2026-01-20",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "support",
+            "completed_at": "2026-03-18T16:00:00Z",
+            "completed_date": "2026-03-18",
+            "created_at": "2026-03-06T09:00:00Z",
+            "created_date": "2026-03-06",
+            "due_date": "2026-03-20",
+            "estimate_hours_c": 100,
+            "id": "w2-29",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-09T10:00:00Z",
+            "started_date": "2026-03-09",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "operate",
+            "completed_at": "2026-03-13T16:00:00Z",
+            "completed_date": "2026-03-13",
+            "created_at": "2026-03-05T09:00:00Z",
+            "created_date": "2026-03-05",
+            "due_date": "2026-03-13",
+            "estimate_hours_c": null,
+            "id": "w2-30",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-10T10:00:00Z",
+            "started_date": "2026-03-10",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "operate",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-17T09:00:00Z",
+            "created_date": "2026-03-17",
+            "due_date": "2026-03-25",
+            "estimate_hours_c": 200,
+            "id": "w2-31",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-17T10:00:00Z",
+            "started_date": "2026-03-17",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "support",
+            "completed_at": "2026-02-24T16:00:00Z",
+            "completed_date": "2026-02-24",
+            "created_at": "2026-02-13T09:00:00Z",
+            "created_date": "2026-02-13",
+            "due_date": "2026-02-27",
+            "estimate_hours_c": 100,
+            "id": "w2-32",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-13T10:00:00Z",
+            "started_date": "2026-02-13",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "support",
+            "completed_at": "2026-03-05T16:00:00Z",
+            "completed_date": "2026-03-05",
+            "created_at": "2026-03-03T09:00:00Z",
+            "created_date": "2026-03-03",
+            "due_date": "2026-03-20",
+            "estimate_hours_c": 800,
+            "id": "w2-33",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-03T10:00:00Z",
+            "started_date": "2026-03-03",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "operate",
+            "completed_at": "2026-01-19T16:00:00Z",
+            "completed_date": "2026-01-19",
+            "created_at": "2026-01-09T09:00:00Z",
+            "created_date": "2026-01-09",
+            "due_date": "2026-01-20",
+            "estimate_hours_c": 50,
+            "id": "w2-34",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-01-12T10:00:00Z",
+            "started_date": "2026-01-12",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "support",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-11T09:00:00Z",
+            "created_date": "2026-02-11",
+            "due_date": "2026-02-16",
+            "estimate_hours_c": null,
+            "id": "w2-35",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-16T10:00:00Z",
+            "started_date": "2026-02-16",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "support",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-10T09:00:00Z",
+            "created_date": "2026-03-10",
+            "due_date": "2026-03-24",
+            "estimate_hours_c": 200,
+            "id": "w2-36",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-10T10:00:00Z",
+            "started_date": "2026-03-10",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u4"
+            ],
+            "category": "support",
+            "completed_at": "2026-03-27T16:00:00Z",
+            "completed_date": "2026-03-27",
+            "created_at": "2026-03-19T09:00:00Z",
+            "created_date": "2026-03-19",
+            "due_date": "2026-04-03",
+            "estimate_hours_c": 400,
+            "id": "w2-37",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-19T10:00:00Z",
+            "started_date": "2026-03-19",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u3"
+            ],
+            "category": "operate",
+            "completed_at": "2026-02-19T16:00:00Z",
+            "completed_date": "2026-02-19",
+            "created_at": "2026-02-17T09:00:00Z",
+            "created_date": "2026-02-17",
+            "due_date": "2026-02-25",
+            "estimate_hours_c": 100,
+            "id": "w2-38",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-17T10:00:00Z",
+            "started_date": "2026-02-17",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "category": "support",
+            "completed_at": "2026-02-25T16:00:00Z",
+            "completed_date": "2026-02-25",
+            "created_at": "2026-02-16T09:00:00Z",
+            "created_date": "2026-02-16",
+            "due_date": "2026-02-23",
+            "estimate_hours_c": null,
+            "id": "w2-39",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-02-18T10:00:00Z",
+            "started_date": "2026-02-18",
+            "status": "done"
+          }
+        ]
+      },
+      {
+        "as_of": "2026-03-27",
+        "baseline": null,
+        "calendar": {
+          "holidays": [
+            "2026-01-26",
+            "2026-03-04"
+          ],
+          "working_weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "events": [
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-07T09:00:00Z",
+            "date": "2026-01-07",
+            "from": "todo",
+            "task_id": "w3-00",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-12T16:00:00Z",
+            "date": "2026-01-12",
+            "from": "in_progress",
+            "task_id": "w3-00",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-14T09:00:00Z",
+            "date": "2026-01-14",
+            "from": "todo",
+            "task_id": "w3-01",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-21T09:00:00Z",
+            "date": "2026-01-21",
+            "from": "todo",
+            "task_id": "w3-02",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-23T11:00:00Z",
+            "date": "2026-01-23",
+            "from": "in_progress",
+            "task_id": "w3-01",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-23T16:00:00Z",
+            "date": "2026-01-23",
+            "from": "in_review",
+            "task_id": "w3-01",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-01-29T11:00:00Z",
+            "date": "2026-01-29",
+            "from": "in_progress",
+            "task_id": "w3-02",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-01-29T16:00:00Z",
+            "date": "2026-01-29",
+            "from": "in_review",
+            "task_id": "w3-02",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-12T09:00:00Z",
+            "date": "2026-02-12",
+            "from": "todo",
+            "task_id": "w3-05",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-17T09:00:00Z",
+            "date": "2026-02-17",
+            "from": "todo",
+            "task_id": "w3-06",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-18T10:00:00Z",
+            "date": "2026-02-18",
+            "from": null,
+            "task_id": "w3-06",
+            "to": "Waiting",
+            "type": "blocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-18T16:00:00Z",
+            "date": "2026-02-18",
+            "from": "in_progress",
+            "task_id": "w3-05",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-02-26T08:00:00Z",
+            "date": "2026-02-26",
+            "from": "Waiting",
+            "task_id": "w3-06",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-26T11:00:00Z",
+            "date": "2026-02-26",
+            "from": "in_progress",
+            "task_id": "w3-06",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-26T16:00:00Z",
+            "date": "2026-02-26",
+            "from": "in_review",
+            "task_id": "w3-06",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-02-27T09:00:00Z",
+            "date": "2026-02-27",
+            "from": "todo",
+            "task_id": "w3-07",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-06T11:00:00Z",
+            "date": "2026-03-06",
+            "from": "in_progress",
+            "task_id": "w3-07",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-06T16:00:00Z",
+            "date": "2026-03-06",
+            "from": "in_review",
+            "task_id": "w3-07",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-18T09:00:00Z",
+            "date": "2026-03-18",
+            "from": "todo",
+            "task_id": "w3-10",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-25T09:00:00Z",
+            "date": "2026-03-25",
+            "from": "todo",
+            "task_id": "w3-11",
+            "to": "in_progress",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-26T11:00:00Z",
+            "date": "2026-03-26",
+            "from": "in_progress",
+            "task_id": "w3-10",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-26T11:00:00Z",
+            "date": "2026-03-26",
+            "from": "in_progress",
+            "task_id": "w3-11",
+            "to": "in_review",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-26T16:00:00Z",
+            "date": "2026-03-26",
+            "from": "in_review",
+            "task_id": "w3-10",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-26T16:00:00Z",
+            "date": "2026-03-26",
+            "from": "in_review",
+            "task_id": "w3-11",
+            "to": "done",
+            "type": "status"
+          }
+        ],
+        "milestones": [],
+        "project": {
+          "id": "w3",
+          "owner_id": "u3",
+          "progress_method": "effort",
+          "start_date": "2026-01-05",
+          "target_date": null
+        },
+        "schema": "reckon.project.v1",
+        "settings": {
+          "mc": {
+            "runs": 200
+          }
+        },
+        "status_updates": [],
+        "tasks": [
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": "2026-01-12T16:00:00Z",
+            "completed_date": "2026-01-12",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": "2026-01-15",
+            "id": "w3-00",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": "2026-01-07T10:00:00Z",
+            "started_date": "2026-01-07",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": "2026-01-23T16:00:00Z",
+            "completed_date": "2026-01-23",
+            "created_at": "2026-01-12T09:00:00Z",
+            "created_date": "2026-01-12",
+            "due_date": "2026-01-15",
+            "id": "w3-01",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": "2026-01-14T10:00:00Z",
+            "started_date": "2026-01-14",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": "2026-01-29T16:00:00Z",
+            "completed_date": "2026-01-29",
+            "created_at": "2026-01-19T09:00:00Z",
+            "created_date": "2026-01-19",
+            "due_date": "2026-02-02",
+            "id": "w3-02",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": "2026-01-21T10:00:00Z",
+            "started_date": "2026-01-21",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-27T09:00:00Z",
+            "created_date": "2026-01-27",
+            "due_date": "2026-02-10",
+            "id": "w3-03",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-03T09:00:00Z",
+            "created_date": "2026-02-03",
+            "due_date": "2026-02-18",
+            "id": "w3-04",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": "2026-02-18T16:00:00Z",
+            "completed_date": "2026-02-18",
+            "created_at": "2026-02-10T09:00:00Z",
+            "created_date": "2026-02-10",
+            "due_date": "2026-02-25",
+            "id": "w3-05",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": "2026-02-12T10:00:00Z",
+            "started_date": "2026-02-12",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": "2026-02-26T16:00:00Z",
+            "completed_date": "2026-02-26",
+            "created_at": "2026-02-17T09:00:00Z",
+            "created_date": "2026-02-17",
+            "due_date": "2026-02-20",
+            "id": "w3-06",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": "2026-02-17T10:00:00Z",
+            "started_date": "2026-02-17",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": "2026-03-06T16:00:00Z",
+            "completed_date": "2026-03-06",
+            "created_at": "2026-02-24T09:00:00Z",
+            "created_date": "2026-02-24",
+            "due_date": "2026-02-27",
+            "id": "w3-07",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": "2026-02-27T10:00:00Z",
+            "started_date": "2026-02-27",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-03T09:00:00Z",
+            "created_date": "2026-03-03",
+            "due_date": "2026-03-17",
+            "id": "w3-08",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-03-11T09:00:00Z",
+            "created_date": "2026-03-11",
+            "due_date": "2026-03-25",
+            "id": "w3-09",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": "2026-03-26T16:00:00Z",
+            "completed_date": "2026-03-26",
+            "created_at": "2026-03-18T09:00:00Z",
+            "created_date": "2026-03-18",
+            "due_date": "2026-03-24",
+            "id": "w3-10",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": "2026-03-18T10:00:00Z",
+            "started_date": "2026-03-18",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "category": "write",
+            "completed_at": "2026-03-26T16:00:00Z",
+            "completed_date": "2026-03-26",
+            "created_at": "2026-03-25T09:00:00Z",
+            "created_date": "2026-03-25",
+            "due_date": "2026-04-08",
+            "id": "w3-11",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "recurrence_id": "weekly-report",
+            "size": "S",
+            "started_at": "2026-03-25T10:00:00Z",
+            "started_date": "2026-03-25",
+            "status": "done"
+          }
+        ]
+      }
+    ],
+    "schema": "reckon.person_analysis.v1",
+    "score_history": [
+      {
+        "period": "2025-09",
+        "value": "61/1"
+      },
+      {
+        "period": "2025-10",
+        "value": "66/1"
+      },
+      {
+        "period": "2025-11",
+        "value": "58/1"
+      },
+      {
+        "period": "2025-12",
+        "value": "70/1"
+      },
+      {
+        "period": "2026-01",
+        "value": "64/1"
+      },
+      {
+        "period": "2026-02",
+        "value": "67/1"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

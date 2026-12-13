@@ -1,0 +1,104 @@
+{
+  "category": "effort_units",
+  "description": "Median 0 points: scale by the mean of positive estimates.",
+  "expected": {
+    "basis": "points",
+    "capped": [],
+    "scale_c": "300/1",
+    "units_cu": {
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 200,
+      "e": 400
+    }
+  },
+  "fn": "effortUnits",
+  "id": "units_zero_median",
+  "input": {
+    "id": "p1",
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "a",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 0,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "b",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 0,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "c",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 0,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "d",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 200,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "e",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 400,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

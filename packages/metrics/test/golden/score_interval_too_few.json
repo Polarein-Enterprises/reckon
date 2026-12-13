@@ -1,0 +1,118 @@
+{
+  "category": "score_interval",
+  "description": "Fewer than 5 counted tasks: no interval (the score is already 'rough signal' or too_early).",
+  "expected": {
+    "available": false,
+    "degenerate_draws": 0,
+    "draws": 2000,
+    "hi": null,
+    "hi_display": null,
+    "level": "4/5",
+    "lo": null,
+    "lo_display": null,
+    "person_id": "u1",
+    "reason": "too_few_tasks",
+    "schema": "reckon.score_interval_result.v1",
+    "score": "6625/81",
+    "score_display": 82,
+    "seed": "u1|2026-03-01|2026-03-31|score-ci",
+    "tasks_counted": 3,
+    "text": null
+  },
+  "fn": "scoreInterval",
+  "id": "score_interval_too_few",
+  "input": {
+    "as_of": "2026-03-31",
+    "as_of_at": "2026-03-31T09:00:00Z",
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "collaboration": {
+      "blockers_cleared_for_others": 1,
+      "checkins_expected": 4,
+      "checkins_on_time": 3,
+      "reviews_for_others": 2
+    },
+    "period": {
+      "end": "2026-03-31",
+      "start": "2026-03-01"
+    },
+    "person_id": "u1",
+    "projects": [
+      {
+        "events": [],
+        "id": "p1",
+        "owner_id": "u3",
+        "tasks": [
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-05T16:00:00Z",
+            "completed_date": "2026-03-05",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": "2026-03-06",
+            "id": "s1",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": "M",
+            "started_at": "2026-03-02T10:00:00Z",
+            "started_date": "2026-03-02",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-13T16:00:00Z",
+            "completed_date": "2026-03-13",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": "2026-03-10",
+            "id": "s2",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": "L",
+            "started_at": "2026-03-02T10:00:00Z",
+            "started_date": "2026-03-02",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1",
+              "u2"
+            ],
+            "completed_at": "2026-03-10T16:00:00Z",
+            "completed_date": "2026-03-10",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": "2026-03-12",
+            "id": "s3",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": "S",
+            "started_at": "2026-03-09T10:00:00Z",
+            "started_date": "2026-03-09",
+            "status": "done"
+          }
+        ]
+      }
+    ],
+    "schema": "reckon.score.v1"
+  },
+  "spec_version": "1.5.1"
+}

@@ -1,0 +1,58 @@
+{
+  "category": "changepoint",
+  "description": "Constant series: no change point, one segment.",
+  "expected": {
+    "change_points": [],
+    "days": 30,
+    "dispersion": "1/1",
+    "last_shift": null,
+    "min_segment": 5,
+    "penalty": 6.802394763324311,
+    "schema": "reckon.changepoint_result.v1",
+    "segments": [
+      {
+        "end": 30,
+        "mean": "2/1",
+        "start": 0
+      }
+    ]
+  },
+  "fn": "changePoints",
+  "id": "changepoint_none",
+  "input": {
+    "counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "schema": "reckon.changepoint.v1"
+  },
+  "spec_version": "1.5.1"
+}

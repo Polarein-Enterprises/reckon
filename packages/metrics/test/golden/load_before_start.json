@@ -1,0 +1,83 @@
+{
+  "category": "load",
+  "description": "as_of before the project start: no history (W = 0), so open work there has no pace (null).",
+  "expected": {
+    "binding_project_id": null,
+    "days": null,
+    "display": null,
+    "open_items": 1,
+    "person_id": "u1",
+    "projects": [
+      {
+        "days": null,
+        "display": null,
+        "done_c": "0/1",
+        "open_c": "300/1",
+        "open_items": 1,
+        "project_id": "p6",
+        "text": "No completions in the last 30 working days",
+        "window_days": 0
+      }
+    ],
+    "projects_with_open_work": 1,
+    "text": "No completions in the last 30 working days",
+    "unpaced_projects": 1
+  },
+  "fn": "personLoad",
+  "id": "load_before_start",
+  "input": {
+    "person_id": "u1",
+    "projects": [
+      {
+        "as_of": "2026-01-02",
+        "baseline": null,
+        "calendar": {
+          "holidays": [
+            "2026-01-26",
+            "2026-03-04"
+          ],
+          "working_weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "events": [],
+        "milestones": [],
+        "project": {
+          "id": "p6",
+          "progress_method": "effort",
+          "start_date": "2026-01-05",
+          "target_date": "2026-03-27"
+        },
+        "schema": "reckon.project.v1",
+        "settings": {},
+        "status_updates": [],
+        "tasks": [
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-02T09:00:00Z",
+            "created_date": "2026-01-02",
+            "due_date": null,
+            "id": "b1",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": null,
+            "started_date": null,
+            "status": "todo"
+          }
+        ]
+      }
+    ],
+    "schema": "reckon.load.v1"
+  },
+  "spec_version": "1.5.1"
+}

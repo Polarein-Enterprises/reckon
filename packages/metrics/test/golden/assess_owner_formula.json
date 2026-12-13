@@ -1,0 +1,108 @@
+{
+  "category": "task_assessment",
+  "description": "Due Fri 6 Mar, finished Mon 9 Mar: 1 working day late -> 85; one review bounce, nothing expected -> 75. Score (40 x 85 + 30 x 75) / 70 = 565/7 = 80.7 -> 81, band 4.",
+  "expected": {
+    "band_1_5": 4,
+    "bounces": 1,
+    "days_late": 1,
+    "done": true,
+    "due": "2026-03-06",
+    "excess_rounds": 1,
+    "expected_rounds": 0,
+    "not_scored": [],
+    "provisional": false,
+    "reopens": 0,
+    "revisions": null,
+    "rework": 75,
+    "rounds": 1,
+    "score": "565/7",
+    "score_display": 81,
+    "timeline": 85
+  },
+  "fn": "taskAssessment",
+  "id": "assess_owner_formula",
+  "input": {
+    "as_of": "2026-04-02",
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "project": {
+      "events": [
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-05T10:00:00Z",
+          "date": "2026-03-05",
+          "from": "in_progress",
+          "task_id": "a",
+          "to": "in_review",
+          "type": "status"
+        },
+        {
+          "actor_id": "lead",
+          "actor_role": "member",
+          "at": "2026-03-05T11:00:00Z",
+          "date": "2026-03-05",
+          "from": "in_review",
+          "task_id": "a",
+          "to": "in_progress",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-06T10:00:00Z",
+          "date": "2026-03-06",
+          "from": "in_progress",
+          "task_id": "a",
+          "to": "in_review",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-09T10:00:00Z",
+          "date": "2026-03-09",
+          "from": "in_review",
+          "task_id": "a",
+          "to": "done",
+          "type": "status"
+        }
+      ],
+      "id": "p1",
+      "owner_id": "lead",
+      "tasks": [
+        {
+          "assignees": [
+            "u1"
+          ],
+          "completed_at": "2026-03-09T16:00:00Z",
+          "completed_date": "2026-03-09",
+          "created_at": "2026-03-02T09:00:00Z",
+          "created_date": "2026-03-02",
+          "due_date": "2026-03-06",
+          "id": "a",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": null,
+          "started_at": "2026-03-03T10:00:00Z",
+          "started_date": "2026-03-03",
+          "status": "done"
+        }
+      ]
+    },
+    "task_id": "a"
+  },
+  "spec_version": "1.5.1"
+}

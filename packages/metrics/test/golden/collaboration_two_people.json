@@ -1,0 +1,271 @@
+{
+  "category": "collaboration",
+  "description": "Two people: not enough for a team measure.",
+  "expected": {
+    "as_of": "2026-03-20",
+    "available": false,
+    "components": 1,
+    "connectors": [],
+    "density": null,
+    "density_display": null,
+    "edges": [
+      {
+        "blockers_cleared": 0,
+        "co_assigned_units": "0/1",
+        "from": "u1",
+        "reviews": 1,
+        "to": "u2",
+        "weight": "1/1"
+      },
+      {
+        "blockers_cleared": 0,
+        "co_assigned_units": "0/1",
+        "from": "u2",
+        "reviews": 1,
+        "to": "u1",
+        "weight": "1/1"
+      }
+    ],
+    "people": [
+      {
+        "betweenness": "0/1",
+        "connector": false,
+        "help_given": "1/1",
+        "help_received": "1/1",
+        "helped_by": 1,
+        "people_helped": 1,
+        "person_id": "u1",
+        "reciprocity": "1/1",
+        "text": "Helped 1 person, helped by 1"
+      },
+      {
+        "betweenness": "0/1",
+        "connector": false,
+        "help_given": "1/1",
+        "help_received": "1/1",
+        "helped_by": 1,
+        "people_helped": 1,
+        "person_id": "u2",
+        "reciprocity": "1/1",
+        "text": "Helped 1 person, helped by 1"
+      }
+    ],
+    "reason": "not_enough_people",
+    "reciprocity": null,
+    "schema": "reckon.collaboration_result.v1",
+    "text": null,
+    "window_days": 90
+  },
+  "fn": "collaborationNetwork",
+  "id": "collaboration_two_people",
+  "input": {
+    "as_of": "2026-03-20",
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "people": [
+      "u1",
+      "u2"
+    ],
+    "projects": [
+      {
+        "events": [
+          {
+            "actor_id": "u5",
+            "actor_role": "member",
+            "at": "2025-11-03T10:00:00Z",
+            "date": "2025-11-03",
+            "from": "in_review",
+            "task_id": "t2",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u2",
+            "actor_role": "member",
+            "at": "2026-03-10T10:00:00Z",
+            "date": "2026-03-10",
+            "from": "in_review",
+            "task_id": "t1",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-11T10:00:00Z",
+            "date": "2026-03-11",
+            "from": "in_review",
+            "task_id": "t2",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u3",
+            "actor_role": "member",
+            "at": "2026-03-11T12:00:00Z",
+            "date": "2026-03-11",
+            "from": "Access",
+            "task_id": "t3",
+            "to": null,
+            "type": "unblocked"
+          },
+          {
+            "actor_id": "u4",
+            "actor_role": "member",
+            "at": "2026-03-13T10:00:00Z",
+            "date": "2026-03-13",
+            "from": "in_review",
+            "task_id": "t5",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u1",
+            "actor_role": "member",
+            "at": "2026-03-13T11:00:00Z",
+            "date": "2026-03-13",
+            "from": "in_review",
+            "task_id": "t6",
+            "to": "done",
+            "type": "status"
+          },
+          {
+            "actor_id": "u9",
+            "actor_role": "member",
+            "at": "2026-03-13T12:00:00Z",
+            "date": "2026-03-13",
+            "from": "in_review",
+            "task_id": "t6",
+            "to": "done",
+            "type": "status"
+          }
+        ],
+        "id": "p1",
+        "tasks": [
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-10T16:00:00Z",
+            "completed_date": "2026-03-10",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "t1",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-09T10:00:00Z",
+            "started_date": "2026-03-09",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-03-11T16:00:00Z",
+            "completed_date": "2026-03-11",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "t2",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-09T10:00:00Z",
+            "started_date": "2026-03-09",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "t3",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-09T10:00:00Z",
+            "started_date": "2026-03-09",
+            "status": "in_progress"
+          },
+          {
+            "assignees": [
+              "u3",
+              "u4"
+            ],
+            "completed_at": "2026-03-12T16:00:00Z",
+            "completed_date": "2026-03-12",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "t4",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 600,
+            "size": null,
+            "started_at": "2026-03-09T10:00:00Z",
+            "started_date": "2026-03-09",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u5"
+            ],
+            "completed_at": "2026-03-13T16:00:00Z",
+            "completed_date": "2026-03-13",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "t5",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-09T10:00:00Z",
+            "started_date": "2026-03-09",
+            "status": "done"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-13T16:00:00Z",
+            "completed_date": "2026-03-13",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "id": "t6",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-09T10:00:00Z",
+            "started_date": "2026-03-09",
+            "status": "done"
+          }
+        ]
+      }
+    ],
+    "schema": "reckon.team.v1"
+  },
+  "spec_version": "1.5.1"
+}

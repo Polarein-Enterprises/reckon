@@ -1,0 +1,95 @@
+{
+  "category": "effort_value",
+  "description": "Hard backend piece: scope 4, novelty 4, skill 5, iteration 3, coordination 4, risk 5, partial AI (3/4); 1,000 hand-written lines (1,200 changed, 200 generated) = 400 per scope unit, twice the project baseline of 200: code signal lg(3) - 1 = 1/2, code factor 17/16.",
+  "expected": {
+    "band": "very_hard",
+    "basis": "difficulty",
+    "difficulty_index": "35937/15625",
+    "difficulty_posterior": "35937/15625",
+    "difficulty_source": "lead",
+    "effort": "5498361/4000",
+    "effort_cu": 1375,
+    "evidence": {
+      "code_factor": "17/16",
+      "code_lines": 1000,
+      "code_reason": null,
+      "code_signal": "1/2",
+      "cycle_days": 9,
+      "person_pace": null,
+      "time_factor": "1/1",
+      "time_reason": "no_pace",
+      "time_signal": null,
+      "time_surprise": null,
+      "time_weight": "1/4"
+    },
+    "evidence_factor": "17/16",
+    "multiplier_parts": {
+      "ai": "3/4",
+      "coordination": "11/10",
+      "iteration": "1/1",
+      "novelty": "6/5",
+      "risk": "121/100",
+      "scope": "5/2",
+      "skill": "36/25"
+    },
+    "prior": "107811/25000",
+    "prior_clamped": false
+  },
+  "fn": "effortValue",
+  "id": "ev_backend_hard_partial_ai",
+  "input": {
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "code_baseline": "200",
+    "task": {
+      "ai_leverage": "partial",
+      "assignees": [
+        "u1"
+      ],
+      "code": {
+        "u1": {
+          "additions": 900,
+          "commits": 9,
+          "deletions": 300,
+          "files": 12,
+          "generated_lines": 200,
+          "prs_merged": 2
+        }
+      },
+      "completed_at": "2026-03-13T16:00:00Z",
+      "completed_date": "2026-03-13",
+      "created_at": "2026-03-02T09:00:00Z",
+      "created_date": "2026-03-02",
+      "difficulty": {
+        "coordination": 4,
+        "iteration": 3,
+        "novelty": 4,
+        "risk": 5,
+        "scope": 4,
+        "skill": 5
+      },
+      "difficulty_source": "lead",
+      "due_date": "2026-03-13",
+      "id": "t",
+      "milestone_id": null,
+      "parent_id": null,
+      "points_c": null,
+      "size": null,
+      "started_at": "2026-03-02T10:00:00Z",
+      "started_date": "2026-03-02",
+      "status": "done"
+    }
+  },
+  "spec_version": "1.5.1"
+}

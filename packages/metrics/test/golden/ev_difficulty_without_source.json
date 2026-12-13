@@ -1,0 +1,82 @@
+{
+  "category": "effort_value",
+  "description": "A difficulty with no source counts as a suggestion (bounded).",
+  "expected": {
+    "band": "very_hard",
+    "basis": "difficulty",
+    "difficulty_index": "2/1",
+    "difficulty_posterior": "2/1",
+    "difficulty_source": "suggested",
+    "effort": "1200/1",
+    "effort_cu": 1200,
+    "evidence": {
+      "code_factor": "1/1",
+      "code_lines": 0,
+      "code_reason": "no_code",
+      "code_signal": null,
+      "cycle_days": 9,
+      "person_pace": null,
+      "time_factor": "1/1",
+      "time_reason": "no_pace",
+      "time_signal": null,
+      "time_surprise": null,
+      "time_weight": "1/2"
+    },
+    "evidence_factor": "1/1",
+    "multiplier_parts": {
+      "ai": "1/1",
+      "coordination": "11/10",
+      "iteration": "5/4",
+      "novelty": "6/5",
+      "risk": "11/10",
+      "scope": "5/2",
+      "skill": "6/5"
+    },
+    "prior": "4/1",
+    "prior_clamped": true
+  },
+  "fn": "effortValue",
+  "id": "ev_difficulty_without_source",
+  "input": {
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "task": {
+      "assignees": [
+        "u1"
+      ],
+      "completed_at": "2026-03-13T16:00:00Z",
+      "completed_date": "2026-03-13",
+      "created_at": "2026-03-02T09:00:00Z",
+      "created_date": "2026-03-02",
+      "difficulty": {
+        "coordination": 4,
+        "iteration": 4,
+        "novelty": 4,
+        "risk": 4,
+        "scope": 4,
+        "skill": 4
+      },
+      "due_date": "2026-03-13",
+      "id": "t",
+      "milestone_id": null,
+      "parent_id": null,
+      "points_c": null,
+      "size": null,
+      "started_at": "2026-03-02T10:00:00Z",
+      "started_date": "2026-03-02",
+      "status": "done"
+    }
+  },
+  "spec_version": "1.5.1"
+}

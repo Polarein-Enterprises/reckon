@@ -1,0 +1,187 @@
+{
+  "category": "percentile",
+  "description": "Fewer than 5 eligible people: computed but not visible; the prior strength stays at its floor of 3 units.",
+  "expected": {
+    "eligible": 3,
+    "not_ranked": [],
+    "rows": [
+      {
+        "band": "top_25",
+        "component_percentiles": {
+          "collaboration": "50/3",
+          "delivery": "250/3",
+          "estimate_accuracy": "25/1",
+          "quality": "50/3",
+          "reliability": "250/3"
+        },
+        "component_values": {
+          "collaboration": "25/1",
+          "delivery": "12850/129",
+          "estimate_accuracy": "60/1",
+          "quality": "59020/731",
+          "reliability": "1878/19"
+        },
+        "person_id": "u3",
+        "rank": 1,
+        "score": "365/6",
+        "score_display": 61,
+        "score_percentile": "250/3"
+      },
+      {
+        "band": "top_50",
+        "component_percentiles": {
+          "collaboration": "250/3",
+          "delivery": "50/1",
+          "estimate_accuracy": null,
+          "quality": "50/1",
+          "reliability": "50/3"
+        },
+        "component_values": {
+          "collaboration": "75/1",
+          "delivery": "6250/69",
+          "estimate_accuracy": null,
+          "quality": "11740/119",
+          "reliability": "578/9"
+        },
+        "person_id": "u2",
+        "rank": 2,
+        "score": "400/9",
+        "score_display": 44,
+        "score_percentile": "50/1"
+      },
+      {
+        "band": "bottom_50",
+        "component_percentiles": {
+          "collaboration": "50/1",
+          "delivery": "50/3",
+          "estimate_accuracy": "75/1",
+          "quality": "250/3",
+          "reliability": "50/1"
+        },
+        "component_values": {
+          "collaboration": "50/1",
+          "delivery": "8950/99",
+          "estimate_accuracy": "70/1",
+          "quality": "1684/17",
+          "reliability": "564/7"
+        },
+        "person_id": "u1",
+        "rank": 3,
+        "score": "265/6",
+        "score_display": 44,
+        "score_percentile": "50/3"
+      }
+    ],
+    "schema": "reckon.leaderboard_result.v1",
+    "shrinkage": {
+      "delivery": {
+        "applied": true,
+        "people": 3,
+        "prior_units": "3/1",
+        "reason": null,
+        "rule": "floor_fewer_than_5_people",
+        "team_rate": "17/18"
+      },
+      "quality": {
+        "applied": true,
+        "people": 3,
+        "prior_units": "3/1",
+        "reason": null,
+        "rule": "floor_fewer_than_5_people",
+        "team_rate": "77/85"
+      },
+      "reliability": {
+        "applied": true,
+        "people": 3,
+        "prior_units": "3/1",
+        "reason": null,
+        "rule": "floor_fewer_than_5_people",
+        "team_rate": "64/75"
+      }
+    },
+    "visible": false
+  },
+  "fn": "leaderboard",
+  "id": "leaderboard_hidden_small",
+  "input": {
+    "people": [
+      {
+        "components": {
+          "collaboration": "50/1",
+          "delivery": "90/1",
+          "estimate_accuracy": "70/1",
+          "quality": "100/1",
+          "reliability": "80/1"
+        },
+        "id": "u1",
+        "rates": {
+          "delivery": {
+            "den_cu": 3000,
+            "num_cu": 2700
+          },
+          "quality": {
+            "den_cu": 2700,
+            "num_cu": 2700
+          },
+          "reliability": {
+            "den_cu": 2500,
+            "num_cu": 2000
+          }
+        },
+        "tasks_counted": 8
+      },
+      {
+        "components": {
+          "collaboration": "75/1",
+          "delivery": "90/1",
+          "estimate_accuracy": null,
+          "quality": "100/1",
+          "reliability": "60/1"
+        },
+        "id": "u2",
+        "rates": {
+          "delivery": {
+            "den_cu": 2000,
+            "num_cu": 1800
+          },
+          "quality": {
+            "den_cu": 1800,
+            "num_cu": 1800
+          },
+          "reliability": {
+            "den_cu": 1500,
+            "num_cu": 900
+          }
+        },
+        "tasks_counted": 6
+      },
+      {
+        "components": {
+          "collaboration": "25/1",
+          "delivery": "100/1",
+          "estimate_accuracy": "60/1",
+          "quality": "80/1",
+          "reliability": "100/1"
+        },
+        "id": "u3",
+        "rates": {
+          "delivery": {
+            "den_cu": 4000,
+            "num_cu": 4000
+          },
+          "quality": {
+            "den_cu": 4000,
+            "num_cu": 3200
+          },
+          "reliability": {
+            "den_cu": 3500,
+            "num_cu": 3500
+          }
+        },
+        "tasks_counted": 12
+      }
+    ],
+    "schema": "reckon.leaderboard.v1"
+  },
+  "spec_version": "1.5.1"
+}

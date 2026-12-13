@@ -1,0 +1,118 @@
+{
+  "category": "task_assessment",
+  "description": "Due 6 Mar; a lead moved it to 10 Mar on 5 Mar (counts); the assignee moved it to 13 Mar on 9 Mar (ignored). Finished 13 Mar: 3 working days late -> 55; re-opened once -> 75.",
+  "expected": {
+    "band_1_5": 3,
+    "bounces": 0,
+    "days_late": 3,
+    "done": true,
+    "due": "2026-03-10",
+    "excess_rounds": 1,
+    "expected_rounds": 0,
+    "not_scored": [],
+    "provisional": false,
+    "reopens": 1,
+    "revisions": null,
+    "rework": 75,
+    "rounds": 1,
+    "score": "445/7",
+    "score_display": 64,
+    "timeline": 55
+  },
+  "fn": "taskAssessment",
+  "id": "assess_baseline_only_lead_moves",
+  "input": {
+    "as_of": "2026-04-02",
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "project": {
+      "events": [
+        {
+          "actor_id": "lead",
+          "actor_role": "team_lead",
+          "at": "2026-03-05T10:00:00Z",
+          "date": "2026-03-05",
+          "from": "2026-03-06",
+          "task_id": "e",
+          "to": "2026-03-10",
+          "type": "due_date"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-09T10:00:00Z",
+          "date": "2026-03-09",
+          "from": "2026-03-10",
+          "task_id": "e",
+          "to": "2026-03-13",
+          "type": "due_date"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-11T10:00:00Z",
+          "date": "2026-03-11",
+          "from": "in_progress",
+          "task_id": "e",
+          "to": "done",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-12T10:00:00Z",
+          "date": "2026-03-12",
+          "from": "done",
+          "task_id": "e",
+          "to": "in_progress",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-13T10:00:00Z",
+          "date": "2026-03-13",
+          "from": "in_progress",
+          "task_id": "e",
+          "to": "done",
+          "type": "status"
+        }
+      ],
+      "id": "p1",
+      "owner_id": "lead",
+      "tasks": [
+        {
+          "assignees": [
+            "u1"
+          ],
+          "completed_at": "2026-03-13T16:00:00Z",
+          "completed_date": "2026-03-13",
+          "created_at": "2026-03-02T09:00:00Z",
+          "created_date": "2026-03-02",
+          "due_date": "2026-03-13",
+          "id": "e",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": null,
+          "started_at": "2026-03-03T10:00:00Z",
+          "started_date": "2026-03-03",
+          "status": "done"
+        }
+      ]
+    },
+    "task_id": "e"
+  },
+  "spec_version": "1.5.1"
+}

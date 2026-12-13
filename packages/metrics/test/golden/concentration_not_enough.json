@@ -1,0 +1,237 @@
+{
+  "category": "concentration",
+  "description": "Window of 7 days: no completions in it.",
+  "expected": {
+    "as_of": "2026-03-31",
+    "assigned_cu": 0,
+    "available": false,
+    "bus_factor": null,
+    "completed_items": 0,
+    "effective_display": null,
+    "effective_people": null,
+    "hhi": null,
+    "hhi_display": null,
+    "people": [],
+    "project_id": "p1",
+    "reason": "not_enough_completions",
+    "schema": "reckon.concentration_result.v1",
+    "text": null,
+    "unassigned_cu": 0,
+    "window_days": 7
+  },
+  "fn": "workConcentration",
+  "id": "concentration_not_enough",
+  "input": {
+    "project": {
+      "as_of": "2026-03-31",
+      "baseline": null,
+      "calendar": {
+        "holidays": [
+          "2026-01-26",
+          "2026-03-04"
+        ],
+        "working_weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "events": [],
+      "milestones": [],
+      "project": {
+        "id": "p1",
+        "progress_method": "effort",
+        "start_date": "2026-01-05",
+        "target_date": "2026-03-27"
+      },
+      "schema": "reckon.project.v1",
+      "settings": {},
+      "status_updates": [],
+      "tasks": [
+        {
+          "assignees": [
+            "u1"
+          ],
+          "completed_at": "2026-03-03T16:00:00Z",
+          "completed_date": "2026-03-03",
+          "created_at": "2026-01-05T09:00:00Z",
+          "created_date": "2026-01-05",
+          "due_date": null,
+          "id": "a0",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": "M",
+          "started_at": "2026-03-02T10:00:00Z",
+          "started_date": "2026-03-02",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u1"
+          ],
+          "completed_at": "2026-03-03T16:00:00Z",
+          "completed_date": "2026-03-03",
+          "created_at": "2026-01-05T09:00:00Z",
+          "created_date": "2026-01-05",
+          "due_date": null,
+          "id": "a1",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": "M",
+          "started_at": "2026-03-02T10:00:00Z",
+          "started_date": "2026-03-02",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u1"
+          ],
+          "completed_at": "2026-03-03T16:00:00Z",
+          "completed_date": "2026-03-03",
+          "created_at": "2026-01-05T09:00:00Z",
+          "created_date": "2026-01-05",
+          "due_date": null,
+          "id": "a2",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": "M",
+          "started_at": "2026-03-02T10:00:00Z",
+          "started_date": "2026-03-02",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u2"
+          ],
+          "completed_at": "2026-03-03T16:00:00Z",
+          "completed_date": "2026-03-03",
+          "created_at": "2026-01-05T09:00:00Z",
+          "created_date": "2026-01-05",
+          "due_date": null,
+          "id": "b0",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": "M",
+          "started_at": "2026-03-02T10:00:00Z",
+          "started_date": "2026-03-02",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u2"
+          ],
+          "completed_at": "2026-03-03T16:00:00Z",
+          "completed_date": "2026-03-03",
+          "created_at": "2026-01-05T09:00:00Z",
+          "created_date": "2026-01-05",
+          "due_date": null,
+          "id": "b1",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": "M",
+          "started_at": "2026-03-02T10:00:00Z",
+          "started_date": "2026-03-02",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u3"
+          ],
+          "completed_at": "2026-03-03T16:00:00Z",
+          "completed_date": "2026-03-03",
+          "created_at": "2026-01-05T09:00:00Z",
+          "created_date": "2026-01-05",
+          "due_date": null,
+          "id": "c0",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": "M",
+          "started_at": "2026-03-02T10:00:00Z",
+          "started_date": "2026-03-02",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u4"
+          ],
+          "completed_at": "2026-03-03T16:00:00Z",
+          "completed_date": "2026-03-03",
+          "created_at": "2026-01-05T09:00:00Z",
+          "created_date": "2026-01-05",
+          "due_date": null,
+          "id": "d0",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": "M",
+          "started_at": "2026-03-02T10:00:00Z",
+          "started_date": "2026-03-02",
+          "status": "done"
+        },
+        {
+          "assignees": [],
+          "completed_at": "2026-03-03T16:00:00Z",
+          "completed_date": "2026-03-03",
+          "created_at": "2026-01-05T09:00:00Z",
+          "created_date": "2026-01-05",
+          "due_date": null,
+          "id": "e0",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": "M",
+          "started_at": "2026-03-02T10:00:00Z",
+          "started_date": "2026-03-02",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u4"
+          ],
+          "completed_at": "2025-11-04T16:00:00Z",
+          "completed_date": "2025-11-04",
+          "created_at": "2026-01-05T09:00:00Z",
+          "created_date": "2026-01-05",
+          "due_date": null,
+          "id": "old",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": "M",
+          "started_at": "2025-11-03T10:00:00Z",
+          "started_date": "2025-11-03",
+          "status": "done"
+        },
+        {
+          "assignees": [
+            "u4"
+          ],
+          "completed_at": null,
+          "completed_date": null,
+          "created_at": "2026-01-05T09:00:00Z",
+          "created_date": "2026-01-05",
+          "due_date": null,
+          "id": "open",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": "M",
+          "started_at": null,
+          "started_date": null,
+          "status": "todo"
+        }
+      ]
+    },
+    "schema": "reckon.concentration.v1",
+    "window_days": 7
+  },
+  "spec_version": "1.5.1"
+}

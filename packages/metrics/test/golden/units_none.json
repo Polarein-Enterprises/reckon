@@ -1,0 +1,53 @@
+{
+  "category": "effort_units",
+  "description": "No points or sizes: every task 3 units.",
+  "expected": {
+    "basis": "none",
+    "capped": [],
+    "scale_c": null,
+    "units_cu": {
+      "a": 300,
+      "b": 300
+    }
+  },
+  "fn": "effortUnits",
+  "id": "units_none",
+  "input": {
+    "id": "p1",
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "a",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "b",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": null,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

@@ -1,0 +1,50 @@
+{
+  "category": "control_chart",
+  "description": "Five months: not enough history.",
+  "expected": {
+    "available": false,
+    "centre": null,
+    "direction": null,
+    "latest": null,
+    "latest_period": "2026-05",
+    "limits_display": null,
+    "lower_limit": null,
+    "mean_moving_range": null,
+    "months": 5,
+    "rule_1": false,
+    "rule_4": false,
+    "schema": "reckon.xmr_result.v1",
+    "skipped_months": 0,
+    "text": "Not enough history: 5 of 6 months",
+    "upper_limit": null,
+    "verdict": "not_enough_history"
+  },
+  "fn": "scoreControlChart",
+  "id": "xmr_not_enough",
+  "input": {
+    "points": [
+      {
+        "period": "2026-01",
+        "value": "60/1"
+      },
+      {
+        "period": "2026-02",
+        "value": "64/1"
+      },
+      {
+        "period": "2026-03",
+        "value": "58/1"
+      },
+      {
+        "period": "2026-04",
+        "value": "62/1"
+      },
+      {
+        "period": "2026-05",
+        "value": "61/1"
+      }
+    ],
+    "schema": "reckon.xmr.v1"
+  },
+  "spec_version": "1.5.1"
+}

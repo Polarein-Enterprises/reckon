@@ -1,0 +1,197 @@
+{
+  "category": "task_assessment",
+  "description": "A video edit rated iteration 5 (7 rounds expected) bounced back from review 6 times: no rework beyond what was expected -> 100; on time.",
+  "expected": {
+    "band_1_5": 5,
+    "bounces": 6,
+    "days_late": 0,
+    "done": true,
+    "due": "2026-03-20",
+    "excess_rounds": 0,
+    "expected_rounds": 7,
+    "not_scored": [],
+    "provisional": false,
+    "reopens": 0,
+    "revisions": null,
+    "rework": 100,
+    "rounds": 6,
+    "score": "100/1",
+    "score_display": 100,
+    "timeline": 100
+  },
+  "fn": "taskAssessment",
+  "id": "assess_expected_rounds_not_rework",
+  "input": {
+    "as_of": "2026-04-02",
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "project": {
+      "events": [
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-09T10:00:00Z",
+          "date": "2026-03-09",
+          "from": "in_progress",
+          "task_id": "c",
+          "to": "in_review",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-09T15:00:00Z",
+          "date": "2026-03-09",
+          "from": "in_review",
+          "task_id": "c",
+          "to": "in_progress",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-10T10:00:00Z",
+          "date": "2026-03-10",
+          "from": "in_progress",
+          "task_id": "c",
+          "to": "in_review",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-10T15:00:00Z",
+          "date": "2026-03-10",
+          "from": "in_review",
+          "task_id": "c",
+          "to": "in_progress",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-11T10:00:00Z",
+          "date": "2026-03-11",
+          "from": "in_progress",
+          "task_id": "c",
+          "to": "in_review",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-11T15:00:00Z",
+          "date": "2026-03-11",
+          "from": "in_review",
+          "task_id": "c",
+          "to": "in_progress",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-12T10:00:00Z",
+          "date": "2026-03-12",
+          "from": "in_progress",
+          "task_id": "c",
+          "to": "in_review",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-12T15:00:00Z",
+          "date": "2026-03-12",
+          "from": "in_review",
+          "task_id": "c",
+          "to": "in_progress",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-13T10:00:00Z",
+          "date": "2026-03-13",
+          "from": "in_progress",
+          "task_id": "c",
+          "to": "in_review",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-13T15:00:00Z",
+          "date": "2026-03-13",
+          "from": "in_review",
+          "task_id": "c",
+          "to": "in_progress",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-14T10:00:00Z",
+          "date": "2026-03-14",
+          "from": "in_progress",
+          "task_id": "c",
+          "to": "in_review",
+          "type": "status"
+        },
+        {
+          "actor_id": "u1",
+          "actor_role": "member",
+          "at": "2026-03-14T15:00:00Z",
+          "date": "2026-03-14",
+          "from": "in_review",
+          "task_id": "c",
+          "to": "in_progress",
+          "type": "status"
+        }
+      ],
+      "id": "p1",
+      "owner_id": "lead",
+      "tasks": [
+        {
+          "assignees": [
+            "u1"
+          ],
+          "completed_at": "2026-03-20T16:00:00Z",
+          "completed_date": "2026-03-20",
+          "created_at": "2026-03-02T09:00:00Z",
+          "created_date": "2026-03-02",
+          "difficulty": {
+            "coordination": 2,
+            "iteration": 5,
+            "novelty": 2,
+            "risk": 2,
+            "scope": 4,
+            "skill": 3
+          },
+          "difficulty_source": "ai",
+          "due_date": "2026-03-20",
+          "id": "c",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": null,
+          "started_at": "2026-03-03T10:00:00Z",
+          "started_date": "2026-03-03",
+          "status": "done"
+        }
+      ]
+    },
+    "task_id": "c"
+  },
+  "spec_version": "1.5.1"
+}

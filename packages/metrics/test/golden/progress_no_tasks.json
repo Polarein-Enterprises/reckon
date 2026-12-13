@@ -1,0 +1,136 @@
+{
+  "category": "progress",
+  "description": "No tasks: progress and forecasts are null, health unknown.",
+  "expected": {
+    "as_of": "2026-01-07",
+    "cycle_time": {
+      "excluded_never_started": 0,
+      "items": 0,
+      "p50_days": null,
+      "p85_days": null,
+      "values": []
+    },
+    "forecast": {
+      "ev_pace": {
+        "available": false,
+        "reason": "no_tasks"
+      },
+      "ewma": {
+        "available": false,
+        "reason": "no_tasks"
+      },
+      "monte_carlo": {
+        "available": false,
+        "reason": "no_tasks"
+      },
+      "primary": "none"
+    },
+    "health": {
+      "level": "unknown",
+      "signal": "no_tasks",
+      "stale": false
+    },
+    "progress": {
+      "bp": null,
+      "by_method": {
+        "count": null,
+        "effort": null,
+        "manual": null,
+        "milestone": null
+      },
+      "cancelled_items": 0,
+      "display": null,
+      "done_c": 0,
+      "done_items": 0,
+      "imputation": "unit",
+      "imputed_points_c": null,
+      "items": 0,
+      "manual_set_date": null,
+      "method": "effort",
+      "milestone_fallback_to_effort": true,
+      "milestone_unassigned_items": 0,
+      "remaining_c": 0,
+      "text": "—",
+      "total_c": 0,
+      "unestimated_items": 0,
+      "value": null
+    },
+    "schedule": {
+      "available": false,
+      "reason": "no_baseline"
+    },
+    "schema": "reckon.report.v1",
+    "scope": {
+      "added_last_5_days_c": 0,
+      "baseline_total_c": null,
+      "current_total_c": 0,
+      "growth": null,
+      "growth_display": null
+    },
+    "stale": {
+      "idle_working_days": 2,
+      "last_activity": "2026-01-05",
+      "stale": false,
+      "stale_after_days": 5
+    },
+    "throughput": {
+      "added_c": [
+        0,
+        0,
+        0
+      ],
+      "done_c": [
+        0,
+        0,
+        0
+      ],
+      "done_items": [
+        0,
+        0,
+        0
+      ],
+      "history_days": 3,
+      "items_per_week_display": "0.0",
+      "mean_daily_c": "0/1",
+      "points_per_week_display": "0.0",
+      "window_added_c": 0,
+      "window_days": 3,
+      "window_done_c": 0,
+      "window_done_items": 0,
+      "window_end": "2026-01-07",
+      "window_start": "2026-01-05"
+    }
+  },
+  "fn": "analyzeProject",
+  "id": "progress_no_tasks",
+  "input": {
+    "as_of": "2026-01-07",
+    "baseline": null,
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "events": [],
+    "milestones": [],
+    "project": {
+      "id": "p1",
+      "progress_method": "effort",
+      "start_date": "2026-01-05",
+      "target_date": "2026-03-27"
+    },
+    "schema": "reckon.project.v1",
+    "settings": {},
+    "status_updates": [],
+    "tasks": []
+  },
+  "spec_version": "1.5.1"
+}

@@ -1,0 +1,67 @@
+{
+  "category": "task_assessment",
+  "description": "Open and due 20 Mar, as of 2 Apr: 9 working days late so far -> 0, provisional.",
+  "expected": {
+    "band_1_5": 2,
+    "bounces": 0,
+    "days_late": 9,
+    "done": false,
+    "due": "2026-03-20",
+    "excess_rounds": 0,
+    "expected_rounds": 0,
+    "not_scored": [],
+    "provisional": true,
+    "reopens": 0,
+    "revisions": null,
+    "rework": 100,
+    "rounds": 0,
+    "score": "300/7",
+    "score_display": 43,
+    "timeline": 0
+  },
+  "fn": "taskAssessment",
+  "id": "assess_open_late_provisional",
+  "input": {
+    "as_of": "2026-04-02",
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "project": {
+      "events": [],
+      "id": "p1",
+      "owner_id": "lead",
+      "tasks": [
+        {
+          "assignees": [
+            "u1"
+          ],
+          "completed_at": null,
+          "completed_date": null,
+          "created_at": "2026-03-02T09:00:00Z",
+          "created_date": "2026-03-02",
+          "due_date": "2026-03-20",
+          "id": "f",
+          "milestone_id": null,
+          "parent_id": null,
+          "points_c": null,
+          "size": null,
+          "started_at": "2026-03-03T10:00:00Z",
+          "started_date": "2026-03-03",
+          "status": "in_progress"
+        }
+      ]
+    },
+    "task_id": "f"
+  },
+  "spec_version": "1.5.1"
+}

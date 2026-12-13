@@ -1,0 +1,76 @@
+{
+  "category": "changepoint",
+  "description": "Twenty days at 4 then fifteen at 0: one change at day 20.",
+  "expected": {
+    "change_points": [
+      20
+    ],
+    "days": 35,
+    "dispersion": "1/1",
+    "last_shift": {
+      "after_mean": "0/1",
+      "before_mean": "4/1",
+      "direction": "drop",
+      "index": 20,
+      "ratio": "0/1"
+    },
+    "min_segment": 5,
+    "penalty": 7.110696122978827,
+    "schema": "reckon.changepoint_result.v1",
+    "segments": [
+      {
+        "end": 20,
+        "mean": "4/1",
+        "start": 0
+      },
+      {
+        "end": 35,
+        "mean": "0/1",
+        "start": 20
+      }
+    ]
+  },
+  "fn": "changePoints",
+  "id": "changepoint_drop",
+  "input": {
+    "counts": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "schema": "reckon.changepoint.v1"
+  },
+  "spec_version": "1.5.1"
+}

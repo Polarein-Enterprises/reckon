@@ -1,0 +1,37 @@
+{
+  "category": "changepoint",
+  "description": "Nine days with a minimum segment of 5: too short, no change point.",
+  "expected": {
+    "change_points": [],
+    "days": 9,
+    "dispersion": "1/1",
+    "last_shift": null,
+    "min_segment": 5,
+    "penalty": 4.394449154672438,
+    "schema": "reckon.changepoint_result.v1",
+    "segments": [
+      {
+        "end": 9,
+        "mean": "20/9",
+        "start": 0
+      }
+    ]
+  },
+  "fn": "changePoints",
+  "id": "changepoint_short",
+  "input": {
+    "counts": [
+      5,
+      5,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "schema": "reckon.changepoint.v1"
+  },
+  "spec_version": "1.5.1"
+}

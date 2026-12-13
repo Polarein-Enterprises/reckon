@@ -1,0 +1,257 @@
+{
+  "category": "percentile",
+  "description": "Inputs without unit rates (as before 1.3): shrinkage is not applied and the result equals no shrinkage.",
+  "expected": {
+    "eligible": 6,
+    "not_ranked": [
+      "u7"
+    ],
+    "rows": [
+      {
+        "band": "top_10",
+        "component_percentiles": {
+          "collaboration": "25/3",
+          "delivery": "275/3",
+          "estimate_accuracy": "30/1",
+          "quality": "25/3",
+          "reliability": "275/3"
+        },
+        "component_values": {
+          "collaboration": "25/1",
+          "delivery": "100/1",
+          "estimate_accuracy": "60/1",
+          "quality": "80/1",
+          "reliability": "100/1"
+        },
+        "person_id": "u3",
+        "rank": 1,
+        "score": "194/3",
+        "score_display": 65,
+        "score_percentile": "275/3"
+      },
+      {
+        "band": "top_50",
+        "component_percentiles": {
+          "collaboration": "125/3",
+          "delivery": "175/3",
+          "estimate_accuracy": "70/1",
+          "quality": "200/3",
+          "reliability": "175/3"
+        },
+        "component_values": {
+          "collaboration": "50/1",
+          "delivery": "90/1",
+          "estimate_accuracy": "70/1",
+          "quality": "100/1",
+          "reliability": "80/1"
+        },
+        "person_id": "u1",
+        "rank": 2,
+        "score": "709/12",
+        "score_display": 59,
+        "score_percentile": "200/3"
+      },
+      {
+        "band": "top_50",
+        "component_percentiles": {
+          "collaboration": "125/3",
+          "delivery": "175/3",
+          "estimate_accuracy": "70/1",
+          "quality": "200/3",
+          "reliability": "175/3"
+        },
+        "component_values": {
+          "collaboration": "50/1",
+          "delivery": "90/1",
+          "estimate_accuracy": "70/1",
+          "quality": "100/1",
+          "reliability": "80/1"
+        },
+        "person_id": "u6",
+        "rank": 2,
+        "score": "709/12",
+        "score_display": 59,
+        "score_percentile": "200/3"
+      },
+      {
+        "band": "bottom_50",
+        "component_percentiles": {
+          "collaboration": "75/1",
+          "delivery": "175/3",
+          "estimate_accuracy": null,
+          "quality": "200/3",
+          "reliability": "25/1"
+        },
+        "component_values": {
+          "collaboration": "75/1",
+          "delivery": "90/1",
+          "estimate_accuracy": null,
+          "quality": "100/1",
+          "reliability": "60/1"
+        },
+        "person_id": "u2",
+        "rank": 4,
+        "score": "2825/54",
+        "score_display": 52,
+        "score_percentile": "125/3"
+      },
+      {
+        "band": "bottom_50",
+        "component_percentiles": {
+          "collaboration": "275/3",
+          "delivery": "25/1",
+          "estimate_accuracy": "70/1",
+          "quality": "200/3",
+          "reliability": "175/3"
+        },
+        "component_values": {
+          "collaboration": "100/1",
+          "delivery": "70/1",
+          "estimate_accuracy": "70/1",
+          "quality": "100/1",
+          "reliability": "80/1"
+        },
+        "person_id": "u4",
+        "rank": 5,
+        "score": "203/4",
+        "score_display": 51,
+        "score_percentile": "25/1"
+      },
+      {
+        "band": "bottom_50",
+        "component_percentiles": {
+          "collaboration": "125/3",
+          "delivery": "25/3",
+          "estimate_accuracy": "10/1",
+          "quality": "25/1",
+          "reliability": "25/3"
+        },
+        "component_values": {
+          "collaboration": "50/1",
+          "delivery": "60/1",
+          "estimate_accuracy": "50/1",
+          "quality": "90/1",
+          "reliability": "40/1"
+        },
+        "person_id": "u5",
+        "rank": 6,
+        "score": "43/3",
+        "score_display": 14,
+        "score_percentile": "25/3"
+      }
+    ],
+    "schema": "reckon.leaderboard_result.v1",
+    "shrinkage": {
+      "delivery": {
+        "applied": false,
+        "people": 6,
+        "prior_units": null,
+        "reason": "rates_missing",
+        "rule": null,
+        "team_rate": null
+      },
+      "quality": {
+        "applied": false,
+        "people": 6,
+        "prior_units": null,
+        "reason": "rates_missing",
+        "rule": null,
+        "team_rate": null
+      },
+      "reliability": {
+        "applied": false,
+        "people": 6,
+        "prior_units": null,
+        "reason": "rates_missing",
+        "rule": null,
+        "team_rate": null
+      }
+    },
+    "visible": true
+  },
+  "fn": "leaderboard",
+  "id": "leaderboard_rates_missing",
+  "input": {
+    "people": [
+      {
+        "components": {
+          "collaboration": "50/1",
+          "delivery": "90/1",
+          "estimate_accuracy": "70/1",
+          "quality": "100/1",
+          "reliability": "80/1"
+        },
+        "id": "u1",
+        "tasks_counted": 8
+      },
+      {
+        "components": {
+          "collaboration": "75/1",
+          "delivery": "90/1",
+          "estimate_accuracy": null,
+          "quality": "100/1",
+          "reliability": "60/1"
+        },
+        "id": "u2",
+        "tasks_counted": 6
+      },
+      {
+        "components": {
+          "collaboration": "25/1",
+          "delivery": "100/1",
+          "estimate_accuracy": "60/1",
+          "quality": "80/1",
+          "reliability": "100/1"
+        },
+        "id": "u3",
+        "tasks_counted": 12
+      },
+      {
+        "components": {
+          "collaboration": "100/1",
+          "delivery": "70/1",
+          "estimate_accuracy": "70/1",
+          "quality": "100/1",
+          "reliability": "80/1"
+        },
+        "id": "u4",
+        "tasks_counted": 5
+      },
+      {
+        "components": {
+          "collaboration": "50/1",
+          "delivery": "60/1",
+          "estimate_accuracy": "50/1",
+          "quality": "90/1",
+          "reliability": "40/1"
+        },
+        "id": "u5",
+        "tasks_counted": 9
+      },
+      {
+        "components": {
+          "collaboration": "50/1",
+          "delivery": "90/1",
+          "estimate_accuracy": "70/1",
+          "quality": "100/1",
+          "reliability": "80/1"
+        },
+        "id": "u6",
+        "tasks_counted": 7
+      },
+      {
+        "components": {
+          "collaboration": "100/1",
+          "delivery": "100/1",
+          "estimate_accuracy": "100/1",
+          "quality": "100/1",
+          "reliability": "100/1"
+        },
+        "id": "u7",
+        "tasks_counted": 3
+      }
+    ],
+    "schema": "reckon.leaderboard.v1"
+  },
+  "spec_version": "1.5.1"
+}

@@ -1,0 +1,282 @@
+{
+  "category": "progress",
+  "description": "Milestone-weighted: (1*1 + 3*5/13 + 1*0)/5; m3 has no tasks (0%), m4 weight 0 is ignored, item f without milestone is excluded and counted.",
+  "expected": {
+    "as_of": "2026-01-12",
+    "cycle_time": {
+      "excluded_never_started": 4,
+      "items": 0,
+      "p50_days": null,
+      "p85_days": null,
+      "values": []
+    },
+    "forecast": {
+      "ev_pace": {
+        "available": false,
+        "reason": "no_baseline"
+      },
+      "ewma": {
+        "alpha": "1/10",
+        "available": true,
+        "date": "2026-01-19",
+        "days": 5,
+        "label": "rough estimate, not enough history yet",
+        "rate_c_per_day": "365547/2000"
+      },
+      "monte_carlo": {
+        "available": false,
+        "reason": "not_enough_history"
+      },
+      "primary": "ewma"
+    },
+    "health": {
+      "level": "on_track",
+      "overrun_days": -47,
+      "planned_days": 58,
+      "signal": "ewma_vs_target",
+      "stale": false,
+      "target": "2026-03-27"
+    },
+    "progress": {
+      "bp": 4307,
+      "by_method": {
+        "count": "2/3",
+        "effort": "5/9",
+        "manual": null,
+        "milestone": "28/65"
+      },
+      "cancelled_items": 0,
+      "display": 43,
+      "done_c": 1000,
+      "done_items": 4,
+      "imputation": "median",
+      "imputed_points_c": null,
+      "items": 6,
+      "manual_set_date": null,
+      "method": "milestone",
+      "milestone_fallback_to_effort": false,
+      "milestone_unassigned_items": 1,
+      "remaining_c": 800,
+      "text": "43%",
+      "total_c": 1800,
+      "unestimated_items": 0,
+      "value": "28/65"
+    },
+    "schedule": {
+      "available": false,
+      "reason": "no_baseline"
+    },
+    "schema": "reckon.report.v1",
+    "scope": {
+      "added_last_5_days_c": 0,
+      "baseline_total_c": null,
+      "current_total_c": 1800,
+      "growth": null,
+      "growth_display": null
+    },
+    "stale": {
+      "idle_working_days": 0,
+      "last_activity": "2026-01-12",
+      "stale": false,
+      "stale_after_days": 5
+    },
+    "throughput": {
+      "added_c": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_c": [
+        0,
+        0,
+        0,
+        200,
+        200,
+        600
+      ],
+      "done_items": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "history_days": 6,
+      "items_per_week_display": "3.3",
+      "mean_daily_c": "500/3",
+      "points_per_week_display": "8.3",
+      "window_added_c": 0,
+      "window_days": 6,
+      "window_done_c": 1000,
+      "window_done_items": 4,
+      "window_end": "2026-01-12",
+      "window_start": "2026-01-05"
+    }
+  },
+  "fn": "analyzeProject",
+  "id": "progress_milestone_method",
+  "input": {
+    "as_of": "2026-01-12",
+    "baseline": null,
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "events": [],
+    "milestones": [
+      {
+        "due_date": "2026-01-30",
+        "id": "m1",
+        "name": "Design",
+        "order": 1,
+        "status": "active",
+        "weight": 1
+      },
+      {
+        "due_date": "2026-03-06",
+        "id": "m2",
+        "name": "Build",
+        "order": 2,
+        "status": "active",
+        "weight": 3
+      },
+      {
+        "due_date": "2026-03-27",
+        "id": "m3",
+        "name": "Launch",
+        "order": 3,
+        "status": "planned",
+        "weight": 1
+      },
+      {
+        "due_date": null,
+        "id": "m4",
+        "name": "Dropped",
+        "order": 4,
+        "status": "planned",
+        "weight": 0
+      }
+    ],
+    "project": {
+      "id": "p1",
+      "progress_method": "milestone",
+      "start_date": "2026-01-05",
+      "target_date": "2026-03-27"
+    },
+    "schema": "reckon.project.v1",
+    "settings": {},
+    "status_updates": [],
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": "2026-01-08T16:00:00Z",
+        "completed_date": "2026-01-08",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "a",
+        "milestone_id": "m1",
+        "parent_id": null,
+        "points_c": 200,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-01-09T16:00:00Z",
+        "completed_date": "2026-01-09",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "b",
+        "milestone_id": "m1",
+        "parent_id": null,
+        "points_c": 200,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-01-12T16:00:00Z",
+        "completed_date": "2026-01-12",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "c",
+        "milestone_id": "m2",
+        "parent_id": null,
+        "points_c": 500,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "d",
+        "milestone_id": "m2",
+        "parent_id": null,
+        "points_c": 500,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "e",
+        "milestone_id": "m2",
+        "parent_id": null,
+        "points_c": 300,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": "2026-01-12T16:00:00Z",
+        "completed_date": "2026-01-12",
+        "created_at": "2026-01-05T09:00:00Z",
+        "created_date": "2026-01-05",
+        "due_date": null,
+        "id": "f",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "done"
+      }
+    ]
+  },
+  "spec_version": "1.5.1"
+}

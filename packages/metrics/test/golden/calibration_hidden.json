@@ -1,0 +1,87 @@
+{
+  "category": "calibration",
+  "description": "Too few resolved forecasts: not shown.",
+  "expected": {
+    "display": 100,
+    "forecasts": 4,
+    "hits": 4,
+    "projects": 1,
+    "rate": "1/1",
+    "schema": "reckon.calibration_result.v1",
+    "shown": false,
+    "text": null,
+    "workspace_factor": null
+  },
+  "fn": "calibration",
+  "id": "calibration_hidden",
+  "input": {
+    "forecasts": [
+      {
+        "actual_days": 39,
+        "actual_finish": "2026-03-02",
+        "made_on": "2026-01-05",
+        "p85_date": "2026-03-08",
+        "p85_days_raw": 37,
+        "project_id": "p0"
+      },
+      {
+        "actual_days": 38,
+        "actual_finish": "2026-03-02",
+        "made_on": "2026-01-06",
+        "p85_date": "2026-03-02",
+        "p85_days_raw": 33,
+        "project_id": "p0"
+      },
+      {
+        "actual_days": 34,
+        "actual_finish": "2026-03-02",
+        "made_on": "2026-01-12",
+        "p85_date": "2026-03-06",
+        "p85_days_raw": 32,
+        "project_id": "p0"
+      },
+      {
+        "actual_days": 33,
+        "actual_finish": "2026-03-02",
+        "made_on": "2026-01-13",
+        "p85_date": "2026-03-02",
+        "p85_days_raw": 29,
+        "project_id": "p0"
+      },
+      {
+        "actual_days": 29,
+        "actual_finish": "2026-03-02",
+        "made_on": "2026-01-19",
+        "p85_date": "2026-03-09",
+        "p85_days_raw": 29,
+        "project_id": "p0"
+      },
+      {
+        "actual_days": 28,
+        "actual_finish": "2026-03-02",
+        "made_on": "2026-01-20",
+        "p85_date": "2026-03-02",
+        "p85_days_raw": 24,
+        "project_id": "p0"
+      },
+      {
+        "actual_days": 25,
+        "actual_finish": "2026-03-02",
+        "made_on": "2026-01-26",
+        "p85_date": "2026-03-23",
+        "p85_days_raw": 34,
+        "project_id": "p0"
+      },
+      {
+        "actual_days": 24,
+        "actual_finish": "2026-03-02",
+        "made_on": "2026-01-27",
+        "p85_date": "2026-03-02",
+        "p85_days_raw": 21,
+        "project_id": "p0"
+      }
+    ],
+    "schema": "reckon.calibration.v1"
+  },
+  "spec_version": "1.5.1"
+}

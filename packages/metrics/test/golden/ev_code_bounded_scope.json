@@ -1,0 +1,94 @@
+{
+  "category": "effort_value",
+  "description": "Rule suggestion scope 5, novelty 2, skill 5, iteration 4, coordination 3, risk 4: prior capped at 4, so lines are per bounded scope S' = 4 / 1.65 = 80/33, not per 25/4: 3 lines vs baseline 1 give code factor 1 + (lg(1 + 99/80) - 1)/8, the same as at scope 4 (regression, seed -951496473; 1.5.1).",
+  "expected": {
+    "band": "hard",
+    "basis": "difficulty",
+    "difficulty_index": "33/20",
+    "difficulty_posterior": "33/20",
+    "difficulty_source": "suggested",
+    "effort": "19485/16",
+    "effort_cu": 1218,
+    "evidence": {
+      "code_factor": "1299/1280",
+      "code_lines": 3,
+      "code_reason": null,
+      "code_signal": "19/160",
+      "cycle_days": 9,
+      "person_pace": null,
+      "time_factor": "1/1",
+      "time_reason": "no_pace",
+      "time_signal": null,
+      "time_surprise": null,
+      "time_weight": "1/2"
+    },
+    "evidence_factor": "1299/1280",
+    "multiplier_parts": {
+      "ai": "1/1",
+      "coordination": "1/1",
+      "iteration": "5/4",
+      "novelty": "5/6",
+      "risk": "11/10",
+      "scope": "25/4",
+      "skill": "36/25"
+    },
+    "prior": "4/1",
+    "prior_clamped": true
+  },
+  "fn": "effortValue",
+  "id": "ev_code_bounded_scope",
+  "input": {
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "code_baseline": "1",
+    "task": {
+      "assignees": [
+        "u1"
+      ],
+      "code": {
+        "u1": {
+          "additions": 0,
+          "commits": 1,
+          "deletions": 3,
+          "files": 1,
+          "generated_lines": 0,
+          "prs_merged": 1
+        }
+      },
+      "completed_at": "2026-03-13T16:00:00Z",
+      "completed_date": "2026-03-13",
+      "created_at": "2026-03-02T09:00:00Z",
+      "created_date": "2026-03-02",
+      "difficulty": {
+        "coordination": 3,
+        "iteration": 4,
+        "novelty": 2,
+        "risk": 4,
+        "scope": 5,
+        "skill": 5
+      },
+      "difficulty_source": "rule",
+      "due_date": "2026-03-13",
+      "id": "t",
+      "milestone_id": null,
+      "parent_id": null,
+      "points_c": null,
+      "size": null,
+      "started_at": "2026-03-02T10:00:00Z",
+      "started_date": "2026-03-02",
+      "status": "done"
+    }
+  },
+  "spec_version": "1.5.1"
+}

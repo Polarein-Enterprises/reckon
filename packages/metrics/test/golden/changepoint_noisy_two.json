@@ -1,0 +1,107 @@
+{
+  "category": "changepoint",
+  "description": "Sixty days of binomial counts with means 6, 2, 5 (changes at 25 and 45), over-dispersion estimated.",
+  "expected": {
+    "change_points": [
+      25,
+      45
+    ],
+    "days": 60,
+    "dispersion": "1/1",
+    "last_shift": {
+      "after_mean": "79/15",
+      "before_mean": "43/20",
+      "direction": "rise",
+      "index": 45,
+      "ratio": "316/129"
+    },
+    "min_segment": 5,
+    "penalty": 8.1886891244442,
+    "schema": "reckon.changepoint_result.v1",
+    "segments": [
+      {
+        "end": 25,
+        "mean": "147/25",
+        "start": 0
+      },
+      {
+        "end": 45,
+        "mean": "43/20",
+        "start": 25
+      },
+      {
+        "end": 60,
+        "mean": "79/15",
+        "start": 45
+      }
+    ]
+  },
+  "fn": "changePoints",
+  "id": "changepoint_noisy_two",
+  "input": {
+    "counts": [
+      2,
+      6,
+      6,
+      6,
+      5,
+      8,
+      5,
+      4,
+      7,
+      7,
+      6,
+      5,
+      9,
+      7,
+      8,
+      5,
+      2,
+      5,
+      5,
+      3,
+      9,
+      4,
+      7,
+      9,
+      7,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2,
+      1,
+      3,
+      3,
+      4,
+      2,
+      1,
+      2,
+      1,
+      1,
+      3,
+      2,
+      2,
+      2,
+      2,
+      5,
+      7,
+      3,
+      3,
+      3,
+      7,
+      6,
+      2,
+      4,
+      4,
+      10,
+      5,
+      7,
+      7,
+      6
+    ],
+    "schema": "reckon.changepoint.v1"
+  },
+  "spec_version": "1.5.1"
+}
