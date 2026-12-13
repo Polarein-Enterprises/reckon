@@ -1,0 +1,639 @@
+@import "tailwindcss";
+
+/*
+ * Reckon design tokens. Source of truth: DESIGN.md (sections 0 and 5–9).
+ * One theme: a pure black canvas (#000). Every surface token equals the canvas. Ink is neutral;
+ * colour appears only where it carries data (health, chart series, the dial arc, danger). No
+ * pictures anywhere (owner, 13 Dec). All colours are OKLCH.
+ * The light theme was removed on 11 Dec 2026 (owner: "just keep one theme, black").
+ */
+
+/* `dark:` is kept as a variant name for old call sites; with one theme it always applies. */
+@custom-variant dark (&:where(html, html *));
+
+:root {
+  color-scheme: dark;
+  --canvas: oklch(0 0 0);
+
+  /*
+   * One background. Every surface token equals the canvas (DESIGN.md §0).
+   * The names stay so existing code keeps working; none of them may tint anything.
+   */
+  --surface: var(--canvas);
+  --surface-raised: var(--canvas);
+  --surface-sunken: var(--canvas);
+  --tooltip-bg: var(--canvas);
+  --tooltip-ink: var(--ink);
+  --tooltip-ink-2: var(--ink-2);
+  --health-on-track-soft: var(--canvas);
+  --health-at-risk-soft: var(--canvas);
+  --health-off-track-soft: var(--canvas);
+  --health-stale-soft: var(--canvas);
+  --health-none-soft: var(--canvas);
+  --avatar-1: var(--canvas);
+  --avatar-2: var(--canvas);
+  --avatar-3: var(--canvas);
+  --avatar-4: var(--canvas);
+  --dial-edge: transparent;
+  --dial-halo: var(--canvas);
+
+  /*
+   * No colour accent. Focus, links, selection and the active state are ink (DESIGN.md §7).
+   * Never use bg-accent: it would be a fill.
+   */
+  --accent: var(--ink);
+  --accent-hover: var(--ink-2);
+  --accent-ink: var(--canvas);
+  --accent-soft: var(--canvas);
+
+  --ink: oklch(0.95 0 0);
+  --ink-2: oklch(0.77 0 0);
+  --ink-3: oklch(0.65 0 0);
+
+  /* Sticky table headers sit under the top bar: 56 px on phones, 64 px from 768 px. */
+  --sticky-top: 56px;
+
+  --line: oklch(0.28 0 0);
+  --line-strong: oklch(0.37 0 0);
+  --line-input: oklch(0.52 0 0);
+
+  --danger: oklch(0.68 0.17 28);
+  --danger-hover: oklch(0.74 0.15 28);
+
+  /* Health: arc (graphics, >= 3:1 on canvas) and ink (text and icons, >= 4.5:1 on canvas). */
+  --health-on-track: oklch(0.7 0.12 172);
+  --health-on-track-ink: oklch(0.8 0.11 172);
+  --health-at-risk: oklch(0.78 0.14 75);
+  --health-at-risk-ink: oklch(0.84 0.12 78);
+  --health-off-track: oklch(0.67 0.17 32);
+  --health-off-track-ink: oklch(0.77 0.13 32);
+  --health-stale: oklch(0.7 0.11 295);
+  --health-stale-ink: oklch(0.8 0.08 295);
+  --health-none: oklch(0.6 0 0);
+  --health-none-ink: oklch(0.77 0 0);
+
+  /* Chart categorical palette, fixed order (DESIGN.md §12) */
+  --series-1: oklch(0.66 0.13 252);
+  --series-2: oklch(0.68 0.16 355);
+  --series-3: oklch(0.69 0.13 100);
+  --series-4: oklch(0.66 0.11 205);
+  --series-other: oklch(0.65 0 0);
+
+  /* No shadows: the hairline alone separates overlays. */
+  --elev-1: none;
+  --elev-2: none;
+  --elev-3: none;
+
+  /*
+   * Spring easings for CSS transitions, sampled from lib/motion.ts (closed form, 26 steps) so
+   * CSS hovers move like the Motion springs. micro: k 700, c 42 (ζ 0.79), 250 ms.
+   */
+  --ease-spring-micro: linear(0, 0.0283, 0.0986, 0.1933, 0.2993, 0.4071, 0.5106, 0.6055, 0.6899, 0.7626, 0.8237, 0.8739, 0.914, 0.9454, 0.9693, 0.9868, 0.9992, 1.0076, 1.0127, 1.0155, 1.0165, 1.0163, 1.0154, 1.0139, 1.0122, 1.0104, 1);
+  --duration-spring-micro: 250ms;
+  /* stagger: k 324, c 36 (ζ 1, no overshoot), 350 ms. Entrances: rows, header, sign-in. */
+  --ease-spring-stagger: linear(0, 0.025, 0.0856, 0.1652, 0.2529, 0.3415, 0.4266, 0.5056, 0.5771, 0.6407, 0.6965, 0.745, 0.7866, 0.8222, 0.8523, 0.8777, 0.899, 0.9168, 0.9316, 0.9439, 0.9541, 0.9624, 0.9694, 0.975, 0.9797, 0.9835, 1);
+  --duration-spring-stagger: 350ms;
+}
+
+/* Old name for the face variable, kept so any stray var(--font-archivo) still resolves. */
+:root {
+  --font-archivo: var(--font-reckon-sans);
+}
+
+/* ------------------------------------------------------------------ */
+/* Tailwind theme: only our tokens. Stock palettes, radii and sizes     */
+/* are cleared so nothing can fall back to the default look.            */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: oklch(1 0 0);
+  --color-black: oklch(0 0 0);
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-input: var(--line-input);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-tooltip: var(--tooltip-bg);
+  --color-tooltip-ink: var(--tooltip-ink);
+  --color-tooltip-ink-2: var(--tooltip-ink-2);
+
+  --color-on-track: var(--health-on-track);
+  --color-on-track-ink: var(--health-on-track-ink);
+  --color-on-track-soft: var(--health-on-track-soft);
+  --color-at-risk: var(--health-at-risk);
+  --color-at-risk-ink: var(--health-at-risk-ink);
+  --color-at-risk-soft: var(--health-at-risk-soft);
+  --color-off-track: var(--health-off-track);
+  --color-off-track-ink: var(--health-off-track-ink);
+  --color-off-track-soft: var(--health-off-track-soft);
+  --color-stale: var(--health-stale);
+  --color-stale-ink: var(--health-stale-ink);
+  --color-stale-soft: var(--health-stale-soft);
+  --color-none: var(--health-none);
+  --color-none-ink: var(--health-none-ink);
+  --color-none-soft: var(--health-none-soft);
+
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-other: var(--series-other);
+
+  --font-*: initial;
+  /*
+   * One family, Switzer (DESIGN.md §5), declared in app/fonts.ts as --font-reckon-sans.
+   * font-display is kept as a name for headings and figures.
+   */
+  --font-display: var(--font-reckon-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-reckon-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /*
+   * Type scale (DESIGN.md §6, UI1 dense scale, 13 Dec 2026). rem = 16px; body text is 14px on
+   * desktop, 15px on phone. A work tool: page titles are 20px, one large figure per page at most.
+   * Tracking is part of each size: Switzer is spaced tight, so small sizes open up a little and
+   * headline sizes close up.
+   */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-xs--letter-spacing: 0.012em;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.125rem;
+  --text-sm--letter-spacing: 0.006em;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.25rem;
+  --text-base--letter-spacing: 0.002em;
+  --text-md: 0.9375rem;
+  --text-md--line-height: 1.375rem;
+  --text-md--letter-spacing: -0.002em;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.5rem;
+  --text-lg--letter-spacing: -0.006em;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.625rem;
+  --text-xl--letter-spacing: -0.012em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.875rem;
+  --text-2xl--letter-spacing: -0.018em;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-3xl--letter-spacing: -0.022em;
+  /* Page titles (h1): 20px, weight 600. */
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.625rem;
+  --text-title--letter-spacing: -0.014em;
+  /* The sign-in statement only. */
+  --text-hero: 3.5rem;
+  --text-hero--line-height: 3.625rem;
+  --text-hero--letter-spacing: -0.038em;
+  /* THE number of a page (My score, the dashboard's portfolio figure): 32px. */
+  --text-stat: 2rem;
+  --text-stat--line-height: 2.25rem;
+  --text-stat--letter-spacing: -0.03em;
+
+  /* Radius with hierarchy (DESIGN.md §9) */
+  --radius-*: initial;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Elevation */
+  --shadow-*: initial;
+  --shadow-1: var(--elev-1);
+  --shadow-2: var(--elev-2);
+  --shadow-3: var(--elev-3);
+
+  --animate-breathe: reckon-breathe 1.6s ease-in-out infinite;
+  --animate-marquee: reckon-marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+@keyframes reckon-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Entrance (MOTION_SPEC §3 `enter`): the rise and the fade run as two animations so each keeps its easing. */
+@keyframes reckon-rise {
+  from {
+    transform: translate3d(0, var(--enter-rise, 12px), 0);
+  }
+}
+
+@keyframes reckon-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes reckon-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                 */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "calt";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --sticky-top: 64px;
+    }
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-synthesis-weight: none;
+  }
+
+  @media (max-width: 639px) {
+    body {
+      font-size: 0.9375rem;
+      line-height: 1.375rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Text selection is the one system highlight we keep: a neutral, not a colour. */
+  ::selection {
+    background: color-mix(in oklab, var(--ink) 16%, var(--canvas));
+    color: var(--ink);
+  }
+
+  /* One focus ring everywhere (WCAG 2.4.7, 2.4.13 target): 2px ink, 2px offset. */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  /* Links are ink with a hairline underline; no link colour. */
+  a.link,
+  .prose a {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--line-input);
+  }
+
+  a.link:hover,
+  .prose a:hover {
+    text-decoration-color: var(--ink);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Sticky headers must never hide the focused item (WCAG 2.4.11). */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [tabindex] {
+    scroll-margin-block: 80px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/*
+ * Touch targets (slice 11; WCAG 2.5.5, 44 × 44 CSS px). On a coarse pointer every control gets an
+ * invisible hit area of at least 44 × 44, centred on it: nothing is drawn and layout does not move.
+ * Zero specificity, so a control with its own position class keeps it. Controls that draw their
+ * own ::after (link-slide) opt out with .no-tap-area. Inside a dense row ([data-tap-dense], the
+ * task list) areas would overlap, so controls there keep their own size of at least 24 px (WCAG
+ * 2.5.8). In the base layer, so utilities (absolute, fixed…) win.
+ */
+@layer base {
+  @media (pointer: coarse) {
+    :where(a[href], button, [role="button"], [role="tab"], [role="switch"], [role="radio"], [role="checkbox"], summary):not(.link-slide, .no-tap-area, [data-tap-dense] *) {
+      position: relative;
+    }
+    :where(a[href], button, [role="button"], [role="tab"], [role="switch"], [role="radio"], [role="checkbox"], summary):not(.link-slide, .no-tap-area, [data-tap-dense] *)::after {
+      content: "";
+      position: absolute;
+      top: min(0px, calc(50% - 22px));
+      bottom: min(0px, calc(50% - 22px));
+      left: min(0px, calc(50% - 22px));
+      right: min(0px, calc(50% - 22px));
+    }
+  }
+}
+
+/* Reduced motion: CSS animations and transitions stop; Motion components
+   switch to opacity fades via lib/motion.ts. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                            */
+/* ------------------------------------------------------------------ */
+
+/* Tabular, lining figures: table columns, axis ticks, anything that animates. */
+@utility num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/*
+ * Forecasts are set in Switzer Italic (a drawn 11° italic with its own a and e), measured values
+ * upright (DESIGN.md §5). Never synthesised: if the italic file is missing, the text stays upright.
+ */
+@utility forecast {
+  font-style: italic;
+  font-synthesis-style: none;
+}
+
+/*
+ * Headings and the figures that matter: same family, medium weight. Tracking comes from the
+ * size token (text-xl, text-2xl, ...), so it tightens as the size grows.
+ */
+@utility text-display {
+  font-family: var(--font-display);
+  font-weight: 560;
+}
+
+/* Kept for old call sites. A "card" is no longer a box: no fill, no border, no radius. */
+@utility surface-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+/*
+ * Large light headline (DESIGN.md §6): page titles and the sign-in headline. Weight 400 by default;
+ * add font-light at text-hero.
+ */
+@utility text-headline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis-weight: none;
+}
+
+/*
+ * Link underline that slides in from the left on hover (transform only). Single-line links.
+ * Text stays ink; the 1 px line is currentColor.
+ */
+@utility link-slide {
+  position: relative;
+  text-decoration: none;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--duration-spring-micro) var(--ease-spring-micro);
+  }
+  &:where(:hover, :focus-visible, .group:hover *)::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/*
+ * Entrance (MOTION_SPEC §3 `enter`): a 12 px rise on the stagger spring and a 200 ms fade, delayed
+ * 30 ms per `--i` and capped at 180 ms. Pure CSS, so server HTML animates on first paint without
+ * waiting for JavaScript, and an element animates once, when it is inserted. Reduced motion: a
+ * 150 ms fade, no rise, no delay.
+ */
+@utility enter {
+  animation:
+    reckon-rise var(--duration-spring-stagger) var(--ease-spring-stagger) backwards,
+    reckon-fade-in 200ms ease-out backwards;
+  animation-delay: min(calc(var(--i, 0) * 30ms), 180ms);
+  /* !important (layered) outranks the unlayered reduced-motion reset above, which would zero the fade. */
+  @media (prefers-reduced-motion: reduce) {
+    animation: reckon-fade-in 150ms ease-out backwards !important;
+  }
+}
+
+/*
+ * Press feedback (MOTION_SPEC §3 `press`) for buttons and clickable rows: scale to --press-scale
+ * (0.97; rows use 0.99) in 90 ms on press, back on the micro spring (ζ 0.79) on release, so the
+ * release has a little give. Transform only. Reduced motion: dims to 70% instead of moving.
+ */
+@utility press {
+  transition-property: color, border-color, opacity, transform;
+  transition-duration: 150ms, 150ms, 120ms, var(--duration-spring-micro);
+  transition-timing-function: ease-out, ease-out, ease-out, var(--ease-spring-micro);
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    transform: scale(var(--press-scale, 0.97));
+    transition-duration: 150ms, 150ms, 90ms, 90ms;
+    transition-timing-function: ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition-property: color, border-color, opacity !important;
+    transition-duration: 120ms !important;
+    transition-timing-function: ease-out !important;
+    &:active:not(:disabled, [aria-disabled="true"]) {
+      transform: none;
+      opacity: 0.7;
+    }
+  }
+}
+
+/*
+ * Tables on phones (slice 11). Below 640 px each row becomes a block: the first cell is its title
+ * and every other cell a line with its column name (`data-label`) on the left and the value on the
+ * right. The header row stays for screen readers only. Put it on <table> and keep any min-width to
+ * 640 px and up.
+ */
+@utility table-stack {
+  @media (width < 640px) {
+    & thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    & tbody,
+    & tr,
+    & td,
+    & tbody th {
+      display: block;
+    }
+    & tbody tr {
+      padding-block: 0.625rem;
+    }
+    & td,
+    & tbody th {
+      padding: 0.125rem 0;
+      text-align: left;
+      white-space: normal;
+    }
+    & td[data-label] {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    & td[data-label]::before {
+      content: attr(data-label);
+      flex-shrink: 0;
+      color: var(--ink-3);
+      font-size: var(--text-sm);
+    }
+  }
+}
+
+/*
+ * `<Table stack>` (R6): below 768 px, where a full table would scroll sideways or squeeze names, each row
+ * becomes a block of tiles, each its column name (`data-label`) over the value, like a StatRow. Tiles
+ * share one column grid (two at 390 px, three at 560 px), so they line up from row to row. The row header
+ * spans the line and the cell marked `data-corner` (a row toggle) sits at its right; `data-wide` and
+ * `colSpan` cells span the line. Tiles keep (?) buttons in different rows apart, so their 44 px hit areas
+ * never overlap. The header row stays for screen readers only.
+ */
+@utility table-tiles {
+  @media (width < 768px) {
+    & thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    & tbody {
+      display: block;
+    }
+    & tbody tr {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+      grid-auto-flow: row dense;
+      column-gap: 1rem;
+      row-gap: 0.75rem;
+      padding-block: 0.75rem;
+      box-shadow: none;
+    }
+    & tbody th {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      height: 2.75rem;
+      margin-block: -0.5rem;
+      padding: 0;
+    }
+    & tbody tr:has(> td[data-corner]) > th {
+      padding-right: 3rem;
+    }
+    & td {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+      height: auto;
+      padding: 0;
+      text-align: left;
+      /* Values with and without a (?) button share one 24 px line, so they line up across a row. */
+      line-height: 1.5rem;
+    }
+    & td[data-label]::before {
+      content: attr(data-label);
+      color: var(--ink-3);
+      font-size: var(--text-xs);
+      line-height: var(--text-xs--line-height);
+    }
+    & td[data-wide],
+    & td[colspan] {
+      grid-column: 1 / -1;
+    }
+    & td[data-corner] {
+      position: absolute;
+      top: 0.25rem;
+      right: 0;
+      height: 2.75rem;
+      justify-content: center;
+    }
+  }
+}
+
+/*
+ * StatRow without fixed `cols`: the column count follows the tile count (org tiles stream in later),
+ * so rows never wrap to a lone tile. Phone 2; tablet up to 4 (5 or 6 tiles: 3); desktop one row up
+ * to 6 tiles, 7 from 1280 px.
+ */
+@utility stat-grid {
+  --c: 2;
+  grid-template-columns: repeat(var(--c), minmax(0, 1fr));
+  @media (min-width: 768px) {
+    --c: 4;
+    &:has(> :nth-child(2):last-child) { --c: 2; }
+    &:has(> :nth-child(3):last-child),
+    &:has(> :nth-child(5):last-child),
+    &:has(> :nth-child(6):last-child) { --c: 3; }
+  }
+  @media (min-width: 1024px) {
+    &:has(> :nth-child(5):last-child) { --c: 5; }
+    &:has(> :nth-child(6):last-child) { --c: 6; }
+  }
+  @media (min-width: 1280px) {
+    &:has(> :nth-child(7):last-child) { --c: 7; }
+  }
+}
