@@ -1,0 +1,74 @@
+# Firebase App Hosting configuration for Reckon (apps/web).
+# Backend "Root directory" must be `apps/web`. Secrets are references to Cloud Secret Manager:
+# create each one with `firebase apphosting:secrets:set NAME` (never put a value in this file).
+# Full steps: docs/DEPLOY_FIREBASE.md
+
+runConfig:
+  cpu: 1
+  memoryMiB: 1024
+  minInstances: 0
+  maxInstances: 10
+  concurrency: 40
+
+env:
+  # --- Plain settings -----------------------------------------------------------------------------
+  - variable: NODE_ENV
+    value: production
+  # Background work runs in the request that caused it (no separate worker on App Hosting);
+  # the daily jobs are called by Cloud Scheduler on /api/cron/* with CRON_SECRET.
+  - variable: JOBS_MODE
+    value: inline
+    availability: [RUNTIME]
+  # Google's front end appends one X-Forwarded-For hop.
+  - variable: TRUST_PROXY
+    value: "1"
+    availability: [RUNTIME]
+  # Run database migrations during the build (uses DATABASE_OWNER_URL, build-only).
+  - variable: RECKON_MIGRATE_ON_BUILD
+    value: "1"
+    availability: [BUILD]
+  - variable: FEATURE_PHASE2
+    value: "0"
+    availability: [RUNTIME]
+  # Public URL of this backend, e.g. https://reckon--your-project.us-central1.hosted.app
+  # (set after the first rollout shows the URL; console values override this file).
+  - variable: APP_URL
+    secret: reckonAppUrl
+  - variable: BETTER_AUTH_URL
+    secret: reckonAppUrl
+
+  # --- Secrets (Cloud Secret Manager) -------------------------------------------------------------
+  - variable: DATABASE_URL
+    secret: reckonDatabaseUrl
+    availability: [RUNTIME]
+  - variable: DATABASE_OWNER_URL
+    secret: reckonDatabaseOwnerUrl
+    availability: [BUILD]
+  - variable: BETTER_AUTH_SECRET
+    secret: reckonBetterAuthSecret
+  - variable: ENCRYPTION_KEY
+    secret: reckonEncryptionKey
+    availability: [RUNTIME]
+  - variable: NEXT_SERVER_ACTIONS_ENCRYPTION_KEY
+    secret: reckonServerActionsKey
+  - variable: CRON_SECRET
+    secret: reckonCronSecret
+    availability: [RUNTIME]
+  # --- Optional: uncomment each one AFTER creating its secret (a missing secret fails the build) ---
+  # # Sign-in: Google (recommended with Firebase) and/or email codes via Resend.
+  # - variable: GOOGLE_CLIENT_ID
+  #   secret: reckonGoogleClientId
+  #   availability: [RUNTIME]
+  # - variable: GOOGLE_CLIENT_SECRET
+  #   secret: reckonGoogleClientSecret
+  #   availability: [RUNTIME]
+  # - variable: RESEND_API_KEY
+  #   secret: reckonResendApiKey
+  #   availability: [RUNTIME]
+  # - variable: EMAIL_FROM
+  #   secret: reckonEmailFrom
+  #   availability: [RUNTIME]
+  # # Who may sign in (format: see .env.example ALLOWED_EMAILS; empty = anyone).
+  # - variable: ALLOWED_EMAILS
+  #   secret: reckonAllowedEmails
+  #   availability: [RUNTIME]
