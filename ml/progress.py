@@ -82,11 +82,11 @@ def snapshot(state: dict, name: str | None = None) -> tuple[str, str]:
         for c in (v or {}):
             if c not in cols:
                 cols.append(c)
-    cols = cols[:6]
+    cols = cols[:8]
     if rows and cols:
         cell = [[("" if kind == "model" else "[B] ") + k[:40]] + [_fmt((v or {}).get(c)) for c in cols] for k, v, kind in rows[:12]]
         cw = [0.36] + [0.64 / len(cols)] * len(cols)
-        t = ax_m.table(cellText=cell, colLabels=["model"] + [c[:16] for c in cols], loc="upper left", cellLoc="left",
+        t = ax_m.table(cellText=cell, colLabels=["model"] + [c[:12] for c in cols], loc="upper left", cellLoc="left",
                        colWidths=cw)
         t.auto_set_font_size(False)
         t.set_fontsize(9)
@@ -119,7 +119,7 @@ def snapshot(state: dict, name: str | None = None) -> tuple[str, str]:
     if variables:
         half = (nvar + 1) // 2
         def rowof(v):
-            return [v.get("name", "")[:30], v.get("group", "")[:10], _fmt(v.get("weight")), v.get("kind", ""), v.get("source", "")]
+            return [v.get("name", "")[:38], v.get("group", "")[:10], _fmt(v.get("weight")), v.get("kind", ""), v.get("source", "")]
         left = [rowof(v) for v in variables[:half]]
         right = [rowof(v) for v in variables[half:]] + [[""] * 5] * (half - (nvar - half))
         cell = [l + r for l, r in zip(left, right)]

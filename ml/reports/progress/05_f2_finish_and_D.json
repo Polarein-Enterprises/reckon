@@ -1,0 +1,339 @@
+{
+ "stage": "F2 finish date (10k-run MC) + D difficulty (REAL)",
+ "percent": 78,
+ "rows_used": 281508,
+ "data_label": "mixed",
+ "metrics": {
+  "F2 task-level MC + conformal": {
+   "n": 261,
+   "MAE_P50_wd": 102.31123884800913,
+   "MedAE_P50_wd": 51.540230392483195,
+   "within50": 0.37547892720306514,
+   "pinball85": 66.16114779644747,
+   "cov_P85": 0.842911877394636,
+   "cov_P95": 0.9233716475095786
+  },
+  "F2 task-level MC (raw)": {
+   "n": 261,
+   "MAE_P50_wd": 286.5151915457445,
+   "MedAE_P50_wd": 139.25917995359237,
+   "within50": 0.20689655172413793,
+   "pinball85": 130.4735791308169,
+   "cov_P85": 0.9425287356321839,
+   "cov_P95": 0.9770114942528736
+  },
+  "D learned scope ratio (bounded 2.0)": {
+   "n": 2078,
+   "MAE_P50_wd": 12.724444961382561,
+   "MAE_log": 0.9775726233898918,
+   "spearman": 0.43430479026044805
+  }
+ },
+ "baselines": {
+  "F2 MC x 9/8 (product)": {
+   "n": 261,
+   "MAE_P50_wd": 108.2624521072797,
+   "MedAE_P50_wd": 53.875,
+   "within50": 0.32950191570881227,
+   "pinball85": 52.812476053639855,
+   "cov_P85": 0.5440613026819924,
+   "cov_P95": 0.6245210727969349
+  },
+  "F2 MC x fitted factor": {
+   "n": 261,
+   "MAE_P50_wd": 119.66658766836514,
+   "MedAE_P50_wd": 58.91752577319588,
+   "within50": 0.32567049808429116,
+   "pinball85": 61.47484887186037,
+   "cov_P85": 0.7816091954022989,
+   "cov_P95": 0.9157088122605364
+  },
+  "D published 5/2": {
+   "n": 2078,
+   "MAE_P50_wd": 13.230189050875655,
+   "MAE_log": 1.0114517122583346,
+   "spearman": 0.46554375134492315
+  },
+  "D no size": {
+   "n": 2078,
+   "MAE_P50_wd": 12.825322288506914,
+   "MAE_log": 1.0025015201958523
+  }
+ },
+ "variables": [
+  {
+   "name": "F2 conformal factor P50 (task MC)",
+   "group": "F2",
+   "weight": 0.33731915731553813,
+   "kind": "factor",
+   "source": "real"
+  },
+  {
+   "name": "F2 conformal factor P85 (task MC)",
+   "group": "F2",
+   "weight": 0.4824766173015227,
+   "kind": "factor",
+   "source": "real"
+  },
+  {
+   "name": "F2 conformal factor P95 (task MC)",
+   "group": "F2",
+   "weight": 0.4953009002334438,
+   "kind": "factor",
+   "source": "real"
+  },
+  {
+   "name": "F2 conformal factor P50 (thr MC)",
+   "group": "F2",
+   "weight": 1.3711340206185567,
+   "kind": "factor",
+   "source": "real"
+  },
+  {
+   "name": "F2 conformal factor P85 (thr MC)",
+   "group": "F2",
+   "weight": 2.911111111111111,
+   "kind": "factor",
+   "source": "real"
+  },
+  {
+   "name": "F2 conformal factor P95 (thr MC)",
+   "group": "F2",
+   "weight": 6.0,
+   "kind": "factor",
+   "source": "real"
+  },
+  {
+   "name": "F2 MC runs",
+   "group": "F2",
+   "weight": 10000,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D scope ratio learned (unbounded)",
+   "group": "D",
+   "weight": 1.6024096866613928,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "D scope ratio bounded/snapped",
+   "group": "D",
+   "weight": 2.0,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "D scope ratio published",
+   "group": "D",
+   "weight": 2.5,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "log_open (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": 0.6483350736092142,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "person_n (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": -0.36391219030245153,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "scope_week (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": -0.30968091903967204,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "has_points (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": -0.200164284091849,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_wip (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": 0.19316935538982236,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_points (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": 0.17642849132701532,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": 0.1718345877011112,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "person_pace (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": 0.16094528815413955,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "year (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": -0.151612072459279,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "team_pace (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": 0.13700860084298982,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_bug (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": -0.13469207351745136,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_age (F1 AFT coef/SD, used in F2)",
+   "group": "F1",
+   "weight": -0.12365471564910459,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "score:delivery",
+   "group": "score",
+   "weight": 40.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:reliability",
+   "group": "score",
+   "weight": 25.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:estimate_accuracy",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:quality",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:collaboration",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:client_fb (x client share)",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "synthetic"
+  },
+  {
+   "name": "D:scope_base",
+   "group": "D",
+   "weight": 2.5,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:novelty",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:skill_gap",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:iteration",
+   "group": "D",
+   "weight": 1.25,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:coordination",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:risk",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_none",
+   "group": "D",
+   "weight": 1.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_partial",
+   "group": "D",
+   "weight": 0.75,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_heavy",
+   "group": "D",
+   "weight": 0.5,
+   "kind": "fixed",
+   "source": "n/a"
+  }
+ ],
+ "analysis": [
+  "F2: 261 test forecast origins over 203 fix versions (2019), 10,000 runs each; calibration on 281 earlier origins.",
+  "KEY FINDING: the product's MC x 9/8 covers only 54% at P85 on real Jira (nominal 85%). The 9/8 factor was fitted on synthetic data.",
+  "Task-level MC (AFT durations for started work + throughput for unstarted) + conformal: P85 coverage 84% (in the 82-90% band), best P50 MAE 102 wd vs 108.",
+  "But its P85 pinball is worse (66.2 vs 52.8): honest coverage costs very wide intervals (mean P85 459 wd). Not shipped.",
+  "Re-fitting the throughput factor (P85 x2.91) gives 78% coverage: the per-workspace factor (MATH_SPEC 7.6) is what fixes coverage.",
+  "D: within a person, one story-point scope level multiplies cycle time by 1.60 (published 2.5; bound floor 2.0). Learned cuts log-MAE 3.3% but Spearman drops 0.031 (>0.01) -> not shipped; 5/2 stays.",
+  "D sample is small: 6,552 train tasks from 281 people with points + >=5 solo tasks.",
+  "Example burn-up (actual vs P50/P85/P95 of all three methods) committed at ml/reports/f2_example_burnup.png."
+ ],
+ "next_step": "Write REPORT.md, DECISIONS/MODEL_CARD updates, proposed MATH_SPEC client-feedback section, final snapshot, PR.",
+ "blockers": [
+  "Mendeley sanity set: Cloudflare challenge."
+ ],
+ "time": "2026-12-22T06:03:15Z"
+}
