@@ -1,0 +1,380 @@
+{
+ "stage": "ROUND 2 - F1 decision",
+ "percent": 97.0,
+ "rows_used": null,
+ "data_label": "real",
+ "metrics": {
+  "LightGBM quantile (round 1)": {
+   "unseen wd": 19.872232243655912,
+   "unseen log": 1.1479678422219481,
+   "seen wd": 19.36701477145147,
+   "seen log": 1.131103510182214,
+   "cov80 u": 0.833691196564513,
+   "cov85 u": 0.8260784696466914,
+   "n u": 5123
+  },
+  "Hier. AFT (survival)": {
+   "unseen wd": 19.747676219737944,
+   "unseen log": 1.1765371837614766,
+   "seen wd": 19.904084216369288,
+   "seen log": 1.160335425180008,
+   "cov80 u": 0.7899668163185634,
+   "cov85 u": 0.795822760101503,
+   "n u": 5123
+  },
+  "LightGBM tuned": {
+   "unseen wd": 19.44221723412627,
+   "unseen log": 1.1202735606524896,
+   "seen wd": 18.88882186730531,
+   "seen log": 1.084514268410744,
+   "cov80 u": 0.7837204762834277,
+   "cov85 u": 0.8251024790162015,
+   "n u": 5123
+  },
+  "XGBoost tuned": {
+   "unseen wd": 19.998764481880507,
+   "unseen log": 1.164230469840081,
+   "seen wd": 19.040662732166645,
+   "seen log": 1.110681091312541,
+   "cov80 u": 0.7735701737263322,
+   "cov85 u": 0.833105602186219,
+   "n u": 5123
+  },
+  "CatBoost tuned": {
+   "unseen wd": 19.551161001380407,
+   "unseen log": 1.1281954200519446,
+   "seen wd": 18.767427895407664,
+   "seen log": 1.0867739836557635,
+   "cov80 u": 0.7850868631661136,
+   "cov85 u": 0.814366582080812,
+   "n u": 5123
+  },
+  "XGBoost AFT (survival)": {
+   "unseen wd": 19.70061547160963,
+   "unseen log": 1.135166546269217,
+   "seen wd": 19.144720034010298,
+   "seen log": 1.1126781534059311,
+   "cov80 u": 0.8053874682803045,
+   "cov85 u": 0.8071442514151864,
+   "n u": 5123
+  },
+  "RealMLP": {
+   "unseen wd": 19.991287239873504,
+   "unseen log": 1.1744916980412567,
+   "seen wd": 19.26699890744858,
+   "seen log": 1.1428337590464663,
+   "cov80 u": 0.776888541869998,
+   "cov85 u": 0.8106578176849503,
+   "n u": 5123
+  },
+  "TabM": {
+   "unseen wd": 19.51089955707232,
+   "unseen log": 1.114367447477631,
+   "seen wd": 19.093704184802213,
+   "seen log": 1.098400178846127,
+   "cov80 u": 0.7901620144446613,
+   "cov85 u": 0.8059730626585985,
+   "n u": 5123
+  },
+  "FT-Transformer": {
+   "unseen wd": 19.543666049090536,
+   "unseen log": 1.108755165009403,
+   "seen wd": 19.21458671899066,
+   "seen log": 1.0966238282451766,
+   "cov80 u": 0.7932851844622292,
+   "cov85 u": 0.8309584227991411,
+   "n u": 5123
+  },
+  "AutoGluon": {
+   "unseen wd": 19.570900935582948,
+   "unseen log": 1.1419194111081126,
+   "seen wd": 18.914966232451548,
+   "seen log": 1.0847330488115938,
+   "cov80 u": 0.7665430411868046,
+   "cov85 u": 0.8169041577200858,
+   "n u": 5123
+  }
+ },
+ "baselines": {
+  "Reckon current (median by size)": {
+   "unseen wd": 20.990162014444664,
+   "unseen log": 1.3141500942866786,
+   "seen wd": 21.63815376466434,
+   "seen log": 1.2026285578017069,
+   "cov80 u": 0.9535428459886786,
+   "cov85 u": 0.9145032207690806,
+   "n u": 5123
+  },
+  "Ridge": {
+   "unseen wd": 19.70332625398783,
+   "unseen log": 1.147499520702445,
+   "seen wd": 19.799317330224593,
+   "seen log": 1.1576548562760847,
+   "cov80 u": 0.8090962326761663,
+   "cov85 u": 0.8098770251805583,
+   "n u": 5123
+  }
+ },
+ "variables": [
+  {
+   "name": "team_pace",
+   "group": "people",
+   "weight": 0.30353882858276615,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag",
+   "group": "time",
+   "weight": 0.19367835185282517,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "log_wait",
+   "group": "time",
+   "weight": 0.09294291122178962,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "person_pace",
+   "group": "people",
+   "weight": 0.06275119636701197,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "person_n",
+   "group": "people",
+   "weight": 0.046965201778401015,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "type_epic",
+   "group": "task",
+   "weight": 0.04291497118078419,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "log_points",
+   "group": "task",
+   "weight": 0.04275629558275062,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "log_open",
+   "group": "time",
+   "weight": 0.029658775677133067,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "scope_week",
+   "group": "time",
+   "weight": 0.02542818106229586,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "log_wip",
+   "group": "people",
+   "weight": 0.02460054609262048,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "type_feature",
+   "group": "task",
+   "weight": 0.021863184903553375,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "type_bug",
+   "group": "task",
+   "weight": 0.020871890811578458,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "type_story",
+   "group": "task",
+   "weight": 0.01773536492269917,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "thr_regime",
+   "group": "time",
+   "weight": 0.01718155160739253,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "assignee_is_reporter",
+   "group": "people",
+   "weight": 0.01191610880958935,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "log_age",
+   "group": "time",
+   "weight": 0.010324762882097422,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "has_points",
+   "group": "task",
+   "weight": 0.007504749946162721,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "prio",
+   "group": "task",
+   "weight": 0.0060749386280733435,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "n_comments_t0",
+   "group": "text",
+   "weight": 0.00527654180538049,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "has_reviewer",
+   "group": "people",
+   "weight": 0.004637983238346092,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "type_task",
+   "group": "task",
+   "weight": 0.0031346970249830903,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "dow",
+   "group": "time",
+   "weight": 0.002679887068538736,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "type_other",
+   "group": "task",
+   "weight": 0.001578321113562551,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "n_components",
+   "group": "task",
+   "weight": 0.0012674635314676235,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "log_est_h",
+   "group": "task",
+   "weight": 0.0009747292388267994,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "due_slack",
+   "group": "time",
+   "weight": 0.0007667359639019292,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "blocked",
+   "group": "task",
+   "weight": 0.0005321080274644152,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "title_len",
+   "group": "text",
+   "weight": 0.0004437210780037713,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "n_labels",
+   "group": "task",
+   "weight": 0.0,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "has_est",
+   "group": "task",
+   "weight": 0.0,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "n_deps",
+   "group": "task",
+   "weight": 0.0,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "type_improvement",
+   "group": "task",
+   "weight": 0.0,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "log_desc_len",
+   "group": "text",
+   "weight": 0.0,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance",
+   "group": "text",
+   "weight": 0.0,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "has_due",
+   "group": "time",
+   "weight": 0.0,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  },
+  {
+   "name": "year",
+   "group": "time",
+   "weight": 0.0,
+   "kind": "permutation increase in logMAE",
+   "source": "real"
+  }
+ ],
+ "analysis": [
+  "F1 DECISION (pre-registered): candidate AutoGluon is NOT recommended. On the 5,123 unseen-workspace tasks of 2020 it beats Reckon's median-by-size (MAE diff 90% CI [-2.22, -0.96] wd) but not ridge ([-0.53, +0.32] wd; logMAE [-0.04, +0.05]).",
+  "No model beats ridge with a CI below 0: best point estimates LightGBM 19.44 wd (CI vs ridge [-0.65, +0.12]), TabM 19.51 ([-0.57, +0.18]), FT-Transformer 19.54 and lowest logMAE 1.109 ([-0.07, +0.004]), ridge 19.70 / 1.147, Reckon median-by-size 20.99 / 1.314.",
+  "EVERY learned model, ridge included, beats median-by-size with CI below 0 on MAE and logMAE. The actionable upgrade for F1 is ridge on the 36 features: it is as good as the best deep or boosted model and far cheaper.",
+  "Coverage: median-by-size P10-P90 holds 95% (too wide); ridge 81%, the others 77-83% after conformal calibration."
+ ],
+ "next_step": "learning curve, graphs, report",
+ "time": "2026-12-22T16:21:09Z"
+}
