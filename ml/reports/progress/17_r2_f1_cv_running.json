@@ -5,86 +5,86 @@
  "data_label": "real",
  "metrics": {
   "LightGBM quantile (round 1)": {
-   "CV unseen logMAE": 1.1884865313113315,
-   "CV seen logMAE": 1.1517358238200563,
-   "CV unseen MAE wd": 16.163929652859665,
-   "CV unseen cov80": 0.7329289449062085,
+   "cv u log": 1.1884865313113315,
+   "cv s log": 1.1517358238200563,
+   "cv u wd": 16.163929652859665,
+   "cv cov80": 0.7329289449062085,
    "folds": 3,
-   "search best": 1.1821139385176336,
+   "search": 1.1821139385176336,
    "trials": 1,
-   "best epoch/round": 75
+   "best it": 75
   },
   "Hier. AFT (survival)": {
-   "CV unseen logMAE": 1.2121770709370834,
-   "CV seen logMAE": 1.1490888886816606,
-   "CV unseen MAE wd": 16.781946798108937,
-   "CV unseen cov80": 0.765092323691578,
+   "cv u log": 1.2121770709370834,
+   "cv s log": 1.1490888886816606,
+   "cv u wd": 16.781946798108937,
+   "cv cov80": 0.765092323691578,
    "folds": 3,
-   "search best": 1.1655141334351637,
+   "search": 1.1655141334351637,
    "trials": 10,
-   "best epoch/round": 74
+   "best it": 74
   },
   "LightGBM tuned": {
-   "CV unseen logMAE": 1.1277342045495982,
-   "CV seen logMAE": 1.1308947245701608,
-   "CV unseen MAE wd": 13.666411065465091,
-   "CV unseen cov80": 0.7804341852157186,
+   "cv u log": 1.1277342045495982,
+   "cv s log": 1.1308947245701608,
+   "cv u wd": 13.666411065465091,
+   "cv cov80": 0.7804341852157186,
    "folds": 1,
-   "search best": 1.1702073372309534,
+   "search": 1.1702073372309534,
    "trials": 40,
-   "best epoch/round": 1139
+   "best it": 1139
   },
   "XGBoost tuned": {
-   "search best": 1.1968513544677326,
+   "search": 1.1968513544677326,
    "trials": 40,
-   "best epoch/round": 893
+   "best it": 893
   },
   "CatBoost tuned": {
-   "search best": 1.157511161100381,
+   "search": 1.157511161100381,
    "trials": 25,
-   "best epoch/round": 2093
+   "best it": 2093
   },
   "XGBoost AFT (survival)": {
-   "search best": 1.107055688662169,
+   "search": 1.107055688662169,
    "trials": 30,
-   "best epoch/round": 89
+   "best it": 89
   },
   "RealMLP": {
-   "search best": 1.1245215591483795,
+   "search": 1.1245215591483795,
    "trials": 10,
-   "best epoch/round": 19
+   "best it": 19
   },
   "TabM": {
-   "search best": 1.133061700216146,
+   "search": 1.133061700216146,
    "trials": 6,
-   "best epoch/round": 37
+   "best it": 37
   },
   "FT-Transformer": {
-   "search best": 1.1265341910537434,
+   "search": 1.1265341910537434,
    "trials": 5,
-   "best epoch/round": 87
+   "best it": 87
   }
  },
  "baselines": {
   "Reckon current (median by size)": {
-   "CV unseen logMAE": 1.3603834155156527,
-   "CV seen logMAE": 1.245015996684703,
-   "CV unseen MAE wd": 17.127952523481945,
-   "CV unseen cov80": 0.9840270752880761,
+   "cv u log": 1.3603834155156527,
+   "cv s log": 1.245015996684703,
+   "cv u wd": 17.127952523481945,
+   "cv cov80": 0.9840270752880761,
    "folds": 3,
-   "search best": 1.2282148315414143,
+   "search": 1.2282148315414143,
    "trials": 1,
-   "best epoch/round": null
+   "best it": null
   },
   "Ridge": {
-   "CV unseen logMAE": 1.182471121407967,
-   "CV seen logMAE": 1.162190975856695,
-   "CV unseen MAE wd": 16.06368336224212,
-   "CV unseen cov80": 0.78675021317129,
+   "cv u log": 1.182471121407967,
+   "cv s log": 1.162190975856695,
+   "cv u wd": 16.06368336224212,
+   "cv cov80": 0.78675021317129,
    "folds": 3,
-   "search best": 1.1536908546318205,
+   "search": 1.1536908546318205,
    "trials": 12,
-   "best epoch/round": null
+   "best it": null
   }
  },
  "variables": [
@@ -345,8 +345,9 @@
   "F1 3-fold grouped time-series CV started (searches all done; FT-Transformer best 1.127). Unseen-project folds so far, P50 MAE in working days (cv0/cv1/cv2): Reckon median-by-size 15.4/20.3/15.7; ridge 13.5/19.7/15.0; LightGBM-q (round 1) 13.8/19.6/15.1; hier. AFT 14.5/20.6/15.2; tuned LightGBM cv0 13.7.",
   "Interval coverage on unseen folds: median-by-size is far too wide (P10-P90 covers 98-99%), ridge 73-82%, AFT 72-79%.",
   "LightGBM folds are slow (6+ min) while the F2 fresh pass shares the CPU; neural folds (RealMLP, TabM, FT-T) follow, then AutoGluon.",
-  "F2 fresh holdout pass (leak-free) is running."
+  "F2 fresh holdout pass (leak-free) is running.",
+  "Columns: cv u log / cv s log = mean CV logMAE on unseen / seen projects; cv u wd = P50 MAE (working days), unseen; cv cov80 = P10-P90 coverage, unseen."
  ],
  "next_step": "rest of F1 CV, F2 fresh result",
- "time": "2026-12-22T12:50:19Z"
+ "time": "2026-12-22T12:50:46Z"
 }

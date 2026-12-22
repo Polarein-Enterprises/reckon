@@ -24,9 +24,9 @@ def state(name, pct, analysis, nxt):
         res = json.load(open(fr))
         for m, r in res["fresh"].items():
             s, u = r["seen"], r["unseen"]
-            row = {"unseen MAE wd": u["MAE_wd"], "unseen logMAE": u["logMAE"], "seen MAE wd": s["MAE_wd"],
-                   "seen logMAE": s["logMAE"], "unseen cov80": u["cov_P10_P90"], "unseen cov85": u["cov_P85"],
-                   "n unseen": u["n"]}
+            row = {"unseen wd": u["MAE_wd"], "unseen log": u["logMAE"], "seen wd": s["MAE_wd"],
+                   "seen log": s["logMAE"], "cov80 u": u["cov_P10_P90"], "cov85 u": u["cov_P85"],
+                   "n u": u["n"]}
             (baselines if m in BASE else metrics)[NICE.get(m, m)] = row
         title = "fresh holdout"
     else:
@@ -42,15 +42,15 @@ def state(name, pct, analysis, nxt):
             row = {}
             if m in cvs:
                 c = cvs[m]
-                row["CV unseen logMAE"] = sum(r["val_unseen"]["logMAE"] for r in c) / len(c)
-                row["CV seen logMAE"] = sum(r["val_seen"]["logMAE"] for r in c) / len(c)
-                row["CV unseen MAE wd"] = sum(r["val_unseen"]["MAE_wd"] for r in c) / len(c)
-                row["CV unseen cov80"] = sum(r["val_unseen"]["cov_P10_P90"] for r in c) / len(c)
+                row["cv u log"] = sum(r["val_unseen"]["logMAE"] for r in c) / len(c)
+                row["cv s log"] = sum(r["val_seen"]["logMAE"] for r in c) / len(c)
+                row["cv u wd"] = sum(r["val_unseen"]["MAE_wd"] for r in c) / len(c)
+                row["cv cov80"] = sum(r["val_unseen"]["cov_P10_P90"] for r in c) / len(c)
                 row["folds"] = len(c)
             if m in srch:
-                row["search best"] = srch[m]["best"]["score"]
+                row["search"] = srch[m]["best"]["score"]
                 row["trials"] = len(srch[m]["trials"])
-                row["best epoch/round"] = srch[m]["best"]["best_iter"]
+                row["best it"] = srch[m]["best"]["best_iter"]
             (baselines if m in BASE else metrics)[NICE.get(m, m)] = row
             rows = max(rows, max([r["rows"]["fit"] for r in cvs.get(m, [])] or [0]))
     imp_path = os.path.join(OUT, "importance.json")
