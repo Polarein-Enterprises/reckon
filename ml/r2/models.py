@@ -60,7 +60,9 @@ class Base:
         self.params = dict(params)
         # 'drop_year' is searched like any other hyper-parameter: 'year' lets trees learn the censoring artefact
         # "recent tasks are short" (only short ones had finished by the cut) and extrapolate it to the future.
-        self.feats = [f for f in ALL if not (self.params.pop("drop_year", False) and f == "year")]
+        drop_year = bool(self.params.pop("drop_year", False))  # popped ONCE (an earlier version popped inside the
+        # comprehension, so only the first feature saw True and 'year' was never dropped: see REPORT R2.10)
+        self.feats = [f for f in ALL if not (drop_year and f == "year")]
         self.budget = self.params.pop("_budget", None)  # wall-clock seconds (search trials only)
         self.budget_hit = False
         self.curve, self.best_iter, self.n_iter = [], None, None

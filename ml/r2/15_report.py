@@ -47,6 +47,18 @@ def ci(c):
     return f"[{c[0]:+.2f}, {c[1]:+.2f}]"
 
 
+def cia(c):
+    return f"[{c[0]:.2f}, {c[1]:.2f}]"
+
+
+def yn(b):
+    return "yes" if b else "no"
+
+
+def it_(m, v):
+    return "-" if v is None or m == "AutoGluon" else v
+
+
 def section():
     O = C.OUT
     F = json.load(open(os.path.join(O, "f1_fresh.json")))
@@ -72,8 +84,18 @@ def section():
       f"in the 2020 fresh holdout it scored P50 MAE {f(u['MAE_wd'])} wd against {f(fr['SizeMedian']['unseen']['MAE_wd'])} "
       f"for Reckon's median-by-size and {f(fr['Ridge']['unseen']['MAE_wd'])} for ridge. 90% CI of the MAE difference: "
       f"{ci(u['ci']['MAE_diff_vs_SizeMedian_90CI'])} against median-by-size and {ci(u['ci']['MAE_diff_vs_Ridge_90CI'])} against ridge. "
-      f"Decision: {rec} (beats both on unseen with CI: {dec['beats_both_on_unseen_with_CI']}; not worse on seen: "
-      f"{dec['not_worse_on_seen']}).")
+      f"Decision: {rec} (beats both on unseen with CI: {yn(dec['beats_both_on_unseen_with_CI'])}; not worse on seen: "
+      f"{yn(dec['not_worse_on_seen'])}). No other model beats ridge with a CI below 0 either.")
+    r_ = fr["Ridge"]["unseen"]
+    w(f"- **What does beat Reckon's current F1 method:** every learned model, ridge included. Ridge on the 36 features "
+      f"cuts unseen-project P50 MAE from {f(fr['SizeMedian']['unseen']['MAE_wd'])} to {f(r_['MAE_wd'])} wd (CI "
+      f"{ci(r_['ci']['MAE_diff_vs_SizeMedian_90CI'])}) and logMAE from {f(fr['SizeMedian']['unseen']['logMAE'], 3)} to "
+      f"{f(r_['logMAE'], 3)} (CI {ci(r_['ci']['logMAE_diff_vs_SizeMedian_90CI'])}), and brings P10-P90 coverage from an "
+      f"over-wide {fr['SizeMedian']['unseen']['cov_P10_P90']:.0%} to {r_['cov_P10_P90']:.0%}. LightGBM, TabM, "
+      f"FT-Transformer, CatBoost and AutoGluon are 0.1-0.3 wd better than ridge on point estimates and better on SEEN "
+      f"workspaces, but on unseen projects the gap is inside the noise. Under the rule nothing is recommended. The measured "
+      f"fact for the owner: a ridge model (cheap, transparent, no GPU) already beats the current method, and nothing "
+      f"heavier is shown to beat ridge.")
     d2 = F2["decision"]
     a2 = F2["fresh"]["unseen"]
     w(f"- **F2 finish date:** Reckon's MC x 9/8 put the real finish inside its P85 date on only "
@@ -102,8 +124,8 @@ def section():
       f"`{F['fresh_ids_sha256'][:16]}…`.\n")
     w("Intervals for every model come from split-conformal shifts of its centre (or of its own quantiles) on the inner "
       "slice. Non-survival models train on finished tasks only; the two survival models also use tasks still open at the "
-      "cut (right-censored). `year` is a searched on/off hyper-parameter (`drop_year`) because it carries a censoring "
-      "artefact for trees. The decision rule was written into `ml/r2/11_f1_fresh.py` before that script ran.\n")
+      "cut (right-censored). `drop_year` was meant to be a searched on/off hyper-parameter because `year` can carry a censoring "
+      "artefact for trees, but a bug made it a no-op: every fit used all 36 features (see R2.10). The decision rule was written into `ml/r2/11_f1_fresh.py` before that script ran.\n")
     # ---- search
     w("### R2.4 Hyper-parameter search (Optuna TPE, search split only)\n")
     srows = []
@@ -114,8 +136,7 @@ def section():
         trials = S[m]["trials"]
         hit = sum(1 for t in trials if t.get("budget_hit"))
         srows.append((NICE[m], len(trials), f(b["score"], 4), f(b["val_seen"]["logMAE"], 4), f(b["val_unseen"]["logMAE"], 4),
-                      b.get("best_iter") if b.get("best_iter") is not None else "-",
-                      b.get("n_iter") if b.get("n_iter") is not None else "-", hit,
+                      it_(m, b.get("best_iter")), it_(m, b.get("n_iter")), hit,
                       "`" + json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in b["params"].items()}) + "`"))
     w(tbl(srows, ["model", "trials", "objective", "seen logMAE", "unseen logMAE", "best epoch/round", "epochs/rounds run",
                   "trials hitting 25-min cap", "chosen parameters"]))
@@ -131,7 +152,7 @@ def section():
         R = [json.load(open(p)) for p in files]
         crow.append((NICE.get(m, m), f(cv[m]["unseen"], 4), f(cv[m]["seen"], 4), f(cv[m]["unseen_mae"]), f(cv[m]["seen_mae"]),
                      " / ".join(f(r["val_unseen"]["cov_P10_P90"]) for r in R),
-                     " / ".join(str(r["best_iter"]) if r["best_iter"] is not None else "-" for r in R)))
+                     " / ".join(str(it_(m, r["best_iter"])) for r in R)))
     w(tbl(crow, ["model", "unseen logMAE (mean of 3)", "seen logMAE", "unseen MAE wd", "seen MAE wd",
                  "unseen P10-P90 cov per fold", "best epoch/round per fold"]))
     w(f"\nCandidate (lowest unseen CV logMAE, baselines excluded): **{NICE[cand]}**.\n")
@@ -140,7 +161,7 @@ def section():
     frow = []
     for m in sorted(fr, key=lambda m: fr[m]["unseen"]["MAE_wd"]):
         s, uu = fr[m]["seen"], fr[m]["unseen"]
-        frow.append((NICE.get(m, m) + (" **(candidate)**" if m == cand else ""), f(uu["MAE_wd"]), ci(uu["MAE_wd_90CI"]),
+        frow.append((NICE.get(m, m) + (" **(candidate)**" if m == cand else ""), f(uu["MAE_wd"]), cia(uu["MAE_wd_90CI"]),
                      f(uu["MedAE_wd"]), f(uu["logMAE"], 3), f(uu["within50"], 3), f(uu["pinball50"]), f(uu["cov_P10_P90"], 3),
                      f(uu["cov_P85"], 3), f(s["MAE_wd"]), f(s["logMAE"], 3), f(s["cov_P10_P90"], 3)))
     w(tbl(frow, ["model", "UNSEEN MAE wd", "90% CI", "MedAE", "logMAE", "within 50%", "pinball50", "P10-P90 cov", "P85 cov",
@@ -161,7 +182,8 @@ def section():
         w("### R2.7 Variable importance\n")
         for m, v in imp.items():
             top = sorted(v["share"].items(), key=lambda kv: -kv[1])[:12]
-            w(f"- **{NICE.get(m, m)}** ({v['kind']}): " + ", ".join(f"{k} {x:.1%}" for k, x in top))
+            kind = "|coefficient| on standardised features" if v["kind"] == "native importance" else v["kind"]
+            w(f"- **{NICE.get(m, m)}** ({kind}): " + ", ".join(f"{k} {x:.1%}" for k, x in top))
         w("")
     if LC:
         w("### R2.8 Accuracy vs amount of training data (CV fold cut " + LC["cut"] + ", not the fresh holdout)\n")
@@ -188,7 +210,29 @@ def section():
       "which can start after the origin). It was fixed and everything re-run; only the fixed run is reported. The "
       "Monte Carlo baselines use no learned features and were unaffected.\n")
     # ---- caveats
-    w("### R2.10 Caveats\n")
+    w("### R2.10 Bugs found during the run, and caveats\n")
+    Y = json.load(open(os.path.join(O, "year_sensitivity.json"))) if os.path.exists(os.path.join(O, "year_sensitivity.json")) else {}
+    w("- **`drop_year` was a no-op (found after the fresh pass).** In `models.py` the flag was popped inside a list "
+      "comprehension, so only the first feature saw it and `year` was never removed. Every search, CV and fresh fit "
+      "used all 36 features, and trials that differ only in this flag are duplicates. Now fixed. The pre-registered "
+      "decision was made with the code as it ran and is left unchanged. POST-HOC sensitivity, CV folds only (the fresh "
+      "holdout was not re-scored), for the models whose search picked `drop_year=True`:\n")
+    if Y:
+        yrow = []
+        for m, r in Y.items():
+            yrow.append((NICE.get(m, m), f(r["mean"]["with_year"]["unseen"], 4), f(r["mean"]["no_year"]["unseen"], 4),
+                         f(r["mean_mae_unseen"]["with_year"]), f(r["mean_mae_unseen"]["no_year"]),
+                         f(r["mean"]["with_year"]["seen"], 4), f(r["mean"]["no_year"]["seen"], 4)))
+        w(tbl(yrow, ["model", "unseen logMAE, year kept (as run)", "unseen logMAE, year dropped", "unseen MAE wd, kept",
+                     "unseen MAE wd, dropped", "seen logMAE, kept", "seen logMAE, dropped"]))
+        w("\nDropping `year` helps the trees and RealMLP on SEEN workspaces but hurts them on UNSEEN projects. The bug "
+          "therefore did not handicap the learned models in the unseen comparison with ridge, and the conclusion "
+          "stands. FT-Transformer (which also picked `drop_year=True`) was not re-run: ~15 min per fold on CPU.\n")
+    w("- **TabM fold failure (fixed before any fresh scoring).** TabM's first CV fold scored seen logMAE 2.22. The "
+      "quantile transform mapped a `year` larger than any training year to +5.2 sd. Neural inputs are now clipped to "
+      "the training range before the transform. TabM and FT-Transformer CV were re-run, and the bad fold records are "
+      "kept, marked superseded, in `ml/out/r2/superseded/` and the run log.")
+    w("- **F2 feature leak (fixed before the fresh pass).** See R2.9.\n")
     w("- CPU only (4 cores). TabM ran with 16 ensemble members instead of 32, FT-Transformer used narrow widths, and "
       "neural search trials had a 25-minute cap. GPU-scale tuning could move the neural results.\n"
       "- The CV fold with cut 2018-07 is hard for every model (unseen logMAE ~1.26-1.28). Fold-to-fold spread is larger "

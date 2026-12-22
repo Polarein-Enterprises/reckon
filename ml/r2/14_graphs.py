@@ -72,7 +72,7 @@ def comparison(F):
         b = fr["SizeMedian"][part]["MAE_wd"]
         ax.axvline(b, color=ORANGE, lw=1, ls="--")
         ax.set_title(f"{title}\nn = {fr[order[0]][part]['n']:,} tasks", loc="left", fontsize=11, color=INK)
-        ax.set_xlabel("P50 mean absolute error, working days (dot) with 90% workspace-bootstrap CI")
+        ax.set_xlabel("P50 mean absolute error, working days\n(dot = estimate, bar = 90% workspace-bootstrap CI)")
         ax.grid(axis="x", color=GRID)
     cv = F["cv"]
     ax = axes[2]
@@ -109,7 +109,7 @@ def comparison(F):
             ax.text(r[key], i + .28, f"{r[key]:.3f}", fontsize=8, color=INK, ha="center")
         if target:
             ax.axvline(target, color=MUTED, lw=1, ls=":")
-        ax.set_xlabel(lab + "   (dot = unseen, open diamond = seen)")
+        ax.set_xlabel(lab + "\n(dot = unseen, open diamond = seen)")
         ax.grid(axis="x", color=GRID)
     axes[0].set_yticks(range(len(order)), [NICE.get(m, m) for m in order])
     fig.suptitle("F1 fresh holdout: log error and interval calibration", x=0.01, ha="left", fontsize=12.5, weight="bold")
@@ -180,12 +180,12 @@ def errors(F, P):
     fig, ax = plt.subplots(figsize=(13, 5.6))
     x = np.arange(len(ms))
     for j, (part, mk) in enumerate([("seen", "D"), ("unseen", "o")]):
-        for key, tgt, col in [("cov_P10_P90", .8, BLUE), ("cov_P85", .85, ORANGE)]:
+        for key, tgt, col in [("cov_P10_P90", .8, "#3b3b3b"), ("cov_P85", .85, "#8a63d2")]:
             ax.plot(x + (j - .5) * .25, [fr[m][part][key] for m in ms], mk, color=col, ms=7,
                     mfc="white" if part == "seen" else col, mew=1.5,
                     label=f"{'P10-P90 (target .80)' if key == 'cov_P10_P90' else 'P85 (target .85)'}, {part}")
-    ax.axhline(.8, color=BLUE, lw=1, ls=":")
-    ax.axhline(.85, color=ORANGE, lw=1, ls=":")
+    ax.axhline(.8, color="#3b3b3b", lw=1, ls=":")
+    ax.axhline(.85, color="#8a63d2", lw=1, ls=":")
     ax.set_xticks(x, [NICE.get(m, m) for m in ms], rotation=25, ha="right")
     ax.set_ylabel("share of tasks inside the range")
     ax.legend(frameon=False, fontsize=8.5, ncol=2)
@@ -200,7 +200,7 @@ def errors(F, P):
 # ------------------------------------------------------------------ 3. training
 def training(F, runs):
     final = {r["model"]: r for r in runs if r.get("stage") == "final"}
-    with_curve = [m for m in NICE if m in final and final[m].get("curve") and any(c.get("val") is not None or c.get("train") is not None for c in final[m]["curve"])]
+    with_curve = [m for m in NICE if m != "AutoGluon" and m in final and final[m].get("curve") and any(c.get("val") is not None or c.get("train") is not None for c in final[m]["curve"])]
     n = len(with_curve)
     cols = 3
     rows_ = int(np.ceil(n / cols))
@@ -221,11 +221,11 @@ def training(F, runs):
             yb = va[bi] if va[bi] is not None else tr[bi]
             ax.plot(it[bi], yb, "o", color=ORANGE, ms=9, mec="white", mew=1.5, zorder=5)
             ax.annotate(f"best {'epoch' if m in ('TabMModel', 'FTT', 'RealMLP') else 'round'} {b}", (it[bi], yb),
-                        textcoords="offset points", xytext=(6, 10), fontsize=8.5, color=INK)
+                        textcoords="offset points", xytext=(-10, -16), ha="right", fontsize=8.5, color=INK)
         unit = "epoch" if m in ("TabMModel", "FTT", "RealMLP") else "L-BFGS evaluation" if m == "AFT" else \
             "model (leaderboard order)" if m == "AutoGluon" else "boosting round"
         lr = next((r["lr"] for r in c if r.get("lr") is not None), None)
-        ax.set_title(f"{NICE[m]}  ({final[m]['n_iter']} {unit}s run" + (f", lr {lr:.3g}" if lr else "") + ")",
+        ax.set_title(f"{NICE[m]}  ({final[m]['n_iter']} {unit}s run, " + ("400 max" if unit == "epoch" else "5,000 max" if unit == "boosting round" else "no cap, converged") + (f", best {b}" if b is not None and m != "AFT" else "") + (f", lr {lr:.3g}" if lr else "") + ")",
                      loc="left", fontsize=10)
         ax.set_xlabel(unit)
         ax.set_ylabel("loss: MAE of log time" if m not in ("AFT", "XGBAFT") else "neg. log-likelihood")
@@ -235,7 +235,7 @@ def training(F, runs):
         ax.axis("off")
     fig.suptitle("Training curves of the final fits (train and inner-validation loss; orange = best point kept by early stopping)",
                  x=0.01, ha="left", fontsize=12.5, weight="bold")
-    foot(fig, "RealMLP (pytabkit) reports only validation loss; the AFT curve is the training objective (no early stopping).")
+    foot(fig, "RealMLP (pytabkit) reports only validation loss; the AFT curve is the training objective (no early stopping). AutoGluon is an ensemble of separately trained models and has no single loss curve (its member losses are in runs.jsonl).")
     fig.tight_layout(rect=(0, 0.02, 1, 0.97))
     save(fig, "07_training_curves.png")
 
@@ -296,12 +296,20 @@ def learning_curve():
     L = json.load(open(p))
     fig, axes = plt.subplots(1, 2, figsize=(15, 5.4), sharey=True)
     for ax, part in zip(axes, ["seen", "unseen"]):
+        ends = []
         for m, pts in L["curves"].items():
             x = [r["n_fit"] for r in pts]
             y = [r[part]["MAE_wd"] for r in pts]
             c = colour(m, L["candidate"])
             ax.plot(x, y, "-o", color=c, lw=2, ms=6, mec="white", mew=1.2)
-            ax.text(x[-1], y[-1], f"  {NICE.get(m, m)}", va="center", fontsize=8.5, color=INK)
+            ends.append([y[-1], x[-1], NICE.get(m, m)])
+        ends.sort()
+        lo_, hi_ = ax.get_ylim()
+        gap = (hi_ - lo_) * 0.045
+        for k in range(1, len(ends)):
+            ends[k][0] = max(ends[k][0], ends[k - 1][0] + gap)
+        for yy, xx, nm in ends:
+            ax.text(xx * 1.08, yy, nm, va="center", fontsize=8.5, color=INK)
         ax.set_xscale("log")
         ax.set_xlabel("training tasks (log scale)")
         ax.set_title(f"{part.upper()} workspaces (CV fold cut {L['cut']})", loc="left", fontsize=11)
@@ -363,12 +371,13 @@ def f2_graph():
                 v = R["fresh"][part][m][key]
                 ax.plot(v, i, mk, color=c, ms=8, mfc="white" if part == "seen" else c, mew=1.5)
             a = R["fresh"]["all"][m]
-            ax.text(a[key], i + .3, f"all {a[key]:.2f}", fontsize=8, ha="center", color=INK)
+            ax.plot(a[key], i, "|", color=c, ms=14, mew=2)
+            ax.text(a[key], i + .32, f"{a[key]:.2f}", fontsize=8, ha="center", color=INK)
             if key != "cov_P85":
                 ci = a["ci"].get(("pinball85" if key == "pinball85" else "AE50") + "_diff_vs_MC98_90CI")
         if tgt:
             ax.axvline(tgt, color=MUTED, ls=":", lw=1)
-        ax.set_xlabel(lab + "\n(dot = unseen, open diamond = seen workspaces)")
+        ax.set_xlabel(lab + "\n(dot = unseen, open diamond = seen, tick + value = all origins)")
         ax.grid(axis="x", color=GRID)
     axes[0].set_yticks(range(len(ms)), [names[m] for m in ms])
     n = R["fresh"]["all"]["MC98"]["n"]
