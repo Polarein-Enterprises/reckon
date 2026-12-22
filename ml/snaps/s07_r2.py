@@ -29,6 +29,7 @@ def state(name, pct, analysis, nxt):
                    "n u": u["n"]}
             (baselines if m in BASE else metrics)[NICE.get(m, m)] = row
         title = "fresh holdout"
+        rows = res["rows"]["fit"]
     else:
         cvs = {}
         for f in glob.glob(os.path.join(OUT, "cv_*_cv*.json")):
@@ -59,7 +60,7 @@ def state(name, pct, analysis, nxt):
     variables = []
     for f in sorted(ALL, key=lambda f: -imp.get("share", {}).get(f, 0)):
         variables.append(dict(name=f, group=grp.get(f, ""), weight=imp.get("share", {}).get(f),
-                              kind=imp.get("kind", "pending"), source="real"))
+                              kind=("perm." if "permutation" in imp.get("kind", "") else imp.get("kind", "pending")[:10]), source="real"))
     return dict(stage=f"ROUND 2 - {name}", percent=pct, rows_used=rows or None, data_label="real", metrics=metrics,
                 baselines=baselines, variables=variables, analysis=analysis, next_step=nxt)
 

@@ -1,7 +1,7 @@
 {
  "stage": "ROUND 2 - F1 decision",
  "percent": 97.0,
- "rows_used": null,
+ "rows_used": 166692,
  "data_label": "real",
  "metrics": {
   "LightGBM quantile (round 1)": {
@@ -120,252 +120,252 @@
    "name": "team_pace",
    "group": "people",
    "weight": 0.30353882858276615,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "log_assign_lag",
    "group": "time",
    "weight": 0.19367835185282517,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "log_wait",
    "group": "time",
    "weight": 0.09294291122178962,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "person_pace",
    "group": "people",
    "weight": 0.06275119636701197,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "person_n",
    "group": "people",
    "weight": 0.046965201778401015,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "type_epic",
    "group": "task",
    "weight": 0.04291497118078419,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "log_points",
    "group": "task",
    "weight": 0.04275629558275062,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "log_open",
    "group": "time",
    "weight": 0.029658775677133067,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "scope_week",
    "group": "time",
    "weight": 0.02542818106229586,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "log_wip",
    "group": "people",
    "weight": 0.02460054609262048,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "type_feature",
    "group": "task",
    "weight": 0.021863184903553375,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "type_bug",
    "group": "task",
    "weight": 0.020871890811578458,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "type_story",
    "group": "task",
    "weight": 0.01773536492269917,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "thr_regime",
    "group": "time",
    "weight": 0.01718155160739253,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "assignee_is_reporter",
    "group": "people",
    "weight": 0.01191610880958935,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "log_age",
    "group": "time",
    "weight": 0.010324762882097422,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "has_points",
    "group": "task",
    "weight": 0.007504749946162721,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "prio",
    "group": "task",
    "weight": 0.0060749386280733435,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "n_comments_t0",
    "group": "text",
    "weight": 0.00527654180538049,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "has_reviewer",
    "group": "people",
    "weight": 0.004637983238346092,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "type_task",
    "group": "task",
    "weight": 0.0031346970249830903,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "dow",
    "group": "time",
    "weight": 0.002679887068538736,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "type_other",
    "group": "task",
    "weight": 0.001578321113562551,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "n_components",
    "group": "task",
    "weight": 0.0012674635314676235,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "log_est_h",
    "group": "task",
    "weight": 0.0009747292388267994,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "due_slack",
    "group": "time",
    "weight": 0.0007667359639019292,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "blocked",
    "group": "task",
    "weight": 0.0005321080274644152,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "title_len",
    "group": "text",
    "weight": 0.0004437210780037713,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "n_labels",
    "group": "task",
    "weight": 0.0,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "has_est",
    "group": "task",
    "weight": 0.0,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "n_deps",
    "group": "task",
    "weight": 0.0,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "type_improvement",
    "group": "task",
    "weight": 0.0,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "log_desc_len",
    "group": "text",
    "weight": 0.0,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "has_acceptance",
    "group": "text",
    "weight": 0.0,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "has_due",
    "group": "time",
    "weight": 0.0,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   },
   {
    "name": "year",
    "group": "time",
    "weight": 0.0,
-   "kind": "permutation increase in logMAE",
+   "kind": "perm.",
    "source": "real"
   }
  ],
@@ -373,8 +373,9 @@
   "F1 DECISION (pre-registered): candidate AutoGluon is NOT recommended. On the 5,123 unseen-workspace tasks of 2020 it beats Reckon's median-by-size (MAE diff 90% CI [-2.22, -0.96] wd) but not ridge ([-0.53, +0.32] wd; logMAE [-0.04, +0.05]).",
   "No model beats ridge with a CI below 0: best point estimates LightGBM 19.44 wd (CI vs ridge [-0.65, +0.12]), TabM 19.51 ([-0.57, +0.18]), FT-Transformer 19.54 and lowest logMAE 1.109 ([-0.07, +0.004]), ridge 19.70 / 1.147, Reckon median-by-size 20.99 / 1.314.",
   "EVERY learned model, ridge included, beats median-by-size with CI below 0 on MAE and logMAE. The actionable upgrade for F1 is ridge on the 36 features: it is as good as the best deep or boosted model and far cheaper.",
+  "Weights = AutoGluon permutation importance (share of logMAE increase) on the fresh holdout: team pace 30%, assignment lag 19%, wait time 9%, person pace 6%.",
   "Coverage: median-by-size P10-P90 holds 95% (too wide); ridge 81%, the others 77-83% after conformal calibration."
  ],
  "next_step": "learning curve, graphs, report",
- "time": "2026-12-22T16:21:09Z"
+ "time": "2026-12-22T16:21:29Z"
 }
