@@ -40,21 +40,22 @@ def cv_table():
     return {m: {k: float(np.mean(v)) for k, v in d.items()} | {"folds": len(d["unseen"])} for m, d in rows.items()}
 
 
-def importance(m, X):
+def importance(m, samp):
     """Normalised importance of the recommended/candidate model: mean |SHAP| for tree models, |coef| for linear."""
+    X = samp[m.feats]
     try:
         import shap
         if isinstance(m, M.LGBM):
             sv = shap.TreeExplainer(m.m).shap_values(X)
-            return "mean |SHAP| (log time)", dict(zip(C.ALL, np.abs(sv).mean(0)))
+            return "mean |SHAP| (log time)", dict(zip(m.feats, np.abs(sv).mean(0)))
         if isinstance(m, M.XGB):
             import xgboost as xgb
             sv = m.m.predict(xgb.DMatrix(X), pred_contribs=True, iteration_range=(0, m.best_iter + 1))[:, :-1]
-            return "mean |SHAP| (log time)", dict(zip(C.ALL, np.abs(sv).mean(0)))
+            return "mean |SHAP| (log time)", dict(zip(m.feats, np.abs(sv).mean(0)))
         if isinstance(m, M.Cat):
             from catboost import Pool
             sv = m.m.get_feature_importance(Pool(X), type="ShapValues")[:, :-1]
-            return "mean |SHAP| (log time)", dict(zip(C.ALL, np.abs(sv).mean(0)))
+            return "mean |SHAP| (log time)", dict(zip(m.feats, np.abs(sv).mean(0)))
     except Exception as e:  # noqa: BLE001
         print("shap failed", e)
     if hasattr(m, "importance"):
@@ -144,7 +145,7 @@ def main():
     for name in dict.fromkeys([cand, "LGBM", "Ridge"]):
         if name not in fitted:
             continue
-        kind, v = importance(fitted[name], samp[C.ALL])
+        kind, v = importance(fitted[name], samp)
         if kind is None or isinstance(fitted[name], (M._Torch, M.RealMLP, M.AutoGluon)):
             kind, v = perm_importance(fitted[name], fu.sample(min(4000, len(fu)), random_state=C.SEED))
         tot = sum(abs(x) for x in v.values()) or 1.0

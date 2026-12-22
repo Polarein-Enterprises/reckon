@@ -20,7 +20,7 @@ from r2 import models as M  # noqa: E402
 
 optuna.logging.set_verbosity(optuna.logging.WARNING)
 
-N_TRIALS = dict(SizeMedian=1, LGBMQ=1, Ridge=10, AFT=5, LGBM=40, XGB=40, Cat=25, XGBAFT=30, RealMLP=10,
+N_TRIALS = dict(SizeMedian=1, LGBMQ=1, Ridge=12, AFT=10, LGBM=40, XGB=40, Cat=25, XGBAFT=30, RealMLP=10,
                 TabMModel=6, FTT=5, AutoGluon=1)
 ORDER = ["SizeMedian", "Ridge", "LGBMQ", "AFT", "LGBM", "XGB", "Cat", "XGBAFT", "RealMLP", "TabMModel", "FTT"]
 
@@ -39,6 +39,13 @@ DEFAULTS = dict(
 
 
 def space(name, tr):
+    p = _space(name, tr)
+    if name not in ("SizeMedian", "LGBMQ", "AutoGluon"):
+        p["drop_year"] = tr.suggest_categorical("drop_year", [False, True])
+    return p
+
+
+def _space(name, tr):
     if name == "Ridge":
         return dict(alpha=tr.suggest_float("alpha", 1e-2, 1e3, log=True))
     if name == "AFT":
@@ -132,8 +139,9 @@ def search(df, names):
                 d = {}
             st.enqueue_trial({k: v for k, v in d.items()}, skip_if_exists=True)
         if name == "AFT":  # small grid: evaluate every value once
-            for lam in [0.5, 2.0, 32.0, 128.0]:
-                st.enqueue_trial({"lam": lam}, skip_if_exists=True)
+            for lam in [0.5, 2.0, 8.0, 32.0, 128.0]:
+                for dy in [False, True]:
+                    st.enqueue_trial({"lam": lam, "drop_year": dy}, skip_if_exists=True)
         st.optimize(objective, n_trials=N_TRIALS[name])
         best = min(trials, key=lambda r: r["score"])
         json.dump(dict(model=name, best=best, trials=trials), open(path, "w"), indent=1, default=float)

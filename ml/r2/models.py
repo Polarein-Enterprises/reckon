@@ -57,8 +57,14 @@ class Base:
     native_quantiles = False
 
     def __init__(self, **params):
-        self.params = params
+        self.params = dict(params)
+        # 'drop_year' is searched like any other hyper-parameter: 'year' lets trees learn the censoring artefact
+        # "recent tasks are short" (only short ones had finished by the cut) and extrapolate it to the future.
+        self.feats = [f for f in ALL if not (self.params.pop("drop_year", False) and f == "year")]
         self.curve, self.best_iter, self.n_iter = [], None, None
+
+    def X(self, d):
+        return d[self.feats].to_numpy(np.float32)
 
     def fit(self, fit, inner):
         t = time.time()
@@ -96,15 +102,15 @@ class Ridge(Base):
     def _fit(self, fit, inner):
         from sklearn.linear_model import Ridge as R
         c = done(fit)
-        X = X_of(c).astype(float)
+        X = self.X(c).astype(float)
         self.mu, self.sd = X.mean(0), X.std(0) + 1e-9
         self.m = R(alpha=self.params.get("alpha", 10.0)).fit((X - self.mu) / self.sd, ylog(c))
 
     def _center(self, d):
-        return self.m.predict((X_of(d) - self.mu) / self.sd), None
+        return self.m.predict((self.X(d) - self.mu) / self.sd), None
 
     def importance(self):
-        return dict(zip(ALL, np.abs(self.m.coef_)))
+        return dict(zip(self.feats, np.abs(self.m.coef_)))
 
 
 # ------------------------------------------------------------------ survival models
@@ -114,17 +120,17 @@ class AFT(Base):
     def _fit(self, fit, inner):
         lam = self.params.get("lam", 8.0)
         self.m = HierAFT(groups=("person", "team"), lam={"person": lam, "team": lam}, maxiter=self.params.get("maxiter", 400))
-        self.m.fit(X_of(fit), fit, ylog(fit), fit.ev_obs.to_numpy())
+        self.m.fit(self.X(fit), fit, ylog(fit), fit.ev_obs.to_numpy())
         self.curve = [dict(it=i, train=v, val=None, lr=None) for i, v in enumerate(self.m.trace_)]
         self.n_iter = int(self.m.opt_.nit)
         self.best_iter = self.n_iter
 
     def _center(self, d):
-        q = self.m.predict_quantiles(X_of(d), d, TAUS)
+        q = self.m.predict_quantiles(self.X(d), d, TAUS)
         return q[0.5], q
 
     def importance(self):
-        return dict(zip(ALL, np.abs(self.m.beta_[1:])))
+        return dict(zip(self.feats, np.abs(self.m.beta_[1:])))
 
 
 class XGBAFT(Base):
@@ -135,9 +141,9 @@ class XGBAFT(Base):
         p = self.params
         lo = fit.y_obs.to_numpy(float)
         hi = np.where(fit.ev_obs, lo, np.inf)
-        dtr = xgb.DMatrix(X_of(fit), label_lower_bound=lo, label_upper_bound=hi)
+        dtr = xgb.DMatrix(self.X(fit), label_lower_bound=lo, label_upper_bound=hi)
         li = inner.y_obs.to_numpy(float)
-        dva = xgb.DMatrix(X_of(inner), label_lower_bound=li, label_upper_bound=li)
+        dva = xgb.DMatrix(self.X(inner), label_lower_bound=li, label_upper_bound=li)
         prm = dict(objective="survival:aft", eval_metric="aft-nloglik", aft_loss_distribution=p.get("dist", "normal"),
                    aft_loss_distribution_scale=p.get("scale", 1.0), tree_method="hist", learning_rate=p.get("lr", .05),
                    max_depth=p.get("max_depth", 6), min_child_weight=p.get("min_child_weight", 5),
@@ -152,12 +158,12 @@ class XGBAFT(Base):
 
     def _center(self, d):
         import xgboost as xgb
-        p = self.m.predict(xgb.DMatrix(X_of(d)), iteration_range=(0, self.best_iter + 1))
+        p = self.m.predict(xgb.DMatrix(self.X(d)), iteration_range=(0, self.best_iter + 1))
         return np.log(np.maximum(p, 1e-3)), None
 
     def importance(self):
         g = self.m.get_score(importance_type="total_gain")
-        return {f: g.get(f"f{i}", 0.0) for i, f in enumerate(ALL)}
+        return {f: g.get(f"f{i}", 0.0) for i, f in enumerate(self.feats)}
 
 
 # ------------------------------------------------------------------ gradient-boosted trees (centre on log time)
@@ -175,7 +181,7 @@ class LGBM(Base):
                                    subsample_freq=1, colsample_bytree=p.get("colsample", .8),
                                    reg_lambda=p.get("l2", 1.0), reg_alpha=p.get("l1", 0.0),
                                    max_bin=p.get("max_bin", 255), random_state=SEED, verbose=-1, n_jobs=NTHREADS)
-        self.m.fit(X_of(c), ylog(c), eval_set=[(X_of(c), ylog(c)), (X_of(inner), ylog(inner))],
+        self.m.fit(self.X(c), ylog(c), eval_set=[(self.X(c), ylog(c)), (self.X(inner), ylog(inner))],
                    eval_names=["train", "val"], eval_metric="l1",
                    callbacks=[lgb.early_stopping(ES_ROUNDS, verbose=False), lgb.record_evaluation(rec)])
         tr_, va_ = rec["train"]["l1"], rec["val"]["l1"]
@@ -183,10 +189,10 @@ class LGBM(Base):
         self.best_iter, self.n_iter = int(self.m.best_iteration_), len(tr_)
 
     def _center(self, d):
-        return self.m.predict(X_of(d), num_iteration=self.best_iter), None
+        return self.m.predict(self.X(d), num_iteration=self.best_iter), None
 
     def importance(self):
-        return dict(zip(ALL, self.m.booster_.feature_importance("gain")))
+        return dict(zip(self.feats, self.m.booster_.feature_importance("gain")))
 
 
 class LGBMQ(Base):
@@ -210,8 +216,8 @@ class XGB(Base):
         import xgboost as xgb
         p = self.params
         c = done(fit)
-        dtr = xgb.DMatrix(X_of(c), label=ylog(c))
-        dva = xgb.DMatrix(X_of(inner), label=ylog(inner))
+        dtr = xgb.DMatrix(self.X(c), label=ylog(c))
+        dva = xgb.DMatrix(self.X(inner), label=ylog(inner))
         obj = p.get("objective", "reg:absoluteerror")
         prm = dict(objective=obj, eval_metric="mae", tree_method="hist", learning_rate=p.get("lr", .05),
                    max_depth=p.get("max_depth", 6), min_child_weight=p.get("min_child_weight", 5),
@@ -229,11 +235,11 @@ class XGB(Base):
 
     def _center(self, d):
         import xgboost as xgb
-        return self.m.predict(xgb.DMatrix(X_of(d)), iteration_range=(0, self.best_iter + 1)), None
+        return self.m.predict(xgb.DMatrix(self.X(d)), iteration_range=(0, self.best_iter + 1)), None
 
     def importance(self):
         g = self.m.get_score(importance_type="total_gain")
-        return {f: g.get(f"f{i}", 0.0) for i, f in enumerate(ALL)}
+        return {f: g.get(f"f{i}", 0.0) for i, f in enumerate(self.feats)}
 
 
 class Cat(Base):
@@ -250,17 +256,17 @@ class Cat(Base):
                                    border_count=p.get("border_count", 254), od_type="Iter", od_wait=ES_ROUNDS,
                                    use_best_model=True, random_seed=SEED, thread_count=NTHREADS, verbose=False,
                                    allow_writing_files=False)
-        self.m.fit(X_of(c), ylog(c), eval_set=(X_of(inner), ylog(inner)))
+        self.m.fit(self.X(c), ylog(c), eval_set=(self.X(inner), ylog(inner)))
         ev = self.m.get_evals_result()
         tr_, va_ = ev["learn"]["MAE"], ev["validation"]["MAE"]
         self.curve = [dict(it=i, train=a, val=b, lr=self.m.learning_rate_) for i, (a, b) in enumerate(zip(tr_, va_))]
         self.best_iter, self.n_iter = int(self.m.get_best_iteration()), len(tr_)
 
     def _center(self, d):
-        return self.m.predict(X_of(d)), None
+        return self.m.predict(self.X(d)), None
 
     def importance(self):
-        return dict(zip(ALL, self.m.get_feature_importance()))
+        return dict(zip(self.feats, self.m.get_feature_importance()))
 
 
 # ------------------------------------------------------------------ deep tabular models (CPU, own training loop)
@@ -280,10 +286,11 @@ class _Prep:
         self.qt = QuantileTransformer(n_quantiles=1000, output_distribution="normal", subsample=200_000,
                                       random_state=SEED).fit(X + 1e-6 * np.random.default_rng(SEED).standard_normal(X.shape))
         self.ym, self.ys = float(y.mean()), float(y.std())
+        self.keep = np.array([len(np.unique(X[:50_000, j])) > 1 for j in range(X.shape[1])])  # drop constant columns
         return self
 
     def X(self, X):
-        return self.qt.transform(X).astype(np.float32)
+        return self.qt.transform(X)[:, self.keep].astype(np.float32)
 
 
 class _Torch(Base):
@@ -300,11 +307,11 @@ class _Torch(Base):
         torch.manual_seed(SEED)
         p = self.params
         c = done(fit)
-        Xr, y = X_of(c), ylog(c)
+        Xr, y = self.X(c), ylog(c)
         self.prep = _Prep().fit(Xr, y)
         Xt = torch.tensor(self.prep.X(Xr))
         yt = torch.tensor(((y - self.prep.ym) / self.prep.ys).astype(np.float32))
-        Xv = torch.tensor(self.prep.X(X_of(inner)))
+        Xv = torch.tensor(self.prep.X(self.X(inner)))
         yv = ylog(inner)
         self.net = self._build(Xt.shape[1], Xt)
         opt = torch.optim.AdamW(self.net.parameters(), lr=p.get("lr", 1e-3), weight_decay=p.get("wd", 1e-4))
@@ -349,7 +356,7 @@ class _Torch(Base):
 
     def _center(self, d):
         torch = _torch()
-        return self._predict_std(torch.tensor(self.prep.X(X_of(d)))) * self.prep.ys + self.prep.ym, None
+        return self._predict_std(torch.tensor(self.prep.X(self.X(d)))) * self.prep.ys + self.prep.ym, None
 
 
 class TabMModel(_Torch):
@@ -405,14 +412,14 @@ class RealMLP(Base):
         self.m = RealMLP_TD_Regressor(**kw)
         buf = io.StringIO()
         with redirect_stdout(buf):
-            self.m.fit(X_of(c), ylog(c), X_of(inner), ylog(inner))
+            self.m.fit(self.X(c), ylog(c), self.X(inner), ylog(inner))
         vals = [float(v) for v in re.findall(r"Epoch \d+/\d+: val mae = ([0-9.eE+-]+)", buf.getvalue())]
         self.curve = [dict(it=i, train=None, val=v, lr=kw.get("lr")) for i, v in enumerate(vals)]
         self.n_iter = len(vals)
         self.best_iter = int(np.argmin(vals)) if vals else None
 
     def _center(self, d):
-        return np.asarray(self.m.predict(X_of(d)), float).ravel(), None
+        return np.asarray(self.m.predict(self.X(d)), float).ravel(), None
 
 
 REGISTRY = {c.__name__: c for c in [SizeMedian, Ridge, AFT, XGBAFT, LGBM, LGBMQ, XGB, Cat, TabMModel, FTT, RealMLP]}
@@ -430,8 +437,8 @@ class AutoGluon(Base):
         import tempfile
         c = done(fit)
         self.dir = tempfile.mkdtemp(prefix="ag_", dir=os.path.join(HERE, "out", "cache"))
-        c[ALL].assign(y=ylog(c)).to_parquet(f"{self.dir}/fit.parquet")
-        inner[ALL].assign(y=ylog(inner)).to_parquet(f"{self.dir}/inner.parquet")
+        c[self.feats].assign(y=ylog(c)).to_parquet(f"{self.dir}/fit.parquet")
+        inner[self.feats].assign(y=ylog(inner)).to_parquet(f"{self.dir}/inner.parquet")
         subprocess.run([self.PY, "-I", os.path.join(HERE, "r2", "ag_worker.py"), "fit", self.dir,
                         str(self.params.get("time_limit", 600))], check=True)
         info = json.load(open(f"{self.dir}/fit_info.json"))
@@ -442,7 +449,7 @@ class AutoGluon(Base):
 
     def _center(self, d):
         import subprocess
-        d[ALL].to_parquet(f"{self.dir}/x.parquet")
+        d[self.feats].to_parquet(f"{self.dir}/x.parquet")
         subprocess.run([self.PY, "-I", os.path.join(HERE, "r2", "ag_worker.py"), "predict", self.dir,
                         f"{self.dir}/x.parquet", f"{self.dir}/p.parquet"], check=True)
         return pd.read_parquet(f"{self.dir}/p.parquet").pred.to_numpy(float), None
