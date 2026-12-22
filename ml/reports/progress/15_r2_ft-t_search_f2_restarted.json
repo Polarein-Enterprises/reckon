@@ -1,0 +1,322 @@
+{
+ "stage": "ROUND 2 - FT-T search F2 restarted",
+ "percent": 70.0,
+ "rows_used": null,
+ "data_label": "real",
+ "metrics": {
+  "LightGBM quantile (round 1)": {
+   "search best": 1.1821139385176336,
+   "trials": 1,
+   "best epoch/round": 75
+  },
+  "Hier. AFT (survival)": {
+   "search best": 1.1655141334351637,
+   "trials": 10,
+   "best epoch/round": 74
+  },
+  "LightGBM tuned": {
+   "search best": 1.1702073372309534,
+   "trials": 40,
+   "best epoch/round": 1139
+  },
+  "XGBoost tuned": {
+   "search best": 1.1968513544677326,
+   "trials": 40,
+   "best epoch/round": 893
+  },
+  "CatBoost tuned": {
+   "search best": 1.157511161100381,
+   "trials": 25,
+   "best epoch/round": 2093
+  },
+  "XGBoost AFT (survival)": {
+   "search best": 1.107055688662169,
+   "trials": 30,
+   "best epoch/round": 89
+  },
+  "RealMLP": {
+   "search best": 1.1245215591483795,
+   "trials": 10,
+   "best epoch/round": 19
+  },
+  "TabM": {
+   "search best": 1.133061700216146,
+   "trials": 6,
+   "best epoch/round": 37
+  }
+ },
+ "baselines": {
+  "Reckon current (median by size)": {
+   "search best": 1.2282148315414143,
+   "trials": 1,
+   "best epoch/round": null
+  },
+  "Ridge": {
+   "search best": 1.1536908546318205,
+   "trials": 12,
+   "best epoch/round": null
+  }
+ },
+ "variables": [
+  {
+   "name": "log_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "prio",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_labels",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_components",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_est_h",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_est",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_deps",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "blocked",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_bug",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_story",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_task",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_improvement",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_feature",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_epic",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_other",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "title_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_desc_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_comments_t0",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wip",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_n",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "team_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_reviewer",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "assignee_is_reporter",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wait",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_due",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "due_slack",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "thr_regime",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "scope_week",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_open",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_age",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "dow",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "year",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  }
+ ],
+ "analysis": [
+  "FT-Transformer search: 3 of 5 trials done, best 1.127 (trial 2: 89 epochs run, best epoch 87, stopped by the 25-min cap); trials 0-1: 1.129 / 1.128.",
+  "F2 re-score had silently crashed after the leak fix (a code comment swallowed one feature, share_started); found at 11:45, fixed, restarted. The F2 search (2016 split) is producing results again: best pinball85 16.1 so far.",
+  "No result reported so far depends on the crashed run: F2 numbers shown earlier were for Reckon's current MC x 9/8 only (60% P85 coverage on 2020 origins), which uses no learned features.",
+  "Then: 3-fold CV of all F1 models -> one candidate -> single fresh-holdout pass."
+ ],
+ "next_step": "2 FT-T trials, F1 CV, F2 CV+fresh",
+ "time": "2026-12-22T11:50:30Z"
+}
