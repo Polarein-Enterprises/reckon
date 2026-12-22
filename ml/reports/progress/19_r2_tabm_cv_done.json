@@ -1,0 +1,377 @@
+{
+ "stage": "ROUND 2 - TabM CV done",
+ "percent": 85.0,
+ "rows_used": 102457,
+ "data_label": "real",
+ "metrics": {
+  "LightGBM quantile (round 1)": {
+   "cv u log": 1.1884865313113315,
+   "cv s log": 1.1517358238200563,
+   "cv u wd": 16.163929652859665,
+   "cv cov80": 0.7329289449062085,
+   "folds": 3,
+   "search": 1.1821139385176336,
+   "trials": 1,
+   "best it": 75
+  },
+  "Hier. AFT (survival)": {
+   "cv u log": 1.2121770709370834,
+   "cv s log": 1.1490888886816606,
+   "cv u wd": 16.781946798108937,
+   "cv cov80": 0.765092323691578,
+   "folds": 3,
+   "search": 1.1655141334351637,
+   "trials": 10,
+   "best it": 74
+  },
+  "LightGBM tuned": {
+   "cv u log": 1.1896586693564544,
+   "cv s log": 1.1314169710518676,
+   "cv u wd": 16.241969899682683,
+   "cv cov80": 0.7604284778874204,
+   "folds": 3,
+   "search": 1.1702073372309534,
+   "trials": 40,
+   "best it": 1139
+  },
+  "XGBoost tuned": {
+   "cv u log": 1.1868827802897746,
+   "cv s log": 1.1398500025901441,
+   "cv u wd": 16.20486391272668,
+   "cv cov80": 0.7661164270582704,
+   "folds": 3,
+   "search": 1.1968513544677326,
+   "trials": 40,
+   "best it": 893
+  },
+  "CatBoost tuned": {
+   "cv u log": 1.1936877753718822,
+   "cv s log": 1.1431437691328334,
+   "cv u wd": 16.19701273388381,
+   "cv cov80": 0.73492594820876,
+   "folds": 3,
+   "search": 1.157511161100381,
+   "trials": 25,
+   "best it": 2093
+  },
+  "XGBoost AFT (survival)": {
+   "cv u log": 1.2693451912199107,
+   "cv s log": 1.1184619203008193,
+   "cv u wd": 17.879030387476263,
+   "cv cov80": 0.7367730260308624,
+   "folds": 3,
+   "search": 1.107055688662169,
+   "trials": 30,
+   "best it": 89
+  },
+  "RealMLP": {
+   "cv u log": 1.1884229690368848,
+   "cv s log": 1.1779432439074415,
+   "cv u wd": 16.135653748594446,
+   "cv cov80": 0.7740486126137768,
+   "folds": 3,
+   "search": 1.1245215591483795,
+   "trials": 10,
+   "best it": 19
+  },
+  "TabM": {
+   "cv u log": 1.2020014082911725,
+   "cv s log": 1.1390702342712,
+   "cv u wd": 16.231526002021976,
+   "cv cov80": 0.749256771778935,
+   "folds": 3,
+   "search": 1.133061700216146,
+   "trials": 6,
+   "best it": 37
+  },
+  "FT-Transformer": {
+   "search": 1.1265341910537434,
+   "trials": 5,
+   "best it": 87
+  }
+ },
+ "baselines": {
+  "Reckon current (median by size)": {
+   "cv u log": 1.3603834155156527,
+   "cv s log": 1.245015996684703,
+   "cv u wd": 17.127952523481945,
+   "cv cov80": 0.9840270752880761,
+   "folds": 3,
+   "search": 1.2282148315414143,
+   "trials": 1,
+   "best it": null
+  },
+  "Ridge": {
+   "cv u log": 1.182471121407967,
+   "cv s log": 1.162190975856695,
+   "cv u wd": 16.06368336224212,
+   "cv cov80": 0.78675021317129,
+   "folds": 3,
+   "search": 1.1536908546318205,
+   "trials": 12,
+   "best it": null
+  }
+ },
+ "variables": [
+  {
+   "name": "log_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "prio",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_labels",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_components",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_est_h",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_est",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_deps",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "blocked",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_bug",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_story",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_task",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_improvement",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_feature",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_epic",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_other",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "title_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_desc_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_comments_t0",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wip",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_n",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "team_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_reviewer",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "assignee_is_reporter",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wait",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_due",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "due_slack",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "thr_regime",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "scope_week",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_open",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_age",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "dow",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "year",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  }
+ ],
+ "analysis": [
+  "TabM CV after the input-clipping fix, unseen logMAE per fold 1.166 / 1.271 / 1.169 (mean 1.202), seen 1.112 / 1.169 / 1.137; epochs: early stopping at 37-66 of the 400 ceiling.",
+  "Current CV ranking on unseen projects (mean logMAE): ridge 1.182 < XGBoost 1.187 < RealMLP 1.188 = LightGBM-q r1 1.188 < LightGBM 1.190 < CatBoost 1.194 < TabM 1.202 < hier. AFT 1.212 < XGBoost AFT 1.269 < Reckon median-by-size 1.360.",
+  "On SEEN projects the tree models and TabM lead (CV seen logMAE 1.11-1.14 vs ridge 1.162).",
+  "Remaining: FT-Transformer CV (3 folds), AutoGluon (its own model zoo, ~10 min per fold), then the single fresh-holdout pass of all models, learning curve and graphs."
+ ],
+ "next_step": "FT-T CV, AutoGluon, fresh pass",
+ "time": "2026-12-22T13:52:34Z"
+}
