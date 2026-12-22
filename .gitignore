@@ -15,3 +15,7 @@ __pycache__
 .claude/settings.local.json
 .next-*/
 **/e2e/.auth/
+
+# ML raw and derived data (never committed)
+data/
+ml/out/cache/

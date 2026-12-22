@@ -1,0 +1,476 @@
+{
+ "stage": "Setup and data fetch",
+ "percent": 5,
+ "rows_used": null,
+ "data_label": "n/a",
+ "metrics": {},
+ "baselines": {},
+ "variables": [
+  {
+   "name": "issue_type [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "priority [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "n_labels [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "component [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "title_len [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "desc_len [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "size_points [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "size_class [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "novelty [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "skill_gap [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "iteration [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "coordination [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "risk [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "ai_help [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "n_dependencies [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "blocked_flag [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "lead_estimate [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "n_assignees_share [score]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "has_reviewer [forecast]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "team [forecast]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "level [score]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "availability_leave [score]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "assignee_wip [forecast]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "person_pace [forecast]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "team_pace [forecast]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "wait_time [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "assign_lag [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "has_due [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "due_slack [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "project_planned_end [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "cycle_time [target]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "throughput_regime [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "scope_added_week [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "spi_t [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "project_open [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "project_age [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "commits_prs [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "weighted_lines [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "files_touched [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "churn [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "complexity_change [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "review_rounds [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "reopens [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "linked_bugs [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "tests_added [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "ci_pass_rate [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "client_feedback [score]",
+   "group": "client",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "project_kind [score]",
+   "group": "client",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "client_id [score]",
+   "group": "client",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "score:delivery",
+   "group": "score",
+   "weight": 40.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:reliability",
+   "group": "score",
+   "weight": 25.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:estimate_accuracy",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:quality",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:collaboration",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:client_fb (x client share)",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "synthetic"
+  },
+  {
+   "name": "D:scope_base",
+   "group": "D",
+   "weight": 2.5,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:novelty",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:skill_gap",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:iteration",
+   "group": "D",
+   "weight": 1.25,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:coordination",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:risk",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_none",
+   "group": "D",
+   "weight": 1.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_partial",
+   "group": "D",
+   "weight": 0.75,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_heavy",
+   "group": "D",
+   "weight": 0.5,
+   "kind": "fixed",
+   "source": "n/a"
+  }
+ ],
+ "analysis": [
+  "Docs read: ML_PLAN, MATH_SPEC (s.11, s.25, s.26), DECISIONS all present in repo.",
+  "Owner decisions: client feedback reverses the 13 Dec rule (ml/ only); base weights = MATH_SPEC s.11 40/25/10/15/10; TAWOS/Deep-SE/ApacheJIT skipped.",
+  "Machine: 4 CPU, 15 GB RAM, 60 GB disk -> no mongorestore; stream BSON straight from the zip.",
+  "Zenodo + Mendeley allowed via new personal env \"reckon\". Zip md5 02f85309... matches ML_PLAN; CC BY 4.0.",
+  "No reachable Reckon DB -> no real Reckon data; refit-on-our-data shown on synthetic only.",
+  "Variables: 50 catalogued; 13 synthetic-only, 7 dropped (no VCS/CI data in Jira)."
+ ],
+ "next_step": "Download 5.8 GB (background), then stream-extract issues + changelogs per repository.",
+ "blockers": [],
+ "time": "2026-12-22T05:09:24Z"
+}
