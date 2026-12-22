@@ -1,0 +1,322 @@
+{
+ "stage": "ROUND 2 - TabM done FTT running",
+ "percent": 64.0,
+ "rows_used": null,
+ "data_label": "real",
+ "metrics": {
+  "LightGBM quantile (round 1)": {
+   "search best": 1.1821139385176336,
+   "trials": 1,
+   "best epoch/round": 75
+  },
+  "Hier. AFT (survival)": {
+   "search best": 1.1655141334351637,
+   "trials": 10,
+   "best epoch/round": 74
+  },
+  "LightGBM tuned": {
+   "search best": 1.1702073372309534,
+   "trials": 40,
+   "best epoch/round": 1139
+  },
+  "XGBoost tuned": {
+   "search best": 1.1968513544677326,
+   "trials": 40,
+   "best epoch/round": 893
+  },
+  "CatBoost tuned": {
+   "search best": 1.157511161100381,
+   "trials": 25,
+   "best epoch/round": 2093
+  },
+  "XGBoost AFT (survival)": {
+   "search best": 1.107055688662169,
+   "trials": 30,
+   "best epoch/round": 89
+  },
+  "RealMLP": {
+   "search best": 1.1245215591483795,
+   "trials": 10,
+   "best epoch/round": 19
+  },
+  "TabM": {
+   "search best": 1.133061700216146,
+   "trials": 6,
+   "best epoch/round": 37
+  }
+ },
+ "baselines": {
+  "Reckon current (median by size)": {
+   "search best": 1.2282148315414143,
+   "trials": 1,
+   "best epoch/round": null
+  },
+  "Ridge": {
+   "search best": 1.1536908546318205,
+   "trials": 12,
+   "best epoch/round": null
+  }
+ },
+ "variables": [
+  {
+   "name": "log_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "prio",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_labels",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_components",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_est_h",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_est",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_deps",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "blocked",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_bug",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_story",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_task",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_improvement",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_feature",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_epic",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_other",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "title_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_desc_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_comments_t0",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wip",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_n",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "team_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_reviewer",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "assignee_is_reporter",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wait",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_due",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "due_slack",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "thr_regime",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "scope_week",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_open",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_age",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "dow",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "year",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  }
+ ],
+ "analysis": [
+  "TabM search complete (6 trials): best 1.133 (trial 3; lr, depth, width, dropout, PLE bins searched; k=16 ensemble members on CPU). Trials ran 29-139 epochs; best epochs 28-128; two trials hit the 25-min cap.",
+  "FT-Transformer search (5 trials) started; then 3-fold grouped CV of all 12 F1 models.",
+  "Search-split leaderboard (logMAE, lower better): XGBoost AFT 1.107 < RealMLP 1.125 < TabM 1.133 < ridge 1.154 < CatBoost 1.158 < hier. AFT 1.166 < LightGBM 1.170 < LightGBM-q r1 1.182 < XGBoost 1.197 < Reckon median-by-size 1.228.",
+  "F2 re-score: leak-free origin features rebuilt (1,947 origins); grid search and CV folds running."
+ ],
+ "next_step": "FT-T search, then F1 CV",
+ "time": "2026-12-22T10:44:12Z"
+}
