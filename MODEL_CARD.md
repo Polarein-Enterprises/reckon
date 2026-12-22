@@ -228,3 +228,14 @@ Dev (n=48, optimistic): rule mean exact 81.6%, within-1 96.2%, MAE 0.22, ai_leve
 | `AI_PLAN_EFFORT` | `medium` | `low`, `medium`, `high`, `xhigh`, `max`. |
 | `AI_REFUSAL_FALLBACK` | on | `off` disables the server-side refusal fallback. |
 | (difficulty) | `claude-sonnet-5-5`, $1.00 per batch | Difficulty suggestion uses its own model and batch cost cap (`suggestDifficultyBatch` `maxCostUsd`); `ANTHROPIC_MODEL` does not change it. |
+
+## Public Jira backtest (22 Dec 2026)
+
+**Data:** The Public Jira Dataset v7 (Montgomery, Lüders, Maalej, MSR 2022), Zenodo record 15719919,
+DOI 10.5281/zenodo.15719919, licence CC BY 4.0. Used to backtest the task-duration (F1), finish-date (F2) and
+difficulty (D) models. No model passed the shipping rule, so nothing derived from it is shipped. Full results:
+`ml/reports/REPORT.md`.
+
+All client-feedback and performance-score experiments use synthetic data and are labelled as such. No real performance
+labels exist, so no performance accuracy is claimed.
+

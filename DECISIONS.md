@@ -102,3 +102,23 @@ One line of reasoning per decision. Newest at the bottom of each section.
 - **No explanatory copy and no needless options (owner, 13 Dec).** Headings only; explanations live behind a (?) on numbers. The new-project progress-method choice is removed: Reckon always computes progress from difficulty-weighted effort.
 - **Phase 2 is on in local development (13 Dec).** Leaderboards, roles and project leads are core to what the owner asked for, so `FEATURE_PHASE2=true` in `apps/web/.env.local` and the demo workspace switch is on. Production still needs both set deliberately.
 - **Learned models, decided by backtest (13 Dec).** Owner asked for trained ML/DL wherever it is best. A learned model replaces a current method only if it wins out of sample (CRPS/pinball and coverage for forecasts; MAE/Spearman for effort). Models are trained per workspace on that company's own history, with a fallback below a minimum amount of data. TAWOS is excluded because it is licensed for research only. Public pretraining data needs a licence check and the owner's approval to download.
+- **Client feedback enters the score (owner, 22 Dec; reverses "No customer-acceptance input in any score", 13 Dec).** A
+  client rating r (1-5) becomes CF = (r-1) x 25 and is corrected for strict or lenient clients and shrunk (empirical
+  Bayes). It adds w x (CF_adj - mean) to the person's own score, with w = 15% x their rated-client unit share. Internal
+  work is not applicable and an unrated client task is missing: both carry weight 0, never 0 or 5. The draft (CF as a
+  plain 0-100 component) was rejected because two people with identical work and average feedback would score
+  differently. Prototype and tests are in `ml/score/`; the spec text is in `ml/reports/PROPOSED_MATH_SPEC_client_feedback.md`.
+  The TypeScript engine is not changed yet.
+- **Base composite weights stay MATH_SPEC §11 (40/25/10/15/10) (owner, 22 Dec).** The brief's 45/20/15/10/10 is
+  reported only as a sensitivity run.
+- **TAWOS, Deep-SE and ApacheJIT stay out, even as offline benchmarks (owner, 22 Dec).**
+- **Public Jira backtest (22 Dec, `ml/reports/REPORT.md`).** The Public Jira Dataset v7 (CC BY 4.0) was streamed from
+  its mongodump archive (no restore: 15 GB RAM / 60 GB disk here). No learned model met the shipping rule:
+  - F1 LightGBM beats both baselines on the time split, but not on held-out workspaces, and its intervals are too wide.
+  - The AFT does not beat ridge.
+  - The F2 task-level Monte Carlo has worse P85 pinball than MC x 9/8.
+  - The D learned scope ratio (1.60 per level) loses Spearman.
+  - Current methods stay.
+- **Finding to act on:** on real Jira, MC x 9/8 covers only 54% at P85 (nominal 85%; the factor came from the synthetic
+  backtest). The §7.6 workspace factor is the safeguard.
+
