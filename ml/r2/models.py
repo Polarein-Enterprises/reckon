@@ -61,6 +61,8 @@ class Base:
         # 'drop_year' is searched like any other hyper-parameter: 'year' lets trees learn the censoring artefact
         # "recent tasks are short" (only short ones had finished by the cut) and extrapolate it to the future.
         self.feats = [f for f in ALL if not (self.params.pop("drop_year", False) and f == "year")]
+        self.budget = self.params.pop("_budget", None)  # wall-clock seconds (search trials only)
+        self.budget_hit = False
         self.curve, self.best_iter, self.n_iter = [], None, None
 
     def X(self, d):
@@ -319,6 +321,7 @@ class _Torch(Base):
         n = len(Xt)
         g = torch.Generator().manual_seed(SEED)
         best, best_state, bad = np.inf, None, 0
+        t_start = time.time()
         for ep in range(MAX_EPOCHS):
             self.net.train()
             perm = torch.randperm(n, generator=g)
@@ -341,6 +344,9 @@ class _Torch(Base):
                 bad += 1
                 if bad >= PATIENCE:
                     break
+            if self.budget and time.time() - t_start > self.budget:
+                self.budget_hit = True
+                break
         self.n_iter = ep + 1
         self.net.load_state_dict(best_state)
 

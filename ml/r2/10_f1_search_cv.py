@@ -84,7 +84,7 @@ def _space(name, tr):
                     plr_sigma=tr.suggest_float("plr_sigma", .05, .5, log=True))
     if name == "TabMModel":
         return dict(lr=tr.suggest_float("lr", 1e-4, 3e-3, log=True), wd=tr.suggest_categorical("wd", [0.0, 1e-4, 1e-3, 1e-2]),
-                    n_blocks=tr.suggest_int("n_blocks", 1, 4), d_block=tr.suggest_int("d_block", 64, 512, step=64),
+                    n_blocks=tr.suggest_int("n_blocks", 1, 3), d_block=tr.suggest_int("d_block", 64, 384, step=64),
                     dropout=tr.suggest_float("dropout", 0, .5), n_bins=tr.suggest_int("n_bins", 8, 64),
                     d_emb=tr.suggest_int("d_emb", 8, 32, step=8))
     if name == "FTT":
@@ -121,10 +121,12 @@ def search(df, names):
         def objective(tr):
             params = space(name, tr)
             t = time.time()
-            m, ms, mu = evaluate(name, params, fit, inner, vs, vu)
+            m, ms, mu = evaluate(name, dict(params, _budget=1500) if name in ("TabMModel", "FTT") else params,
+                                 fit, inner, vs, vu)
             score = 0.5 * (ms["logMAE"] + mu["logMAE"])
             rec = dict(stage="search", model=name, trial=tr.number, params=params, score=score,
                        val_seen=ms, val_unseen=mu, n_iter=m.n_iter, best_iter=m.best_iter, secs=time.time() - t,
+                       budget_hit=getattr(m, "budget_hit", False),
                        rows=dict(fit=len(fit), inner=len(inner), val_seen=len(vs), val_unseen=len(vu)))
             C.runlog(**rec, curve=_curve(m))
             trials.append(rec)
