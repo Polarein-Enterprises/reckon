@@ -84,8 +84,10 @@ def snapshot(state: dict, name: str | None = None) -> tuple[str, str]:
                 cols.append(c)
     cols = cols[:6]
     if rows and cols:
-        cell = [[("" if kind == "model" else "[B] ") + k[:28]] + [_fmt((v or {}).get(c)) for c in cols] for k, v, kind in rows[:12]]
-        t = ax_m.table(cellText=cell, colLabels=["model"] + [c[:14] for c in cols], loc="upper left", cellLoc="left")
+        cell = [[("" if kind == "model" else "[B] ") + k[:40]] + [_fmt((v or {}).get(c)) for c in cols] for k, v, kind in rows[:12]]
+        cw = [0.36] + [0.64 / len(cols)] * len(cols)
+        t = ax_m.table(cellText=cell, colLabels=["model"] + [c[:16] for c in cols], loc="upper left", cellLoc="left",
+                       colWidths=cw)
         t.auto_set_font_size(False)
         t.set_fontsize(9)
         t.scale(1, 1.25)
