@@ -281,18 +281,21 @@ def _torch():
 
 
 class _Prep:
-    """Quantile-normal transform of features (fit on training rows) and standardised log target."""
+    """Quantile-normal transform of features (fit on training rows), with inputs clipped to the training range first
+    (QuantileTransformer would map an unseen larger value, e.g. year 2020, to its extreme +5.2 sd), and standardised
+    log target."""
 
     def fit(self, X, y):
         from sklearn.preprocessing import QuantileTransformer
         self.qt = QuantileTransformer(n_quantiles=1000, output_distribution="normal", subsample=200_000,
                                       random_state=SEED).fit(X + 1e-6 * np.random.default_rng(SEED).standard_normal(X.shape))
         self.ym, self.ys = float(y.mean()), float(y.std())
+        self.lo, self.hi = X.min(0), X.max(0)  # out-of-range values (e.g. a later 'year') are clipped to the training range
         self.keep = np.array([len(np.unique(X[:50_000, j])) > 1 for j in range(X.shape[1])])  # drop constant columns
         return self
 
     def X(self, X):
-        return self.qt.transform(X)[:, self.keep].astype(np.float32)
+        return self.qt.transform(np.clip(X, self.lo, self.hi))[:, self.keep].astype(np.float32)
 
 
 class _Torch(Base):
