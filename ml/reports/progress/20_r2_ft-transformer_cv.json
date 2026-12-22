@@ -372,10 +372,10 @@
   }
  ],
  "analysis": [
-  "FT-Transformer CV, 2 of 3 folds: unseen logMAE 1.152 (cv0) and 1.207 (cv1), the best of any model on both folds so far (ridge 1.132 / 1.237; best others on cv1 ~1.24-1.28). Seen 1.084 / 1.146. 16-22 min per fold on CPU.",
-  "If its last fold holds up, FT-Transformer becomes the pre-registered F1 candidate (lowest mean unseen CV logMAE, baselines excluded) to face Reckon's median-by-size and ridge on the fresh 2020 holdout.",
+  "FT-Transformer CV, 2 of 3 folds: unseen logMAE 1.152 (cv0) and 1.207 (cv1). On cv1, the hardest fold, it is the best model so far (ridge 1.237, others 1.23-1.28); on cv0 ridge (1.132) and LightGBM (1.128) beat it. Seen 1.084 / 1.146. 16-22 min per fold on CPU.",
+  "Its 2-fold mean unseen logMAE (1.180) is level with ridge (1.182 over 3 folds); the third fold decides the pre-registered F1 candidate (lowest mean unseen CV logMAE, baselines excluded).",
   "Then AutoGluon (CV + fresh), the single fresh pass of all 12 models with workspace-bootstrap CIs, learning curve and graphs run automatically in sequence."
  ],
  "next_step": "last FT-T fold, AutoGluon, fresh pass",
- "time": "2026-12-22T14:22:49Z"
+ "time": "2026-12-22T14:23:02Z"
 }
