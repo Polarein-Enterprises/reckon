@@ -1,0 +1,318 @@
+{
+ "stage": "ROUND 2 - neural search and F2 CV",
+ "percent": 42.0,
+ "rows_used": null,
+ "data_label": "real",
+ "metrics": {
+  "LightGBM quantile (round 1)": {
+   "search best": 1.1821139385176336,
+   "trials": 1,
+   "best epoch/round": 75
+  },
+  "Hier. AFT (survival)": {
+   "search best": 1.1655141334351637,
+   "trials": 10,
+   "best epoch/round": 74
+  },
+  "LightGBM tuned": {
+   "search best": 1.1702073372309534,
+   "trials": 40,
+   "best epoch/round": 1139
+  },
+  "XGBoost tuned": {
+   "search best": 1.1968513544677326,
+   "trials": 40,
+   "best epoch/round": 893
+  },
+  "CatBoost tuned": {
+   "search best": 1.157511161100381,
+   "trials": 25,
+   "best epoch/round": 2093
+  },
+  "XGBoost AFT (survival)": {
+   "search best": 1.107055688662169,
+   "trials": 30,
+   "best epoch/round": 89
+  },
+  "RealMLP": {
+   "search best": 1.1245215591483795,
+   "trials": 10,
+   "best epoch/round": 19
+  }
+ },
+ "baselines": {
+  "Reckon current (median by size)": {
+   "search best": 1.2282148315414143,
+   "trials": 1,
+   "best epoch/round": null
+  },
+  "Ridge": {
+   "search best": 1.1536908546318205,
+   "trials": 12,
+   "best epoch/round": null
+  }
+ },
+ "variables": [
+  {
+   "name": "log_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "prio",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_labels",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_components",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_est_h",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_est",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_deps",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "blocked",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_bug",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_story",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_task",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_improvement",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_feature",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_epic",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_other",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "title_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_desc_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_comments_t0",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wip",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_n",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "team_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_reviewer",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "assignee_is_reporter",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wait",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_due",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "due_slack",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "thr_regime",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "scope_week",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_open",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_age",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "dow",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "year",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  }
+ ],
+ "analysis": [
+  "RealMLP search done (10 trials): best 1.125 search logMAE (seen 1.083, unseen 1.166), stopped by early stopping after 23-51 epochs (best epochs 12-33) of a 400-epoch ceiling.",
+  "TabM default trial: 1.139 (66 epochs run, best epoch 49, ~13 s/epoch on 4 CPU cores); remaining TabM and FT-Transformer trials running.",
+  "F2 (finish date) running in parallel: 1,947 fix-version origins (2005-2020). Search split 2016: LightGBM-quantile on origin features best at pinball85 15.7 (4 leaves, 100 trees).",
+  "F2 CV fold 2017, UNSEEN workspaces, P85 pinball (wd, lower better): LightGBM quantile 14.9, linear QR 16.7, MC x 9/8 (current) 22.2, task-MC LightGBM 44.1, MC x fitted factor 44.6, task-MC AFT 61.3. Two more folds to go.",
+  "Search-split numbers are for tuning only; decisions come from CV + the fresh 2020 holdout."
+ ],
+ "next_step": "TabM/FT-T searches, 3-fold CV of all F1 models, F2 folds 2018-2019 + fresh",
+ "time": "2026-12-22T08:41:59Z"
+}
