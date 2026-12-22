@@ -19,6 +19,7 @@ import {
   type ProbabilityDisplay,
 } from "./rational";
 import { Sfc32, mcSeed } from "./rng";
+import { LearnedWorkspace, durationFeatures, durationQuantiles } from "./learned";
 import { history } from "./throughput";
 import type { MilestoneInput, ProjectInput } from "./types";
 
@@ -255,7 +256,7 @@ export interface AgeingRow {
   status: string;
   size_class: string;
   age_days: number;
-  source: PoolSource | null;
+  source: PoolSource | "learned" | null;
   p50_days: number | null;
   p85_days: number | null;
   band: "below_p50" | "p50_to_p85" | "above_p85" | null;
@@ -275,11 +276,20 @@ export function ageingWip(inp: TaskRiskInput): AgeingResult {
   const { target: pr, all } = parseProjects(inp);
   const cache = new Map<string, Map<string, ClassSample>>();
   const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
+  const useModel = pr.settings.mc.correction === "learned";
+  const ws = useModel ? new LearnedWorkspace(all) : null;
   const rows: AgeingRow[] = [];
   for (const t of [...pr.items].sort((a, b) => cmpStr(a.id, b.id))) {
     if (t.status === "done" || !t.started_date) continue;
     const cls = sizeClass(units[t.id] as number);
     const age = pr.cal.index(dayNum(t.started_date), pr.asOf);
+    if (useModel) {
+      // 27.2: the learned duration model replaces the size-class sample.
+      const { p50, p85 } = durationQuantiles(durationFeatures(pr, ws as LearnedWorkspace, t));
+      const band = age > p85 ? "above_p85" : age > p50 ? "p50_to_p85" : "below_p50";
+      rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source: "learned", p50_days: p50, p85_days: p85, band, ageing: band === "above_p85" });
+      continue;
+    }
     const { source, sample } = pool(pr, all, cls, AGEING_MIN_COMPLETED, cache);
     if (sample === null) {
       rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source: null, p50_days: null, p85_days: null, band: null, ageing: false });

@@ -115,7 +115,7 @@ def section():
       "status:\n")
     w(tbl([(a, b, c) for a, b, c in LIC], ["model / library", "licence", "status here"]))
     w("")
-    w("### R2.3 Design (no leakage; fresh holdout touched once)\n")
+    w("### R2.3 Design (no leakage; the F1 fresh holdout touched once, the F2 one twice: see R2.9)\n")
     w("```\n" + C.__doc__.strip() + "\n```\n")
     rows = F["rows"]
     w(f"Fresh-holdout fit: {rows['fit']:,} rows ({rows['fit_done']:,} finished, the rest censored), inner slice "
@@ -206,9 +206,15 @@ def section():
                       ci(uu["ci"]["pinball85_diff_vs_MC98_90CI"]), ci(uu["ci"]["pinball85_diff_vs_LQR_90CI"])))
     w(tbl(rows2, ["method", "CV unseen pinball85", "fresh P50 MAE", "MedAE", "P85 cov", "pinball85", "P95 cov",
                   "UNSEEN pinball85", "UNSEEN CI vs MC x 9/8", "UNSEEN CI vs linear QR"]))
-    w("\nThe first F2 run had a small leak in one origin feature (`team_pace` taken from the version's first task row, "
-      "which can start after the origin). It was fixed and everything re-run; only the fixed run is reported. The "
-      "Monte Carlo baselines use no learned features and were unaffected.\n")
+    w("\n**The 2020 finish-date holdout was scored twice.** The first F2 run had a small leak in one origin feature "
+      "(`team_pace` taken from the version's first task row, which can start after the origin), and that run had "
+      "already scored the 2020 origins once before the leak was found. Its 2020 results (kept out of the repository, "
+      "`f2_r2_leaky_teampace.json`): UNSEEN pinball85 Monte Carlo x 9/8 45.8, linear QR 24.4, direct LightGBM 21.3; "
+      "the candidate picked by CV was the direct LightGBM, and it was not recommended (its CI against linear QR "
+      "crossed zero). The leak was then fixed and everything re-run from the search onwards with the same rule; the "
+      "table above is that second run. Its CV picked the same candidate and reached the same decision, so the leak did "
+      "not change what was chosen, but the 2020 F2 numbers above are a second look at those origins, not an untouched "
+      "holdout. The Monte Carlo baselines use no learned features and were identical in both runs.\n")
     # ---- caveats
     w("### R2.10 Bugs found during the run, and caveats\n")
     Y = json.load(open(os.path.join(O, "year_sensitivity.json"))) if os.path.exists(os.path.join(O, "year_sensitivity.json")) else {}
@@ -232,7 +238,7 @@ def section():
       "quantile transform mapped a `year` larger than any training year to +5.2 sd. Neural inputs are now clipped to "
       "the training range before the transform. TabM and FT-Transformer CV were re-run, and the bad fold records are "
       "kept, marked superseded, in `ml/out/r2/superseded/` and the run log.")
-    w("- **F2 feature leak (fixed before the fresh pass).** See R2.9.\n")
+    w("- **F2 feature leak (found after the 2020 F2 origins had been scored once; fixed and re-run).** See R2.9.\n")
     w("- CPU only (4 cores). TabM ran with 16 ensemble members instead of 32, FT-Transformer used narrow widths, and "
       "neural search trials had a 25-minute cap. GPU-scale tuning could move the neural results.\n"
       "- The CV fold with cut 2018-07 is hard for every model (unseen logMAE ~1.26-1.28). Fold-to-fold spread is larger "

@@ -123,6 +123,9 @@ export interface McSettings {
   calibration_factor?: RationalSetting;
   scope_mode?: "none" | "recent";
   scope_recent_days?: number;
+  /** 27.1 (1.6.0): "learned" (default) maps raw days onto the learned finish-date model when it applies, else the
+   * factor; "factor" always uses calibration_factor (7.6) and keeps the size-class ageing sample (19.2). */
+  correction?: "learned" | "factor";
   /** Conformal factor for milestone forecasts (section 19.3); default MILESTONE_FACTOR. Read only by milestoneForecast. */
   milestone_factor?: RationalSetting;
 }
@@ -258,6 +261,12 @@ export interface MonteCarloResult {
   scope_sampling: boolean;
   horizon_days: number;
   calibration_factor: Frac;
+  /** 27.1: which correction produced the corrected days. */
+  correction: "learned" | "factor";
+  /** Why the learned model did not apply (null when it did). */
+  correction_note: string | null;
+  /** The learned model's P50 / P85 / P95 in working days after as_of (null when it did not apply). */
+  learned_days: number[] | null;
   unfinished_runs: number;
   p50_days_raw: number | null;
   p50_days: number | null;

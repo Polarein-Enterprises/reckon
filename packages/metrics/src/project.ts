@@ -24,6 +24,7 @@ export interface ResolvedSettings {
     calibration_factor: Rational;
     scope_mode: "none" | "recent";
     scope_recent_days: number;
+    correction: "learned" | "factor";
   };
   health: { spi_on_track: Rational; spi_at_risk: Rational; p85_overrun_at_risk: Rational };
   ewma_alpha: Rational;
@@ -41,6 +42,7 @@ export const DEFAULT_SETTINGS = {
     calibration_factor: "9/8",
     scope_mode: "none",
     scope_recent_days: 10,
+    correction: "learned",
   },
   health: { spi_on_track: "19/20", spi_at_risk: "17/20", p85_overrun_at_risk: "1/10" },
   ewma_alpha: "1/10",
@@ -67,6 +69,7 @@ export function resolveSettings(s: ProjectInput["settings"] = {}): ResolvedSetti
       calibration_factor: Rational.from(mc.calibration_factor),
       scope_mode: scopeMode,
       scope_recent_days: intOf(mc.scope_recent_days, "mc.scope_recent_days"),
+      correction: mc.correction === "factor" ? "factor" : "learned",
     },
     health: {
       spi_on_track: Rational.from(h.spi_on_track),

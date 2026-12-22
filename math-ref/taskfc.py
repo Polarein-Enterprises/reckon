@@ -14,6 +14,7 @@ from metrics import (
     Project, ceil_frac, chance_display, compute_progress, d, fmt2, frac, history, iso,
     quantile_type1, round_half_even, sqrt_floor,
 )
+import learned
 from rng import Sfc32
 from score import effort_units, size_class
 
@@ -157,12 +158,21 @@ def ageing_wip(inp: dict) -> dict:
     pr, prs = _projects(inp)
     cache: dict = {}
     units = effort_units({"tasks": pr.tasks})["units_cu"]
+    use_model = pr.settings["mc"]["correction"] == "learned"
+    ws = learned.Workspace(prs) if use_model else None
     rows = []
     for t in sorted(pr.items, key=lambda t: t["id"]):
         if t["status"] == "done" or not t.get("started_date"):
             continue
         cls = size_class(units[t["id"]])
         age = pr.cal.index(d(t["started_date"]), pr.as_of)
+        if use_model:  # 27.2: the learned duration model replaces the size-class sample
+            p50, p85 = learned.duration_quantiles(learned.duration_features(pr, ws, t))
+            band = "above_p85" if age > p85 else "p50_to_p85" if age > p50 else "below_p50"
+            rows.append({"task_id": t["id"], "status": t["status"], "size_class": cls, "age_days": age,
+                         "source": "learned", "p50_days": p50, "p85_days": p85, "band": band,
+                         "ageing": band == "above_p85"})
+            continue
         source, sample = _pool(pr, prs, cls, AGEING_MIN_COMPLETED, cache)
         if sample is None:
             rows.append({"task_id": t["id"], "status": t["status"], "size_class": cls, "age_days": age,

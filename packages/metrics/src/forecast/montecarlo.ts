@@ -9,6 +9,7 @@ import { Project } from "../project";
 import { Rational, int, probabilityDisplay, quantileType1 } from "../rational";
 import { Sfc32, mcSeed } from "../rng";
 import type { History } from "../throughput";
+import { finishFeatures, finishQuantiles, learnedMap } from "../learned";
 import type { MonteCarloResult, Unavailable } from "../types";
 
 /** Marker for a run that did not finish within the horizon. */
@@ -117,9 +118,31 @@ export function forecastMonteCarlo(
   const useScope = recentSum > 0;
   const seed = mcSeed(pr.id, pr.asOfIso);
   const raw = simulate({ remainingC, doneC: h.doneC, addedRecentC: useScope ? recent : null, runs, horizon, seed });
-  const durs = correctDurations(raw, factor);
-  const srt = sortedWithInf(durs);
   const srtRaw = sortedWithInf(raw);
+  // Correction (27.1): the learned finish-date model when it applies, else the conformal factor of 7.6.
+  let correction: "learned" | "factor" = "factor";
+  let note: string | null = "setting";
+  let learnedDays: number[] | null = null;
+  let durs: Int32Array | null = null;
+  if (s.correction === "learned") {
+    const f = finishFeatures(pr);
+    const anchors = [P50, P85, P95].map((p) => quantileType1(srtRaw, p));
+    if (f.x === null) note = f.reason;
+    else if (anchors.includes(INF)) note = "learned_runs_unfinished";
+    else {
+      learnedDays = finishQuantiles(f.x);
+      const g = learnedMap(anchors, learnedDays);
+      durs = new Int32Array(raw.length);
+      for (let i = 0; i < raw.length; i++) {
+        const x = raw[i] as number;
+        durs[i] = x === BEYOND_HORIZON ? BEYOND_HORIZON : g(x);
+      }
+      correction = "learned";
+      note = null;
+    }
+  }
+  if (durs === null) durs = correctDurations(raw, factor);
+  const srt = sortedWithInf(durs);
   let unfinished = 0;
   for (let i = 0; i < raw.length; i++) if (raw[i] === BEYOND_HORIZON) unfinished++;
 
@@ -158,6 +181,9 @@ export function forecastMonteCarlo(
     scope_sampling: useScope,
     horizon_days: horizon,
     calibration_factor: factor.toString(),
+    correction,
+    correction_note: note,
+    learned_days: learnedDays,
     unfinished_runs: unfinished,
     p50_days_raw: q(srtRaw, P50),
     p50_days: p50,

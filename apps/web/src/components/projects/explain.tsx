@@ -146,6 +146,14 @@ export function plannedExplain(h: ProjectHeaderDTO, baseline: BaselineDTO | null
   };
 }
 
+/** Why the learned finish-date model (MATH_SPEC 27.1) was not used; the factor applies instead. */
+const LEARNED_NOT_USED: Record<string, string> = {
+  learned_too_few_done: "Not used yet: needs 5 finished tasks",
+  learned_too_few_remaining: "Not used: fewer than 3 tasks left",
+  learned_no_recent_completions: "Not used: nothing finished in the last 60 working days",
+  learned_runs_unfinished: "Not used: some runs never finish",
+};
+
 export function forecastExplain(h: ProjectHeaderDTO, cal: CalibrationDTO, asOf: string): ExplainProps {
   const fe = h.explain.forecast;
   const fc = h.forecasts;
@@ -162,7 +170,13 @@ export function forecastExplain(h: ProjectHeaderDTO, cal: CalibrationDTO, asOf: 
     steps.push({ label: "85% done by", value: <span className="forecast">{formatDay(mc.p85Date)}</span> });
     steps.push({ label: "95% done by", value: <span className="forecast">{formatDay(mc.p95Date)}</span> });
     if (mc.chance && h.project.targetDate) steps.push({ label: `Chance by ${formatDay(h.project.targetDate)}`, value: <span className="forecast">{mc.chance.text}</span> });
-    steps.push({ label: "Calibration factor", value: `${fraction(mc.calibrationFactor)}, ${mc.calibrationSource}` });
+    if (mc.correction === "learned") {
+      steps.push({ label: "Correction", value: "Learned model (finished releases in public Jira projects)" });
+    } else {
+      steps.push({ label: "Calibration factor", value: `${fraction(mc.calibrationFactor)}, ${mc.calibrationSource}` });
+      const why = LEARNED_NOT_USED[mc.correctionNote ?? ""];
+      if (why) steps.push({ label: "Learned model", value: why });
+    }
     method = `${method}${fe.monte_carlo?.scope_sampling ? ", scope growth sampled" : ", scope growth not sampled"}`;
   } else if (fc.primary === "ev_pace" && fc.evPace) {
     steps.push({ label: "Pace, SPI(t)", value: `${fc.evPace.paceDisplay ?? "—"}×` });
@@ -180,7 +194,11 @@ export function forecastExplain(h: ProjectHeaderDTO, cal: CalibrationDTO, asOf: 
     asOf,
     footnote: (
       <>
-        {calendarLine(h)} {fc.primary === "monte_carlo" ? "Each run replays real days from the recent history until the remaining points are done; dates are working days after today." : null}
+        {calendarLine(h)} {fc.primary === "monte_carlo"
+          ? fc.monteCarlo?.correction === "learned"
+            ? "Each run replays real days from the recent history until the remaining points are done. A model learned from finished releases then sets the 50%, 85% and 95% dates, keeping the runs' order; dates are working days after today."
+            : "Each run replays real days from the recent history until the remaining points are done; dates are working days after today."
+          : null}
         {fc.primary === "ewma" ? " A rough estimate: a range appears after 10 completed tasks or 3 weeks of history." : null}
         <span className="mt-1 block">{cal.text}</span>
       </>

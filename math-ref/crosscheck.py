@@ -654,7 +654,7 @@ def main() -> int:
         got = json.load(fh)
 
     bad = []
-    stats = {"errors_both": 0, "mc_primary": 0, "beyond_horizon": 0}
+    stats = {"errors_both": 0, "mc_primary": 0, "beyond_horizon": 0, "learned": 0}
     avail: dict[str, list[int]] = {}
     for c in cases:
         e, g = expected[c["id"]], got.get(c["id"])
@@ -679,12 +679,13 @@ def main() -> int:
         if c["fn"] == "analyzeProject" and e["forecast"]["primary"] == "monte_carlo":
             stats["mc_primary"] += 1
             stats["beyond_horizon"] += e["forecast"]["monte_carlo"]["unfinished_runs"] > 0
+            stats["learned"] += e["forecast"]["monte_carlo"]["correction"] == "learned"
     if "--keep" in sys.argv:
         print(f"inputs kept in {tmp}")
     else:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"crosscheck: seed {seed!r}, {n} projects, {len(cases)} cases "
-          f"({stats['mc_primary']} with Monte Carlo primary, {stats['beyond_horizon']} with beyond-horizon runs, "
+          f"({stats['mc_primary']} with Monte Carlo primary ({stats['learned']} with the learned correction of 27.1), {stats['beyond_horizon']} with beyond-horizon runs, "
           f"{stats['errors_both']} rejected by both); python {t_py:.1f}s, typescript {t_ts:.1f}s")
     print("available (computed) / total: " + ", ".join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(avail.items())))
     if bad:

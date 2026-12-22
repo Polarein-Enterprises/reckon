@@ -1,6 +1,6 @@
 {
   "category": "monte_carlo",
-  "description": "Long history: only the last 60 working days are sampled.",
+  "description": "Long history: only the last 60 working days are sampled. Correction pinned to the factor (7.6); section 27 covers the learned default.",
   "expected": {
     "as_of": "2026-03-31",
     "cycle_time": {
@@ -107,6 +107,8 @@
       "monte_carlo": {
         "available": true,
         "calibration_factor": "9/8",
+        "correction": "factor",
+        "correction_note": "setting",
         "histogram": [
           [
             14,
@@ -282,6 +284,7 @@
           ]
         ],
         "horizon_days": 2000,
+        "learned_days": null,
         "p50_date": "2026-05-18",
         "p50_days": 34,
         "p50_days_raw": 30,
@@ -585,6 +588,7 @@
     "schema": "reckon.project.v1",
     "settings": {
       "mc": {
+        "correction": "factor",
         "runs": 2000
       }
     },
@@ -2512,5 +2516,5 @@
       }
     ]
   },
-  "spec_version": "1.5.1"
+  "spec_version": "1.6.0"
 }

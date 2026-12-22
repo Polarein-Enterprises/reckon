@@ -32,6 +32,8 @@
       "monte_carlo": {
         "available": true,
         "calibration_factor": "9/8",
+        "correction": "factor",
+        "correction_note": "learned_too_few_done",
         "histogram": [
           [
             3,
@@ -715,6 +717,7 @@
           ]
         ],
         "horizon_days": 2000,
+        "learned_days": null,
         "p50_date": "2026-03-30",
         "p50_days": 39,
         "p50_days_raw": 34,
@@ -997,5 +1000,5 @@
       }
     ]
   },
-  "spec_version": "1.5.1"
+  "spec_version": "1.6.0"
 }

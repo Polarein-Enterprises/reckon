@@ -126,8 +126,8 @@ export async function projectMeasuresFor(
 const engineStatus = (s: string) => (s === "backlog" ? "todo" : s);
 
 /**
- * The workspace's other projects as `reckon.project.v1` inputs carrying only what the size-class samples read
- * (tasks with size, points and dates; same as-of and calendar), in one query. Read under the caller's RLS context,
+ * The workspace's other projects as `reckon.project.v1` inputs carrying only what the size-class samples and the
+ * learned duration model's workspace inputs read (27.2: tasks with size, points, dates and assignees; same as-of and calendar), in one query. Read under the caller's RLS context,
  * so a guest's pool holds only the projects they can see. Dates after as-of are dropped (the pool is not replayed).
  */
 export async function loadPoolInputs(tx: Tx, built: BuiltInput): Promise<ProjectInput[]> {
@@ -143,9 +143,13 @@ export async function loadPoolInputs(tx: Tx, built: BuiltInput): Promise<Project
     created_at: Date | string;
     started_at: Date | string | null;
     completed_at: Date | string | null;
+    assignees: string[] | null;
   }>(sql`
     select t.project_id, t.id, t.parent_id, t.status::text as status, t.size::text as size,
-           t.estimate_points::text as estimate_points, t.created_at, t.started_at, t.completed_at
+           t.estimate_points::text as estimate_points, t.created_at, t.started_at, t.completed_at,
+           -- 27.2 reads each person's pace and work in progress across the projects it is given
+           coalesce((select array_agg(ta.person_id::text order by ta.person_id)
+                     from task_assignees ta where ta.workspace_id = t.workspace_id and ta.task_id = t.id), '{}') as assignees
     from tasks t
     where t.workspace_id = ${p.workspaceId} and t.project_id <> ${p.id} and t.deleted_at is null and t.status <> 'cancelled'
     order by t.project_id, t.id`);
@@ -168,6 +172,7 @@ export async function loadPoolInputs(tx: Tx, built: BuiltInput): Promise<Project
       created_date: created,
       started_date: started !== null && started <= asOf ? started : null,
       completed_date: doneNow ? completed : null,
+      assignees: r.assignees ?? [],
     });
     byProject.set(r.project_id, list);
   }
@@ -250,7 +255,12 @@ export function dueChanceDTO(r: TaskChanceRow): TaskDueChanceDTO {
 export function ageingDTO(r: AgeingResult["tasks"][number]): TaskAgeingDTO {
   const open = `Open ${plural(r.age_days, "working day", "working days")}`;
   let text: string | null = null;
-  if (r.band === "above_p85") text = `${open}; 85% of finished ${r.size_class} tasks took ${r.p85_days} or fewer.`;
+  // 27.2: the learned model predicts this task's time from its own inputs, not from tasks of its size.
+  if (r.source === "learned") {
+    if (r.band === "above_p85") text = `${open}; tasks like this finish within ${plural(r.p85_days ?? 0, "working day", "working days")} 85% of the time.`;
+    else if (r.band === "p50_to_p85") text = `${open}; half of tasks like this finish within ${plural(r.p50_days ?? 0, "working day", "working days")}.`;
+    else if (r.band === "below_p50") text = `${open}, within the usual time for a task like this.`;
+  } else if (r.band === "above_p85") text = `${open}; 85% of finished ${r.size_class} tasks took ${r.p85_days} or fewer.`;
   else if (r.band === "p50_to_p85") text = `${open}; half of finished ${r.size_class} tasks took ${r.p50_days} or fewer.`;
   else if (r.band === "below_p50") text = `${open}, within the usual time for ${r.size_class} tasks.`;
   return {

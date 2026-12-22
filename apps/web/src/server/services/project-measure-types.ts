@@ -35,7 +35,7 @@ export interface TaskDueChanceDTO {
   explanation: string | null;
 }
 
-/** 19.2: age against the size class's finished tasks. */
+/** 19.2: age against P50 / P85 from the learned duration model (27.2), or the size class's finished tasks. */
 export interface TaskAgeingDTO {
   specSection: "19.2";
   band: "below_p50" | "p50_to_p85" | "above_p85" | null;
@@ -45,7 +45,7 @@ export interface TaskAgeingDTO {
   p50Days: number | null;
   p85Days: number | null;
   sizeClass: string;
-  source: "project" | "workspace" | null;
+  source: "project" | "workspace" | "learned" | null;
   /** e.g. "Open 9 working days; 85% of finished M tasks took 8 or fewer." Null without history. */
   text: string | null;
 }

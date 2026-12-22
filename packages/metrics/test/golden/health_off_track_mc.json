@@ -1,6 +1,6 @@
 {
   "category": "health",
-  "description": "P85 far past target (more than 10% of planned duration): off track.",
+  "description": "P85 far past target (more than 10% of planned duration): off track. Correction pinned to the factor (7.6); section 27 covers the learned default.",
   "expected": {
     "as_of": "2026-02-13",
     "cycle_time": {
@@ -52,6 +52,8 @@
       "monte_carlo": {
         "available": true,
         "calibration_factor": "9/8",
+        "correction": "factor",
+        "correction_note": "setting",
         "histogram": [
           [
             52,
@@ -251,6 +253,7 @@
           ]
         ],
         "horizon_days": 2000,
+        "learned_days": null,
         "p50_date": "2026-06-02",
         "p50_days": 76,
         "p50_days_raw": 67,
@@ -461,6 +464,7 @@
     "schema": "reckon.project.v1",
     "settings": {
       "mc": {
+        "correction": "factor",
         "runs": 1000
       }
     },
@@ -1828,5 +1832,5 @@
       }
     ]
   },
-  "spec_version": "1.5.1"
+  "spec_version": "1.6.0"
 }

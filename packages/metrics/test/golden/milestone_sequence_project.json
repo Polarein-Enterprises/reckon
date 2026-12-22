@@ -1,6 +1,6 @@
 {
   "category": "milestone_forecast",
-  "description": "The project report for the same input: its raw Monte Carlo P85 equals Launch's raw P85; the project uses the project factor 9/8, milestones 19/10.",
+  "description": "The project report for the same input: its raw Monte Carlo P85 equals Launch's raw P85; the project uses the project factor 9/8, milestones 19/10. Correction pinned to the factor (7.6); section 27 covers the learned default.",
   "expected": {
     "as_of": "2026-02-13",
     "cycle_time": {
@@ -53,6 +53,8 @@
       "monte_carlo": {
         "available": true,
         "calibration_factor": "9/8",
+        "correction": "factor",
+        "correction_note": "setting",
         "histogram": [
           [
             5,
@@ -192,6 +194,7 @@
           ]
         ],
         "horizon_days": 2000,
+        "learned_days": null,
         "p50_date": "2026-03-09",
         "p50_days": 15,
         "p50_days_raw": 13,
@@ -435,6 +438,7 @@
     "schema": "reckon.project.v1",
     "settings": {
       "mc": {
+        "correction": "factor",
         "runs": 2000
       }
     },
@@ -1066,5 +1070,5 @@
       }
     ]
   },
-  "spec_version": "1.5.1"
+  "spec_version": "1.6.0"
 }

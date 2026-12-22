@@ -34,7 +34,12 @@ w("> **Round 2 (22 Dec 2026)** benchmarked 12 models (LightGBM, XGBoost, CatBoos
   "FT-Transformer, two survival models, ridge, Reckon's current methods) with grouped time-series CV and one fresh "
   "2020 holdout. Its answer and every table are in the **Round 2** section at the end. Short version: for task time "
   "nothing beats ridge with confidence, and ridge beats Reckon's median-by-size. For finish dates, a linear quantile "
-  "regression roughly halves the P85 loss of Monte Carlo x 9/8, whose P85 held only 60% in 2020.\n")
+  "regression roughly halves the P85 loss of Monte Carlo x 9/8, whose P85 held only 60% in 2020. One caveat: the 2020 "
+  "finish-date origins were scored once before a small feature leak was fixed (R2.9).\n")
+w("> **Round 3 (22 Dec 2026)** built only the winners into Reckon's engine (MATH_SPEC 1.6.0, section 27), each in "
+  "place of the current method: the linear quantile regression now sets the finish-date P50/P85/P95 (factor 9/8 only "
+  "as the fallback for projects with too little history), and ridge sets the ageing chart's P50/P85. Both were refitted "
+  "on inputs Reckon stores and still beat the current methods on unseen projects. See the **Round 3** section at the end.\n")
 w("## 1. Summary (round 1)\n")
 A, B = f1["test"]["TEST_A (time split, seen workspaces)"], f1["test"]["TEST_B (time split + held-out workspaces)"]
 t2 = f2["test"]
@@ -263,5 +268,10 @@ if os.path.exists(os.path.join(HERE, "out", "r2", "f1_fresh.json")):
     _r2 = _iu.module_from_spec(_spec)
     _spec.loader.exec_module(_r2)
     L.append("\n" + _r2.section())
+    if os.path.exists(os.path.join(HERE, "out", "r2", "production_checks.json")):
+        _spec3 = _iu.spec_from_file_location("r3report", os.path.join(HERE, "r2", "18_report_r3.py"))
+        _r3 = _iu.module_from_spec(_spec3)
+        _spec3.loader.exec_module(_r3)
+        L.append("\n" + _r3.section())
 open(os.path.join(HERE, "reports", "REPORT.md"), "w").write("\n".join(L))
 print("wrote REPORT.md", sum(len(x) for x in L))

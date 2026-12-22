@@ -317,6 +317,10 @@ export interface ProjectHeaderDTO {
       unfinishedRuns: number;
       calibrationFactor: string;
       calibrationSource: string;
+      /** 27.1: "learned" when the learned finish-date model set the quantiles, else "factor". */
+      correction: "learned" | "factor";
+      /** Why the learned model did not apply (null when it did). */
+      correctionNote: string | null;
       /** Quantile dot plot (Kay et al. 2016): 20 type-1 quantiles of the corrected durations at
        * p = 1/40, 3/40, ..., 39/40, so each dot is 5% of the simulated runs. `days`/`date` null
        * for a quantile beyond the 8-year horizon. */
@@ -633,6 +637,8 @@ export function buildHeader(rows: ProjectRows, m: ProjectMetrics, s: ForecastSum
             unfinishedRuns: mc.unfinished_runs,
             calibrationFactor: mc.calibration_factor,
             calibrationSource: rows.workspace.calibrationFactor ? `from ${rows.workspace.calibrationForecasts} of your forecasts` : "default from backtest",
+            correction: mc.correction,
+            correctionNote: mc.correction_note,
             dots: pr ? quantileDots(mc.histogram ?? [], mc.runs, (k) => isoDate(pr.cal.add(pr.asOf, k))) : [],
           }
         : null,

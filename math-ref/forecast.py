@@ -12,6 +12,7 @@ from metrics import (
     compute_stale, compute_throughput, d, frac, history, iso, probability_display, quantile_type1,
 )
 from rng import Sfc32
+import learned
 
 QUANTILES = {"p50": F(1, 2), "p85": F(17, 20), "p95": F(19, 20)}
 
@@ -67,14 +68,30 @@ def forecast_monte_carlo(pr: Project, h: dict, remaining_c: int, done_items_tota
     use_scope = sum(recent) > 0
     seed = mc_seed(pr)
     raw = simulate(remaining_c, h["done_c"], recent if use_scope else None, runs, horizon, seed)
-    # Conformal correction (section 7.6): corrected = ceil(factor * raw). None stays None.
-    durs = [None if x is None else ceil_frac(factor * x) for x in raw]
     INF = 10 ** 9
-    srt = sorted(x if x is not None else INF for x in durs)
     srt_raw = sorted(x if x is not None else INF for x in raw)
+    # Correction (27.1): the learned finish-date model maps raw days onto its quantiles; when it does not apply,
+    # the conformal factor of 7.6: corrected = ceil(factor * raw). None stays None.
+    correction, reason, learned_days = "factor", None, None
+    if s["correction"] == "learned":
+        x, reason = learned.finish_features(pr)
+        anchors = [quantile_type1(srt_raw, p) for p in QUANTILES.values()]
+        if x is not None and INF in anchors:
+            x, reason = None, "learned_runs_unfinished"
+        if x is not None:
+            learned_days = learned.finish_quantiles(x)
+            g = learned.learned_map(anchors, learned_days)
+            durs = [None if v is None else g(v) for v in raw]
+            correction, reason = "learned", None
+    else:
+        reason = "setting"
+    if correction == "factor":
+        durs = [None if v is None else ceil_frac(factor * v) for v in raw]
+    srt = sorted(x if x is not None else INF for x in durs)
     out = {"available": True, "runs": runs, "seed": seed, "window_days": len(h["done_c"]),
            "scope_mode": s["scope_mode"], "scope_sampling": use_scope, "horizon_days": horizon,
-           "calibration_factor": frac(factor), "unfinished_runs": sum(1 for x in raw if x is None)}
+           "calibration_factor": frac(factor), "correction": correction, "correction_note": reason,
+           "learned_days": learned_days, "unfinished_runs": sum(1 for x in raw if x is None)}
     for name, p in QUANTILES.items():
         k = quantile_type1(srt, p)
         kr = quantile_type1(srt_raw, p)

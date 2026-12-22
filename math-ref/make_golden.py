@@ -20,7 +20,7 @@ from taskfc import ageing_wip, milestone_forecast, task_chance, throughput_predi
 from team import critical_path, work_concentration, workload_balance
 
 # MATH_SPEC.md version these goldens encode; must equal SPEC_VERSION in packages/metrics/src/index.ts.
-SPEC_VERSION = "1.5.1"
+SPEC_VERSION = "1.6.0"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "packages", "metrics", "test", "golden")
 
@@ -280,32 +280,32 @@ case("throughput_no_history", "throughput", "as_of before the start date: no his
 
 # ---------------------------------------------------------------- forecasts
 mc1 = generated(24, 18, "2026-02-13", "golden-mc1")
-case("mc_basic_fixed_seed", "monte_carlo", "Monte Carlo with 2,000 runs, 30-day history, no scope growth.",
-     "analyzeProject", P(mc1, "2026-02-13", settings={"mc": {"runs": 2000}}))
-case("mc_default_10000_runs", "monte_carlo", "Same project with the default 10,000 runs.", "analyzeProject",
-     P(mc1, "2026-02-13"))
+case("mc_basic_fixed_seed", "monte_carlo", "Monte Carlo with 2,000 runs, 30-day history, no scope growth. Correction pinned to the factor (7.6); section 27 covers the learned default.",
+     "analyzeProject", P(mc1, "2026-02-13", settings={"mc": {"runs": 2000, "correction": "factor"}}))
+case("mc_default_10000_runs", "monte_carlo", "Same project with the default 10,000 runs. Correction pinned to the factor (7.6); section 27 covers the learned default.", "analyzeProject",
+     P(mc1, "2026-02-13", settings={"mc": {"correction": "factor"}}))
 mc2 = generated(30, 25, "2026-02-27", "golden-mc2", add_after=8)
 mc2_base = baseline_from([t for t in mc2 if not t["id"].startswith("a")])
 case("mc_scope_growth_default", "monte_carlo",
-     "Items created after the baseline date. Default scope_mode 'none': only known remaining scope is simulated.",
-     "analyzeProject", P(mc2, "2026-02-27", baseline=mc2_base, settings={"mc": {"runs": 2000}}))
+     "Items created after the baseline date. Default scope_mode 'none': only known remaining scope is simulated. Correction pinned to the factor (7.6); section 27 covers the learned default.",
+     "analyzeProject", P(mc2, "2026-02-27", baseline=mc2_base, settings={"mc": {"runs": 2000, "correction": "factor"}}))
 case("mc_scope_recent", "monte_carlo",
-     "scope_mode 'recent': each simulated day also adds scope drawn from the last 10 working days.",
+     "scope_mode 'recent': each simulated day also adds scope drawn from the last 10 working days. Correction pinned to the factor (7.6); section 27 covers the learned default.",
      "analyzeProject", P(mc2, "2026-02-27", baseline=mc2_base,
-                         settings={"mc": {"runs": 2000, "scope_mode": "recent"}}))
-case("mc_uncorrected_factor_1", "monte_carlo", "calibration_factor 1: raw and corrected quantiles are equal.",
-     "analyzeProject", P(mc1, "2026-02-13", settings={"mc": {"runs": 2000, "calibration_factor": "1/1"}}))
+                         settings={"mc": {"runs": 2000, "scope_mode": "recent", "correction": "factor"}}))
+case("mc_uncorrected_factor_1", "monte_carlo", "calibration_factor 1: raw and corrected quantiles are equal. Correction pinned to the factor (7.6); section 27 covers the learned default.",
+     "analyzeProject", P(mc1, "2026-02-13", settings={"mc": {"runs": 2000, "calibration_factor": "1/1", "correction": "factor"}}))
 mc3 = generated(80, 40, "2026-03-31", "golden-mc3", first_day="2026-01-05")
-case("mc_window_60_days", "monte_carlo", "Long history: only the last 60 working days are sampled.",
-     "analyzeProject", P(mc3, "2026-03-31", target="2026-04-17", settings={"mc": {"runs": 2000}}))
+case("mc_window_60_days", "monte_carlo", "Long history: only the last 60 working days are sampled. Correction pinned to the factor (7.6); section 27 covers the learned default.",
+     "analyzeProject", P(mc3, "2026-03-31", target="2026-04-17", settings={"mc": {"runs": 2000, "correction": "factor"}}))
 mc4 = generated(6, 30, "2026-02-27", "golden-mc4", add_after=40)
 case("mc_not_converging", "monte_carlo",
      "Scope is added faster than work is done: many runs hit the horizon and P85/P95 are null ('beyond horizon').",
      "analyzeProject", P(mc4, "2026-02-27", baseline=baseline_from([t for t in mc4 if not t["id"].startswith("a")]),
        settings={"mc": {"runs": 500, "horizon": 250, "scope_mode": "recent"}}))
 mc5 = generated(12, 10, "2026-01-09", "golden-mc5")
-case("mc_eligible_by_count", "monte_carlo", "12 items done in 5 working days: eligible by item count.",
-     "analyzeProject", P(mc5, "2026-01-09", settings={"mc": {"runs": 1000}}))
+case("mc_eligible_by_count", "monte_carlo", "12 items done in 5 working days: eligible by item count. Correction pinned to the factor (7.6); section 27 covers the learned default.",
+     "analyzeProject", P(mc5, "2026-01-09", settings={"mc": {"runs": 1000, "correction": "factor"}}))
 ew = generated(4, 12, "2026-01-13", "golden-ew")
 case("forecast_ewma_fallback", "ewma", "7 working days, 4 items done, no baseline: EWMA rough estimate.",
      "analyzeProject", P(ew, "2026-01-13"))
@@ -330,17 +330,45 @@ case("forecast_ev_pace_beyond_horizon", "ev_pace",
      "(80,000 working days) is beyond the horizon, so days, finish index and date are null.", "analyzeProject",
      P(evb, "2026-02-02", target=None, baseline=baseline_from(evb, target=None)))
 
+# ---------------------------------------------------------------- 27.1 learned finish date (1.6.0)
+case("learned_finish_basic", "learned_forecast",
+     "Default correction 'learned' (27.1): 24 items done, 18 open. The item-count simulation (seed '|learned') gives "
+     "the model its B quantiles; the model's P50/P85/P95 become anchors of a monotone map from raw simulated days, "
+     "so each quantile's date is the model's and the histogram and chance by target keep the simulation's shape.",
+     "analyzeProject", P(mc1, "2026-02-13", settings={"mc": {"runs": 2000}}))
+case("learned_finish_scope_recent", "learned_forecast",
+     "Learned correction with scope sampling 'recent': the raw runs include added scope; the map still sends raw "
+     "P50/P85/P95 to the model's quantiles.",
+     "analyzeProject", P(mc2, "2026-02-27", baseline=mc2_base, settings={"mc": {"runs": 2000, "scope_mode": "recent"}}))
+lf_few = generated(4, 12, "2026-02-13", "golden-lf1")
+case("learned_finish_too_few_done", "learned_forecast",
+     "4 items done (the model needs 5): Monte Carlo is eligible by history days, so the factor 9/8 applies and "
+     "correction_note says learned_too_few_done.",
+     "analyzeProject", P(lf_few, "2026-02-13", settings={"mc": {"runs": 1000}}))
+lf_rem = generated(20, 2, "2026-02-13", "golden-lf2")
+case("learned_finish_too_few_remaining", "learned_forecast",
+     "2 items open (the model needs 3): the factor 9/8 applies, correction_note learned_too_few_remaining.",
+     "analyzeProject", P(lf_rem, "2026-02-13", settings={"mc": {"runs": 1000}}))
+lf_idle = generated(12, 10, "2026-01-16", "golden-lf3", first_day="2026-01-05")
+case("learned_finish_no_recent", "learned_forecast",
+     "Every completion is more than 60 working days before as_of: the points simulation is not eligible either "
+     "(no completions in its window), so the forecast falls to the next method.",
+     "analyzeProject", P(lf_idle, Calendar(CAL).add(date(2026, 1, 16), 61).isoformat(), target="2026-09-30"))
+
 # ---------------------------------------------------------------- health
 h_on = generated(25, 10, "2026-02-13", "golden-h1")
-case("health_on_track", "health", "P85 on or before target: on track.", "analyzeProject",
-     P(h_on, "2026-02-13", settings={"mc": {"runs": 1000}}))
+case("health_on_track", "health", "P85 on or before target: on track. Correction pinned to the factor (7.6); section 27 covers the learned default.", "analyzeProject",
+     P(h_on, "2026-02-13", settings={"mc": {"runs": 1000, "correction": "factor"}}))
 h_risk = generated(25, 60, "2026-02-13", "golden-h2")
 case("health_at_risk", "health",
-     "P85 (22 working days) is 2 days past target; 2 <= 10% of the 49-day planned duration: at risk.",
+     "P85 (22 working days) is 2 days past target; 2 <= 10% of the 49-day planned duration: at risk. Correction pinned to the factor (7.6); section 27 covers the learned default.",
      "analyzeProject", P(mc1, "2026-02-13", target=Calendar(CAL).add(date(2026, 2, 13), 20).isoformat(),
-                         settings={"mc": {"runs": 2000}}))
-case("health_off_track_mc", "health", "P85 far past target (more than 10% of planned duration): off track.",
-     "analyzeProject", P(h_risk, "2026-02-13", target="2026-03-20", settings={"mc": {"runs": 1000}}))
+                         settings={"mc": {"runs": 2000, "correction": "factor"}}))
+case("health_off_track_mc", "health", "P85 far past target (more than 10% of planned duration): off track. Correction pinned to the factor (7.6); section 27 covers the learned default.",
+     "analyzeProject", P(h_risk, "2026-02-13", target="2026-03-20", settings={"mc": {"runs": 1000, "correction": "factor"}}))
+case("learned_health_on_track", "learned_forecast",
+     "Health from the learned P85 (8.2 reads the primary forecast's P85 as before).",
+     "analyzeProject", P(h_on, "2026-02-13", settings={"mc": {"runs": 1000}}))
 case("health_off_track_spi", "health", "No Monte Carlo (history too short), SPI(t) < 0.85: off track.",
      "analyzeProject", P(pv_tasks, "2026-01-28", baseline=pv_base, settings={"mc": {"min_history_days": 30}}))
 case("health_stale", "health", "No change for 6 working days: stale flag set (default threshold 5).",
@@ -814,11 +842,42 @@ case("task_chance_workspace_only", "task_chance",
      "The project alone (no second project): S has 2 finished tasks, so the S task has not enough history.",
      "taskChance", {**risk_in, "projects": [risk_p1]})
 ageing_p1 = P(risk_p1["tasks"] + [T("old", "in_progress", None, size="M", started=wd_back(RISK_ASOF, 9),
-                                    due="2026-04-03")], RISK_ASOF, pid="p1")
+                                    due="2026-04-03")], RISK_ASOF, pid="p1",
+              settings={"mc": {"correction": "factor"}})
 case("ageing_wip", "ageing",
      "Ageing chart: M P50 = 4, P85 = 8 working days (type 1 over 10 finished tasks); 'old' (age 9) is above P85, "
-     "x7 (age 7) between P50 and P85; the S task uses the workspace pool; L has fewer than 5 anywhere.",
+     "x7 (age 7) between P50 and P85; the S task uses the workspace pool; L has fewer than 5 anywhere. Correction pinned to the size-class sample; section 27 covers the learned default.",
      "ageingWip", {**risk_in, "projects": [ageing_p1, risk_p2]})
+
+# ---------------------------------------------------------------- 27.2 learned task duration (1.6.0)
+case("learned_ageing", "learned_ageing",
+     "Default correction 'learned' (27.2): each started task's P50/P85 come from the duration model, so every "
+     "started task has a band (even the L task with no size-class history).",
+     "ageingWip", {**risk_in, "projects": [P(ageing_p1["tasks"], RISK_ASOF, pid="p1"), risk_p2]})
+
+
+def LT(id, status, started, completed=None, title=None, assignee=None, pts=300, est=None, due=None, created="2026-01-05"):
+    t = T(id, status, pts, created=created, started=started, completed=completed, due=due,
+          assignees=[assignee] if assignee else None)
+    t.update(title=title, estimate_hours_c=est)
+    return t
+
+
+la_done = [LT(f"d{i}", "done", wd_back(RISK_ASOF, 40 - 3 * i), wd_back(RISK_ASOF, 38 - 3 * i - i % 3),
+              title="Fix the import of large files" if i % 2 else "Add export", assignee="u1" if i % 2 else "u2")
+           for i in range(12)]
+la_open = [LT("a_full", "in_progress", wd_back(RISK_ASOF, 6), title="Rework the billing page layout and tests",
+              assignee="u1", est=1600, due="2026-03-20", created="2026-02-02"),
+           LT("b_bare", "in_progress", wd_back(RISK_ASOF, 2), pts=None),
+           LT("c_old", "in_review", wd_back(RISK_ASOF, 30), title="Migrate", assignee="u2", due="2026-02-20")]
+la_events = [{"task_id": "a_full", "type": "assignee", "from": None, "to": "u1", "at": "2026-02-09T09:00:00Z",
+              "date": "2026-02-09"}]
+case("learned_ageing_inputs", "learned_ageing",
+     "27.2 inputs: a_full has an estimate, a due date, a title, an assignee with history and a first assignment "
+     "event; b_bare has no points, title or assignee (missing inputs sit at the training mean); c_old has a due "
+     "date already passed (slack clipped) and an age above its P85.",
+     "ageingWip", {"schema": "reckon.task_risk.v1", "project_id": "p1",
+                   "projects": [P(la_done + la_open, RISK_ASOF, events=la_events, pid="p1")]})
 
 # ---------------------------------------------------------------- 19.3 milestone forecasts
 ms_hist = generated(25, 0, "2026-02-13", "golden-ms")
@@ -838,8 +897,8 @@ case("milestone_sequence", "milestone_forecast",
      "milestoneForecast", P(ms_hist + ms_open, "2026-02-13", milestones=ms_list, settings={"mc": {"runs": 2000}}))
 case("milestone_sequence_project", "milestone_forecast",
      "The project report for the same input: its raw Monte Carlo P85 equals Launch's raw P85; the project uses "
-     "the project factor 9/8, milestones 19/10.",
-     "analyzeProject", P(ms_hist + ms_open, "2026-02-13", milestones=ms_list, settings={"mc": {"runs": 2000}}))
+     "the project factor 9/8, milestones 19/10. Correction pinned to the factor (7.6); section 27 covers the learned default.",
+     "analyzeProject", P(ms_hist + ms_open, "2026-02-13", milestones=ms_list, settings={"mc": {"runs": 2000, "correction": "factor"}}))
 case("milestone_unassigned_last", "milestone_forecast",
      "Two open items without a milestone go after every milestone; scope sampling 'recent' adds to the end too.",
      "milestoneForecast", P(ms_hist + ms_open + [T("u_1", "todo", 800, created="2026-02-10"), T("u_2", "todo", 800, ms="gone")],
