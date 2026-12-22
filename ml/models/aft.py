@@ -70,8 +70,10 @@ class HierAFT:
             gb = Xs.T @ g_mu / n
             gb[1:] += 2 * self.l2_beta * b[1:]
             gu = Z.T @ g_mu / n + 2 * pen * u / n
+            self.trace_.append(float(obj))
             return obj, np.concatenate([gb, gu, [g_ls / n]])
 
+        self.trace_ = []  # objective at every function evaluation (training loss curve)
         th0 = np.zeros(p + Z.shape[1] + 1)
         th0[0] = y[ev].mean() if ev.any() else y.mean()
         th0[-1] = np.log(y[ev].std() + 1e-3) if ev.sum() > 1 else 0.0
