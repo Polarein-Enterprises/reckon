@@ -34,6 +34,8 @@ FEATURES, ALL = feat.FEATURES, feat.ALL_FEATURES
 
 T_FIT, T_CAL, T_CUT, T_END = map(pd.Timestamp, ["2017-07-01", "2018-01-01", "2019-01-01", "2020-01-01"])
 TAUS = [0.1, 0.5, 0.85, 0.9]
+LAMS = [0.5, 2.0, 8.0, 32.0, 128.0]
+NS = [75, 150, 400]
 OUT = os.path.join(HERE, "out")
 SEED = 20261222
 LOG = []
@@ -228,16 +230,16 @@ def main(path="data/tasks.parquet", sample_frac=None):
     best = {}
     yc = np.log(cal.cycle_wd.to_numpy(float))
     tune = {}
-    for lam in [0.5, 2.0, 8.0, 32.0]:
+    for lam in LAMS:
         m = AFT(lam={"person": lam, "team": lam}).fit(A)
         tune[f"aft_lam_{lam}"] = pinball(yc, m.predict(cal)[0.5], .5)
         log("tune", f"aft lam={lam}", tune[f"aft_lam_{lam}"], f"{time.time() - t_start:.0f}s")
-    lam = min([0.5, 2.0, 8.0, 32.0], key=lambda l: tune[f"aft_lam_{l}"])
-    for n in [150, 400]:
+    lam = min(LAMS, key=lambda l: tune[f"aft_lam_{l}"])
+    for n in NS:
         m = GBM(n_estimators=n, taus=[0.5]).fit(A)
         tune[f"gbm_n_{n}"] = pinball(yc, m.predict(cal)[0.5], .5)
         log("tune", f"gbm n={n}", tune[f"gbm_n_{n}"])
-    n_est = min([150, 400], key=lambda n: tune[f"gbm_n_{n}"])
+    n_est = min(NS, key=lambda n: tune[f"gbm_n_{n}"])
     best.update(aft_lambda=lam, gbm_n_estimators=n_est)
     res["tuning_on_calib"] = tune
     res["chosen"] = best

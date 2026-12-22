@@ -109,7 +109,7 @@ def snapshot(state: dict, name: str | None = None) -> tuple[str, str]:
         lines += textwrap.wrap("NEXT: " + state["next_step"], 92)
     for b in (state.get("blockers") or []):
         lines += textwrap.wrap("BLOCKER: " + b, 92)
-    ax_a.text(0, 0.97, "\n".join(lines[:17]) or "(none)", fontsize=9.6, color=INK, va="top", family="DejaVu Sans")
+    ax_a.text(0, 0.97, "\n".join(lines[:24]) or "(none)", fontsize=9.6, color=INK, va="top", family="DejaVu Sans")
 
     # variables and weights
     vtop = top - 3.6 / fig_h
