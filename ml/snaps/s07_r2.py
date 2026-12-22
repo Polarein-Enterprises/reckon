@@ -66,6 +66,6 @@ def state(name, pct, analysis, nxt):
 
 if __name__ == "__main__":
     s = state(sys.argv[1], float(sys.argv[2]), sys.argv[3].split("|"), sys.argv[4] if len(sys.argv) > 4 else None)
-    png, js = snapshot(s, "r2_" + sys.argv[1].lower().replace(" ", "_")[:30])
+    png, js = snapshot(s, "r2_" + sys.argv[1].lower().replace(" ", "_").replace(",", "")[:30])
     print(png)
     print(json.dumps({k: s[k] for k in ("stage", "percent", "rows_used", "data_label", "metrics", "baselines")}, default=float))

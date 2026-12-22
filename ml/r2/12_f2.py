@@ -74,7 +74,7 @@ def origin_features(df, o):
                          log_age_wd=np.log1p(max(0, np.busday_count(g.t0.min().date(), oo.date()))),
                          log_scope60=np.log1p(int(((g.created >= oo - pd.Timedelta(days=84)) & (g.created < oo)).sum())),
                          mean_log_age_open=float(np.mean(np.log1p(age_open))) if len(started) else 0.0,
-                         team_pace=float(g.team_pace.iloc[0]), share_started=len(started) / max(1, len(open_)),
+                         team_pace=float(g[g.t0 < oo].sort_values("t0").team_pace.iloc[-1]),  # latest task started before origin share_started=len(started) / max(1, len(open_)),
                          **{f"log_B{int(q * 100)}": np.log1p(np.quantile(b, q)) if not np.isnan(b).all() else np.nan for q in QS},
                          **{f"B{int(q * 100)}": float(np.quantile(b, q)) if not np.isnan(b).all() else np.nan for q in QS}))
     return pd.concat([o, pd.DataFrame(rows)], axis=1)
