@@ -76,7 +76,7 @@ const POOL_DONE = ["2026-10-09", "2026-10-15", "2026-10-21", "2026-10-27", "2026
 
 /**
  * Project "Measures" (started 1 Sep 2026): milestones Beta (due 18 Dec) and Launch (due 29 Jan 2027); 14 finished M
- * tasks (6 in Beta), and open work: o1, o2 in Beta (o2 started 23 Nov, so it is ageing), o3 and o4 (size L, no L history
+ * tasks (6 in Beta), and open work: o1, o2 in Beta (o2 started 23 Nov: past its usual time, not yet ageing under 27.2), o3 and o4 (size L, no L history
  * in this project) in Launch, o5 -> o3 and o6 -> o5 dependencies, o7 unplanned. Project "History" has 12 finished L tasks.
  */
 async function build(f: Fixture): Promise<Built> {
@@ -183,12 +183,18 @@ describe("project measures DTO = engine on the input built from the database", (
     const ageing = ageingWip(risk);
     expect(v.taskSignals).toEqual(taskSignalsDTO(chance, ageing));
     expect(Object.keys(v.taskSignals).sort()).toEqual([main.open.o1, main.open.o2, main.open.o3, main.open.o4].sort());
-    // o4 is size L: no L history in the project, so the workspace's history is used.
-    expect(v.taskSignals[main.open.o4]!.ageing.source).toBe("workspace");
+    // o4 is size L: no L history in the project, so the due-date chance uses the workspace's history (19.1). Ageing
+    // P50/P85 come from the learned duration model for every started task (MATH_SPEC 27.2, 1.6.0).
     expect(v.taskSignals[main.open.o4]!.dueChance!.source).toBe("workspace");
+    for (const sig of Object.values(v.taskSignals)) expect(sig.ageing.source).toBe("learned");
     for (const sig of Object.values(v.taskSignals)) if (sig.dueChance) expect(sig.dueChance.text).not.toMatch(/%/);
     expect(ms.ageing).toEqual({ items: ageing.ageing_items, taskIds: ageing.tasks.filter((t) => t.ageing).map((t) => t.task_id) });
-    expect(ms.ageing.taskIds).toContain(main.open.o2);
+    // o2 (open 15 working days) is past the learned P50 but inside the learned P85, which is wider than the old
+    // size-class P85 (27.2: P85 covered 81% of unseen tasks, so it flags fewer young tasks than the M-class sample did).
+    const o2 = v.taskSignals[main.open.o2]!.ageing;
+    expect(o2.band).toBe("p50_to_p85");
+    expect(o2.ageDays).toBeGreaterThan(o2.p50Days!);
+    expect(o2.ageDays).toBeLessThanOrEqual(o2.p85Days!);
     const counted = ms.dueRisk.unlikely + ms.dueRisk.tossUp + ms.dueRisk.likely + ms.dueRisk.overdue;
     expect(counted).toBe(chance.tasks.filter((t) => t.status === "overdue" || t.band !== null).length);
   });
