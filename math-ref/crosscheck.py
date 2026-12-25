@@ -654,7 +654,7 @@ def main() -> int:
         got = json.load(fh)
 
     bad = []
-    stats = {"errors_both": 0, "mc_primary": 0, "beyond_horizon": 0, "learned": 0}
+    stats = {"errors_both": 0, "mc_primary": 0, "beyond_horizon": 0, "learned": 0, "tr": 0, "tr_switched": 0}
     avail: dict[str, list[int]] = {}
     for c in cases:
         e, g = expected[c["id"]], got.get(c["id"])
@@ -664,6 +664,9 @@ def main() -> int:
             if not ok:
                 bad.append(f"{c['id']}: Python rejected ({e['message']}), TypeScript did not")
             continue
+        if c["fn"] == "ageingWip" and e.get("track_record"):
+            stats["tr"] += 1
+            stats["tr_switched"] += e["track_record"]["switched"]
         if c["fn"] in ("taskChance", "ageingWip"):
             a = avail.setdefault(c["fn"] + " rows estimated", [0, 0])
             for row in e["tasks"]:
@@ -686,7 +689,7 @@ def main() -> int:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"crosscheck: seed {seed!r}, {n} projects, {len(cases)} cases "
           f"({stats['mc_primary']} with Monte Carlo primary ({stats['learned']} with the learned correction of 27.1), {stats['beyond_horizon']} with beyond-horizon runs, "
-          f"{stats['errors_both']} rejected by both); python {t_py:.1f}s, typescript {t_ts:.1f}s")
+          f"{stats['errors_both']} rejected by both; track record 27.2.4 switched in {stats['tr_switched']} of {stats['tr']} ageing cases); python {t_py:.1f}s, typescript {t_ts:.1f}s")
     print("available (computed) / total: " + ", ".join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(avail.items())))
     if bad:
         for b in bad[:20]:

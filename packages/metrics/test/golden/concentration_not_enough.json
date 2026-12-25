@@ -233,5 +233,5 @@
     "schema": "reckon.concentration.v1",
     "window_days": 7
   },
-  "spec_version": "1.6.1"
+  "spec_version": "1.7.0"
 }

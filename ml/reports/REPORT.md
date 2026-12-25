@@ -638,3 +638,10 @@ Capped trials were scored at the epoch they reached. No CV or fresh fit was capp
 See `ml/r4/REPORT.md`. In short: a crash on large, fast projects and a slow ageing path were found and fixed; on 2021
 (a year no earlier round used) both production recipes beat Reckon's current methods; a ridge + LightGBM blend replaced
 the ridge for task duration; the finish-date model stayed; the task P85 got an offset for new workspaces.
+
+## Round 5: Polarein's Notion task lists and the track-record switch (25 Dec 2026)
+
+Full report: `ml/r5/REPORT.md`. On Polarein's own Notion tasks the learned duration model was far off (P50 error 2.10
+working days vs 0.24 for the size-class sample). Spec 1.7.0 adds a per-workspace track-record switch (27.2.4): Notion
+2.10 -> 0.92, Jira 2021 Q3 unchanged (9.21 -> 9.22, CI -0.16 to +0.19). Four other tries failed their rules and were
+not shipped.

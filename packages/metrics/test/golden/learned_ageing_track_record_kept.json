@@ -1,0 +1,599 @@
+{
+  "category": "learned_ageing",
+  "description": "27.2.4: same shape, but cycle times vary from 1 to 11 working days: the size-class sample is not clearly better (its error is more than half the learned model's), so the learned model stays (source 'learned').",
+  "expected": {
+    "ageing_items": 0,
+    "as_of": "2026-03-13",
+    "project_id": "p1",
+    "schema": "reckon.ageing_result.v1",
+    "tasks": [
+      {
+        "age_days": 1,
+        "ageing": false,
+        "band": "below_p50",
+        "p50_days": 6,
+        "p85_days": 38,
+        "size_class": "M",
+        "source": "learned",
+        "status": "in_progress",
+        "task_id": "o1"
+      },
+      {
+        "age_days": 4,
+        "ageing": false,
+        "band": "below_p50",
+        "p50_days": 10,
+        "p85_days": 73,
+        "size_class": "M",
+        "source": "learned",
+        "status": "in_review",
+        "task_id": "o2"
+      }
+    ],
+    "track_record": {
+      "history_abs_error": 49,
+      "learned_abs_error": 50,
+      "switched": false,
+      "tasks": 16
+    }
+  },
+  "fn": "ageingWip",
+  "id": "learned_ageing_track_record_kept",
+  "input": {
+    "project_id": "p1",
+    "projects": [
+      {
+        "as_of": "2026-03-13",
+        "baseline": null,
+        "calendar": {
+          "holidays": [
+            "2026-01-26",
+            "2026-03-04"
+          ],
+          "working_weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "events": [],
+        "milestones": [],
+        "project": {
+          "id": "p1",
+          "progress_method": "effort",
+          "start_date": "2026-01-05",
+          "target_date": "2026-03-27"
+        },
+        "schema": "reckon.project.v1",
+        "settings": {},
+        "status_updates": [],
+        "tasks": [
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2025-12-18T16:00:00Z",
+            "completed_date": "2025-12-18",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r0",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2025-12-18T10:00:00Z",
+            "started_date": "2025-12-18",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2025-12-31T16:00:00Z",
+            "completed_date": "2025-12-31",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r1",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2025-12-22T10:00:00Z",
+            "started_date": "2025-12-22",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2025-12-29T16:00:00Z",
+            "completed_date": "2025-12-29",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r2",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2025-12-24T10:00:00Z",
+            "started_date": "2025-12-24",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-01-09T16:00:00Z",
+            "completed_date": "2026-01-09",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r3",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2025-12-26T10:00:00Z",
+            "started_date": "2025-12-26",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-01-07T16:00:00Z",
+            "completed_date": "2026-01-07",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r4",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2025-12-30T10:00:00Z",
+            "started_date": "2025-12-30",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-01-05T16:00:00Z",
+            "completed_date": "2026-01-05",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r5",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-01T10:00:00Z",
+            "started_date": "2026-01-01",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-01-16T16:00:00Z",
+            "completed_date": "2026-01-16",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r6",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-05T10:00:00Z",
+            "started_date": "2026-01-05",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-01-14T16:00:00Z",
+            "completed_date": "2026-01-14",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r7",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-07T10:00:00Z",
+            "started_date": "2026-01-07",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-01-12T16:00:00Z",
+            "completed_date": "2026-01-12",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r8",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-09T10:00:00Z",
+            "started_date": "2026-01-09",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-01-23T16:00:00Z",
+            "completed_date": "2026-01-23",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r9",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-13T10:00:00Z",
+            "started_date": "2026-01-13",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-01-21T16:00:00Z",
+            "completed_date": "2026-01-21",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r10",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-15T10:00:00Z",
+            "started_date": "2026-01-15",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-01-19T16:00:00Z",
+            "completed_date": "2026-01-19",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r11",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-19T10:00:00Z",
+            "started_date": "2026-01-19",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-02T16:00:00Z",
+            "completed_date": "2026-02-02",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r12",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-21T10:00:00Z",
+            "started_date": "2026-01-21",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-01-29T16:00:00Z",
+            "completed_date": "2026-01-29",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r13",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-23T10:00:00Z",
+            "started_date": "2026-01-23",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-11T16:00:00Z",
+            "completed_date": "2026-02-11",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r14",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-28T10:00:00Z",
+            "started_date": "2026-01-28",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-09T16:00:00Z",
+            "completed_date": "2026-02-09",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r15",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-30T10:00:00Z",
+            "started_date": "2026-01-30",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-05T16:00:00Z",
+            "completed_date": "2026-02-05",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r16",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-03T10:00:00Z",
+            "started_date": "2026-02-03",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-18T16:00:00Z",
+            "completed_date": "2026-02-18",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r17",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-05T10:00:00Z",
+            "started_date": "2026-02-05",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-16T16:00:00Z",
+            "completed_date": "2026-02-16",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r18",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-09T10:00:00Z",
+            "started_date": "2026-02-09",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-12T16:00:00Z",
+            "completed_date": "2026-02-12",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r19",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-11T10:00:00Z",
+            "started_date": "2026-02-11",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-25T16:00:00Z",
+            "completed_date": "2026-02-25",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r20",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-13T10:00:00Z",
+            "started_date": "2026-02-13",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-23T16:00:00Z",
+            "completed_date": "2026-02-23",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r21",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-17T10:00:00Z",
+            "started_date": "2026-02-17",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-19T16:00:00Z",
+            "completed_date": "2026-02-19",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r22",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-19T10:00:00Z",
+            "started_date": "2026-02-19",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-05T16:00:00Z",
+            "completed_date": "2026-03-05",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "r23",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-23T10:00:00Z",
+            "started_date": "2026-02-23",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "o1",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-13T10:00:00Z",
+            "started_date": "2026-03-13",
+            "status": "in_progress",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "o2",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-10T10:00:00Z",
+            "started_date": "2026-03-10",
+            "status": "in_review",
+            "title": "Write the client brief"
+          }
+        ]
+      }
+    ],
+    "schema": "reckon.task_risk.v1"
+  },
+  "spec_version": "1.7.0"
+}

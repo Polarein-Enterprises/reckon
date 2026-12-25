@@ -10,6 +10,7 @@ import MODELS from "../src/learned/models.json";
 import basic from "./golden/learned_finish_basic.json";
 import fewDone from "./golden/learned_finish_too_few_done.json";
 import ageingInputs from "./golden/learned_ageing_inputs.json";
+import trackSwitched from "./golden/learned_ageing_track_record.json";
 
 const withMc = (inp: ProjectInput, mc: Record<string, unknown>): ProjectInput =>
   ({ ...inp, settings: { ...(inp.settings ?? {}), mc: { ...(inp.settings?.mc ?? {}), ...mc } } }) as ProjectInput;
@@ -164,7 +165,41 @@ describe("27.2 ageing", () => {
     const inp = ageingInputs.input as unknown as { projects: ProjectInput[] };
     const r = ageingWip({ ...inp, projects: inp.projects.map((p) => withMc(p, { correction: "factor" })) } as never);
     for (const t of r.tasks) expect(t.source).not.toBe("learned");
+    expect(r.track_record).toBeNull();
   });
+});
+
+describe("27.2.4 track-record switch (1.7.0)", () => {
+  type Inp = { project_id: string; projects: ProjectInput[] };
+  const base = trackSwitched.input as unknown as Inp;
+  it("a team whose tasks close the day they start gets its own sample", () => {
+    const r = ageingWip(base as never);
+    expect(r.track_record?.switched).toBe(true);
+    expect(r.track_record?.history_abs_error).toBe(0);
+    for (const t of r.tasks) expect(t.source).toBe("project");
+  });
+  it("uses the workspace pool when the project has too few completions of the class", () => {
+    const [p] = base.projects as [ProjectInput];
+    const fresh: ProjectInput = { ...p, project: { ...p.project, id: "p2" }, tasks: (p.tasks ?? []).filter((t) => t.status !== "done") };
+    const r = ageingWip({ ...base, project_id: "p2", projects: [p, fresh] } as never);
+    expect(r.track_record?.switched).toBe(true);
+    for (const t of r.tasks) expect(t.source).toBe("workspace");
+  });
+  it("needs 10 checked tasks", () => {
+    const [p] = base.projects as [ProjectInput];
+    const ids = (p.tasks ?? []).filter((t) => t.status === "done").map((t) => t.id).slice(0, 14); // 5 without a sample + 9
+    const r = ageingWip({ ...base, projects: [{ ...p, tasks: (p.tasks ?? []).filter((t) => t.status !== "done" || ids.includes(t.id)) }] } as never);
+    expect(r.track_record?.tasks).toBe(9);
+    expect(r.track_record?.switched).toBe(false);
+    for (const t of r.tasks) expect(t.source).toBe("learned");
+  });
+  it("is quick on 20,000 tasks", () => {
+    const p = bigProject(20_000, 1000);
+    const t0 = Date.now();
+    const r = ageingWip({ schema: "reckon.task_risk.v1", project_id: p.project.id, projects: [p] } as never);
+    expect(r.track_record?.tasks).toBeLessThanOrEqual(20);
+    expect(Date.now() - t0).toBeLessThan(5_000);
+  }, 60_000);
 });
 
 describe("helpers", () => {

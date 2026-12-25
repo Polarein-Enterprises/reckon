@@ -129,3 +129,14 @@ One line of reasoning per decision. Newest at the bottom of each section.
   - Model inputs are clipped to the fitted range instead of falling back (fewer errors on the out-of-range origins),
     and corrected Monte Carlo runs past the horizon count as beyond it. This fixed a crash on large, fast projects.
   - Task P85 gets a new-workspace offset (+0.605 log), chosen on 2020: 2021 coverage 75% -> 82%.
+
+## Round 5: Polarein's Notion data and the track-record switch (25 Dec 2026)
+- Tested on Polarein's own 9 Notion task databases (529 tasks, real; raw rows kept out of git). The 1.6.1 learned task
+  model was poor there (P50 error 2.10 working days vs 0.24 for the old size-class sample): Polarein's tasks close the
+  day they start and the model, fitted on Jira, never says less than 2.
+- Shipped (spec 1.7.0, 27.2.4): the track-record switch. Each workspace's last 20 finished tasks decide whether the
+  ageing chart uses the learned model or the team's own size-class sample (only when the sample's error is at most half
+  the model's). Notion 2.10 -> 0.92; Jira 2021 Q3 (untouched) 9.21 -> 9.22, CI [-0.16, +0.19].
+- Not shipped (each failed its pre-registered rule): residual adaptation, refit on the [start, finish] day count, the
+  two combined, and the switch without a margin. See ml/r5/REPORT.md.
+- Finish-date model unchanged; on Notion it beat Monte Carlo x 9/8 (16 origins, P85 pinball 8.3 vs 20.3).

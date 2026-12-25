@@ -20,7 +20,7 @@ from taskfc import ageing_wip, milestone_forecast, task_chance, throughput_predi
 from team import critical_path, work_concentration, workload_balance
 
 # MATH_SPEC.md version these goldens encode; must equal SPEC_VERSION in packages/metrics/src/index.ts.
-SPEC_VERSION = "1.6.1"
+SPEC_VERSION = "1.7.0"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "packages", "metrics", "test", "golden")
 
@@ -886,6 +886,29 @@ case("learned_ageing_inputs", "learned_ageing",
      "date already passed (slack clipped) and an age above its P85.",
      "ageingWip", {"schema": "reckon.task_risk.v1", "project_id": "p1",
                    "projects": [P(la_done + la_open, RISK_ASOF, events=la_events, pid="p1")]})
+
+# ---------------------------------------------------------------- 27.2.4 track-record switch (1.7.0)
+# A team whose tasks all close the day they start: the size-class sample has been right, the learned model (floor of
+# 2 days) has not, so the sample takes over.
+tr_done = [LT(f"q{i}", "done", wd_back(RISK_ASOF, 30 - i), wd_back(RISK_ASOF, 30 - i), title="Post the daily update",
+              assignee="u1" if i % 2 else "u2") for i in range(24)]
+tr_open = [LT("o1", "in_progress", wd_back(RISK_ASOF, 1), title="Post the daily update", assignee="u1"),
+           LT("o2", "in_review", wd_back(RISK_ASOF, 4), title="Write the client brief", assignee="u2")]
+case("learned_ageing_track_record", "learned_ageing",
+     "27.2.4: 24 tasks, each finished the day it started (1 working day). On the 19 that had a size-class sample on "
+     "their start day (the first 5 had none) the sample's P50 "
+     "was exact and the learned P50 was not, so track_record.switched is true and the open tasks use the project's "
+     "own sample (source 'project'): o2, open 4 working days, is ageing.",
+     "ageingWip", {"schema": "reckon.task_risk.v1", "project_id": "p1",
+                   "projects": [P(tr_done + tr_open, RISK_ASOF, pid="p1")]})
+tr_mixed = [LT(f"r{i}", "done", wd_back(RISK_ASOF, 60 - 2 * i), wd_back(RISK_ASOF, 60 - 2 * i - (i * 7) % 11 + 0),
+               title="Fix the import of large files", assignee="u1") for i in range(24)]
+tr_mixed = [t for t in tr_mixed if t["completed_date"] >= t["started_date"]]
+case("learned_ageing_track_record_kept", "learned_ageing",
+     "27.2.4: same shape, but cycle times vary from 1 to 11 working days: the size-class sample is not clearly better "
+     "(its error is more than half the learned model's), so the learned model stays (source 'learned').",
+     "ageingWip", {"schema": "reckon.task_risk.v1", "project_id": "p1",
+                   "projects": [P(tr_mixed + tr_open, RISK_ASOF, pid="p1")]})
 
 # ---------------------------------------------------------------- 19.3 milestone forecasts
 ms_hist = generated(25, 0, "2026-02-13", "golden-ms")

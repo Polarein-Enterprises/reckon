@@ -21,7 +21,7 @@ import {
 import { Sfc32, mcSeed } from "./rng";
 import { LearnedWorkspace, durationFeatures, durationQuantiles } from "./learned";
 import { history } from "./throughput";
-import type { MilestoneInput, ProjectInput } from "./types";
+import type { MilestoneInput, ProjectInput, TaskInput } from "./types";
 
 export const LOOKBACK_DAYS = 180;
 /** Completions of the size class needed for a survival curve (19.1). */
@@ -30,6 +30,10 @@ export const KM_MIN_COMPLETED = 10;
 export const KM_MIN_LONGER = 3;
 /** Completions of the size class needed for P50 / P85 (19.2). */
 export const AGEING_MIN_COMPLETED = 5;
+/** 27.2.4: the workspace's latest finished work items checked by the track-record switch. */
+export const TRACK_WINDOW = 20;
+/** 27.2.4: checked items needed before the size-class sample can take over from the learned model. */
+export const TRACK_MIN = 10;
 const Z95 = Rational.of(49, 25);
 /** Default conformal factor for milestone forecasts (19.3), from the task-level backtest. */
 export const MILESTONE_FACTOR = Rational.of(19, 10);
@@ -268,7 +272,91 @@ export interface AgeingResult {
   project_id: string;
   as_of: string;
   ageing_items: number;
+  /** 27.2.4: null when the size-class sample is pinned (mc.correction "factor"). */
+  track_record: TrackRecord | null;
   tasks: AgeingRow[];
+}
+
+export interface TrackRecord {
+  /** Finished work items checked (at most TRACK_WINDOW). */
+  tasks: number;
+  /** Sum of |P50 - actual| working days over them: learned model, and size-class sample, each as on the item's start day. */
+  learned_abs_error: number;
+  history_abs_error: number;
+  /** The size-class sample replaces the learned model for this workspace. */
+  switched: boolean;
+}
+
+/**
+ * 27.2.4 track-record switch. On the workspace's latest TRACK_WINDOW finished work items (by completion date, then
+ * project id, then task id) for which both methods had an answer on the item's start day, the absolute P50 errors of
+ * the learned model and of the size-class sample (19.2 as it stood on the morning of the start day: own project with 5
+ * completions of the class in the 180 days before, else the workspace pool). The sample takes over when at least
+ * TRACK_MIN items were checked and its total error is at most half the learned model's.
+ */
+export function trackRecord(all: readonly Project[], ws: LearnedWorkspace): TrackRecord {
+  // Per project and class: completion days (ascending) and cycle times, for "finished in [day - 180, day)".
+  const byProject = new Map<string, Map<string, { cd: number[]; ct: number[] }>>();
+  const done: { cd: DayNum; p: Project; t: TaskInput; cls: string }[] = [];
+  for (const p of all) {
+    const units = effortUnits({ tasks: [...p.tasks] }).units_cu;
+    const m = new Map<string, { cd: number[]; ct: number[]; pairs: [number, number][] }>();
+    for (const t of p.items) {
+      if (t.status !== "done" || !t.started_date || !t.completed_date) continue;
+      const cls = sizeClass(units[t.id] as number);
+      const cd = dayNum(t.completed_date);
+      let e = m.get(cls);
+      if (!e) {
+        e = { cd: [], ct: [], pairs: [] };
+        m.set(cls, e);
+      }
+      e.pairs.push([cd, Math.max(1, p.cal.index(dayNum(t.started_date), cd))]);
+      done.push({ cd, p, t, cls });
+    }
+    const out = new Map<string, { cd: number[]; ct: number[] }>();
+    for (const [cls, e] of m) {
+      e.pairs.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      out.set(cls, { cd: e.pairs.map((x) => x[0]), ct: e.pairs.map((x) => x[1]) });
+    }
+    byProject.set(p.id, out);
+  }
+  const lower = (a: readonly number[], x: number): number => {
+    let lo = 0;
+    let hi = a.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if ((a[mid] as number) < x) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  };
+  const slice = (pid: string, cls: string, day: number): number[] => {
+    const e = byProject.get(pid)?.get(cls);
+    if (!e) return [];
+    return e.ct.slice(lower(e.cd, day - LOOKBACK_DAYS), lower(e.cd, day));
+  };
+  const sorted = [...all].sort((a, b) => cmpStr(a.id, b.id));
+  done.sort((a, b) => a.cd - b.cd || cmpStr(a.p.id, b.p.id) || cmpStr(a.t.id, b.t.id));
+  let n = 0;
+  let el = 0;
+  let ee = 0;
+  for (let i = done.length - 1; i >= 0 && n < TRACK_WINDOW; i--) {
+    const { cd, p, t, cls } = done[i] as (typeof done)[number];
+    const s = dayNum(t.started_date as string);
+    let sample = slice(p.id, cls, s);
+    if (sample.length < AGEING_MIN_COMPLETED) {
+      sample = [];
+      for (const q of sorted) sample.push(...slice(q.id, cls, s));
+      if (sample.length < AGEING_MIN_COMPLETED) continue;
+    }
+    const y = Math.max(1, p.cal.index(s, cd));
+    const e50 = quantileType1(sample.sort((a, b) => a - b), P50);
+    const l50 = durationQuantiles(durationFeatures(p, ws, t)).p50;
+    n++;
+    el += Math.abs(l50 - y);
+    ee += Math.abs(e50 - y);
+  }
+  return { tasks: n, learned_abs_error: el, history_abs_error: ee, switched: n >= TRACK_MIN && 2 * ee <= el };
 }
 
 /** Open, started work items against P50 / P85 of finished items of the same size class; flagged above P85 (19.2). */
@@ -278,19 +366,22 @@ export function ageingWip(inp: TaskRiskInput): AgeingResult {
   const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
   const useModel = pr.settings.mc.correction === "learned";
   const ws = useModel ? new LearnedWorkspace(all) : null;
+  const record = useModel ? trackRecord(all, ws as LearnedWorkspace) : null;
+  const own = record !== null && record.switched;
   const rows: AgeingRow[] = [];
   for (const t of [...pr.items].sort((a, b) => cmpStr(a.id, b.id))) {
     if (t.status === "done" || !t.started_date) continue;
     const cls = sizeClass(units[t.id] as number);
     const age = pr.cal.index(dayNum(t.started_date), pr.asOf);
-    if (useModel) {
-      // 27.2: the learned duration model replaces the size-class sample.
+    const { source, sample } = own || !useModel ? pool(pr, all, cls, AGEING_MIN_COMPLETED, cache) : { source: null, sample: null };
+    if (useModel && sample === null) {
+      // 27.2: the learned duration model replaces the size-class sample (unless the workspace's track record says
+      // otherwise, 27.2.4).
       const { p50, p85 } = durationQuantiles(durationFeatures(pr, ws as LearnedWorkspace, t));
       const band = age > p85 ? "above_p85" : age > p50 ? "p50_to_p85" : "below_p50";
       rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source: "learned", p50_days: p50, p85_days: p85, band, ageing: band === "above_p85" });
       continue;
     }
-    const { source, sample } = pool(pr, all, cls, AGEING_MIN_COMPLETED, cache);
     if (sample === null) {
       rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source: null, p50_days: null, p85_days: null, band: null, ageing: false });
       continue;
@@ -303,7 +394,7 @@ export function ageingWip(inp: TaskRiskInput): AgeingResult {
   }
   let ageing = 0;
   for (const r of rows) if (r.ageing) ageing++;
-  return { schema: "reckon.ageing_result.v1", project_id: pr.id, as_of: pr.asOfIso, ageing_items: ageing, tasks: rows };
+  return { schema: "reckon.ageing_result.v1", project_id: pr.id, as_of: pr.asOfIso, ageing_items: ageing, track_record: record, tasks: rows };
 }
 
 // ------------------------------------------------------------------ 19.3 per-milestone forecasts

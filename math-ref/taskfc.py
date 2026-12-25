@@ -22,6 +22,8 @@ LOOKBACK_DAYS = 180
 KM_MIN_COMPLETED = 10      # completions of the size class needed for a survival curve
 KM_MIN_LONGER = 3          # completions that took longer than the task's age
 AGEING_MIN_COMPLETED = 5   # completions of the size class needed for P50 / P85
+TRACK_WINDOW = 20          # 27.2.4: the workspace's latest finished tasks checked
+TRACK_MIN = 10             # 27.2.4: checked tasks needed before the size-class sample can take over
 Z95 = F(49, 25)            # 1.96
 CHANCE_BANDS = (F(3, 10), F(7, 10))  # unlikely below, likely from (19.1: the display leads with the band)
 MILESTONE_FACTOR = F(19, 10)  # default conformal factor for milestone forecasts (19.3, task-level backtest)
@@ -152,6 +154,49 @@ def task_chance(inp: dict) -> dict:
 
 # ---------------------------------------------------------------- 19.2 ageing work in progress
 
+def _sample_before(p: Project, units: dict, cls: str, day) -> list[int]:
+    """19.2 sample of one project as it stood on the morning of `day`: cycle times of its work items of class `cls`
+    finished in the 180 calendar days before `day` (finished on `day` itself not yet counted)."""
+    lo = day - timedelta(days=LOOKBACK_DAYS)
+    out = []
+    for t in p.items:
+        if t["status"] != "done" or not t.get("started_date") or not t.get("completed_date"):
+            continue
+        cd = d(t["completed_date"])
+        if lo <= cd < day and size_class(units[p.id][t["id"]]) == cls:
+            out.append(max(1, p.cal.index(d(t["started_date"]), cd)))
+    return out
+
+
+def track_record(prs: list[Project], ws) -> dict:
+    """27.2.4: on the workspace's latest TRACK_WINDOW finished work items for which both methods had an answer on the
+    item's start day, the absolute P50 errors of the learned model and of the size-class sample (19.2, own project
+    with 5 completions of the class, else the workspace pool). The sample takes over when there are at least TRACK_MIN
+    such items and its total error is at most half the learned model's."""
+    units = {p.id: effort_units({"tasks": p.tasks})["units_cu"] for p in prs}
+    done = [(d(t["completed_date"]), p.id, t["id"], p, t) for p in prs for t in p.items
+            if t["status"] == "done" and t.get("started_date") and t.get("completed_date")]
+    done.sort(key=lambda r: (r[0], r[1], r[2]))
+    srt = sorted(prs, key=lambda q: q.id)
+    n = el = ee = 0
+    for cd, _, _, p, t in reversed(done):
+        if n == TRACK_WINDOW:
+            break
+        s = d(t["started_date"])
+        cls = size_class(units[p.id][t["id"]])
+        sample = _sample_before(p, units, cls, s)
+        if len(sample) < AGEING_MIN_COMPLETED:
+            sample = [x for q in srt for x in _sample_before(q, units, cls, s)]
+            if len(sample) < AGEING_MIN_COMPLETED:
+                continue
+        y = max(1, p.cal.index(s, cd))
+        e50 = quantile_type1(sorted(sample), F(1, 2))
+        l50 = learned.duration_quantiles(learned.duration_features(p, ws, t))[0]
+        n, el, ee = n + 1, el + abs(l50 - y), ee + abs(e50 - y)
+    return {"tasks": n, "learned_abs_error": el, "history_abs_error": ee,
+            "switched": n >= TRACK_MIN and 2 * ee <= el}
+
+
 def ageing_wip(inp: dict) -> dict:
     """`reckon.task_risk.v1` -> open, started work items with their age against P50 / P85 of finished items of the
     same size class (Kanban ageing chart). Flagged when age > P85."""
@@ -160,20 +205,22 @@ def ageing_wip(inp: dict) -> dict:
     units = effort_units({"tasks": pr.tasks})["units_cu"]
     use_model = pr.settings["mc"]["correction"] == "learned"
     ws = learned.Workspace(prs) if use_model else None
+    record = track_record(prs, ws) if use_model else None
+    own = record is not None and record["switched"]
     rows = []
     for t in sorted(pr.items, key=lambda t: t["id"]):
         if t["status"] == "done" or not t.get("started_date"):
             continue
         cls = size_class(units[t["id"]])
         age = pr.cal.index(d(t["started_date"]), pr.as_of)
-        if use_model:  # 27.2: the learned duration model replaces the size-class sample
+        source, sample = _pool(pr, prs, cls, AGEING_MIN_COMPLETED, cache) if (own or not use_model) else (None, None)
+        if use_model and sample is None:  # 27.2: the learned duration model replaces the size-class sample (27.2.4)
             p50, p85 = learned.duration_quantiles(learned.duration_features(pr, ws, t))
             band = "above_p85" if age > p85 else "p50_to_p85" if age > p50 else "below_p50"
             rows.append({"task_id": t["id"], "status": t["status"], "size_class": cls, "age_days": age,
                          "source": "learned", "p50_days": p50, "p85_days": p85, "band": band,
                          "ageing": band == "above_p85"})
             continue
-        source, sample = _pool(pr, prs, cls, AGEING_MIN_COMPLETED, cache)
         if sample is None:
             rows.append({"task_id": t["id"], "status": t["status"], "size_class": cls, "age_days": age,
                          "source": None, "p50_days": None, "p85_days": None, "band": None, "ageing": False})
@@ -184,7 +231,7 @@ def ageing_wip(inp: dict) -> dict:
         rows.append({"task_id": t["id"], "status": t["status"], "size_class": cls, "age_days": age, "source": source,
                      "p50_days": p50, "p85_days": p85, "band": band, "ageing": band == "above_p85"})
     return {"schema": "reckon.ageing_result.v1", "project_id": pr.id, "as_of": iso(pr.as_of),
-            "ageing_items": sum(1 for r in rows if r["ageing"]), "tasks": rows}
+            "ageing_items": sum(1 for r in rows if r["ageing"]), "track_record": record, "tasks": rows}
 
 
 # ---------------------------------------------------------------- 19.3 per-milestone forecasts
