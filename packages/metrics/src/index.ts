@@ -8,7 +8,7 @@ export const METRICS_VERSION = "1.0.0";
  * SPEC_VERSION and every golden file's `spec_version` (golden.test.ts checks the last). It is part of the
  * project-metrics cache key (apps/web metrics-input.ts `inputHash`), so a bump recomputes every cached result.
  */
-export const SPEC_VERSION = "1.6.0";
+export const SPEC_VERSION = "1.6.1";
 
 // Report and page data
 export { analyzeProject, computeProjectMetrics, toSnapshot } from "./analyze";
@@ -311,6 +311,7 @@ export {
   busdayCount,
   durationFeatures,
   durationQuantiles,
+  gbmCentre,
   finishFeatures,
   finishQuantiles,
   itemSimulation,

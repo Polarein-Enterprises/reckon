@@ -7,7 +7,7 @@
  *
  *   27.1 finish date: linear quantile regression; its P50 / P85 / P95 anchor a monotone map from raw simulated days
  *        (it replaces the Monte Carlo factor 9/8 when the model applies).
- *   27.2 task duration: ridge on log cycle time; it replaces the size-class P50 / P85 of the ageing chart (19.2).
+ *   27.2 task duration: mean of ridge and LightGBM centres on log cycle time (1.6.1); it replaces the size-class P50 / P85 of the ageing chart (19.2).
  */
 import { type Calendar, type DayNum, dayNum, isoWeekday } from "../calendar";
 import type { Project } from "../project";
@@ -36,6 +36,8 @@ const FIN = MODELS.finish_date as unknown as {
   min_done: number;
   min_remaining: number;
   scope_lookback_calendar_days: number;
+  lo: number[];
+  hi: number[];
 };
 
 const DUR = MODELS.task_duration as unknown as {
@@ -48,6 +50,9 @@ const DUR = MODELS.task_duration as unknown as {
   pace_prior_log: number;
   pace_shrink_team: number;
   pace_shrink_person: number;
+  lo: number[];
+  hi: number[];
+  gbm: { trees: { f: number[]; t: number[]; l: number[]; r: number[]; m: number[]; v: number[] }[] };
 };
 
 export const LEARNED_SOURCE: string = MODELS.source;
@@ -202,9 +207,12 @@ function standardisedDot(coef: readonly number[], intercept: number, x: readonly
 
 /** Model P50 / P85 / P95 as working days after as_of. */
 export function finishQuantiles(x: readonly number[]): number[] {
+  // 27.1.2: inputs are clipped to the range of the fitted releases (the model is linear and would otherwise
+  // extrapolate without limit: a team finishing 40 tasks a day got P95s of thousands of years).
+  const xc = x.map((v, i) => Math.min(Math.max(v, FIN.lo[i] as number), FIN.hi[i] as number));
   const vals = FIN.quantiles.map((q) => {
     const m = FIN.q[String(q)] as QModel;
-    return Math.expm1(standardisedDot(m.coef, m.intercept, x, FIN.mean, FIN.sd) + m.shift);
+    return Math.expm1(standardisedDot(m.coef, m.intercept, xc, FIN.mean, FIN.sd) + m.shift);
   });
   return vals
     .map((v) => Math.max(0, v))
@@ -252,6 +260,7 @@ export function learnedMap(rawAnchor: readonly number[], model: readonly number[
 
 const firstAssignee = (t: TaskInput): string | null => (t.assignees && t.assignees.length ? (t.assignees[0] as string) : null);
 
+/** `events` = the task's own events (LearnedWorkspace.taskEvents), in input order. */
 function firstAssign(events: readonly TaskEvent[], t: TaskInput): DayNum | null {
   const mine = events.filter((e) => e.task_id === t.id && e.type === "assignee");
   const withTo = mine.filter((e) => !!e.to).sort((p, q) => (p.at < q.at ? -1 : p.at > q.at ? 1 : 0));
@@ -301,12 +310,97 @@ export class LearnedWorkspace {
     this.comps = out;
     return out;
   }
+
+  // Indexes for durationFeatures (27.2). They change no result: sums keep the order of `completions`, counts are
+  // integers, events keep their input order. They only avoid rescanning the workspace for every open task.
+  private teamMemo = new Map<number, { n: number; s: number }>();
+  private byPerson: Map<string, Completion[]> | null = null;
+  private wipIdx: Map<string, { started: number[]; done: number[] }> | null = null;
+  private evIdx = new WeakMap<readonly TaskEvent[], Map<string, TaskEvent[]>>();
+
+  /** Count and left-to-right sum of completion logs finished before t0, in `completions` order. */
+  teamBefore(cal: Calendar, t0: DayNum): { n: number; s: number } {
+    const hit = this.teamMemo.get(t0);
+    if (hit) return hit;
+    let n = 0;
+    let s = 0;
+    for (const c of this.completions(cal)) {
+      if (c.done < t0) {
+        n++;
+        s += c.ly;
+      }
+    }
+    const out = { n, s };
+    this.teamMemo.set(t0, out);
+    return out;
+  }
+
+  /** The person's completions, in `completions` order. */
+  personCompletions(cal: Calendar, person: string): readonly Completion[] {
+    if (!this.byPerson) {
+      const m = new Map<string, Completion[]>();
+      for (const c of this.completions(cal)) {
+        if (c.person === null) continue;
+        const a = m.get(c.person);
+        if (a) a.push(c);
+        else m.set(c.person, [c]);
+      }
+      this.byPerson = m;
+    }
+    return this.byPerson.get(person) ?? [];
+  }
+
+  /** Items of the person started before t0, minus items of the person completed (done) before t0. */
+  wip(person: string, t0: DayNum): number {
+    if (!this.wipIdx) {
+      const m = new Map<string, { started: number[]; done: number[] }>();
+      for (const u of this.items) {
+        const who = firstAssignee(u);
+        if (who === null) continue;
+        let e = m.get(who);
+        if (!e) {
+          e = { started: [], done: [] };
+          m.set(who, e);
+        }
+        if (u.started_date) e.started.push(dayNum(u.started_date));
+        if (u.status === "done" && u.completed_date) e.done.push(dayNum(u.completed_date));
+      }
+      for (const e of m.values()) {
+        e.started.sort((a, b) => a - b);
+        e.done.sort((a, b) => a - b);
+      }
+      this.wipIdx = m;
+    }
+    const e = this.wipIdx.get(person);
+    return e ? countBefore(e.started, t0) - countBefore(e.done, t0) : 0;
+  }
+
+  /** The events of one task, in input order. */
+  taskEvents(events: readonly TaskEvent[], taskId: string): readonly TaskEvent[] {
+    let m = this.evIdx.get(events);
+    if (!m) {
+      m = new Map<string, TaskEvent[]>();
+      for (const e of events) {
+        const a = m.get(e.task_id);
+        if (a) a.push(e);
+        else m.set(e.task_id, [e]);
+      }
+      this.evIdx.set(events, m);
+    }
+    return m.get(taskId) ?? [];
+  }
 }
 
+/** Number of values below x in an ascending array (binary search). */
 const countBefore = (xs: readonly number[], x: number): number => {
-  let n = 0;
-  for (const v of xs) if (v < x) n++;
-  return n;
+  let lo = 0;
+  let hi = xs.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if ((xs[mid] as number) < x) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
 };
 
 export function wordCount(title: string): number {
@@ -317,16 +411,8 @@ export function wordCount(title: string): number {
 export function durationFeatures(pr: Project, ws: LearnedWorkspace, t: TaskInput): number[] {
   const cal = pr.cal;
   const t0 = dayNum(t.started_date as string);
-  const comp = ws.completions(cal);
   const person = firstAssignee(t);
-  let n = 0;
-  let s = 0;
-  for (const c of comp) {
-    if (c.done < t0) {
-      n++;
-      s += c.ly;
-    }
-  }
+  const { n, s } = ws.teamBefore(cal, t0);
   const team = (s + DUR.pace_shrink_team * DUR.pace_prior_log) / (n + DUR.pace_shrink_team);
   let personPace = NaN;
   let personN = NaN;
@@ -334,8 +420,8 @@ export function durationFeatures(pr: Project, ws: LearnedWorkspace, t: TaskInput
   if (person !== null) {
     let qn = 0;
     let qs = 0;
-    for (const c of comp) {
-      if (c.done < t0 && c.person === person) {
+    for (const c of ws.personCompletions(cal, person)) {
+      if (c.done < t0) {
         qn++;
         qs += c.ly;
       }
@@ -343,17 +429,10 @@ export function durationFeatures(pr: Project, ws: LearnedWorkspace, t: TaskInput
     const pmean = (qs + DUR.pace_shrink_person * team) / (qn + DUR.pace_shrink_person);
     personPace = pmean - team;
     personN = Math.log1p(qn);
-    let ns = 0;
-    let nd = 0;
-    for (const u of ws.items) {
-      if (firstAssignee(u) !== person) continue;
-      if (u.started_date && dayNum(u.started_date) < t0) ns++;
-      if (u.status === "done" && u.completed_date && dayNum(u.completed_date) < t0) nd++;
-    }
-    logWip = Math.log1p(Math.max(0, ns - nd));
+    logWip = Math.log1p(Math.max(0, ws.wip(person, t0)));
   }
   const created = day(t.created_date);
-  const fa = firstAssign(pr.events, t);
+  const fa = firstAssign(ws.taskEvents(pr.events, t.id), t);
   const due = day(t.due_date);
   const hasDue = due !== null && created !== null && due >= created ? 1 : 0;
   const aN = countBefore(ws.doneDates, t0);
@@ -387,9 +466,71 @@ export function durationFeatures(pr: Project, ws: LearnedWorkspace, t: TaskInput
   return DUR.features.map((f) => v[f] as number);
 }
 
-/** P50 / P85 cycle time in the ageing chart's convention (working days in [start, finish], 19.2). */
+interface FlatTree {
+  f: Int32Array;
+  t: Float64Array;
+  l: Int32Array;
+  r: Int32Array;
+  m: Int32Array;
+  v: Float64Array;
+}
+
+let TREES: FlatTree[] | null = null;
+const ZERO32 = Math.fround(1e-35); // LightGBM kZeroThreshold
+const GRID = 1048576; // 2^20
+
+function trees(): FlatTree[] {
+  if (TREES) return TREES;
+  const built = DUR.gbm.trees.map((t) => ({
+    f: Int32Array.from(t.f),
+    t: Float64Array.from(t.t),
+    l: Int32Array.from(t.l),
+    r: Int32Array.from(t.r),
+    m: Int32Array.from(t.m),
+    v: Float64Array.from(t.v),
+  }));
+  TREES = built;
+  return built;
+}
+
+/**
+ * 27.2.2: sum of the LightGBM trees' leaf values, trees in order. Inputs rounded to single precision (as LightGBM saw
+ * them in training); a missing input follows the split's missing rule (LightGBM NumericalDecision): missing type None
+ * reads it as 0; Zero sends a value within 1e-35 of 0 down the default branch; NaN sends a NaN down the default branch.
+ */
+export function gbmCentre(x: readonly number[]): number {
+  // Snap to multiples of 2^-20 (exact in binary): Python's and JavaScript's log differ in the last bit now and then,
+  // and a tree split is a step, so without the snap such a bit could move a task to the other side of a split.
+  const xs = x.map((v) => Math.fround(Number.isNaN(v) ? v : Math.floor(v * GRID + 0.5) / GRID));
+  let s = 0;
+  for (const tr of trees()) {
+    if (tr.f.length === 0) {
+      s += tr.v[0] as number;
+      continue;
+    }
+    let i = 0;
+    while (i >= 0) {
+      let fv = xs[tr.f[i] as number] as number;
+      const code = tr.m[i] as number;
+      const mt = code >> 1;
+      const dl = code & 1;
+      if (Number.isNaN(fv) && mt !== 2) fv = 0;
+      if ((mt === 1 && fv >= -ZERO32 && fv <= ZERO32) || (mt === 2 && Number.isNaN(fv))) i = dl ? (tr.l[i] as number) : (tr.r[i] as number);
+      else i = fv <= (tr.t[i] as number) ? (tr.l[i] as number) : (tr.r[i] as number);
+    }
+    s += tr.v[~i] as number;
+  }
+  return s;
+}
+
+/**
+ * P50 / P85 cycle time in the ageing chart's convention (working days in [start, finish], 19.2).
+ * Centre = mean of the ridge centre (inputs clipped, missing at the mean) and the LightGBM centre (27.2.2).
+ */
 export function durationQuantiles(x: readonly number[]): { p50: number; p85: number } {
-  const c = standardisedDot(DUR.coef, DUR.intercept, x, DUR.mean, DUR.sd);
+  // 27.2.2: ridge inputs are clipped to the range of the fitted tasks; a missing input (NaN) stays missing.
+  const xc = x.map((v, i) => (Number.isNaN(v) ? v : Math.min(Math.max(v, DUR.lo[i] as number), DUR.hi[i] as number)));
+  const c = 0.5 * (standardisedDot(DUR.coef, DUR.intercept, xc, DUR.mean, DUR.sd) + gbmCentre(x));
   const a = c + (DUR.shifts["0.5"] as number);
   const b = c + (DUR.shifts["0.85"] as number);
   const [q50, q85] = a <= b ? [a, b] : [b, a];

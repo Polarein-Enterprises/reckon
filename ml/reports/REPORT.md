@@ -632,3 +632,9 @@ These checks are **post-hoc**: the 2020 holdouts had already been scored in roun
 | FT-Transformer | 5 | 3 | 2, 3, 4 |
 
 Capped trials were scored at the epoch they reached. No CV or fresh fit was capped. Neither network won, so the caps did not change what was built, but they may understate the networks.
+
+## Round 4: readiness check, 2021 forward test, retraining (25 Dec 2026)
+
+See `ml/r4/REPORT.md`. In short: a crash on large, fast projects and a slow ageing path were found and fixed; on 2021
+(a year no earlier round used) both production recipes beat Reckon's current methods; a ridge + LightGBM blend replaced
+the ridge for task duration; the finish-date model stayed; the task P85 got an offset for new workspaces.

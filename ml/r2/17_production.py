@@ -51,6 +51,98 @@ class RidgeR(M.Ridge):
         self.feats = list(RFEATS)
 
 
+# Round 4 (ml/r4/22_new_workspace_calibration.py): added to the P85 shift so P85 covers 85% of tasks in workspaces the
+# model never saw, chosen on 2020 (2021 check: 75% -> 82%, open tasks counted half). P50 is left as fitted: the same
+# offset there raised its error on finished 2021 tasks (MAE 15.64 -> 15.81 working days).
+NEW_WS_OFFSET_085 = json.load(open(os.path.join(os.path.dirname(C.OUT), "r4", "r4_new_workspace_calibration.json")))["delta"]["0.85"]
+
+
+class LGBMR(M.LGBM):
+    """LightGBM on the Reckon inputs, round-2 tuned settings (Round 4 challenger, same class as ml/r4/20_r4.py)."""
+    name = "LightGBM, Reckon inputs"
+
+    def __init__(self, **p):
+        super().__init__(**p)
+        self.feats = list(RFEATS)
+
+
+class Blend(M.Base):
+    """Round 4 winner: mean of the ridge and LightGBM log centres, conformal shifts on the blended centre."""
+    name = "Ridge + LightGBM blend, Reckon inputs"
+
+    def __init__(self, alpha, lgbm_params):
+        super().__init__()
+        self.r = RidgeR(alpha=alpha)
+        self.g = LGBMR(**lgbm_params)
+        self.feats = list(RFEATS)
+
+    def _fit(self, fit, inner):
+        self.r.fit(fit, inner)
+        self.g.fit(fit, inner)
+
+    def _center(self, d):
+        return 0.5 * (self.r._center(d)[0] + self.g._center(d)[0]), None
+
+
+MISSING = {"None": 0, "Zero": 1, "NaN": 2}
+
+
+def dump_trees(lg):
+    """LightGBM trees (first best_iter) as flat arrays the engines walk (27.2.2). Node arrays: f feature index,
+    t threshold, l/r child (>= 0 internal node, < 0 leaf ~index), m = 2 x missing type (0 None, 1 Zero, 2 NaN) +
+    default_left; v leaf values (raw score; the base score is inside the first tree's leaves)."""
+    info = lg.m.booster_.dump_model(num_iteration=lg.best_iter)["tree_info"]
+    out = []
+    for t in info:
+        f, th, lc, rc, mm, v = [], [], [], [], [], []
+
+        def walk(nd):
+            if "leaf_value" in nd:
+                v.append(float(nd["leaf_value"]))
+                return ~(len(v) - 1)
+            assert nd["decision_type"] == "<=", nd["decision_type"]
+            i = len(f)
+            f.append(int(nd["split_feature"]))
+            th.append(float(nd["threshold"]))
+            lc.append(0)
+            rc.append(0)
+            mm.append(2 * MISSING[nd["missing_type"]] + (1 if nd["default_left"] else 0))
+            lc[i] = walk(nd["left_child"])
+            rc[i] = walk(nd["right_child"])
+            return i
+        walk(t["tree_structure"])
+        out.append(dict(f=f, t=th, l=lc, r=rc, m=mm, v=v))
+    return out
+
+
+def tree_predict(trees, X, snap=False):
+    """Reference walk of dump_trees (float32 inputs, as LightGBM saw them in training)."""
+    X = np.asarray(X, float)
+    if snap:  # the engines' 2^-20 grid (27.2.2)
+        X = np.where(np.isnan(X), X, np.floor(X * 1048576.0 + 0.5) / 1048576.0)
+    X = X.astype(np.float32).astype(float)
+    out = np.zeros(len(X))
+    for k, x in enumerate(X):
+        s = 0.0
+        for tr in trees:
+            if not tr["f"]:
+                s += tr["v"][0]
+                continue
+            i = 0
+            while i >= 0:
+                fv = x[tr["f"][i]]
+                mt, dl = divmod(tr["m"][i], 2)
+                if np.isnan(fv) and mt != 2:
+                    fv = 0.0
+                if (mt == 1 and -1e-35 <= fv <= 1e-35) or (mt == 2 and np.isnan(fv)):
+                    i = tr["l"][i] if dl else tr["r"][i]
+                else:
+                    i = tr["l"][i] if fv <= tr["t"][i] else tr["r"][i]
+            s += tr["v"][~i]
+        out[k] = s
+    return out
+
+
 def f1(df, res):
     alpha = json.load(open(os.path.join(C.OUT, "search_Ridge.json")))["best"]["params"]["alpha"]
     cv = []
@@ -86,18 +178,34 @@ def f1(df, res):
     # production fit: every workspace, outcomes up to the dump
     cut = df.done.max().normalize() + pd.Timedelta(days=1)
     pfit, pinner = C.make_fit(df[df.t0 < cut], cut)
-    m = RidgeR(alpha=alpha).fit(pfit, pinner)
+    gp = dict(json.load(open(os.path.join(C.OUT, "search_LGBM.json")))["best"]["params"])
+    gp.pop("drop_year", None)
+    b = Blend(alpha, gp).fit(pfit, pinner)
+    m = b.r
+    trees = dump_trees(b.g)
+    chk = pinner.sample(min(3000, len(pinner)), random_state=C.SEED)
+    gap = float(np.max(np.abs(tree_predict(trees, b.g.X(chk)) - b.g._center(chk)[0])))
+    print("[f1 production] trees", len(trees), "max |walk - lightgbm|", gap, flush=True)
+    assert gap < 1e-9, gap
+    snapped = float(np.max(np.abs(tree_predict(trees, b.g.X(chk), snap=True) - b.g._center(chk)[0])))
+    print("[f1 production] max |snapped walk - lightgbm|", snapped, flush=True)
     d = M.done(pfit)
+    Xd = m.X(d).astype(float)  # 27.2.2: inputs are clipped to the range of the fitted tasks (NaN stays missing)
+    lo, hi = np.nanmin(Xd, axis=0), np.nanmax(Xd, axis=0)
     gm = float(np.median(np.log(df.loc[df.event, "cycle_wd"].to_numpy(float))))
     res["f1"] = dict(posthoc_cv=cv, posthoc_fresh=fr, alpha=alpha)
     return dict(
-        method="ridge on log working-day cycle time + split-conformal shifts",
+        method="mean of ridge and LightGBM centres on log working-day cycle time + split-conformal shifts (Round 4)",
         features=RFEATS, mean=[float(x) for x in m.mu], sd=[float(x) for x in m.sd],
         coef=[float(x) for x in m.m.coef_], intercept=float(m.m.intercept_),
-        shifts={str(k): float(v) for k, v in m.shifts.items()},
+        shifts={str(k): float(v) + (NEW_WS_OFFSET_085 if k == 0.85 else 0.0) for k, v in b.shifts.items()},
+        new_workspace_offset_085=NEW_WS_OFFSET_085,
+        ridge_shifts={str(k): float(v) for k, v in m.shifts.items()},
+        gbm=dict(params=gp, best_iter=int(b.g.best_iter), n_trees=len(trees), trees=trees),
         pace_prior_log=gm, pace_shrink_team=5, pace_shrink_person=10,
         n_train=int(len(d)), n_inner=int(len(pinner)), alpha=alpha,
         feature_means_for_missing={f: float(x) for f, x in zip(RFEATS, m.mu)},
+        lo=[float(x) for x in lo], hi=[float(x) for x in hi],
     )
 
 
@@ -125,6 +233,9 @@ def lqr_fit(Tr, feats):
         sh = F2.shift(yb, m.predict((b[feats] - mu) / sd), q)
         out["q"][str(q)] = dict(coef=[float(x) for x in m.coef_], intercept=float(m.intercept_), shift=sh)
     out["n_fit"], out["n_shift"] = int(len(a)), int(len(b))
+    # 27.1.4 range rule: the engine answers only for inputs inside [lo, hi] of every origin used here
+    out["lo"] = [float(x) for x in Tr[feats].min()]
+    out["hi"] = [float(x) for x in Tr[feats].max()]
     return out
 
 
@@ -149,13 +260,18 @@ def f2(df, res):
         else:
             vm = base & (O.origin >= cut) & (O.origin < cut + C.M12) & (O.last < cut + C.M12)
         V = O[vm].copy()
+        for q in QS:
+            V[f"MC98{int(q * 100)}"] = V[f"B{int(q * 100)}"] * 9 / 8
         for tag, feats in [("LQR", F2.OFEATS), ("LQRv", PFEATS)]:
             P = lqr_fit(O[tm].dropna(subset=feats), feats)
             pr = lqr_predict(P, V.fillna({f: 0 for f in feats}))
+            if tag == "LQRv":  # the engine clips inputs to the fitted range (27.1.2)
+                X = V[feats].to_numpy(float)
+                out = ((X < np.array(P["lo"])) | (X > np.array(P["hi"]))).any(axis=1)
+                rows.setdefault("clipped_share", {})[name] = float(out.mean())
+                pr = lqr_predict(P, V.assign(**{f: np.clip(X[:, i], P["lo"][i], P["hi"][i]) for i, f in enumerate(feats)}).fillna({f: 0 for f in feats}))
             for q in QS:
                 V[f"{tag}{int(q * 100)}"] = pr[q]
-        for q in QS:
-            V[f"MC98{int(q * 100)}"] = V[f"B{int(q * 100)}"] * 9 / 8
         unseen = (V.cvg == k) if k is not None else V.unseen
         rows[name] = {part: {t: F2.score(V[pm], t) for t in ("MC98", "LQR", "LQRv")}
                       for part, pm in [("all", unseen | ~unseen), ("unseen", unseen)]}

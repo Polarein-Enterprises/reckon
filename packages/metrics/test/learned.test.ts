@@ -2,7 +2,9 @@
  * Learned forecasts (MATH_SPEC.md section 27): properties the golden cases do not state directly.
  */
 import { describe, expect, it } from "vitest";
-import { ageingWip, analyzeProject, learnedMap, linearQuantile, wordCount } from "../src/index";
+import { ageingWip, analyzeProject, computeProjectMetrics, finishQuantiles, gbmCentre, learnedMap, linearQuantile, wordCount } from "../src/index";
+import { bigProject } from "./bench.test";
+import clipped from "./golden/learned_finish_clipped.json";
 import type { ProjectInput } from "../src/index";
 import MODELS from "../src/learned/models.json";
 import basic from "./golden/learned_finish_basic.json";
@@ -32,6 +34,63 @@ describe("27 model file", () => {
       expect(f.features).not.toContain(banned);
     }
     expect(f.features).not.toContain("team_pace"); // replaced by the project's own pace (vpace)
+  });
+  it("carries the fitted input ranges and the duration model's trees (1.6.1)", () => {
+    const f = MODELS.finish_date;
+    const d = MODELS.task_duration;
+    for (const m of [f, d]) {
+      expect(m.lo.length).toBe(m.features.length);
+      expect(m.hi.length).toBe(m.features.length);
+      m.lo.forEach((lo: number, i: number) => expect(lo).toBeLessThanOrEqual(m.hi[i] as number));
+    }
+    expect(d.gbm.trees.length).toBe(d.gbm.n_trees);
+    for (const t of d.gbm.trees) {
+      expect(t.t.length).toBe(t.f.length);
+      for (const fi of t.f) expect(fi).toBeLessThan(d.features.length);
+    }
+  });
+});
+
+describe("27.1.2 input clipping (1.6.1)", () => {
+  it("an input far outside the fitted range gives the same days as one at the edge", () => {
+    const f = MODELS.finish_date;
+    const edge = f.hi.slice();
+    const far = f.hi.map((h: number) => h * 50 + 100);
+    expect(finishQuantiles(far)).toEqual(finishQuantiles(edge));
+  });
+  it("a large, fast project gets finite, ordered dates (it used to overflow)", () => {
+    const mc = (clipped.expected as { forecast: { monte_carlo: { correction: string; learned_days: number[] } } }).forecast.monte_carlo;
+    expect(mc.correction).toBe("learned");
+    const [a, b, c] = mc.learned_days as [number, number, number];
+    expect(a).toBeLessThanOrEqual(b);
+    expect(b).toBeLessThanOrEqual(c);
+    expect(c).toBeLessThan(2000);
+  });
+  it("computeProjectMetrics does not throw on 20,000 tasks", () => {
+    const p = bigProject(20_000, 1000);
+    const t0 = Date.now();
+    expect(() => computeProjectMetrics(p)).not.toThrow();
+    expect(() => ageingWip({ schema: "reckon.task_risk.v1", project_id: p.project.id, projects: [p] } as never)).not.toThrow();
+    expect(Date.now() - t0).toBeLessThan(30_000);
+  }, 60_000);
+});
+
+describe("27.2.2 tree walk (1.6.1)", () => {
+  it("ignores last-bit differences in the inputs (2^-20 grid)", () => {
+    const d = MODELS.task_duration;
+    const x = d.mean.slice();
+    const pace = d.features.indexOf("person_pace");
+    const a = x.slice();
+    a[pace] = 0;
+    const b = x.slice();
+    b[pace] = 2.220446049250313e-16;
+    expect(gbmCentre(b)).toBe(gbmCentre(a));
+    const c = x.map((v: number) => v * (1 + 2 ** -52));
+    expect(gbmCentre(c)).toBe(gbmCentre(x));
+  });
+  it("a missing input does not throw and gives a finite centre", () => {
+    const d = MODELS.task_duration;
+    expect(Number.isFinite(gbmCentre(d.mean.map(() => Number.NaN)))).toBe(true);
   });
 });
 

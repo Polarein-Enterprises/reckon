@@ -6,7 +6,7 @@ fixed order so the TypeScript engine produces the same integers. Every output is
 
   27.1  finish date: linear quantile regression on project features; it replaces the Monte Carlo 9/8 factor
         with a monotone map from raw simulated days to calibrated days.
-  27.2  task duration: ridge on log cycle time per started task; it replaces the size-class P50 / P85 in the
+  27.2  task duration: mean of ridge and LightGBM centres on log cycle time per started task (1.6.1); it replaces the size-class P50 / P85 in the
         ageing chart (19.2).
 """
 from __future__ import annotations
@@ -15,6 +15,7 @@ import json
 import math
 import re
 import os
+import struct
 from datetime import date, timedelta
 from fractions import Fraction as F
 
@@ -142,6 +143,9 @@ def finish_features(pr) -> tuple[list[float] | None, str]:
 
 def finish_quantiles(x: list[float]) -> list[int]:
     """Model P50 / P85 / P95 as working days after as_of (k such that the date is cal.add(as_of, k))."""
+    # 27.1.2: inputs are clipped to the range of the fitted releases (the model is linear and would otherwise
+    # extrapolate without limit: a team finishing 40 tasks a day got P95s of thousands of years).
+    x = [min(max(v, lo), hi) for v, lo, hi in zip(x, FIN["lo"], FIN["hi"])]
     vals = []
     for q in FIN["quantiles"]:
         m = FIN["q"][str(q)]
@@ -265,11 +269,60 @@ def duration_features(pr, ws: Workspace, t: dict) -> list[float]:
     return [float(x[f]) for f in DUR["features"]]
 
 
+def f32(v: float) -> float:
+    """Round to the nearest IEEE single (ties to even), as LightGBM saw its inputs in training (Math.fround in TS)."""
+    if v != v:
+        return v
+    try:
+        return struct.unpack("f", struct.pack("f", v))[0]
+    except OverflowError:
+        return math.copysign(math.inf, v)
+
+
+ZERO32 = f32(1e-35)  # LightGBM kZeroThreshold
+GRID = 1048576.0  # 2^20
+
+
+def grid(v: float) -> float:
+    """27.2.2: snap to multiples of 2^-20 (exact in binary). Python's and JavaScript's log differ in the last bit now
+    and then, and a tree split is a step: without the snap such a bit could move a task to the other side of a split."""
+    return v if v != v else math.floor(v * GRID + 0.5) / GRID
+
+
+def gbm_centre(x: list[float]) -> float:
+    """27.2.2: sum of the LightGBM trees' leaf values, trees in order. Inputs rounded to single precision; a missing
+    input follows the split's missing rule (LightGBM NumericalDecision): for missing type None it is 0; for Zero, a
+    value within 1e-35 of 0 takes the default branch; for NaN, a NaN takes the default branch. Inputs are first snapped
+    to the 2^-20 grid (grid())."""
+    xs = [f32(grid(v)) for v in x]
+    s = 0.0
+    for tr in DUR["gbm"]["trees"]:
+        fs, th, lc, rc, mm, vs = tr["f"], tr["t"], tr["l"], tr["r"], tr["m"], tr["v"]
+        if not fs:
+            s += vs[0]
+            continue
+        i = 0
+        while i >= 0:
+            fv = xs[fs[i]]
+            mt, dl = divmod(mm[i], 2)
+            if fv != fv and mt != 2:
+                fv = 0.0
+            if (mt == 1 and -ZERO32 <= fv <= ZERO32) or (mt == 2 and fv != fv):
+                i = lc[i] if dl else rc[i]
+            else:
+                i = lc[i] if fv <= th[i] else rc[i]
+        s += vs[~i]
+    return s
+
+
 def duration_quantiles(x: list[float]) -> tuple[int, int]:
-    """P50 / P85 cycle time in the engine's convention (working days in [start, finish], 19.2)."""
+    """P50 / P85 cycle time in the engine's convention (working days in [start, finish], 19.2).
+    Centre = mean of the ridge centre (inputs clipped, missing at the mean) and the LightGBM centre (27.2.2)."""
     c = DUR["intercept"]
-    for coef, v, m, sd in zip(DUR["coef"], x, DUR["mean"], DUR["sd"]):
+    for coef, v, m, sd, lo, hi in zip(DUR["coef"], x, DUR["mean"], DUR["sd"], DUR["lo"], DUR["hi"]):
         if v == v:  # a missing input (NaN) sits at the training mean: z = 0
+            v = min(max(v, lo), hi)  # 27.2.2: inputs are clipped to the range of the fitted tasks
             c += coef * ((v - m) / sd)
+    c = 0.5 * (c + gbm_centre(x))
     q50, q85 = sorted([c + DUR["shifts"]["0.5"], c + DUR["shifts"]["0.85"]])
     return max(1, ceil_f(math.exp(q50))) + 1, max(1, ceil_f(math.exp(q85))) + 1

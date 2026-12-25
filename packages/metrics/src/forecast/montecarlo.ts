@@ -135,7 +135,9 @@ export function forecastMonteCarlo(
       durs = new Int32Array(raw.length);
       for (let i = 0; i < raw.length; i++) {
         const x = raw[i] as number;
-        durs[i] = x === BEYOND_HORIZON ? BEYOND_HORIZON : g(x);
+        // 27.1.3: a corrected run past the horizon is beyond the horizon, as a raw one is.
+        const gx = x === BEYOND_HORIZON ? BEYOND_HORIZON : g(x);
+        durs[i] = gx !== BEYOND_HORIZON && gx > horizon ? BEYOND_HORIZON : gx;
       }
       correction = "learned";
       note = null;

@@ -123,3 +123,9 @@ One line of reasoning per decision. Newest at the bottom of each section.
 - **Finding to act on:** on real Jira, MC x 9/8 covers only 54% at P85 (nominal 85%; the factor came from the synthetic
   backtest). The §7.6 workspace factor is the safeguard.
 
+- **Round 4 (25 Dec, `ml/r4/REPORT.md`).** Pre-registered 2021 forward test of the production recipes.
+  - Task duration: the ridge + LightGBM blend replaces the ridge (2021 unseen MAE 15.64 vs 15.80, CI [-0.37, -0.04]).
+  - Finish date: the linear quantile model stays (LightGBM quantile lost on 2021: pinball +3.0 to +4.7).
+  - Model inputs are clipped to the fitted range instead of falling back (fewer errors on the out-of-range origins),
+    and corrected Monte Carlo runs past the horizon count as beyond it. This fixed a crash on large, fast projects.
+  - Task P85 gets a new-workspace offset (+0.605 log), chosen on 2020: 2021 coverage 75% -> 82%.

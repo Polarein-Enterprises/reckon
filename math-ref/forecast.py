@@ -81,7 +81,8 @@ def forecast_monte_carlo(pr: Project, h: dict, remaining_c: int, done_items_tota
         if x is not None:
             learned_days = learned.finish_quantiles(x)
             g = learned.learned_map(anchors, learned_days)
-            durs = [None if v is None else g(v) for v in raw]
+            # 27.1.3: a corrected run past the horizon is beyond the horizon, as a raw one is.
+            durs = [None if v is None or g(v) > horizon else g(v) for v in raw]
             correction, reason = "learned", None
     else:
         reason = "setting"

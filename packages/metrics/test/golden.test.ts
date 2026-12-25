@@ -114,8 +114,8 @@ function json(x: unknown): unknown {
 }
 
 describe("golden cases", () => {
-  it("has all 204 cases", () => {
-    expect(cases.length).toBe(204);
+  it("has all 205 cases", () => {
+    expect(cases.length).toBe(205);
   });
   it("every case was generated under the spec version the engine exports", () => {
     expect(new Set(cases.map((c) => c.spec_version))).toEqual(new Set([SPEC_VERSION]));

@@ -20,7 +20,7 @@ from taskfc import ageing_wip, milestone_forecast, task_chance, throughput_predi
 from team import critical_path, work_concentration, workload_balance
 
 # MATH_SPEC.md version these goldens encode; must equal SPEC_VERSION in packages/metrics/src/index.ts.
-SPEC_VERSION = "1.6.0"
+SPEC_VERSION = "1.6.1"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "packages", "metrics", "test", "golden")
 
@@ -354,6 +354,14 @@ case("learned_finish_no_recent", "learned_forecast",
      "Every completion is more than 60 working days before as_of: the points simulation is not eligible either "
      "(no completions in its window), so the forecast falls to the next method.",
      "analyzeProject", P(lf_idle, Calendar(CAL).add(date(2026, 1, 16), 61).isoformat(), target="2026-09-30"))
+
+lf_big = generated(3000, 2000, "2026-02-13", "golden-lf4")
+case("learned_finish_clipped", "learned_forecast",
+     "1.6.1: a large, fast project (3,000 done in 29 working days, about 100 a day; 2,000 open) is far outside the "
+     "releases the model was fitted on (at most 12 a day, 169 open). Its inputs are clipped to the fitted range "
+     "(27.1.2), so the dates stay finite; without the clip the linear model put P95 thousands of years out and the "
+     "date overflowed.",
+     "analyzeProject", P(lf_big, "2026-02-13", settings={"mc": {"runs": 1000}}))
 
 # ---------------------------------------------------------------- health
 h_on = generated(25, 10, "2026-02-13", "golden-h1")

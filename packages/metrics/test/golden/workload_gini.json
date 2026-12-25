@@ -43,5 +43,5 @@
     ],
     "schema": "reckon.workload_balance.v1"
   },
-  "spec_version": "1.6.0"
+  "spec_version": "1.6.1"
 }
