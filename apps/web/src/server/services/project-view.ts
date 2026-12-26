@@ -301,6 +301,8 @@ export interface ProjectHeaderDTO {
   daysAhead: { value: number | null; text: string | null };
   /** SPI(t): "Moving at 0.82x the planned pace". Classic SPI is secondary. */
   pace: { spiT: string | null; spiTDisplay: string | null; text: string | null; classicSpiDisplay: string | null };
+  /** How this workspace predicts (28): decides which rules the explanations describe. */
+  prediction: "ml" | "classic";
   /** All three forecasts for the expandable panel. */
   forecasts: {
     primary: ProjectMetrics["forecast"]["primary"];
@@ -319,7 +321,7 @@ export interface ProjectHeaderDTO {
       calibrationFactor: string;
       calibrationSource: string;
       /** The trained model that set the dates (27.1, 28.2); null: none did. */
-      model: "release" | "any_stage" | "no_history" | null;
+      model: "release" | "pace" | "counts" | null;
       /** Larger or faster than any project the model was trained on. */
       beyondTraining: boolean;
       /** 27.1: "learned" when the learned finish-date model set the quantiles, else "factor". */
@@ -527,6 +529,8 @@ export async function getProjectView(
         dueDate: t.dueDate,
         startedOn: t.startedAt ? localDate(t.startedAt, tz) : null,
         completedOn: t.completedAt ? localDate(t.completedAt, tz) : null,
+        addedOn: localDate(t.createdAt, tz),
+        isSubtask: t.parentId !== null,
         sized: t.size !== null || t.estimatePoints !== null || !!t.estimateHours,
         assigned: t.assignees.length > 0,
       })),
@@ -646,6 +650,7 @@ export function buildHeader(rows: ProjectRows, m: ProjectMetrics, s: ForecastSum
       text: sched?.spi_t_display ? `Moving at ${sched.spi_t_display}x the planned pace` : null,
       classicSpiDisplay: sched?.spi_display ?? null,
     },
+    prediction: rows.workspace.settings.mlPredictions ? "ml" : "classic",
     forecasts: {
       primary: fc.primary,
       monteCarlo: mc
@@ -736,9 +741,11 @@ export async function buildBurnUp(tx: Tx, rows: ProjectRows, m: ProjectMetrics, 
   const mc = m.forecast.monte_carlo.available ? m.forecast.monte_carlo : null;
   const total = m.progress.total_c;
   const at = (d: string | null) => (d ? { date: d, totalC: total } : null);
-  const cone = mc ? { from: { date: m.as_of, doneC: m.progress.done_c }, p50: at(mc.p50_date), p85: at(mc.p85_date), p95: at(mc.p95_date) } : null;
+  const cone = mc ? { from: { date: m.as_of, doneC: m.progress.done_c }, p50: at(mc.p50_date), p85: at(mc.p85_date), p95: trained(mc.model) ? null : at(mc.p95_date) } : null; // 28.2.5: nothing beyond P85 is tested
   return { points, baseline, cone, predicted: null, scopeChanges };
 }
+
+const trained = (m: string | null): boolean => m === "pace" || m === "counts";
 
 const NOT_FORECAST = "Milestones are not forecast individually here. The project forecast above covers all remaining work.";
 const NOT_ENOUGH = "Not enough finished work in the recent window to forecast milestones yet. The project forecast above covers all remaining work.";
@@ -747,7 +754,7 @@ const P85_NOTE =
   "Each milestone's forecast is its P85 date: 85% of simulated futures finish it by then. These dates are deliberately cautious, so the last milestone can read later than the project forecast.";
 
 const ML_NOTE =
-  "Each milestone's forecast is its 85% date from a model trained on releases in public Jira projects, finished or not, read from the milestone's own tasks: 17 chances in 20 of finishing by then. A milestone gets none with fewer than 3 tasks, before anything has started, or when nothing was finished in the last 60 working days.";
+  "Each date goes by the milestone's own tasks: at this pace there are 17 chances in 20 that as much work as is open in it now is finished by then. The last few tasks often take longer. A milestone gets no date with fewer than 3 tasks, before a first task is finished, or when nothing was finished in the last 60 working days.";
 
 /** One note for the whole milestone list (the page shows it once, above the rows). */
 function milestonesNote(mf: MilestoneForecastResult | undefined): string {

@@ -86,24 +86,30 @@ export function healthExplain(h: ProjectHeaderDTO, asOf: string): ExplainProps {
   const th = e.thresholds;
   const overrun = Number(th.p85_overrun_at_risk.split("/")[0]) / Number(th.p85_overrun_at_risk.split("/")[1] ?? 1);
   const steps: CalcStep[] = [];
-  if (e.p85_overrun_days !== null) {
-    steps.push({
-      label: "85% forecast against target",
-      value: e.p85_overrun_days === 0 ? "On the target" : `${Math.abs(e.p85_overrun_days)} working days ${e.p85_overrun_days > 0 ? "late" : "early"}`,
-    });
-  }
+  const against = (k: number) => (k === 0 ? "On the target" : `${plural(Math.abs(k), "working day")} ${k > 0 ? "after" : "before"} the target`);
+  const trained = h.prediction === "ml";
+  const dated = e.p50_overrun_days !== null;
+  if (e.p50_overrun_days !== null) steps.push({ label: "Even chance", value: against(e.p50_overrun_days) });
+  if (e.p70_overrun_days !== null) steps.push({ label: "7 chances in 10", value: against(e.p70_overrun_days) });
+  if (!trained && e.p85_overrun_days !== null) steps.push({ label: "85% forecast against target", value: against(e.p85_overrun_days) });
   if (e.spi_t_display) steps.push({ label: "Pace, SPI(t)", value: `${e.spi_t_display}×` });
   steps.push({ label: "Stale after", value: plural(th.stale_days, "working day") });
   return {
     title: h.done ? "Health: done" : `Health: ${humanizeDates(e.sentence)}`,
-    formula: (
+    formula: trained ? (
+      dated ? "Compares the finish date at this pace with the target date. The last few tasks often take longer." : "There is no finish date to compare with a target date, so the pace against the plan decides, where there is a plan."
+    ) : (
       <>
         One signal decides, in this order: the 85% forecast against the target date, then the pace against the plan (SPI(t)), then the rough estimate. The
         other signal is listed below for comparison.
       </>
     ),
     steps,
-    method: `On track: the 85% forecast is on or before the target, or the pace is ${th.spi_on_track}× or more. At risk: up to ${Math.round(overrun * 100)}% of the schedule late, or a pace from ${th.spi_at_risk}×. Off track: worse`,
+    method: trained
+      ? dated
+        ? "On track: at least 7 chances in 10 of finishing the open work by the target. At risk: an even chance or a little better. Off track: less than an even chance"
+        : `On track: the pace is ${th.spi_on_track}× the plan or more. At risk: from ${th.spi_at_risk}×. Off track: slower`
+      : `On track: the 85% forecast is on or before the target, or the pace is ${th.spi_on_track}× or more. At risk: up to ${Math.round(overrun * 100)}% of the schedule late, or a pace from ${th.spi_at_risk}×. Off track: worse`,
     asOf,
     footnote: `Nothing changed for ${plural(h.health.idleWorkingDays, "working day")}; last activity ${formatDay(h.health.lastActivity)}.`,
   };
@@ -174,8 +180,8 @@ export function forecastExplain(h: ProjectHeaderDTO, cal: CalibrationDTO, asOf: 
     if (simulated) steps.push({ label: "19 chances in 20 by", value: <span className="forecast">{formatDay(mc.p95Date)}</span> });
     if (mc.chance && h.project.targetDate) steps.push({ label: `Chance by ${formatDay(h.project.targetDate)}`, value: <span className="forecast">{mc.chance.text}</span> });
     if (mc.correction === "learned") {
-      steps.push({ label: "Model", value: simulated ? "Trained on finished releases in public Jira projects" : "Trained on 18,216 releases in public Jira projects, finished or not" });
-      if (mc.beyondTraining) steps.push({ label: "Note", value: "Larger or faster than any project the model has seen, so the real date may be later" });
+      steps.push({ label: "Model", value: simulated ? "Trained on finished releases in public Jira projects" : "Trained on 17,891 releases in public Jira projects, finished or not" });
+      if (mc.beyondTraining) steps.push({ label: "Note", value: "Unlike the projects the dates were tested on, so the dates are less certain" });
     } else {
       steps.push({ label: "Calibration factor", value: `${fraction(mc.calibrationFactor)}, ${mc.calibrationSource}` });
       const why = LEARNED_NOT_USED[mc.correctionNote ?? ""];
@@ -199,10 +205,10 @@ export function forecastExplain(h: ProjectHeaderDTO, cal: CalibrationDTO, asOf: 
     footnote: (
       <>
         {calendarLine(h)} {fc.primary === "monte_carlo"
-          ? fc.monteCarlo?.model === "any_stage"
-            ? "The model reads how fast tasks were finished lately, how many there are and how old the work is. Tested on Jira releases of 2021 as they stood on each day, finished or not, with a model fitted on earlier years: 49% were done by the even-chance date and 85% by the 17-in-20 date (8,423 forecasts of 2,151 releases in 427 workspaces; 82% to 88%). The later date is often far off, because many projects grow or stall."
-            : fc.monteCarlo?.model === "no_history"
-            ? "A rough estimate: too few finished tasks have a finish date, so the model reads only the number of tasks and the age of the work. Tested on Jira releases of 2021 as they stood on each day, finished or not, with a model fitted on earlier years: 47% were done by the even-chance date and 82% by the 17-in-20 date (8,423 forecasts of 2,151 releases in 427 workspaces; 76% to 87%)."
+          ? fc.monteCarlo?.model === "pace"
+            ? "It goes by how fast tasks were finished lately and how many are open. On releases of 2021 in public projects, the even-chance date held in 52 of 100 forecasts and the later one in 87. It did less well for work over 90% done, where the later date held in 80."
+            : fc.monteCarlo?.model === "counts"
+            ? "A rough estimate: most finished tasks have no finish date or were added already finished, so it goes only by the number of tasks and their age. On releases of 2021 in public projects, the even-chance date held in 48 of 100 forecasts and the later one in 82."
             : fc.monteCarlo?.correction === "learned"
             ? "Each run replays real days from the recent history until the remaining points are done. A model learned from finished releases then sets the 50%, 85% and 95% dates, keeping the runs' order; dates are working days after today."
             : "Each run replays real days from the recent history until the remaining points are done; dates are working days after today."

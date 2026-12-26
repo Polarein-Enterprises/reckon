@@ -39,7 +39,7 @@ const missing = (r: ReckonReport, id: string) => r.sections.find((x) => x.id ===
 function usable(r: ReckonReport) {
   const walk = (x: unknown): void => {
     if (typeof x === "number") expect(Number.isFinite(x)).toBe(true);
-    else if (typeof x === "string") expect(x).not.toMatch(/\b(null|NaN|undefined|Infinity|any_stage|no_history|not_started)\b|\b0 finished tasks?\b/);
+    else if (typeof x === "string") expect(x).not.toMatch(/\b(null|NaN|undefined|Infinity|pace_model|nothing_finished|not_started)\b|\b0 finished tasks?\b/);
     else if (x && typeof x === "object") for (const y of Object.values(x)) walk(y);
   };
   walk(r.sections);
@@ -53,29 +53,35 @@ const early = sheet(many(12, (i) => (i < 4 ? { state: "doing", start: -6 - i, du
 const steady = sheet(many(40, (i) => (i < 30 ? { state: "done", start: -7 * (i % 6) - 14, done: -7 * (i % 6) - 7 } : i < 34 ? { state: "doing", start: -1, due: 2 } : { state: "todo", waits: `r${i - 1}` })));
 
 describe("what the finish date rests on", () => {
-  const MODEL = "a model trained on real software releases, finished or not";
+  const ANSWERS = "At this pace, as much work as is open now is finished by";
+  const LAST = "The last few tasks often take longer.";
   it("enough history: the model, never called simulated or rough", () => {
     const s = tracked(60);
-    expect(engine(s).model).toBe("any_stage");
+    expect(engine(s).model).toBe("pace");
     const r = buildReport(s);
-    expect(text(r, "finish")).toContain(MODEL);
+    for (const t of [text(r, "finish"), text(r, "overview"), r.summary]) for (const x of [ANSWERS, LAST]) expect(t).toContain(x);
+    expect(JSON.stringify(r)).not.toMatch(/P50|P85|calibrat|the rest is finished|all tasks (are )?(done|finished) by/i);
     expect(text(r, "overview")).toContain("how fast tasks were finished lately");
     for (const id of ["finish", "overview"]) expect(text(r, id), id).not.toMatch(/simulated|[Rr]ough estimate/);
     expect(r.summary).not.toContain("rough estimate");
+    // The chance by the last due date and the health tile follow one rule, so their colours never disagree.
+    const tones = r.sections.flatMap((x) => x.blocks).flatMap((b) => (b.type === "stats" ? b.items : [])).filter((x) => x.id === "health" || x.id === "chance").map((x) => x.tone);
+    expect(tones.length).toBe(2);
+    expect(new Set(tones).size).toBe(1);
     usable(r);
   });
-  it("a date before anything is finished, and no part says one is lacking", () => {
-    const e = engine(early);
-    expect(e.model).toBe("any_stage");
+  it("no date before a first task is finished, and the reason in plain words", () => {
+    expect(engine(early).model).toBe("none");
     const r = buildReport(early);
-    expect(text(r, "finish")).toContain(MODEL);
-    expect(r.summary).toContain(dateWords(e.mc.available ? e.mc.p50_date : null));
+    const NONE = "No task is finished yet, so there is no pace to go by.";
+    expect(missing(r, "finish")).toBe(NONE);
+    expect(r.summary).toContain(NONE);
     for (const id of ["pace", "burnup"]) expect(missing(r, id), id).toBe("This fills in once a first task is finished.");
     usable(r);
   });
   it("no finish dates: always called a rough estimate", () => {
     const e = engine(undated);
-    expect(e.model).toBe("no_history");
+    expect(e.model).toBe("counts");
     const r = buildReport(undated);
     expect(missing(r, "finish")).toBeNull();
     for (const id of ["finish", "overview"]) {
@@ -93,7 +99,7 @@ describe("what the finish date rests on", () => {
   const on = (s: SheetInput, k: number): SheetInput => ({ ...s, rows: s.rows.map((r) => ({ ...r, createdAt: `${day(k)}T09:00:00Z` })) });
   it.each([
     ["two tasks", "too_few_tasks", sheet([{ state: "done", start: -6, done: -3 }, { state: "todo" }]), "at least 3 tasks", null],
-    ["nothing started", "nothing_started", sheet(many(9, () => ({ state: "todo" as const }))), "Start or finish a first task", null],
+    ["nothing started", "nothing_started", sheet(many(9, () => ({ state: "todo" as const }))), "No task is finished yet, so there is no pace to go by.", null],
     ["quiet for 60 days", "no_recent_finish", sheet([...many(8, (i) => ({ state: "done" as const, start: -140 - i, done: -120 - i })), ...many(6, () => ({ state: "todo" as const }))]), "in the last 60 working days", "Nothing was finished in the last 60 working days."],
     ["imported in one day without finish dates", "no_finish_dates", on(undated, -40), 'Fill a "Completed on" date column', "12 of 12 finished tasks have no finish date."],
     ["no day added at all", "no_finish_dates", { ...undated, rows: undated.rows.map(({ createdAt: _, ...x }) => x) }, 'Fill a "Completed on" date column', "12 of 12 finished tasks have no finish date."],
@@ -104,6 +110,45 @@ describe("what the finish date rests on", () => {
     expect(missing(r, "finish")).toContain(need);
     if (gap) expect(r.gaps.find((g) => g.text === gap)).toMatchObject({ tone: "bad" });
     usable(r);
+  });
+});
+
+describe("finished on the day they were added, and a last due date that has passed", () => {
+  const stats = (r: ReckonReport, id: string) => r.sections.flatMap((x) => x.blocks).flatMap((b) => (b.type === "stats" ? b.items : [])).filter((x) => x.id === id);
+  const added = (of: (i: number) => number) => {
+    const s = sheet([...many(12, (i) => ({ state: "done" as const, done: of(i) })), ...many(5, () => ({ state: "todo" as const }))]);
+    return { ...s, rows: s.rows.map((r, i) => ({ ...r, createdAt: `${day(i < 12 ? of(i) : -10)}T09:00:00Z` })) };
+  };
+  it("never says that they have no finish date only, and the gap list names them", () => {
+    const one = buildReport(added(() => -10));
+    expect(missing(one, "finish")).toContain("were added already finished");
+    const spread = buildReport(added((i) => -40 + (i >> 2) * 10));
+    expect(text(spread, "finish")).toContain("Most finished tasks have no finish date or were added already finished, so this is a rough estimate");
+    for (const r of [one, spread]) {
+      expect(r.gaps.map((g) => g.text)).toContain("12 of 12 finished tasks were added already finished.");
+      usable(r);
+    }
+    expect(buildReport(undated).gaps.map((g) => g.text).join()).not.toContain("already finished");
+  });
+  it("the chance never says more than the health words, and a milestone with everything agrees with both", () => {
+    const seen = new Set<string>();
+    for (let due = 2; due < 200; due += 3) {
+      const r = buildReport(sheet([...many(20, (i) => ({ state: "done" as const, start: -55 + i * 2, done: -50 + i * 2 })), ...many(8, () => ({ state: "todo" as const, due }))]));
+      const [h, c] = [stats(r, "health")[0], stats(r, "chance")[0]];
+      const n = String(c?.value).startsWith("Less") ? 0 : Number(/\d+/.exec(String(c?.value))?.[0]);
+      seen.add(String(h?.value));
+      if (h?.value === "On track") expect(n).toBeGreaterThanOrEqual(14);
+      else if (h?.value === "Could be late") expect(n >= 10 && n < 14, String(c?.value)).toBe(true);
+      else expect(n).toBeLessThan(10);
+      const cells = r.sections.find((x) => x.id === "milestones")?.blocks.flatMap((b) => (b.type === "table" ? b.rows : []))[0]?.cells;
+      expect(cells?.[4]?.tone).toBe(h?.tone);
+    }
+    expect(seen.size).toBe(3);
+  });
+  it("a last due date that has passed is called that, without a chance", () => {
+    const r = buildReport(sheet([...many(20, (i) => ({ state: "done" as const, start: -55 + i * 2, done: -50 + i * 2 })), ...many(8, () => ({ state: "todo" as const, due: -5 }))]));
+    expect(stats(r, "chance")[0]?.value).toBe("This date has passed");
+    expect(stats(r, "health")[0]?.explain).toContain("has passed and work is still open");
   });
 });
 
@@ -141,13 +186,13 @@ describe("what a milestone's dates rest on", () => {
   const done = (i: number): Task => ({ state: "done", start: -40 + i, done: -34 + i, phase: 0 });
   const doing: Task = { state: "doing", start: -8 };
   const read = (s: SheetInput) => ({ kinds: engine(s).milestones.map((x) => `${x.status}/${x.model}`), body: text(buildReport(s), "milestones") });
-  const OWN = "Each date comes from the milestone's own tasks, from a model trained on real software releases, finished or not";
+  const OWN = "Each date goes by the milestone's own tasks: at this pace, as much work as is open in it now is finished by then.";
   const NO_ORDER = "one after another";
 
   it("its own tasks through the model", () => {
-    const s = sheet([...many(12, done), ...many(10, (i) => (i < 5 ? { ...doing, phase: 1 } : { state: "todo", phase: 1 }))]);
+    const s = sheet([...many(12, done), ...many(10, (i) => (i < 3 ? { ...done(30 + i), phase: 1 } : i < 5 ? { ...doing, phase: 1 } : { state: "todo", phase: 1 }))]);
     const { kinds, body } = read(s);
-    expect(kinds).toEqual(["no_open_work/null", "forecast/any_stage"]);
+    expect(kinds).toEqual(["no_open_work/null", "forecast/pace"]);
     expect(body).toContain(OWN);
     expect(body).not.toMatch(/one after another|rough estimate/);
     usable(buildReport(s));
@@ -156,12 +201,12 @@ describe("what a milestone's dates rest on", () => {
     const { kinds, body } = read(sheet([...many(12, done), ...many(5, () => ({ state: "todo" as const, phase: 2 }))]));
     expect(kinds).toEqual(["no_open_work/null", "not_started/null"]);
     expect(body).toContain("Not started yet");
-    expect(body).not.toContain("model");
+    expect(body).not.toContain(OWN);
   });
   it("no finish dates: a rough estimate where the model answers, a reason where it does not", () => {
     const s = sheet([...many(6, (i) => ({ state: i < 3 ? ("done" as const) : ("todo" as const), phase: 1 })), ...many(5, () => ({ state: "todo" as const, phase: 2 })), { state: "doing", phase: 0 }]);
     const { kinds, body } = read(s);
-    expect(kinds).toEqual(expect.arrayContaining(["forecast/no_history", "not_started/null", "no_forecast/null"]));
+    expect(kinds).toEqual(expect.arrayContaining(["forecast/counts", "not_started/null", "no_forecast/null"]));
     expect(body).toContain("a rough estimate from the number of tasks and their age");
     expect(body).toContain("Not started yet");
     expect(body).toContain("at least 3 tasks for a date");
@@ -184,5 +229,5 @@ it("every source at many sizes gives usable text", () => {
       usable(buildReport(s));
     }
   }
-  expect([...seen].sort()).toEqual(expect.arrayContaining(["any_stage", "no_history", "none"]));
+  expect([...seen].sort()).toEqual(expect.arrayContaining(["pace", "counts", "none"]));
 });

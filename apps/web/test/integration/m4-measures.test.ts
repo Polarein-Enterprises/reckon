@@ -154,11 +154,11 @@ describe("project measures DTO = engine on the input built from the database", (
       const view = v.milestones.find((x) => x.id === row.milestone_id)!;
       expect(view.forecast).toEqual(milestoneRowDTO(row));
       expect(view.forecastDate).toBe(row.p85_date);
-      expect(JSON.stringify({ ...view, forecastNote: null })).not.toMatch(/chance/i); // no percentage per milestone; the shared note explains the 85% date
+      expect(JSON.stringify({ ...view, forecastNote: null })).not.toMatch(/chance/i); // no percentage per milestone; the shared note explains the date
     }
     expect(v.milestones.find((x) => x.id === main.ms.m1)!.forecast!.p85AfterDue).not.toBeNull();
     expect(new Set(v.milestones.map((x) => x.forecastNote)).size).toBe(1);
-    expect(v.milestones[0]!.forecastNote).toMatch(/85% date from a model trained on releases in public Jira projects, finished or not/);
+    expect(v.milestones[0]!.forecastNote).toMatch(/at this pace there are 17 chances in 20 that as much work as is open in it now is finished by then/);
 
     // 19.4 and 19.5 (change points on the same daily counts the risks use).
     expect(ms.predictability).toEqual(predictabilityDTO(throughputPredictability(b.input)));
@@ -285,6 +285,8 @@ describe("milestone outcomes", () => {
   it("fills the actual finish when every work item is done, and clears it on a reopen", async () => {
     const g = await newFixture("m4m-out");
     const p = await build(g);
+    // Launch gets a date only once a first task of its own is finished (28.2.3).
+    await g.run((tx, ctx) => updateTask(tx, ctx, { taskId: p.open.o4, status: "done" }, { at: at(TODAY, 10) }));
     await g.run((tx) => recomputeProjectInTx(tx, p.projectId, { now: NOW }));
     const finish = "2026-12-16";
     await g.run(async (tx, ctx) => {

@@ -225,3 +225,35 @@ Three candidates more, all smooth, all keeping "more open work is never earlier"
 Choice again on 2019 + 2020 only, rule of 9.3; a candidate more complex than L must have a loss at least 1% below L's. Then 2021 once, 9.4 unchanged. If it fails 9.4, L ships.
 Stage rule extended to lists over 60 tasks: 2021 P85 coverage below 0.60 = no date; 0.60-0.75 = dates only with the words "rough estimate". The stages named in 9.4 keep "below 0.75 = no date".
 No further candidate is fitted after this.
+
+# Round 10: "when is the work now on the list done?" (written 26 Dec 2026, before any forecast day of 2016, 2017 or 2019-2021 was scored on the new outcomes)
+Why: a second review showed that the round 9 date does not converge (60 tasks at a steady 2.5 a week: P50/P85 37/244 working days with 30 done, 38/267 with 58 done). It answered "when does
+the release end, however it grows, possibly never". Reproduced. Seen before this was written: development runs fitted before 2018 and tested on 2018 with outcomes as known on 1 January 2019
+(about 60 input sets, `work` outcome mostly). There the `list` outcome barely converged and the `work` outcome did. 2019-2021 were seen in earlier rounds with other outcomes, so nothing here is fresh.
+## 10.1 Two outcomes (74_list_panel.py), forecast days, lists and inputs of round 9
+- `list`: working days until none of the tasks open that day is open on the list any more (closed or taken off). - `work`: working days until the tasks closed since (any task of the list, each
+once) plus the open tasks taken off reach the number open that day. Tasks added later never delay either. Publishing ends neither. Not reached by 5 January 2022 = right-censored, abandoned releases too.
+- `list` is the more literal answer, so it is chosen if one of its candidates passes 10.3 on 2019-2020; otherwise `work`.
+## 10.2 Candidates (censored quantile regression of round 9, levels .05 .15 .30 .50 .70 .85, ln(1 + days)); "+" = coefficient held >= 0
+pace_t,k = (decayed finishes + 0.5) / (decayed days + k), t = 40 or 60 working days; load = ln(1 + open / pace) +; reg = max(0, 5 + ln((decayed days with a finish + 0.5) / (decayed days + k))) free;
+load x reg +; vpace +; q60 = ln(1 + days since the last finish / 60) +. With load +, load x reg + and reg >= 0 more open work can never give an earlier date.
+- A: load(60,5). B1: all five (60,5). B2: all five (60,10). B3: all five (40,10). B4: B1 + ln(1 + list size) x (5 - reg) +. B5: B2 + the same. B6: B1 + ln(finishes per day with a finish) free.
+Baselines: C constant (Kaplan-Meier quantiles of the training rows). PR open / pace(20,0) as both dates. PS the same times one fitted factor per level. S the simulation x 9/8.
+Projects without finish dates (counts only): U1 ln(1 + open x (age + 1) / (done + 0.5)) +. U2 U1 + ln(1 + age) +. U3 ln open +, ln(1 + done) -, ln(1 + age) +.
+All scores on days where the engine shows a date (round 9 rules: at least 3 tasks, something started or finished, a finish in the last 60 working days once anything is finished).
+## 10.3 Choice on 2019 and 2020 (each fitted on the years before; outcomes as known on 1 January 2021; loss cap 250)
+Hard conditions, for the 2019 and the 2020 fit: pooled P50 coverage 0.42-0.58 and P85 0.80-0.92; 10.4 (c), (d), (e). Among those: fewest stage and size cells of 10.4 (a) outside the range;
+then lowest loss; within 1% the earlier letter. The undated model: pooled coverage in range, loss below C; lowest loss, within 1% the simpler.
+## 10.4 Acceptance: ALL of
+(a) 2021 (outcomes to 5 January 2022, cap 130): P50 coverage 0.42-0.58 and P85 0.80-0.92, overall, by share done (none / under 50% / 50-90% / over 90%) and by size (3-7 / 8-60 / over 60 tasks).
+(b) 2021: loss below C and below PS and PR, 90% workspace interval of the difference below 0; below S where S can run (point estimate).
+(c) Convergence, SYNTHETIC steady projects (20 tasks at 2 a week, 60 at 2.5, 100 at 5; 10, 25, 50, 75, 90, 97% done; 5 in progress, 5 days each): P50 within a factor 2 of open / pace; P50 and P85
+never later when more is done; P85 at 97% under 40 working days. For acceptance in the TypeScript engine itself.
+(d) One more open task (started or not) never makes a quantile earlier.
+(e) One more working day on which nothing happens, for every scored forecast day: the P50 date moves by at most 3 working days in at least 99%.
+(f) Tail: fitted before 2016 and before 2017, forecast days of 2016 and 2017 followed to 5 January 2022, pooled: P50 0.42-0.58, P85 0.80-0.92, loss with cap 1,000 below C and below PS (90% interval below 0).
+Milestones are releases: the same test. If anything fails it is reported as failed and nothing is ported before the owner's side has answered. No rule changes after a score; no further candidate.
+## 10.5 Health
+Rule B: on track if the P70 date <= target; off track if the P50 date > target; else at risk; no grace. Rule now: P85 with 10% grace. Targets: the review's design A (project lengths drawn from
+finished releases of similar size); on time = `work` (or the chosen outcome) done by the target. Balanced error, 2019-2020, then once on 2021. Rule B replaces the old rule if its balanced error is lower
+in 2021 with the 90% workspace interval of the difference below 0.

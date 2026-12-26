@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import timedelta
 from fractions import Fraction as F
 
-from forecast import QUANTILES, mc_eligibility, mc_seed
+from forecast import QUANTILES, classify_chance, mc_eligibility, mc_seed
 from metrics import (
     Project, ceil_frac, chance_display, compute_progress, d, fmt2, frac, history, iso,
     quantile_type1, round_half_even, sqrt_floor,
@@ -399,7 +399,7 @@ def milestone_forecast(inp: dict) -> dict:
         if rem[m["id"]] == 0:
             rows.append({**row, "status": "no_open_work", "reason": None, "model": None, "unfinished_runs": None, "p50_days": None,
                          "p85_days": None, "p95_days": None, "p50_date": None, "p85_date": None, "p95_date": None,
-                         "p85_days_raw": None, "target_days": None, "p85_after_due": None})
+                         "p85_days_raw": None, "target_days": None, "p85_after_due": None, "level": None})
             continue
         if i not in which:
             c = curves[m["id"]]
@@ -414,13 +414,17 @@ def milestone_forecast(inp: dict) -> dict:
                 out[f"{name}_days"] = k
                 out[f"{name}_date"] = None if k is None else iso(pr.cal.add(pr.as_of, k))
             out["p85_after_due"] = None if c is None or kt is None else out["p85_days"] is None or out["p85_days"] > kt
+            out["level"] = None
+            if c is not None and kt is not None:
+                a, b = (min(learned.curve_days(learned.curve_at(c, p)), horizon + 1) - kt for p in (0.5, 0.7))
+                out["level"] = classify_chance(a, b)
             rows.append(out)
             continue
         raw = durs_raw[which.index(i)]
         cor = [None if x is None else ceil_frac(factor * x) for x in raw]
         srt = sorted(x if x is not None else INF for x in cor)
         srt_raw = sorted(x if x is not None else INF for x in raw)
-        out = {**row, "status": "forecast", "reason": None, "model": None, "unfinished_runs": sum(1 for x in raw if x is None)}
+        out = {**row, "status": "forecast", "reason": None, "model": None, "level": None, "unfinished_runs": sum(1 for x in raw if x is None)}
         for name, p in QUANTILES.items():
             k = quantile_type1(srt, p)
             out[f"{name}_days"] = None if k == INF else k

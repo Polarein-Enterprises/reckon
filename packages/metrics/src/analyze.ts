@@ -131,6 +131,9 @@ export interface ProjectExplain {
     thresholds: { spi_on_track: string; spi_at_risk: string; p85_overrun_at_risk: string; stale_days: number };
     /** Both signals, so the panel can show the one that did not decide too. */
     p85_overrun_days: number | null;
+    /** The two days the rule for the trained date reads (9.2), minus the target; null under another rule. */
+    p50_overrun_days: number | null;
+    p70_overrun_days: number | null;
     spi_t: string | null;
     spi_t_display: string | null;
   };
@@ -272,6 +275,8 @@ function explainProject(p: Pieces): ProjectExplain {
         stale_days: pr.settings.stale_days,
       },
       p85_overrun_days: mcOverrun,
+      p50_overrun_days: report.health.signal === "chance_vs_target" ? (report.health.overrun_days ?? null) : null,
+      p70_overrun_days: report.health.overrun_days_70 ?? null,
       spi_t: sched.available ? sched.spi_t : null,
       spi_t_display: sched.available ? sched.spi_t_display : null,
     },
@@ -295,11 +300,12 @@ function groupThousands(n: number): string {
 
 /** Why no finish date is shown (28.2.3). */
 export const NO_DATE: Record<string, string> = {
-  too_few_tasks: "No finish date yet: it needs at least 3 tasks.",
-  nothing_started: "No finish date yet: nothing has started.",
-  no_recent_finish: "No finish date: nothing was finished in the last 60 working days, and for projects this quiet the dates proved wrong too often.",
-  no_finish_dates: "No finish date: most finished tasks have no usable finish day.",
-  no_start_dates: "No finish date yet: nothing is finished and no start day is known.",
+  too_few_tasks: "A finish date needs at least 3 tasks.",
+  nothing_started: "No task is finished yet, so there is no pace to go by.",
+  nothing_finished: "No task is finished yet, so there is no pace to go by.",
+  no_recent_finish: "Nothing was finished in the last 60 working days, so there is no pace to go by.",
+  no_finish_dates: "Most finished tasks have no finish date, so there is no pace to go by.",
+  added_finished: "Most finished tasks have no finish date or were added already finished, so there is no pace to go by.",
 };
 
 function forecastSentence(r: ProjectReport): string {
@@ -313,13 +319,11 @@ function forecastSentence(r: ProjectReport): string {
     case "monte_carlo": {
       const mc = fc.monte_carlo;
       if (!mc.available) return "";
-      if (mc.model === "any_stage" || mc.model === "no_history") {
-        const from =
-          mc.model === "any_stage"
-            ? "From a model trained on real releases, finished or not, using how fast tasks were finished lately, how many there are and how old the work is"
-            : "A rough estimate from the number of tasks and the age of the work, because too few finished tasks have a finish date";
-        const even = mc.p50_date === null ? "" : `an even chance of finishing by ${mc.p50_date}, `;
-        return `${from}; ${even}${mc.p85_date === null ? "and it may take more than 8 years" : `17 chances in 20 by ${mc.p85_date}`}.`;
+      if (mc.model === "pace" || mc.model === "counts") {
+        const rough = mc.model === "counts" ? `Rough estimate, because most finished tasks have no finish date${mc.undated === "added_finished" ? " or were added already finished" : ""}. ` : "";
+        const by = [mc.p50_date === null ? "" : `${mc.p50_date} (even chance)`, mc.p85_date === null ? "" : `${mc.p85_date} (17 chances in 20)`].filter((x) => x !== "");
+        const when = by.length === 0 ? "takes more than 8 years" : `is finished by ${by.join(" or ")}`;
+        return `${rough}At this pace, as much work as is open now ${when}. The last few tasks often take longer.`;
       }
       if (mc.p85_date === null) return "At the current pace the remaining work does not finish within 8 years.";
       if (mc.model === "release")
@@ -357,6 +361,11 @@ function healthSentence(r: ProjectReport): string {
       if (o <= 0) return `The 85% forecast is ${-o} working ${Math.abs(o) === 1 ? "day" : "days"} before the target (${h.target}).`;
       return `The 85% forecast is ${o} working ${o === 1 ? "day" : "days"} past the target (${h.target}).`;
     }
+    case "chance_vs_target":
+      if (h.target && h.target < r.as_of) return `The target (${h.target}) has passed and work is still open.`;
+      if (h.level === "on_track") return `At this pace there are at least 7 chances in 10 that the open work is finished by the target (${h.target}).`;
+      if (h.level === "at_risk") return `At this pace there is an even chance or a little better that the open work is finished by the target (${h.target}).`;
+      return `At this pace the open work is more likely to be finished after the target (${h.target}) than before it.`;
     case "spi_t": {
       const d = r.schedule.available ? r.schedule.spi_t_display : null;
       return `Moving at ${d ?? "?"}x the planned pace.`;

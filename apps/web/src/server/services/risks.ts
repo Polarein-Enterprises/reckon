@@ -180,7 +180,11 @@ export async function getRisks(tx: Tx, projectId: string, metrics: ProjectMetric
   const head = forecastHeadline(metrics);
   if (target && metrics.forecast.primary !== "done" && metrics.forecast.primary !== "none") {
     const beyond = head.date === null;
-    if (beyond || (head.date !== null && head.date > target)) {
+    if (metrics.health.signal === "chance_vs_target") {
+      // The same rule as the health level (MATH_SPEC 9.2), so the two never disagree.
+      if (metrics.health.level !== "on_track")
+        out.push({ kind: "forecast_past_target", severity: metrics.health.level === "off_track" ? "high" : "medium", title: metrics.health.level === "off_track" ? "Likely to finish after the target date" : "Could finish after the target date", explanation: metrics.explain.health.sentence, taskIds: [] });
+    } else    if (beyond || (head.date !== null && head.date > target)) {
       const late = head.date ? cal.between(dayNum(target), dayNum(head.date)) : null;
       const which = head.primary === "monte_carlo" ? "The 85% forecast" : head.primary === "ev_pace" ? "The earned-value forecast" : "The rough estimate";
       out.push({

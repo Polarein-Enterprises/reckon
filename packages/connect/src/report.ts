@@ -30,6 +30,7 @@ import {
   waitTimes,
   workConcentration,
   workloadBalance,
+  type MilestoneForecastRow,
   type ProjectInput,
   type ProjectMetrics,
   type TaskEvent,
@@ -166,7 +167,7 @@ function finishOf(c: Ctx): Finish {
       }
       dots.push(hit);
     }
-    const rough = mc.model === "no_history";
+    const rough = mc.model === "counts";
     const words = mc.p50_date ? `Even chance by ${dateWords(mc.p50_date)}` : "May take more than 8 years";
     return { ...none, kind: mc.p50_date && mc.p85_date ? "range" : "beyond", words, early: mc.p50_date, late: mc.p85_date, dots, rough };
   }
@@ -181,16 +182,14 @@ const FINISH_NEEDS = (c: Ctx): string => {
   switch (mc.available ? null : mc.reason) {
     case "too_few_tasks":
       return "A finish date needs at least 3 tasks.";
-    case "nothing_started":
-      return "Start or finish a first task to see a likely finish date.";
     case "no_finish_dates":
-      return "Most finished tasks have no usable finish date. Fill a \"Completed on\" date column, or move tasks to done from now on.";
-    case "no_start_dates":
-      return "Nothing is finished yet and no start is known. Fill in start dates, or finish a first task.";
+      return "Most finished tasks have no finish date, so there is no pace to go by. Fill a \"Completed on\" date column, or move tasks to done from now on.";
+    case "added_finished":
+      return "Most finished tasks have no finish date or were added already finished, so there is no pace to go by. Fill in the real finish dates, or move tasks to done from now on.";
     case "no_recent_finish":
-      return "Nothing was finished in the last 60 working days. For projects this quiet the dates proved wrong too often, so none is shown.";
+      return "Nothing was finished in the last 60 working days, so there is no pace to go by.";
     default:
-      return "Finish a first task to see a likely finish date.";
+      return "No task is finished yet, so there is no pace to go by.";
   }
 };
 
@@ -198,11 +197,14 @@ const FINISH_NEEDS = (c: Ctx): string => {
 const PACE_NEEDS = (c: Ctx): string => (c.v.facts.doneUndated > 0 ? "This needs the finish dates of finished tasks." : "This fills in once a first task is finished.");
 
 /** Said wherever the counts alone answer: what the date rests on, and that it is less certain. */
-const roughWords = (c: Ctx): string =>
-  `${c.v.facts.done > 0 ? "Too few finished tasks have a finish date to read a pace" : "Nothing is finished yet and no start is known"}, so this is a rough estimate from the number of tasks and their age.`;
+const ROUGH = (c: Ctx): string => {
+  const mc = c.m.forecast.monte_carlo;
+  return `${mc.available && mc.undated === "added_finished" ? "Most finished tasks have no finish date or were added already finished" : "Too few finished tasks have a finish date to read a pace"}, so this is a rough estimate from the number of tasks and their age.`;
+};
 
-/** Every date comes from one model; how it was tested is in MATH_SPEC 28.2. */
-const MODEL = "from a model trained on real software releases, finished or not";
+/** Every date answers this one question (MATH_SPEC 28.2). It never says that all of today's tasks are done by then. */
+const ANSWERS = "At this pace, as much work as is open now is finished by";
+const LAST = "The last few tasks often take longer.";
 
 /** `target` in the engine input: the last due date in the sheet. */
 const target = (c: Ctx): string | null => c.v.project.project.target_date ?? null;
@@ -247,12 +249,8 @@ function lateNote(fin: Finish): string | null {
 }
 
 function finishExplain(c: Ctx, fin: Finish): string | null {
-  if (fin.kind === "range") {
-    const chances = "An even chance of finishing by the first date and 17 chances in 20 of finishing by the second";
-    if (fin.rough) return `${chances}. ${roughWords(c)}`;
-    return `${chances}, ${MODEL}. It goes by how fast tasks were finished lately, how many there are and how old the work is. The second date is often far off, because many projects grow or stall.`;
-  }
-  if (fin.kind === "beyond" && fin.early) return `By this date, finishing is as likely as not, ${MODEL}. More than 3 chances in 20 are over 8 years away.`;
+  if (fin.kind === "range") return `${ANSWERS} the first date (even chance) or the second (17 chances in 20). ${LAST} ${fin.rough ? ROUGH(c) : "It goes by how fast tasks were finished lately and how many are open."}`;
+  if (fin.kind === "beyond" && fin.early) return `${ANSWERS} this date (even chance). It may also take more than 8 years. ${LAST}`;
   if (fin.kind === "rough") return "Too little finished work for a range, so this is one date at the recent pace.";
   if (fin.kind === "none") return FINISH_NEEDS(c);
   return null;
@@ -262,10 +260,11 @@ function healthWords(c: Ctx): Stat | null {
   const { m } = c;
   const t = target(c);
   if (m.health.level === "done" || m.health.level === "unknown" || !t) return null;
-  const word = { on_track: "On track", at_risk: "Slightly late", off_track: "Late" }[m.health.level];
-  const over = m.health.overrun_days;
-  const explain = `Compares the cautious finish date with ${dateWords(t)}, the last due date in the table.`;
-  return stat("health", "Against the last due date", word, { tone: { on_track: "good", at_risk: "warning", off_track: "bad" }[m.health.level] as Tone, note: over === undefined ? null : over > 0 ? `${days(over)} after ${dateWords(t)}` : `Due ${dateWords(t)}`, explain });
+  if (t < c.asOf) return stat("health", "Against the last due date", "Late", { tone: "bad", note: `Due ${dateWords(t)}`, explain: `${dateWords(t)}, the last due date in the table, has passed and work is still open.` });
+  const word = { on_track: "On track", at_risk: "Could be late", off_track: "Likely late" }[m.health.level];
+  const by = `that the open work is finished by ${dateWords(t)}, the last due date in the table.`;
+  const explain = { on_track: `At this pace there are at least 7 chances in 10 ${by}`, at_risk: `At this pace there is an even chance or a little better ${by}`, off_track: `At this pace there is less than an even chance ${by}` }[m.health.level];
+  return stat("health", "Against the last due date", word, { tone: { on_track: "good", at_risk: "warning", off_track: "bad" }[m.health.level] as Tone, note: `Due ${dateWords(t)}`, explain });
 }
 
 function finish(c: Ctx, fin: Finish): Section {
@@ -275,17 +274,21 @@ function finish(c: Ctx, fin: Finish): Section {
   const t = target(c);
   const items: Stat[] = [];
   if (fin.kind === "range") {
-    items.push(stat("even", "Even chance", `By ${dateWords(fin.early)}`, { note: fin.rough ? "Rough estimate" : null, explain: `By this date, finishing is as likely as not, ${MODEL}.` }));
-    items.push(stat("cautious", "Cautious date", `By ${dateWords(fin.late)}`, { note: fin.rough ? "17 chances in 20, rough estimate" : "17 chances in 20", explain: "Plan with this date when being late is costly." }));
-    if (t) {
-      const k = fin.dots.filter((d) => d !== null && d <= t).length;
-      items.push(stat("chance", `By ${dateWords(t)}`, chanceWords(k), { tone: k >= 17 ? "good" : k >= 10 ? "warning" : "bad", note: "The last due date in the table" }));
+    items.push(stat("even", "Even chance", `By ${dateWords(fin.early)}`, { note: fin.rough ? "Rough estimate" : null, explain: "At this pace, as much work as is open now is as likely to be finished by this date as after it." }));
+    items.push(stat("cautious", "Cautious date", `By ${dateWords(fin.late)}`, { note: fin.rough ? "17 chances in 20, rough estimate" : "17 chances in 20", explain: `Plan with this date when being late is costly. ${LAST}` }));
+    const p = c.m.forecast.monte_carlo;
+    const chance = p.available ? p.prob_by_target : null;
+    if (t && t < c.asOf) items.push(stat("chance", `By ${dateWords(t)}`, "This date has passed", { tone: "bad", note: "The last due date in the table" }));
+    else if (t && chance) {
+      const k = Math.floor(Rational.from(chance.exact).mul(20).toNumber() + 1e-9); // rounded down, so it never says more than the health words
+      items.push(stat("chance", `By ${dateWords(t)}`, chanceWords(k), { tone: c.m.health.level === "on_track" ? "good" : c.m.health.level === "at_risk" ? "warning" : "bad", note: "The last due date in the table" }));
     }
   } else items.push(stat("rough", "Likely finish", fin.words, { note: lateNote(fin), explain: finishExplain(c, fin) }));
   const blocks: Block[] = [{ type: "stats", items }];
   const mc = c.m.forecast.monte_carlo;
-  if (mc.available && mc.beyond_training) blocks.push(note("This table is larger or faster than any project the model has seen, so the real date may be later.", "warning"));
-  if (fin.rough) blocks.push(note(roughWords(c), "warning"));
+  if (mc.available && mc.beyond_training) blocks.push(note("This table is unlike the projects the dates were tested on, so the dates are less certain.", "warning"));
+  blocks.push(note(`${ANSWERS} these dates. ${LAST}`));
+  if (fin.rough) blocks.push(note(ROUGH(c), "warning"));
   else if (c.v.facts.paceMisses > 0) blocks.push(note(`${count(c.v.facts.paceMisses, "finished task")} without a finish date ${c.v.facts.paceMisses === 1 ? "is" : "are"} missing from the pace, so the real date may be earlier.`, "warning"));
   return section("finish", title, blocks);
 }
@@ -422,6 +425,15 @@ function scope(c: Ctx): Section {
   return section("scope", title, blocks);
 }
 
+/** A milestone's own date against its last due date: the health rule (MATH_SPEC 9.2), in the same words as for the whole table. */
+function dueWords(r: MilestoneForecastRow | undefined, due: string | null, asOf: string): Pick<Cell, "tone" | "explain"> {
+  if (!r?.level) return { tone: "neutral", explain: null };
+  if (due && due < asOf) return { tone: "bad", explain: "The last due date in this milestone has passed and work is still open." };
+  if (r.level === "on_track") return { tone: "good", explain: "At least 7 chances in 10 by the last due date in this milestone." };
+  if (r.level === "at_risk") return { tone: "warning", explain: "An even chance or a little better by the last due date in this milestone." };
+  return { tone: "bad", explain: "Less than an even chance by the last due date in this milestone." };
+}
+
 function milestones(c: Ctx): Section {
   const title = "Milestones";
   const { v, asOf } = c;
@@ -451,7 +463,7 @@ function milestones(c: Ctx): Section {
           { text: `${done} of ${mine.length}`, tone: complete ? "good" : "neutral" },
           { text: x.due_date ? dateWords(x.due_date) : "No due date", tone: !complete && x.due_date && x.due_date < asOf ? "bad" : "neutral" },
           dash(r?.p50_date),
-          { ...dash(r?.p85_date), tone: !complete && r?.p85_after_due ? "warning" : "neutral", explain: !complete && r?.p85_after_due ? "Later than the last due date in this milestone." : null },
+          { ...dash(r?.p85_date), ...(complete ? { tone: "neutral", explain: null } : dueWords(r, x.due_date ?? null, asOf)) },
         ],
       };
     }),
@@ -460,10 +472,11 @@ function milestones(c: Ctx): Section {
   if (v.unnamedMilestones) blocks.push(note("The milestone names are in another table and were not passed on."));
   const dated = f.milestones.filter((x) => x.status === "forecast");
   const reasons = new Set(f.milestones.map((x) => x.reason));
-  if (dated.length > 0) blocks.push(note(`Each date comes from the milestone's own tasks, ${MODEL}, so a milestone can end later than the finish date above.`));
-  if (dated.some((x) => x.model === "no_history")) blocks.push(note("Where most finished tasks have no finish date, the milestone's dates are a rough estimate from the number of tasks and their age.", "warning"));
+  if (dated.length > 0) blocks.push(note(`Each date goes by the milestone's own tasks: at this pace, as much work as is open in it now is finished by then. ${LAST} A milestone can end later than the finish date above.`));
+  if (dated.some((x) => x.model === "counts")) blocks.push(note("Where most finished tasks have no finish date or were added already finished, the milestone's dates are a rough estimate from the number of tasks and their age.", "warning"));
   if (reasons.has("too_few_tasks")) blocks.push(note("A milestone needs at least 3 tasks for a date."));
-  if (reasons.has("no_recent_finish")) blocks.push(note("A milestone where nothing was finished in the last 60 working days gets no date: for work this quiet the dates proved wrong too often."));
+  if (reasons.has("nothing_started") || reasons.has("nothing_finished")) blocks.push(note("A milestone gets a date once its first task is finished."));
+  if (reasons.has("no_recent_finish")) blocks.push(note("A milestone where nothing was finished in the last 60 working days gets no date, because there is no pace to go by."));
   return section("milestones", title, blocks);
 }
 
@@ -751,9 +764,9 @@ function summaryOf(c: Ctx, fin: Finish): { summary: string; tone: Tone } {
   const first = p.done_items === p.items ? (p.items === 1 ? "The only task is done." : `All ${p.items} tasks are done.`) : `${partOf(p.done_items, p.items, "task", "is", "are")} done.`;
   if (fin.kind === "done") return { summary: fin.late ? `${first} The last one finished on ${dateWords(fin.late)}.` : first, tone: "good" };
   const second =
-    fin.kind === "range" ? (fin.early === fin.late ? `There are 17 chances in 20 that the rest is finished by ${dateWords(fin.late)}.` : `There is an even chance that the rest is finished by ${dateWords(fin.early)}, and 17 chances in 20 by ${dateWords(fin.late)}.`) + (fin.rough ? " This is a rough estimate." : "")
-    : fin.kind === "rough" ? `A rough estimate for the rest is ${dateWords(fin.late)}.`
-    : fin.kind === "beyond" ? fin.early ? `There is an even chance that the rest is finished by ${dateWords(fin.early)}, but it may also take more than 8 years.${fin.rough ? " This is a rough estimate." : ""}` : "The rest may take more than 8 years."
+    fin.kind === "range" ? `${ANSWERS} ${fin.early === fin.late ? "" : `${dateWords(fin.early)} (even chance) or `}${dateWords(fin.late)} (17 chances in 20). ${LAST}${fin.rough ? " This is a rough estimate." : ""}`
+    : fin.kind === "rough" ? `A rough estimate for the open work is ${dateWords(fin.late)}.`
+    : fin.kind === "beyond" ? fin.early ? `${ANSWERS} ${dateWords(fin.early)} (even chance), but it may also take more than 8 years.${fin.rough ? " This is a rough estimate." : ""}` : "The open work may take more than 8 years."
     : FINISH_NEEDS(c);
   const level = c.m.health.level;
   return { summary: `${first} ${second}`, tone: level === "off_track" ? "bad" : level === "at_risk" ? "warning" : level === "on_track" ? "good" : "neutral" };

@@ -1,6 +1,6 @@
 {
   "category": "trained_models",
-  "description": "12 tasks added as done on the first day, with that day as finish day: no pace and no age to read, so no date (no_finish_dates).",
+  "description": "12 tasks added as done on the first day, with that day as finish day: no pace and no age to read, so no date (added_finished).",
   "expected": {
     "as_of": "2026-02-13",
     "cycle_time": {
@@ -25,7 +25,7 @@
       },
       "monte_carlo": {
         "available": false,
-        "reason": "no_finish_dates"
+        "reason": "added_finished"
       },
       "primary": "none"
     },
@@ -539,5 +539,5 @@
       }
     ]
   },
-  "spec_version": "2.1.0"
+  "spec_version": "2.2.1"
 }

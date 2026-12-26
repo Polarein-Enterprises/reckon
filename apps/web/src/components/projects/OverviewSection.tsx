@@ -24,9 +24,10 @@ export function OverviewSection({ view }: { view: ProjectViewDTO }) {
     unit: "points" as const,
   };
   const last = b.points[b.points.length - 1];
+  const rangeEnd = b.cone?.p95 ? { date: b.cone.p95.date, text: "95%" } : { date: mc?.p85Date ?? null, text: "17 chances in 20" };
   const summary = last
     ? `Burn-up in points from ${formatDay(b.points[0]?.date)} to ${formatDay(last.date)}: ${last.done} of ${last.total} points done.${
-        mc?.p50Date && mc.p95Date ? ` Forecast range from ${formatDay(mc.p50Date)} (even chance) to ${formatDay(mc.p95Date)} (95%).` : ""
+        mc?.p50Date && rangeEnd.date ? ` Forecast range from ${formatDay(mc.p50Date)} (even chance) to ${formatDay(rangeEnd.date)} (${rangeEnd.text}).` : ""
       }`
     : "Burn-up: no progress records yet.";
   const target = h.project.targetDate ?? h.plannedFinish;
@@ -40,9 +41,13 @@ export function OverviewSection({ view }: { view: ProjectViewDTO }) {
   }
   const sentence = h.done
     ? `Finished ${formatDay(h.forecast.date)}.`
-    : mc?.chance && h.project.targetDate
-      ? `${mc.chance.text} chance of finishing by ${formatDay(h.project.targetDate)}.`
-      : null;
+    : h.project.targetDate && h.project.targetDate < h.asOf
+      ? `The target date, ${formatDay(h.project.targetDate)}, has passed and work is still open.`
+      : mc?.chance && h.project.targetDate
+        ? mc.model === "pace" || mc.model === "counts"
+          ? `At this pace, a ${mc.chance.text} chance that the open work is finished by ${formatDay(h.project.targetDate)}.`
+          : `${mc.chance.text} chance of finishing by ${formatDay(h.project.targetDate)}.`
+        : null;
 
   return (
     <div className="flex flex-col gap-8">

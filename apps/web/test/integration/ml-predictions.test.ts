@@ -2,6 +2,7 @@ import { and, eq, sql } from "drizzle-orm";
 import postgres from "postgres";
 import { afterAll, describe, expect, it } from "vitest";
 import { getDb } from "../../src/db/client";
+import { withWorkspace } from "../../src/db/rls";
 import * as s from "../../src/db/schema";
 import { loadForecastRecords } from "../../src/server/services/calibration";
 import { getProjectMetrics, recomputeProjectInTx } from "../../src/server/services/forecast";
@@ -40,8 +41,8 @@ describe("trained predictions in the app (MATH_SPEC 28)", () => {
     const get = () => f.run((tx) => getProjectMetrics(tx, id, { now: NOW }));
     const ml = await get();
     expect(ml.metrics.forecast.primary).toBe("monte_carlo");
-    expect(ml.metrics.forecast.monte_carlo).toMatchObject({ available: true, model: "any_stage" });
-    expect(ml.summary.forecast.methodName).toBe("Trained model");
+    expect(ml.metrics.forecast.monte_carlo).toMatchObject({ available: true, model: "pace" });
+    expect(ml.summary.forecast.methodName).toBe("Finish date at this pace");
     const view = await f.run((tx, ctx) => getProjectView(tx, ctx, id, { now: NOW, persist: false }));
     const due = Object.values(view.taskSignals).find((x) => x.dueChance);
     expect(due!.dueChance).toMatchObject({ status: "estimated", source: "learned", interval: null });
@@ -52,11 +53,11 @@ describe("trained predictions in the app (MATH_SPEC 28)", () => {
     const old = await get();
     expect(old.computed).toBe(true);
     expect(old.hash).not.toBe(ml.hash);
-    expect(old.metrics.forecast.monte_carlo).not.toMatchObject({ model: "any_stage" });
+    expect(old.metrics.forecast.monte_carlo).not.toMatchObject({ model: "pace" });
 
     // Finish the project: only records made the way the workspace predicts now count.
     const [snap] = await f.run((tx) => tx.select().from(s.progressSnapshots).where(and(eq(s.progressSnapshots.projectId, id), eq(s.progressSnapshots.date, "2026-12-11"))));
-    expect(snap!.details).toMatchObject({ prediction: "ml", finishModel: "any_stage" });
+    expect(snap!.details).toMatchObject({ prediction: "ml", finishModel: "pace" });
     await f.run(async (tx) => {
       const { id: _id, ...row } = snap as Record<string, unknown> & { id?: string };
       const base = { ...row, details: { finished: null } } as never as typeof s.progressSnapshots.$inferInsert;
@@ -67,6 +68,60 @@ describe("trained predictions in the app (MATH_SPEC 28)", () => {
     expect(await made()).toEqual(["2026-12-10"]);
     await f.run((tx, ctx) => updateWorkspaceSettings(tx, ctx, { mlPredictions: true }));
     expect(await made()).toEqual(["2026-12-11"]);
+    // 2.2.0: judged by the day as many tasks were finished as were open, not by the end of the project; 2.1.0 rows never count.
+    await f.run(async (tx) => {
+      const { id: _id, ...row } = snap as Record<string, unknown> & { id?: string };
+      const base = row as never as typeof s.progressSnapshots.$inferInsert;
+      await tx.insert(s.progressSnapshots).values({ ...base, date: "2026-12-09", details: { prediction: "ml", finishModel: "any_stage" } });
+      await tx.insert(s.progressSnapshots).values({ ...base, date: "2026-12-21", tasksDone: snap!.tasksTotal, details: { finished: null } });
+    });
+    const records = await f.run((tx) => loadForecastRecords(tx, f.workspaceId));
+    expect(records.map((r) => [r.made_on, r.actual_finish])).toEqual([["2026-12-11", "2026-12-21"]]);
+  });
+
+  it("a date is not kept when the rest of the work was cancelled long after it", async () => {
+    const f = await newFixture("ml-cancelled");
+    const run = <T>(fn: Parameters<typeof withWorkspace<T>>[1]) => withWorkspace({ workspaceId: f.workspaceId, userId: null }, fn);
+    const { id, tasks } = await f.run(async (tx, ctx) => {
+      const { project } = await createProject(tx, ctx, { name: "Cancelled", progressMethod: "weighted_effort", startDate: "2026-11-02", targetDate: "2027-03-01" } as never, { at: at("2026-11-02", 8) });
+      const tasks: string[] = [];
+      for (let i = 0; i < 15; i++) {
+        const t = await createTask(tx, ctx, project.id, taskDraft.parse({ title: `T${i}` }), { at: at("2026-11-02", 9) });
+        tasks.push(t.id);
+        if (i < 5) await updateTask(tx, ctx, { taskId: t.id, status: "in_progress" }, { at: at(`2026-11-0${3 + i}`) });
+        if (i < 5) await updateTask(tx, ctx, { taskId: t.id, status: "done" }, { at: at(`2026-11-${10 + i}`) });
+      }
+      return { id: project.id, tasks };
+    });
+    const snapshot = (d: string) => run((tx) => recomputeProjectInTx(tx, id, { now: at(d, 15) }));
+    await snapshot("2026-11-20");
+    await f.run(async (tx, ctx) => {
+      for (const t of tasks.slice(5, 10)) await updateTask(tx, ctx, { taskId: t, status: "done" }, { at: at("2026-11-24") });
+    });
+    await snapshot("2026-11-24");
+    await f.run(async (tx, ctx) => {
+      for (const t of tasks.slice(10)) await updateTask(tx, ctx, { taskId: t, status: "cancelled" }, { at: at("2027-06-15") });
+    });
+    await snapshot("2027-06-15");
+    const records = await f.run((tx) => loadForecastRecords(tx, f.workspaceId));
+    expect(records.map((r) => [r.made_on, r.actual_finish])).toEqual([["2026-11-20", "2027-06-15"], ["2026-11-24", "2027-06-15"]]);
+    expect(records.every((r) => (r.p85_date ?? "9") < "2027-06-15")).toBe(true); // both dates were missed
+  });
+
+  it("a new version of the rules sends no health alert, a real change does", async () => {
+    const f = await newFixture("ml-alert");
+    const id = await young(f);
+    const run = (d: string) => withWorkspace({ workspaceId: f.workspaceId, userId: null }, (tx) => recomputeProjectInTx(tx, id, { now: at(d, 15) }));
+    const before = async (health: "on_track" | "off_track", version: string | null) =>
+      f.run((tx) => tx.execute(sql`update progress_snapshots set health = ${health}, spec_version = coalesce(${version}, spec_version) where project_id = ${id}`));
+    const { health } = await run("2026-12-10");
+    const other = health === "off_track" ? "on_track" : "off_track";
+    expect(["on_track", "at_risk", "off_track"]).toContain(health);
+    await before(other, "2.1.0");
+    expect((await run("2026-12-11")).healthChange).toBeNull();
+    await f.run((tx) => tx.execute(sql`delete from progress_snapshots where project_id = ${id} and date < '2026-12-11'`));
+    await before(other, null);
+    expect((await run("2026-12-14")).healthChange).toMatchObject({ from: other });
   });
 
   it("the daily job erases start-day text kept too long, also in a workspace whose snapshots fail", async () => {

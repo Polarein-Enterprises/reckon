@@ -175,6 +175,7 @@
         "p50_date": "2026-03-05",
         "p50_days": 13,
         "p50_days_raw": 11,
+        "p70_days": null,
         "p85_date": "2026-03-16",
         "p85_days": 20,
         "p85_days_raw": 17,
@@ -191,6 +192,7 @@
         "scope_sampling": false,
         "seed": "p1|2026-02-13|mc",
         "target_days": 29,
+        "undated": null,
         "unfinished_runs": 0,
         "window_days": 29
       },
@@ -950,5 +952,5 @@
       }
     ]
   },
-  "spec_version": "2.1.0"
+  "spec_version": "2.2.1"
 }

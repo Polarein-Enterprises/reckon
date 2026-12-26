@@ -144,6 +144,8 @@ export function forecastMonteCarlo(
   // 28.2: the trained finish model, its runs read off its own quantiles. It answers alone: on real releases the
   // simulation, stretched or not, was right far less often than it claimed.
   let beyond = false;
+  let p70: number | null = null;
+  let undated: FinishCurve["undated"] = null;
   if (ml) {
     const curve = finishCurve(pr);
     if ("reason" in curve) return { available: false, reason: curve.reason };
@@ -153,6 +155,9 @@ export function forecastMonteCarlo(
     model = curve.model;
     note = null;
     beyond = curve.beyond_training;
+    undated = curve.undated;
+    const k = curveDays(curveAt(curve, 0.7));
+    p70 = k > horizon ? null : k;
   }
   // Classic, correction (27.1): the learned finish-date model when it applies.
   if (!ml && el.ok && s.correction === "learned") {
@@ -205,7 +210,9 @@ export function forecastMonteCarlo(
     let hits = 0;
     if (kt > 0) for (let i = 0; i < srt.length; i++) if ((srt[i] as number) <= kt) hits++;
     targetDays = kt;
-    prob = probabilityDisplay(hits, runs);
+    // Trained dates: rounded down, so the text never says more than the health rule of 9.2, and none once the target has passed.
+    const ml = s.prediction === "ml";
+    prob = ml && pr.target < pr.asOf ? null : probabilityDisplay(hits, runs, ml);
   }
 
   const counts = new Map<number, number>();
@@ -233,6 +240,8 @@ export function forecastMonteCarlo(
     p50_days_raw: sortedRaw === null ? null : q(sortedRaw, P50),
     p50_days: p50,
     p50_date: dateOf(p50),
+    p70_days: p70,
+    undated,
     p85_days_raw: sortedRaw === null ? null : q(sortedRaw, P85),
     p85_days: p85,
     p85_date: dateOf(p85),

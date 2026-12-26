@@ -1,7 +1,7 @@
 /**
  * Health level and stale flag (MATH_SPEC.md section 9).
  *
- * One signal decides, in order: Monte Carlo P85 vs target -> SPI(t) -> EWMA vs target -> unknown.
+ * One signal decides, in order: the finish forecast vs target -> SPI(t) -> EWMA vs target -> unknown.
  */
 import { dayNum, isoDate, type DayNum } from "./calendar";
 import { Project } from "./project";
@@ -12,6 +12,11 @@ export function classifyOverrun(overrun: number, plannedDays: number, atRiskFrac
   if (overrun <= 0) return "on_track";
   if (Rational.of(overrun).le(atRiskFrac.mul(Math.max(plannedDays, 1)))) return "at_risk";
   return "off_track";
+}
+
+/** The rule for the trained finish date: 7 chances in 10 by the target is on track, less than an even chance is off track. */
+export function classifyChance(over50: number, over70: number): HealthLevel {
+  return over70 <= 0 ? "on_track" : over50 > 0 ? "off_track" : "at_risk";
 }
 
 export function classifySpiT(spiT: Rational, onTrack: Rational, atRisk: Rational): HealthLevel {
@@ -37,6 +42,11 @@ export function computeHealth(
   if (primary === "monte_carlo" && target !== null && fc.monte_carlo.available) {
     const mc = fc.monte_carlo;
     const kt = pr.cal.between(pr.asOf, target);
+    if (pr.settings.mc.prediction === "ml") {
+      const over = (k: number | null): number => (k ?? pr.settings.mc.horizon + 1) - kt;
+      const [a, b] = [over(mc.p50_days), over(mc.p70_days)];
+      return { ...base, level: classifyChance(a, b), signal: "chance_vs_target", overrun_days: a, overrun_days_70: b, planned_days: plannedDays, target: isoDate(target) };
+    }
     const p85 = mc.p85_days !== null ? mc.p85_days : pr.settings.mc.horizon + 1;
     return {
       ...base,

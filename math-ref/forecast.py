@@ -75,7 +75,7 @@ def forecast_monte_carlo(pr: Project, h: dict, remaining_c: int, done_items_tota
         return simulate(remaining_c, h["done_c"], recent if scope else None, runs, horizon, seed)
 
     # 28.2: the trained finish model answers alone, its runs read off its own quantiles
-    beyond = False
+    beyond, p70, undated = False, None, None
     if ml:
         curve = learned.finish_curve(pr)
         if isinstance(curve, str):
@@ -83,6 +83,9 @@ def forecast_monte_carlo(pr: Project, h: dict, remaining_c: int, done_items_tota
         durs = learned.curve_runs(curve, runs, horizon)
         learned_days = [learned.curve_days(learned.curve_at(curve, p)) for p in (0.5, 0.85, 0.95)]
         correction, model, reason, beyond = "learned", curve[0], None, curve[3]
+        undated = curve[4]
+        p70 = learned.curve_days(learned.curve_at(curve, 0.7))
+        p70 = None if p70 > horizon else p70
     # Classic, correction (27.1): the learned finish-date model maps raw days onto its quantiles
     if not ml and ok and s["correction"] == "learned":
         x, reason = learned.finish_features(pr)
@@ -109,7 +112,7 @@ def forecast_monte_carlo(pr: Project, h: dict, remaining_c: int, done_items_tota
     out = {"available": True, "runs": runs, "seed": seed, "window_days": len(h["done_c"]),
            "scope_mode": s["scope_mode"], "scope_sampling": use_scope, "horizon_days": horizon,
            "calibration_factor": frac(factor), "correction": correction, "model": model, "correction_note": reason,
-           "learned_days": learned_days, "beyond_training": beyond, "unfinished_runs": sum(1 for x in (durs if raw is None else raw) if x is None)}
+           "learned_days": learned_days, "beyond_training": beyond, "p70_days": p70, "undated": undated, "unfinished_runs": sum(1 for x in (durs if raw is None else raw) if x is None)}
     for name, p in QUANTILES.items():
         k = quantile_type1(srt, p)
         kr = INF if raw is None else quantile_type1(srt_raw, p)
@@ -120,7 +123,8 @@ def forecast_monte_carlo(pr: Project, h: dict, remaining_c: int, done_items_tota
         kt = pr.cal.between(pr.as_of, pr.target)
         hits = sum(1 for x in srt if x <= kt) if kt > 0 else 0
         out["target_days"] = kt
-        out["prob_by_target"] = probability_display(hits, runs)
+        ml = s["prediction"] == "ml"
+        out["prob_by_target"] = None if ml and pr.target < pr.as_of else probability_display(hits, runs, ml)
     else:
         out["target_days"] = None
         out["prob_by_target"] = None
@@ -176,6 +180,11 @@ def classify_overrun(overrun: int, planned_days: int, at_risk_frac: F) -> str:
     return "off_track"
 
 
+def classify_chance(over50: int, over70: int) -> str:
+    """9.2: 7 chances in 10 by the target is on track, less than an even chance is off track."""
+    return "on_track" if over70 <= 0 else "off_track" if over50 > 0 else "at_risk"
+
+
 def compute_health(pr: Project, prog: dict, sched: dict, fc: dict, stale: dict) -> dict:
     hs = pr.settings["health"]
     on, risk, over = F(hs["spi_on_track"]), F(hs["spi_at_risk"]), F(hs["p85_overrun_at_risk"])
@@ -193,6 +202,10 @@ def compute_health(pr: Project, prog: dict, sched: dict, fc: dict, stale: dict) 
     if primary == "monte_carlo" and target is not None:
         mc = fc["monte_carlo"]
         kt = pr.cal.between(pr.as_of, target)
+        if pr.settings["mc"]["prediction"] == "ml":
+            a, b = ((int(pr.settings["mc"]["horizon"]) + 1 if mc[k] is None else mc[k]) - kt for k in ("p50_days", "p70_days"))
+            return {**base, "level": classify_chance(a, b), "signal": "chance_vs_target", "overrun_days": a, "overrun_days_70": b,
+                    "planned_days": planned_days, "target": iso(target)}
         p85 = mc["p85_days"] if mc["p85_days"] is not None else pr.settings["mc"]["horizon"] + 1
         lvl = classify_overrun(p85 - kt, planned_days, over)
         return {**base, "level": lvl, "signal": "p85_vs_target", "overrun_days": p85 - kt,
@@ -236,8 +249,8 @@ def analyze_project(inp: dict) -> dict:
         mc = forecast_monte_carlo(pr, h, remaining, prog["done_items"])
         ev = forecast_ev_pace(pr, sched)
         ew = forecast_ewma(pr, h, remaining)
-        primary = "monte_carlo" if mc["available"] else "ev_pace" if ev["available"] else \
-            "ewma" if ew["available"] and pr.settings["mc"]["prediction"] == "classic" else "none"
+        primary = "monte_carlo" if mc["available"] else "none" if pr.settings["mc"]["prediction"] == "ml" else \
+            "ev_pace" if ev["available"] else "ewma" if ew["available"] else "none"
         fc = {"primary": primary, "monte_carlo": mc, "ev_pace": ev, "ewma": ew}
     health = compute_health(pr, prog, sched, fc, stale)
     return {

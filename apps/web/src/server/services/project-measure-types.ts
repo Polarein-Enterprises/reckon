@@ -65,7 +65,7 @@ export interface MilestoneForecastDTO {
   status: "forecast" | "no_open_work" | "not_started" | "no_forecast";
   reason: string | null;
   /** The trained model behind the dates; null: no dates, or the simulation of 19.3 with trained predictions off. */
-  model: "release" | "any_stage" | "no_history" | null;
+  model: "release" | "pace" | "counts" | null;
   /** Position in the due-date order the simulation works in (1 = first). */
   position: number;
   /** Working days from as-of and the date; null days/date = beyond the 8-year horizon. */
@@ -79,7 +79,7 @@ export interface MilestoneForecastDTO {
   targetDays: number | null;
   /** P85 later than the due date (beyond the horizon counts as later); null without a due date. */
   p85AfterDue: boolean | null;
-  /** "The P85 date is after the milestone date" or null. No percentage chance is given (DECISIONS). */
+  /** "The later date is after the milestone date" or null. No percentage chance is given (DECISIONS). */
   dueText: string | null;
   /** Open effort of this milestone and everything before it in the order, hundredths of a point. */
   remainingC: number;

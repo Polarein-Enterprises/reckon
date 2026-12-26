@@ -9,6 +9,7 @@
       {
         "cumulative_c": 0,
         "due_date": "2026-02-06",
+        "level": null,
         "milestone_id": "m4",
         "model": null,
         "name": "Spike",
@@ -30,6 +31,7 @@
       {
         "cumulative_c": 1200,
         "due_date": "2026-02-27",
+        "level": null,
         "milestone_id": "m1",
         "model": null,
         "name": "Design",
@@ -51,6 +53,7 @@
       {
         "cumulative_c": 3200,
         "due_date": "2026-03-20",
+        "level": null,
         "milestone_id": "m2",
         "model": null,
         "name": "Build",
@@ -72,21 +75,22 @@
       {
         "cumulative_c": 4200,
         "due_date": null,
+        "level": null,
         "milestone_id": "m3",
-        "model": "any_stage",
+        "model": null,
         "name": "Launch",
-        "p50_date": "2026-05-29",
-        "p50_days": 74,
+        "p50_date": null,
+        "p50_days": null,
         "p85_after_due": null,
-        "p85_date": "2028-11-20",
-        "p85_days": 720,
+        "p85_date": null,
+        "p85_days": null,
         "p85_days_raw": null,
         "p95_date": null,
         "p95_days": null,
         "position": 4,
-        "reason": null,
+        "reason": "nothing_finished",
         "remaining_c": 1000,
-        "status": "forecast",
+        "status": "no_forecast",
         "target_days": null,
         "unfinished_runs": null
       }
@@ -828,5 +832,5 @@
       }
     ]
   },
-  "spec_version": "2.1.0"
+  "spec_version": "2.2.1"
 }

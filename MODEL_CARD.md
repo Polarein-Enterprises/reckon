@@ -236,7 +236,7 @@ Dev (n=48, optimistic): rule mean exact 81.6%, within-1 96.2%, MAE 0.22, ai_leve
 
 **Limits.** A task text can at worst steer the answer to another of the seven words. The blend it feeds tied with the 18-input model on real Jira tasks and missed its pre-registered rule (`ml/r7/REPORT.md` section 12), so do not expect AI inputs to make forecasts more accurate.
 
-## 8. Trained forecasts (spec 2.1.0)
+## 8. Trained forecasts (spec 2.2.1)
 
 Not generative AI: fixed coefficients fitted on the Public Jira Dataset v7 (CC BY 4.0) and shipped with the engine. On by default; Settings, Predictions
 goes back to the previous method. REAL labels, workspaces or years not in the fit, but **not fresh data** (earlier rounds had seen the windows).
@@ -246,17 +246,35 @@ goes back to the previous method. REAL labels, workspaces or years not in the fi
 | Task duration, ageing | trained, 18 inputs | same | 16.26 days (MAE), unchanged | 0.842 / 0.808 | 1,585 tasks |
 | The same with AI inputs | 18 inputs, AI ignored | 50/50 blend | 16.26 → 16.29 (tie, rule missed) | 0.869 / 0.804 | 1,585 tasks |
 | Chance within 5 or 20 working days (used for due dates; never tested on real ones, too few) | Kaplan-Meier | residual model | 0.1384 → 0.1260 (Brier) | calibrated by decile, slightly high above 40% | 16,600 rows |
-| Finish date, every stage, milestones | simulation × 9/8, one-date pace | one model for every stage (2.1.0) | 12.9 (constant) → 10.7 (loss) | 0.460 → 0.854 [0.822, 0.884] | 8,423 forecasts, 2,151 releases, 427 workspaces |
-| Finish date, too few finish days | nothing | counts and age, "rough estimate" | 12.9 (constant) → 12.1 | 0.818 [0.760, 0.865] | the same |
-| Finish date, quiet for 60 days; counts only and older than a year | – | **no date: both failed** | no better than a constant | 0.523; 0.635 | 987; 6,089 |
+| Finish date and milestones: when as much work as is open now is finished | simulation × 9/8 | pace, regularity and open work (2.2.0). **Did not pass every rule, see below** | 14.47 → 12.49 (loss, same 6,014 rows); constant 16.63 → 12.48 (all rows) | 0.791 → 0.857 (same rows); 0.868 [0.849, 0.887] on all | 7,436 forecasts, 2,011 releases, 396 workspaces |
+| Finish date, too few finish days | nothing | counts and age, "rough estimate" | 16.63 (constant) → 14.57 | 0.820 [0.791, 0.847] | the same |
+| Health against the target | P85, 10% grace | P70 on track, P50 off track | 0.181 → 0.163 (balanced error, **not proven**: interval −0.045 to +0.018) | – | 2021 |
 | Critical path lengths | size-class median | duration model | not testable on Jira | – | – |
 
 **Worse, or not better.** The masked model alone with the engine's inputs: 17.08 against 16.26. A learned per-team correction: 0.67 against 0.51 days for the
 team's own history on 88 real Notion tasks, so own history still replaces the model where it is clearly closer (27.2.4).
-**Corrected 26 Dec.** The finish figures of 2.0.0 (P85 0.914, 0.868, 0.880) counted only releases that finished and are withdrawn. Tested on ordinary calendar days with
-unfinished releases, those models held in 0.69 and 0.60. The table shows the refit (`ml/r7/REPORT.md` section 13, MATH_SPEC 28.2).
-**Limits.** Jira software teams; 2021 was scored twice in this round and seen before. The P85 date is often years away, because many releases grow or never end. With nothing finished
-yet the model is hardly better than a constant. An untouched day moved P50 by more than the 3 days allowed on 2.9% of days (at most 7). Nothing beyond P85 is tested.
+**The finish date did not pass every rule.** It replaces the model of 2.1.0 because that one did not come closer as work was finished (`ml/r7/REPORT.md` section 14).
+
+| Check, set before the score | Limit | Result | |
+|---|---|---|---|
+| All forecasts of 2021: even-chance date held | 0.42-0.58 | 0.518 [0.490, 0.546] | pass |
+| All forecasts of 2021: 17-in-20 date held | 0.80-0.92 | 0.868 [0.849, 0.887] | pass |
+| Nothing finished yet: even-chance date held | 0.42-0.58 | **0.679** | **fail**; no date is shown there |
+| Under 50% done: 17-in-20 date held | 0.80-0.92 | **0.945** | **fail**, too cautious |
+| Over 90% done: 17-in-20 date held | 0.80-0.92 | **0.799** | **fail**, just below |
+| 50-90% done, and all three size groups | both ranges | 0.431-0.548 / 0.818-0.877 | pass |
+| Better than a constant, open / pace, scaled pace and the simulation | interval below 0 (simulation: lower) | loss 12.48 against 16.63, 15.62, 13.11; 12.49 against 14.47 | pass |
+| The date comes closer as work is finished (synthetic, steady pace) | see 28.2 | in the engine, all three projects | pass |
+| One more open task never gives an earlier date | never | never, for a task no older than the list | pass |
+| An untouched day moves the even-chance date by at most 3 working days | 99% of days | **98.6%** (at most 6); 98.7% with 2.2.1 | **fail** |
+| 2016 and 2017, followed for years, all forecasts | both ranges | 0.512 / 0.837 | pass |
+| The same, over 60 tasks (no limit was set) | – | **0.393 / 0.720** | too early on large lists |
+| The same, over 90% done (no limit was set) | – | 0.426 / 0.783 | slightly too early |
+
+**2.2.1.** One more finished task could move the date later on lists of 200 tasks or more. The model is now read after each finish day and the earliest answer counts. Nothing refitted; the held shares above are the same to three decimals (2016 and 2017 over 60 tasks: 0.392). On a steady made-up project of 200 to 2,000 tasks the even-chance date is up to 2.1 times too early.
+
+**Limits.** Exactly the tasks open on the day were all finished by the 17-in-20 date in only 27% of forecasts where over 90% was done, so no text says "all tasks done by". Jira software teams only; the years were seen in earlier rounds.
+The shipped coefficients are refitted on all years. The health rule calls 12% of late projects on track (1% before) and 6% of on-time ones off track (32% before). Nothing beyond P85 is tested. The figures of 2.0.0 and 2.1.0 are withdrawn.
 
 ## Configuration
 

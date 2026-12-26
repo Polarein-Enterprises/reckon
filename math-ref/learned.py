@@ -528,7 +528,7 @@ def _stage(key: str, v: dict) -> tuple[list[float], bool]:
 
 
 def finish_curve(pr, items=None):
-    """28.2: (model, levels, logs, beyond training) of the trained finish model for these items, or the reason (a string) for no date."""
+    """28.2: (model, levels, logs, beyond training) for the day as much work as is open now is finished, or the reason (a string) for no date."""
     a, cal, R = pr.as_of, pr.cal, STAGES["finish_rules"]
     items = sorted(pr.items if items is None else items, key=lambda t: t["id"])
 
@@ -547,34 +547,45 @@ def finish_curve(pr, items=None):
     st = [t for t in opn if t["status"] in ("in_progress", "in_review", "blocked") or up_to(t.get("started_date"))]
     if not opn or len(items) < R["min_tasks"]:
         return "too_few_tasks"
-    if not done and not st:
-        return "nothing_started"
+    if not done:
+        return "nothing_finished" if st else "nothing_started"
     added = [up_to(t["created_date"]) for t in items if up_to(t.get("created_date"))]
     age = cal.between(min(added + [up_to(t["started_date"]) for t in items if up_to(t.get("started_date"))] + [f for f, _ in fin] + [a]), a)
     ages = sorted(cal.between(f, a) for f, _ in fin)
-    recent = sum(ages.count(k) * math.exp(-k / 20) for k in sorted(set(ages)))
-    began = [up_to(t["started_date"]) for t in st if up_to(t.get("started_date"))]
-    w = len(fin) / len(done) if done else 1.0 if began else 0.0
+    w = len(fin) / len(done)
+    undated = "added_finished" if bulk else "no_finish_dates"
     if 2 * w < 1:
         if not added or 2 * added.count(min(added)) > len(items) or age > R["counts_max_age"]:
-            return "no_finish_dates" if done else "no_start_dates"
-    elif done and ages[0] >= R["quiet_days"]:
+            return undated
+    elif ages[0] >= R["quiet_days"]:
         return "no_recent_finish"
-    levels = STAGES["finish_any"]["quantiles"]
-    counts = None if w == 1 else _stage("finish_counts", {"unstarted": math.log1p(len(opn) - len(st)), "done": math.log1p(len(done)), "age": math.log1p(age)})
-    if w == 0 and counts:
-        return "no_history", levels, counts[0], counts[1]
+    levels = STAGES["finish_work"]["quantiles"]
+    counts = None if w == 1 else _stage("finish_counts", {"load_all": math.log1p(len(opn) * (age + 1) / (len(done) + 0.5))})
+    if w == 0:
+        return "counts", levels, counts[0], counts[1], undated
     cy = [math.log(max(1, cal.between(s, f))) for f, s in fin if s and s <= f]
     ssum = 0.0
     for v in cy:
         ssum += v
-    full = _stage("finish_any", {
-        "unstarted": math.log1p(len(opn) - len(st)), "age": math.log1p(age), "quiet": math.log1p(ages[0] if done and ages else age),
-        "rate20": math.log((recent + 0.5) / ((1 - math.exp(-(age + 1) / 20)) / (1 - math.exp(-1 / 20)))),
-        "oldest": math.log1p(cal.between(min(began), a) if began else 0),
-        "vpace": (ssum + FIN["pace_shrink"] * FIN["pace_prior_log"]) / (len(cy) + FIN["pace_shrink"]), "total": math.log1p(len(items))})
-    logs = full[0] if counts is None else [w * x + (1 - w) * y for x, y in zip(full[0], counts[0])]
-    return "no_history" if 2 * w < 1 else "any_stage", levels, logs, full[1] or bool(counts and counts[1])
+
+    def faded(k):
+        return math.exp(-k / R["pace_days"])
+
+    span = (1 - faded(age + 1)) / (1 - faded(1)) + R["pace_prior_days"]
+    vpace = (ssum + FIN["pace_shrink"] * FIN["pace_prior_log"]) / (len(cy) + FIN["pace_shrink"])
+    # the earliest answer over the list as it stood after each finish day, later finishes counted as still open
+    own, left = ([math.inf] * len(levels), False), len(opn) + len(fin)
+    finishes = finish_days = 0.0
+    for k in sorted(set(ages), reverse=True):
+        left -= ages.count(k)
+        finishes += ages.count(k) * faded(k)
+        finish_days += faded(k)
+        load = math.log1p((left * span) / (finishes + 0.5))
+        regular = max(0.0, R["regular_shift"] + math.log((finish_days + 0.5) / span))
+        then = _stage("finish_work", {"load": load, "regular": regular, "load_regular": load * regular, "quiet": math.log1p(k / R["quiet_days"]), "vpace": vpace})
+        own = [min(x, y) for x, y in zip(own[0], then[0])], then[1]
+    logs = own[0] if counts is None else [w * x + (1 - w) * y for x, y in zip(own[0], counts[0])]
+    return "counts" if 2 * w < 1 else "pace", levels, logs, own[1] or bool(counts and counts[1]), undated if 2 * w < 1 else None
 
 
 def curve_days(log: float) -> int:

@@ -172,8 +172,8 @@ function ThresholdsBlock({ project, settings }: { project: ProjectDTO; settings:
             )}
           </Field>
           <Field
-            label="At risk when the 85% forecast is late by up to"
-            hint={`Workspace ${ws.healthThresholds.atRiskOverrunPct}%`}
+            label="At risk when the later date misses the target by up to"
+            hint={`Workspace ${ws.healthThresholds.atRiskOverrunPct}%. Not used while trained models predict`}
             error={error?.fields?.["healthThresholds.atRiskOverrunPct"]}
           >
             {(p) => (

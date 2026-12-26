@@ -3,7 +3,7 @@
  * concerns. Worst first: "bad" stops a main part of the report, "warning" can make a number wrong, "neutral" only
  * leaves something out. Every count is an exact count of rows.
  */
-import type { TaskInput } from "@reckon/metrics";
+import { addedFinished, type TaskInput } from "@reckon/metrics";
 import type { HistoryFacts } from "./project";
 import { nameFit } from "./names";
 import type { Field, Recognition, ReckonReport } from "./types";
@@ -80,10 +80,14 @@ export function issuesOf(c: IssueInput): Issue[] {
     const ids = idsOf(c.tasks.filter((t) => t.status === "done" && !t.completed_date));
     add(c.noDate === "no_finish_dates" ? "bad" : "warning", "completed", `${partOf(f.doneUndated, f.done, "finished task", "has", "have")} no finish date.`, c.noDate === "no_finish_dates" ? "Without finish dates there is no pace, no graph and no predicted finish." : `The pace misses ${them(f.doneUndated)}${!c.hasFinish ? "" : 2 * f.doneUndated > f.done ? ", so the predicted finish is only a rough estimate" : ", so the predicted finish may be too late"}.`, has("completed") ? `Fill "${c.column("completed")?.name}" for ${them(f.doneUndated)}.` : ignored("completed") ? `Correct "${ignored("completed")?.name}", or choose another column.` : 'Add a "Completed on" date column and fill it for finished tasks.', ids);
   }
+  const main = c.tasks.filter((t) => !t.parent_id);
+  const bulk = addedFinished(main);
+  if (bulk.size > 0) {
+    const n = main.filter((t) => t.status === "done").length;
+    add(c.noDate === "added_finished" ? "bad" : "warning", "completed", `${bulk.size} of ${n} finished tasks were added already finished.`, `Their finish date is the day they were added, so it shows no pace${c.noDate === "added_finished" ? ", and there is no predicted finish" : ""}.`, "Fill in the days they were really finished. New tasks count once they are moved to done.", [...bulk]);
+  }
   if (c.noDate === "no_recent_finish")
-    add("bad", "completed", "Nothing was finished in the last 60 working days.", "No predicted finish is shown, because for projects this quiet the dates proved wrong too often.", "If work was finished, fill in its finish date. Otherwise the date returns with the next finished task.");
-  if (c.noDate === "no_start_dates")
-    add("warning", "start", "Nothing is finished yet and no start is known.", "There is no predicted finish yet.", "Fill in start dates for the tasks in progress, or finish a first task.");
+    add("bad", "completed", "Nothing was finished in the last 60 working days.", "There is no pace to go by, so no predicted finish is shown.", "If work was finished, fill in its finish date. Otherwise the date returns with the next finished task.");
   if (!f.statusRecorded && f.recordingSince === null && !has("completed") && f.done === 0)
     add("warning", "completed", "Nothing here records when a task is finished.", "Once tasks are done, there will be no pace and no predicted finish.", 'Add a "Completed on" date column.');
   for (const field of ["start", "due", "completed"] as const) {

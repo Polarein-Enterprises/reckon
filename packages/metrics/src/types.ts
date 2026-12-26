@@ -373,10 +373,10 @@ export interface MonteCarloResult {
   calibration_factor: Frac;
   /** 27.1: which correction produced the corrected days. */
   correction: "learned" | "factor";
-  /** 28.2: the trained model behind the dates: "any_stage", or "no_history" when most finished items have no known finish
-   * day (a rough estimate). The runs are then read off the model's own quantiles, not simulated. With prediction
+  /** 28.2: the trained model behind the dates: "pace", or "counts" when most finished items have no known finish day (a rough
+   * estimate). They say when as much work as is open now is finished, not when exactly these items are. The runs are then read off the model's own quantiles, not simulated. With prediction
    * "classic": "release" (27.1) or null. */
-  model: "release" | "any_stage" | "no_history" | null;
+  model: "release" | "pace" | "counts" | null;
   /** Why the learned model did not apply (null when it did). */
   correction_note: string | null;
   /** The learned model's P50 / P85 / P95 in working days after as_of (null when it did not apply). */
@@ -387,6 +387,10 @@ export interface MonteCarloResult {
   p50_days_raw: number | null;
   p50_days: number | null;
   p50_date: IsoDate | null;
+  /** 28.2: 7 chances in 10, the day the health rule reads (9.2); null with prediction "classic". */
+  p70_days: number | null;
+  /** Model "counts": why most finishes give no pace: no finish date, or (some) added already finished (28.2.1). */
+  undated: "no_finish_dates" | "added_finished" | null;
   p85_days_raw: number | null;
   p85_days: number | null;
   p85_date: IsoDate | null;
@@ -433,9 +437,12 @@ export type HealthLevel = "on_track" | "at_risk" | "off_track" | "done" | "unkno
 
 export interface HealthReport {
   level: HealthLevel;
-  signal: "no_tasks" | "all_done" | "p85_vs_target" | "spi_t" | "ewma_vs_target" | "not_enough_data";
+  signal: "no_tasks" | "all_done" | "p85_vs_target" | "chance_vs_target" | "spi_t" | "ewma_vs_target" | "not_enough_data";
   stale: boolean;
+  /** "chance_vs_target": the even-chance day minus the target. */
   overrun_days?: number;
+  /** "chance_vs_target": the 7-in-10 day minus the target. */
+  overrun_days_70?: number;
   planned_days?: number;
   target?: IsoDate | null;
   spi_t?: Frac;

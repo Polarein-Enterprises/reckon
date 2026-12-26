@@ -9,6 +9,7 @@
       {
         "cumulative_c": 0,
         "due_date": "2026-03-06",
+        "level": null,
         "milestone_id": "m1",
         "model": null,
         "name": "Core",
@@ -30,6 +31,7 @@
       {
         "cumulative_c": 300,
         "due_date": "2026-03-27",
+        "level": null,
         "milestone_id": "m2",
         "model": null,
         "name": "Polish",
@@ -289,5 +291,5 @@
       }
     ]
   },
-  "spec_version": "2.1.0"
+  "spec_version": "2.2.1"
 }

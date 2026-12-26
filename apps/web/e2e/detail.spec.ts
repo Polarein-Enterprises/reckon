@@ -1,6 +1,6 @@
 import path from "node:path";
 import { expect, test, type Page } from "./helpers/test";
-import { STATE } from "./helpers/roles";
+import { adminSql, STATE } from "./helpers/roles";
 
 // F4: engine numbers on the dashboard and the project page, the dial hand-over between them, and
 // the score page's "too early" state. Needs the demo seed: SEED_TODAY=2026-12-11 pnpm db:seed
@@ -80,8 +80,9 @@ test.describe("project detail (F4)", () => {
 
     // The three numbers.
     await expect(page.getByTestId("planned-finish")).toContainText("1 Jan");
-    await expect(page.getByTestId("forecast-finish")).toContainText("29 Jan");
-    await expect(page.getByTestId("days-ahead")).toContainText(/6\s*working days behind/);
+    // The forecast is as of today, so its dates move on after the seeded day; the engine's own tests check the values.
+    await expect(page.getByTestId("forecast-finish")).toContainText(/Even chance by \d{1,2} [A-Z][a-z]{2}.*, 17 in 20 by \d{1,2} [A-Z][a-z]{2}/);
+    await expect(page.getByTestId("days-ahead")).toContainText(/\d+\s*working days behind/);
 
     // Overview: the burn-up svg.
     await expect(page.getByTestId("burnup-svg").filter({ visible: true })).toBeVisible();
@@ -90,7 +91,7 @@ test.describe("project detail (F4)", () => {
     await page.getByTestId("forecast-finish").getByRole("button", { name: "How is the forecast calculated?" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText(/Monte Carlo|simulat/i);
+    await expect(dialog).toContainText(/Trained on [\d,]+ releases/);
     await page.keyboard.press("Escape");
 
     // Every tab renders without console errors.
@@ -109,12 +110,19 @@ test.describe("project detail (F4)", () => {
   });
 
   test("the score page shows the too-early state for this month", async ({ page }) => {
+    // The seed has fixed dates and the page uses today's month, so one open task gets a due date at the end of it.
+    const now = new Date();
+    const lastDay = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).toISOString().slice(0, 10);
+    const sql = adminSql();
+    await sql`update tasks t set due_date = ${lastDay} from projects p
+              where p.id = t.project_id and p.name = ${DEMO_PROJECT} and t.title = 'Pricing page redesign'`;
+    await sql.end();
     await page.goto("/projects");
     await page.goto("/score");
     const head = page.getByTestId("score-too-early");
     await expect(head).toBeVisible();
     // UI1: no period sentence under the title; the period picker names the month.
-    await expect(page.getByRole("combobox", { name: "Period" })).toContainText("December 2026");
+    await expect(page.getByRole("combobox", { name: "Period" })).toContainText(now.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }));
     await expect(head).toContainText("No score yet");
     await expect(page.getByRole("heading", { name: "Components" })).toBeVisible();
     await expect(page.getByTestId("score-in-flight")).toContainText("Pricing page redesign");

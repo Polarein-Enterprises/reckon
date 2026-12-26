@@ -133,7 +133,7 @@ it("H4: two dates are named by their chances, never as the likely range", () => 
   if (!mc.available || !mc.p50_date || !mc.p85_date) throw new Error("the example needs a forecast");
   const [even, late] = [dateWords(mc.p50_date), dateWords(mc.p85_date)];
   expect(JSON.stringify(r)).not.toMatch(/likely to finish (between|by)/i);
-  expect(r.summary).toContain(`even chance that the rest is finished by ${even}, and 17 chances in 20 by ${late}`);
+  expect(r.summary).toContain(`At this pace, as much work as is open now is finished by ${even} (even chance) or ${late} (17 chances in 20).`);
   expect(statOf(r, "overview", "finish")).toMatchObject({ value: `Even chance by ${even}`, note: `17 chances in 20 by ${late}` });
 });
 

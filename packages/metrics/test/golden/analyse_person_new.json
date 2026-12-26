@@ -4541,5 +4541,5 @@
     ],
     "schema": "reckon.person_analysis.v1"
   },
-  "spec_version": "2.1.0"
+  "spec_version": "2.2.1"
 }

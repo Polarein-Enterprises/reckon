@@ -313,7 +313,7 @@ export function taskSignalsDTO(chance: TaskChanceResult, ageing: AgeingResult): 
 }
 
 const ML_MILESTONE_NOTE =
-  "Each milestone is forecast on its own tasks by a model trained on releases in public Jira projects, finished or not. There is no date with fewer than 3 tasks, before anything has started, or when nothing was finished in the last 60 working days. Milestones can overlap, so a later one can read earlier than the one before it.";
+  "Each date goes by the milestone's own tasks: at this pace, as much work as is open in it now is finished by then. The last few tasks often take longer. There is no date with fewer than 3 tasks, before a first task is finished, or when nothing was finished in the last 60 working days. Milestones can overlap, so a later one can read earlier than the one before it.";
 const MILESTONE_NOTE =
   "Milestones are forecast in due-date order on the team's throughput, and none can finish before its slowest started task. Their dates are deliberately more cautious than the project forecast, so the last milestone can read later than the project.";
 
@@ -331,7 +331,7 @@ export function milestoneRowDTO(r: MilestoneForecastRow): MilestoneForecastDTO {
     unfinishedRuns: r.unfinished_runs,
     targetDays: r.target_days,
     p85AfterDue: r.p85_after_due,
-    dueText: r.p85_after_due ? "The P85 date is after the milestone date" : null,
+    dueText: r.p85_after_due ? "The later date is after the milestone date" : null,
     remainingC: r.remaining_c,
     cumulativeC: r.cumulative_c,
   };
@@ -362,7 +362,7 @@ export function milestoneSummaryDTO(r: MilestoneForecastResult, cal: BuiltInput[
     stragglerSeed: r.straggler_seed ?? null,
     note: trained ? ML_MILESTONE_NOTE : MILESTONE_NOTE,
     how: trained
-      ? "The model reads how fast the milestone's tasks were finished lately, how many there are and how old the work is, and gives the 50% and 85% dates. A Jira release is such a milestone: in testing on 2,151 releases of 2021, finished or not, 85% were done by the 85% date."
+      ? "The dates go by how fast the milestone's tasks were finished lately and how many are open. On 2,011 releases of 2021 in public projects the later date held in 87 of 100 forecasts."
       : `10,000 simulated futures of the project's daily throughput, working through milestones by due date; each milestone's dates are its simulated finish days times ${value ?? "the milestone factor"}, so that 85% of milestones finish by their P85 date.`,
   };
 }

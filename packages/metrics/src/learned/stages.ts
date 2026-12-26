@@ -1,11 +1,12 @@
 /**
  * Section 28: trained models for what 27 leaves open. Coefficients: ./stages.json, fitted by ml/r7/65_production.py (28.1)
  * and ml/r7/73_finish_export.py (28.2) on the Public Jira Dataset v7 (CC BY 4.0); decisions and tests: ml/r7/PREREG.md,
- * rounds 8 and 9.
+ * rounds 8 to 10.
  *
  *   28.1 distribution of a task's duration around the duration model's P50: chance by a date, median time left.
- *   28.2 finish date (2.1.0): one model for every stage, blended with one that reads counts alone by the share of
- *        finished items whose finish day is known.
+ *   28.2 finish date (2.2.0): when as much work as is open now is finished, at the pace so far. One model, blended with
+ *        one that reads counts alone by the share of finished items whose finish day is known. It did not pass every rule
+ *        set for it (MATH_SPEC 28.2); it replaced a model whose dates did not come closer as work was finished.
  * Exact twin: math-ref/learned.py. Not exported from the package index.
  */
 import { dayNum } from "../calendar";
@@ -31,7 +32,7 @@ interface StageModel {
   q: Record<string, { coef: number[]; intercept: number }>;
 }
 const RES = MODEL.residual as Record<ResidualKind, Residual>;
-const ANY = MODEL.finish_any as unknown as StageModel;
+const WORK = MODEL.finish_work as unknown as StageModel;
 const COUNTS = MODEL.finish_counts as unknown as StageModel;
 const RULES = MODEL.finish_rules;
 /** The pace of 27.1 before any item is finished, and how many items that prior weighs. */
@@ -89,10 +90,10 @@ export function medianLeft(kind: ResidualKind, c: number, age: number): number {
 
 // ------------------------------------------------------------------ 28.2 finish date
 
-/** "release" (27.1) answers only with prediction "classic"; "any_stage" and "no_history" are the two models of 28.2. */
-export type FinishModel = "release" | "any_stage" | "no_history";
+/** "release" (27.1) answers only with prediction "classic"; "pace" and "counts" are the two models of 28.2. */
+export type FinishModel = "release" | "pace" | "counts";
 /** Why no date is given (28.2.3). */
-export type NoFinishReason = "too_few_tasks" | "nothing_started" | "no_recent_finish" | "no_finish_dates" | "no_start_dates";
+export type NoFinishReason = "too_few_tasks" | "nothing_started" | "nothing_finished" | "no_recent_finish" | "no_finish_dates" | "added_finished";
 
 /** A finish-date distribution: ln(1 + working days from the day after as_of) at each level, ascending. */
 export interface FinishCurve {
@@ -101,9 +102,12 @@ export interface FinishCurve {
   logs: readonly number[];
   /** An input lies above everything the model was fitted on and was held at that limit (28.2.4). */
   beyond_training: boolean;
+  /** Model "counts": why most finishes give no pace. "added_finished": at least some were added already finished (28.2.1). */
+  undated: "no_finish_dates" | "added_finished" | null;
 }
 
 const START = new Set(["in_progress", "in_review", "blocked"]);
+const faded = (k: number): number => Math.exp(-k / RULES.pace_days);
 
 function predict(m: StageModel, v: Record<string, number>): { logs: number[]; beyond: boolean } {
   const x = m.features.map((f, i) => Math.min(Math.max(v[f] as number, m.lo[i] as number), m.hi[i] as number));
@@ -122,10 +126,19 @@ const once = <K>(m: Map<K, number>, k: K): void => {
   m.set(k, (m.get(k) ?? 0) + 1);
 };
 
+/** Finished on the day it was added, never started, several at once: a pasted or imported list, not a pace (28.2.1). */
+export function addedFinished(items: readonly TaskInput[]): Set<string> {
+  const days = new Map<string, string[]>();
+  for (const t of items)
+    if (t.status === "done" && !t.started_date && t.completed_date && t.completed_date === t.created_date) (days.get(t.completed_date) ?? days.set(t.completed_date, []).get(t.completed_date))?.push(t.id);
+  return new Set([...days.values()].filter((ids) => ids.length >= RULES.import_same_day).flat());
+}
+
 /**
- * The trained finish forecast for a project or one of its milestones (`items`), or why there is none. Nothing here has an
- * edge in time: finishes fade out exponentially and everything else moves with ln(1 + working days). More open work never
- * gives an earlier date (the fit held every coefficient to that sign).
+ * When as much work as is open now is finished, for a project or one of its milestones (`items`), or why there is no date.
+ * Work added later does not delay it, and it does not say that exactly these items are done by then. Nothing here has an
+ * edge in time: finishes fade out exponentially and the days since the last one enter as a logarithm. More open work never
+ * gives an earlier date (the fit held the coefficients to that sign).
  */
 export function finishCurve(pr: Project, items: readonly TaskInput[] = pr.items): FinishCurve | { reason: NoFinishReason } {
   const a = pr.asOf;
@@ -135,19 +148,12 @@ export function finishCurve(pr: Project, items: readonly TaskInput[] = pr.items)
     return k !== null && k <= a ? k : null;
   };
   const list = items.filter((t) => t.status === "done" || !t.created_date || dayNum(t.created_date) <= a);
-  // Finished the day it was added, never started, several at once: a pasted or imported list, not a pace.
-  const added = new Map<number, number>();
-  const born = (t: TaskInput): number | null => (t.status === "done" && !t.started_date && t.completed_date && t.completed_date === t.created_date ? dayNum(t.completed_date) : null);
-  for (const t of list) if (born(t) !== null) once(added, born(t));
-  const finished = (t: TaskInput): number | null => {
-    const k = t.status === "done" ? upTo(t.completed_date) : null;
-    return k !== null && (added.get(born(t) as number) ?? 0) >= RULES.import_same_day ? null : k;
-  };
+  const bulk = addedFinished(list);
+  const finished = (t: TaskInput): number | null => (t.status === "done" && !bulk.has(t.id) ? upTo(t.completed_date) : null);
   let done = 0;
-  let started = 0;
+  let started = false;
   let begun = Infinity;
   let firstAdded = Infinity;
-  let oldest: number | null = null;
   let cyc = 0;
   let ncyc = 0;
   const ages = new Map<number, number>();
@@ -161,53 +167,55 @@ export function finishCurve(pr: Project, items: readonly TaskInput[] = pr.items)
       firstAdded = Math.min(firstAdded, c);
     }
     begun = Math.min(begun, c ?? a, s ?? a, f ?? a);
-    if (t.status === "done") {
-      done++;
-      if (f === null) continue;
-      once(ages, cal.between(f, a));
-      if (s !== null && s <= f) {
-        cyc += Math.log(Math.max(1, cal.between(s, f)));
-        ncyc++;
-      }
-    } else if (START.has(t.status) || s !== null) {
-      started++;
-      if (s !== null && (oldest === null || s < oldest)) oldest = s;
+    if (t.status !== "done") {
+      if (START.has(t.status) || s !== null) started = true;
+      continue;
+    }
+    done++;
+    if (f === null) continue;
+    once(ages, cal.between(f, a));
+    if (s !== null && s <= f) {
+      cyc += Math.log(Math.max(1, cal.between(s, f)));
+      ncyc++;
     }
   }
   const open = list.length - done;
   if (open < 1 || list.length < RULES.min_tasks) return { reason: "too_few_tasks" };
-  if (done === 0 && started === 0) return { reason: "nothing_started" };
+  if (done === 0) return { reason: started ? "nothing_finished" : "nothing_started" };
   const age = cal.between(begun, a);
-  let dated = 0;
-  let quiet = Infinity;
-  let recent = 0;
-  for (const [k, n] of [...ages].sort((p, q) => p[0] - q[0])) {
-    dated += n;
-    quiet = Math.min(quiet, k);
-    recent += n * Math.exp(-k / 20);
-  }
-  if (done === 0) quiet = age;
-  // The share of finished items whose finish day is known: how much each model says. Before the first finish, a table that
-  // records no start day either is read by counts alone.
-  const w = done > 0 ? dated / done : oldest !== null ? 1 : 0;
-  const base = { unstarted: Math.log1p(open - started), done: Math.log1p(done), age: Math.log1p(age) };
+  const history = [...ages].sort((p, q) => q[0] - p[0]); // oldest finish day first
+  const dated = history.reduce((s, [, n]) => s + n, 0);
+  const quiet = history[history.length - 1]?.[0] ?? Infinity;
+  // The share of finished items whose finish day is known: how much each model says.
+  const w = dated / done;
+  const undated = list.some((t) => bulk.has(t.id)) ? "added_finished" : "no_finish_dates";
   if (2 * w < 1) {
     // Creation dates that mostly fall on the first day are the day of an import, not the age of the work.
     const imported = firstAdded === Infinity || 2 * (days.get(firstAdded) as number) > list.length;
-    if (imported || age > RULES.counts_max_age) return { reason: done > 0 ? "no_finish_dates" : "no_start_dates" };
-  } else if (done > 0 && quiet >= RULES.quiet_days) return { reason: "no_recent_finish" };
-  const counts = w < 1 ? predict(COUNTS, base) : null;
-  if (w === 0 && counts !== null) return { model: "no_history", levels: COUNTS.quantiles, logs: counts.logs, beyond_training: counts.beyond };
-  const full = predict(ANY, {
-    ...base,
-    rate20: Math.log((recent + 0.5) / ((1 - Math.exp(-(age + 1) / 20)) / (1 - Math.exp(-1 / 20)))),
-    quiet: Math.log1p(quiet),
-    oldest: Math.log1p(oldest === null ? 0 : cal.between(oldest, a)),
-    vpace: (cyc + PACE.pace_shrink * PACE.pace_prior_log) / (ncyc + PACE.pace_shrink),
-    total: Math.log1p(list.length),
-  });
-  const logs = counts === null ? full.logs : full.logs.map((v, i) => w * v + (1 - w) * (counts.logs[i] as number));
-  return { model: 2 * w < 1 ? "no_history" : "any_stage", levels: ANY.quantiles, logs, beyond_training: full.beyond || (counts?.beyond ?? false) };
+    if (imported || age > RULES.counts_max_age) return { reason: undated };
+  } else if (quiet >= RULES.quiet_days) return { reason: "no_recent_finish" };
+  const counts = w < 1 ? predict(COUNTS, { load_all: Math.log1p((open * (age + 1)) / (done + 0.5)) }) : null;
+  if (w === 0 && counts !== null) return { model: "counts", levels: COUNTS.quantiles, logs: counts.logs, beyond_training: counts.beyond, undated };
+  // Working days the faded counts stand for, plus a prior: a pace read off a few days is held back.
+  const span = (1 - faded(age + 1)) / (1 - faded(1)) + RULES.pace_prior_days;
+  const vpace = (cyc + PACE.pace_shrink * PACE.pace_prior_log) / (ncyc + PACE.pace_shrink);
+  // The earliest answer over the list as it stood after each finish day, later finishes counted as still open: the fitted
+  // slopes alone can move the date later when one more task is finished on a large list (28.2.2).
+  let own = { logs: WORK.quantiles.map(() => Infinity), beyond: false };
+  let left = open + dated;
+  let finishes = 0;
+  let finishDays = 0;
+  for (const [k, n] of history) {
+    left -= n;
+    finishes += n * faded(k);
+    finishDays += faded(k);
+    const load = Math.log1p((left * span) / (finishes + 0.5));
+    const regular = Math.max(0, RULES.regular_shift + Math.log((finishDays + 0.5) / span));
+    const then = predict(WORK, { load, regular, load_regular: load * regular, vpace, quiet: Math.log1p(k / RULES.quiet_days) });
+    own = { logs: own.logs.map((v, x) => Math.min(v, then.logs[x] as number)), beyond: then.beyond };
+  }
+  const logs = counts === null ? own.logs : own.logs.map((v, i) => w * v + (1 - w) * (counts.logs[i] as number));
+  return { model: 2 * w < 1 ? "counts" : "pace", levels: WORK.quantiles, logs, beyond_training: own.beyond || (counts?.beyond ?? false), undated: 2 * w < 1 ? undated : null };
 }
 
 /** Working days after as_of for a log value of a curve. */

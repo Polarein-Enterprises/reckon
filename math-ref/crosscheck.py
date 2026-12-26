@@ -6,7 +6,8 @@ every output to be deep-equal. Each project yields four cases: analyzeProject, e
 leaderboard or calibration (alternating); every project from the second on adds a personLoad case over it and up
 to two earlier projects (a separate RNG stream, so the other cases are unchanged). A third stream adds the
 sections 18-20 functions over the same projects (`m4_cases`); a fourth adds sections 21-23 over separate generated
-workspaces with categories, hours, recurring tasks and blocked events (`m5_cases`). Inputs are synthetic; none is real project data.
+workspaces with categories, hours, recurring tasks and blocked events (`m5_cases`); a fifth
+adds the finish date of 28.2 on undated, odd and large lists (`finish_cases`). Inputs are synthetic; none is real project data.
 
 Usage: python3 -I math-ref/crosscheck.py [N=300] [--seed SEED] [--keep]
 Exit code 0 when every case matches, 1 otherwise (the first mismatches are printed with their JSON path).
@@ -618,6 +619,35 @@ FNS = {"predictedDone": predicted.predicted_done, "analyzeProject": analyze_proj
        "collaborationNetwork": collaboration_network, "analysePerson": analyse_person, "analyseTeam": analyse_team}
 
 
+def finish_cases(r: random.Random, i: int) -> list[dict]:
+    """28.2 where the ordinary projects do not go: finishes undated, in the future, before the start or on the day the row was
+    added, unknown creation days, and lists of up to 700 tasks."""
+    pj = json.loads(json.dumps(dense_project(r, i) if i % 3 else rand_project(r, i)))
+    as_of = date.fromisoformat(pj["as_of"])
+    mode = i % 5
+    for t in pj["tasks"]:
+        if t["status"] != "done":
+            continue
+        x = r.random()
+        if mode < 2 or (mode == 2 and x < 0.75):
+            t["completed_date"] = t["completed_at"] = None
+        elif mode == 3 and x < 0.35:
+            t["completed_date"] = iso(as_of + timedelta(days=r.randint(1, 90)))
+        elif mode == 3 and x < 0.6 and t.get("started_date"):
+            t["completed_date"] = iso(date.fromisoformat(t["started_date"]) - timedelta(days=r.randint(1, 30)))
+        elif mode == 3 and t.get("created_date"):
+            t["completed_date"], t["started_date"] = t["created_date"], None
+    if mode == 4:
+        t0 = next((t for t in pj["tasks"] if t["status"] == "todo"), None)
+        pj["tasks"] += [{**t0, "id": f"more{k:03d}"} for k in range(r.randint(100, 700))] if t0 else []
+    if r.random() < 0.15:
+        for t in pj["tasks"]:
+            t["created_date"] = None if r.random() < 0.7 else t.get("created_date")
+    pj["settings"].setdefault("mc", {})["prediction"] = "ml"
+    pj["project"]["target_date"] = iso(as_of + timedelta(days=r.randint(-30, 400)))
+    return [{"id": f"{i:04d}-finish-{fn}", "fn": fn, "input": pj} for fn in ("analyzeProject", "milestoneForecast")]
+
+
 def run_py(fn: str, inp: dict):
     try:
         return json.loads(json.dumps(FNS[fn](json.loads(json.dumps(inp)))))
@@ -664,6 +694,7 @@ def main() -> int:
     rm = random.Random(seed + "|m4")
     r5 = random.Random(seed + "|m5")
     ra = random.Random(seed + "|ai")
+    rf = random.Random(seed + "|finish")
     recent: list[dict] = []
     for i in range(n):
         pj = rand_project(r, i)
@@ -671,6 +702,7 @@ def main() -> int:
         cases.extend(m4)
         cases.extend(ai_cases(ra, i, next(c["input"] for c in m4 if c["fn"] == "ageingWip")))
         cases.extend(m5_cases(r5, i))
+        cases.extend(finish_cases(rf, i))
         if recent:
             group = [pj] + rl.sample(recent, min(len(recent), rl.randint(1, 2)))
             cases.append({"id": f"{i:04d}-personLoad", "fn": "personLoad",

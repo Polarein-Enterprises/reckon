@@ -27,7 +27,7 @@
         "available": false,
         "reason": "too_few_tasks"
       },
-      "primary": "ev_pace"
+      "primary": "none"
     },
     "health": {
       "level": "off_track",
@@ -423,5 +423,5 @@
       }
     ]
   },
-  "spec_version": "2.1.0"
+  "spec_version": "2.2.1"
 }

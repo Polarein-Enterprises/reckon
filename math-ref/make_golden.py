@@ -22,7 +22,7 @@ from taskfc import ageing_wip, milestone_forecast, task_chance, throughput_predi
 from team import critical_path, work_concentration, workload_balance
 
 # MATH_SPEC.md version these goldens encode; must equal SPEC_VERSION in packages/metrics/src/index.ts.
-SPEC_VERSION = "2.1.0"
+SPEC_VERSION = "2.2.1"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "packages", "metrics", "test", "golden")
 
@@ -1174,8 +1174,8 @@ def _with(inp: dict, **mc) -> dict:
 
 for _new, _old, _desc in (
         ("ml_finish_no_recent", "learned_finish_no_recent", "Nothing finished in the last 60 working days: 28.2.3 gives no date (no_recent_finish)."),
-        ("ml_finish_too_few_done", "learned_finish_too_few_done", "Fewer than 5 items done: 28.2.1 answers at every stage; its quantiles become the runs."),
-        ("ml_finish_runs_unfinished", "mc_not_converging", "A pace so slow that simulated runs never end: 28.2.1 answers from its own quantiles."),
+        ("ml_finish_too_few_done", "learned_finish_too_few_done", "Fewer than 5 items done: 28.2 still answers once a first task is finished; its quantiles become the runs."),
+        ("ml_finish_runs_unfinished", "mc_not_converging", "A pace so slow that simulated runs never end: 28.2 answers from its own quantiles."),
         ("ml_task_chance", "task_chance_km", "28.1: the chance comes from the duration model's centre and the residual table; no sample counts, no interval."),
         ("ml_critical_path", "critical_path_chain", "28.4: each open item's length is the duration model's median time left."),
         ("ml_ageing_blend", "learned_ageing_ai_off", "27.2.6: values the engine lacks bring the 46-variable model in at half weight; a task without them keeps 27.2.2.")):
@@ -1185,6 +1185,15 @@ for _c in CASES:
         _c["input"] = _with(_c["input"], prediction="classic")
 ml_u = [{**T(f"u{i:02d}", "done" if i < 12 else "in_progress" if i < 15 else "todo", 100, created=wd_back("2026-02-13", 28 - i)), "assignees": []}
         for i in range(20)]
+case("ml_finish_nothing_finished", "trained_models", "2 tasks started, 6 open, none finished: no date (nothing_finished), and no other date in its place.",
+     "analyzeProject", P([T(f"n{i}", "in_progress" if i < 2 else "todo", 100, started="2026-02-02" if i < 2 else None) for i in range(8)], "2026-02-13", settings={"mc": {"runs": 1000}}))
+case("ml_steady", "trained_models", "Synthetic: 60 tasks at a steady 2.5 a week, 45 done: 30 working days left at that pace. The health rule of 9.2 reads the P50 and P70 days.",
+     "analyzeProject", P([ct_task(f"s{i:02d}", None, wd_back("2026-06-12", 2 * (44 - i) + 5), 5) | {"created_date": wd_back("2026-06-12", 90), "created_at": f"{wd_back('2026-06-12', 90)}T09:00:00Z"} for i in range(45)]
+                         + [T(f"w{i:02d}", "in_progress" if i < 5 else "todo", 100, started=wd_back("2026-06-12", 5) if i < 5 else None, created=wd_back("2026-06-12", 90)) for i in range(15)],
+                         "2026-06-12", target="2026-07-24", settings={"mc": {"runs": 1000}}))
+case("ml_finish_large", "trained_models", "Synthetic: 1,000 tasks, 120 working days old, 2 finished. By the slopes alone the second finish would move the date from 567 to 660 working days; 28.2.2 takes the earliest answer over the finish days.",
+     "analyzeProject", P([ct_task(f"b{i}", None, wd_back("2026-06-12", 4 - i), 2 + i) | {"created_date": wd_back("2026-06-12", 121), "created_at": f"{wd_back('2026-06-12', 121)}T09:00:00Z"} for i in range(2)]
+                         + [T(f"c{i:03d}", "todo", 100, created=wd_back("2026-06-12", 121)) for i in range(998)], "2026-06-12", target="2026-06-01", settings={"mc": {"runs": 1000}}))
 case("ml_finish_undated", "trained_models", "12 of 20 tasks are done but none has a finish date: 28.2.2 answers from the counts and the age alone.",
      "analyzeProject", P(ml_u, "2026-02-13", settings={"mc": {"runs": 1000}}))
 case("ml_finish_nothing_started", "trained_models", "8 open tasks, none started or done: no date (nothing_started).",
@@ -1194,7 +1203,7 @@ ml_ms = [{**t, "milestone_id": "m1"} for t in ml_u[:6] + ml_u[12:14]] + \
         [T(f"o{i}", "in_progress" if i < 2 else "todo", 200, ms="m2", started="2026-02-10" if i < 2 else None) for i in range(4)] + \
         [T(f"e{i}", "in_progress" if i == 0 else "todo", 200, ms="m3", started="2026-02-11" if i == 0 else None) for i in range(8)] + \
         [T(f"z{i}", "todo", 200, ms="m4") for i in range(3)]
-case("ml_finish_pasted", "trained_models", "12 tasks added as done on the first day, with that day as finish day: no pace and no age to read, so no date (no_finish_dates).",
+case("ml_finish_pasted", "trained_models", "12 tasks added as done on the first day, with that day as finish day: no pace and no age to read, so no date (added_finished).",
      "analyzeProject", P([{**t, "created_date": wd_back("2026-02-13", 20), "created_at": f"{wd_back('2026-02-13', 20)}T09:00:00Z",
                            **({"completed_date": wd_back("2026-02-13", 20), "completed_at": f"{wd_back('2026-02-13', 20)}T09:00:00Z"} if t["status"] == "done" else {})}
                           for t in ml_u], "2026-02-13", settings={"mc": {"runs": 1000}}))
@@ -1202,8 +1211,8 @@ ml_half = [{**t, **({"started_date": wd_back("2026-02-13", 20 - i), "completed_d
 case("ml_finish_part_dated", "trained_models", "9 of 12 finished tasks have a finish day: 28.2.2 blends the two models 3 to 1 in log days.",
      "analyzeProject", P(ml_half, "2026-02-13", settings={"mc": {"runs": 1000}}))
 case("ml_milestones", "trained_models",
-     "28.3, one milestone per case: m1 has no finish dates (no_history), m2 has 6 done and 4 open and m3 has only started "
-     "(any_stage), m4 has nothing started (no dates).",
+     "28.3, one milestone per case: m1 has no finish dates (counts), m2 has 6 done and 4 open (pace), m3 has only started and "
+     "m4 nothing started (no dates).",
      "milestoneForecast", P(ml_ms, "2026-02-13", milestones=[
          {"id": f"m{k}", "name": f"M{k}", "due_date": f"2026-0{k + 2}-20", "weight": 1, "status": "active", "order": k} for k in range(1, 5)],
          settings={"mc": {"runs": 1000}}))

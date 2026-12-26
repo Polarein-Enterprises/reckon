@@ -186,7 +186,7 @@ export function ProjectHeader({
             explain={<HowCalculated triggerLabel="How is the forecast calculated?" {...forecastExplain(header, calibration, asOf)} />}
             forecast={!!f.value && f.forecast}
             value={f.value ? (mc && mc.p50Date && mc.p85Date && !header.done ? formatRange(mc.p50Date, mc.p85Date) : f.value) : <span className="text-ink-3">{f.lead}</span>}
-            sub={mc && !header.done ? <>50% <span className="forecast">{formatDay(mc.p50Date)}</span>, 85% <span className="forecast">{formatDay(mc.p85Date)}</span></> : undefined}
+            sub={mc && mc.p50Date && !header.done ? <>Even chance by <span className="forecast">{formatDay(mc.p50Date)}</span>{mc.p85Date ? <>, 17 in 20 by <span className="forecast">{formatDay(mc.p85Date)}</span></> : null}</> : undefined}
           />
           <Stat
             testId="days-ahead"
@@ -203,12 +203,13 @@ export function ProjectHeader({
             label={target ? `Chance by ${formatDay(target)}` : "Chance on time"}
             forecast
             value={header.done ? "–" : (header.chanceOnTime ?? <span className="text-ink-3">–</span>)}
-            sub={header.forecast.rough ? "Rough estimate" : undefined}
+            sub={!header.done && target && target < header.asOf ? "This date has passed" : header.forecast.rough ? "Rough estimate" : undefined}
           />
         </StatRow>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-2">
           <p className="num text-xs text-ink-3">
             As of {asOf}
+            {mc && !header.done && (mc.model === "pace" || mc.model === "counts") ? <span data-testid="forecast-meaning">. The forecast dates say when, at this pace, as much work as is open now is finished. The last few tasks often take longer.</span> : null}
           </p>
           <ForecastsPanel header={header} calibration={calibration} />
         </div>
@@ -220,10 +221,10 @@ export function ProjectHeader({
 const METHOD_LABEL = { monte_carlo: "Main forecast", ev_pace: "Earned-value pace", ewma: "Recent velocity" } as const;
 
 /** Where the main forecast's dates come from, per trained model. */
-const MAIN_BASIS: Record<"release" | "any_stage" | "no_history" | "none", (runs: string, days: number) => string> = {
+const MAIN_BASIS: Record<"release" | "pace" | "counts" | "none", (runs: string, days: number) => string> = {
   release: (runs, days) => `A model trained on finished releases, on ${runs} runs drawn from the last ${days} working days of completed points`,
-  any_stage: () => "A model trained on real releases, finished or not, from the recent pace, the number of tasks and the age of the work",
-  no_history: () => "A rough estimate from the number of tasks and the age of the work, because too few finished tasks have a finish date",
+  pace: () => "How fast tasks were finished lately and how many are open. The last few tasks often take longer",
+  counts: () => "A rough estimate from the number of tasks and the age of the work, because most finished tasks have no finish date or were added already finished",
   none: (runs, days) => `${runs} runs drawn from the last ${days} working days of completed points`,
 };
 
@@ -237,11 +238,11 @@ function ForecastsPanel({ header, calibration }: { header: ProjectHeaderDTO; cal
       finish: fc.monteCarlo ? (
         fc.monteCarlo.p85Date ? (
           <span className="forecast">
-            {fc.monteCarlo.p50Date ? `50% by ${formatDay(fc.monteCarlo.p50Date)}, ` : ""}85% by {formatDay(fc.monteCarlo.p85Date)}
-            {fc.monteCarlo.p95Date && (fc.monteCarlo.model === null || fc.monteCarlo.model === "release") ? <span className="text-ink-3">, 95% by {formatDay(fc.monteCarlo.p95Date)}</span> : null}
+            {fc.monteCarlo.p50Date ? `Even chance by ${formatDay(fc.monteCarlo.p50Date)}, ` : ""}17 in 20 by {formatDay(fc.monteCarlo.p85Date)}
+            {fc.monteCarlo.p95Date && (fc.monteCarlo.model === null || fc.monteCarlo.model === "release") ? <span className="text-ink-3">, 19 in 20 by {formatDay(fc.monteCarlo.p95Date)}</span> : null}
           </span>
         ) : (
-          fc.monteCarlo.p50Date ? <span className="forecast">50% by {formatDay(fc.monteCarlo.p50Date)}, 85% beyond 8 years</span> : "Beyond 8 years"
+          fc.monteCarlo.p50Date ? <span className="forecast">Even chance by {formatDay(fc.monteCarlo.p50Date)}, but it may take over 8 years</span> : "Beyond 8 years"
         )
       ) : null,
       basis: fc.monteCarlo

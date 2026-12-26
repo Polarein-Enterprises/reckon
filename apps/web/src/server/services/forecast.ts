@@ -64,7 +64,7 @@ export interface ForecastHeadline {
   primary: ForecastPrimary;
   /** "Trained model on simulated throughput", "Monte Carlo on throughput", "Earned-value pace", "Recent velocity", or null. */
   methodName: string | null;
-  /** Lead-in before the date, e.g. "Likely by", "At this pace, done by", "Finished". */
+  /** Lead-in before the date, e.g. "17 chances in 20 by", "At this pace, done by", "Finished". */
   label: string;
   /** The headline date: P85 for Monte Carlo, the method's date otherwise, the finish date when done. */
   date: string | null;
@@ -91,8 +91,8 @@ export const METHOD_NAMES: Record<ForecastPrimary, string | null> = {
 export type FinishModel = Extract<ProjectMetrics["forecast"]["monte_carlo"], { available: true }>["model"];
 export const FINISH_MODEL_NAMES: Record<NonNullable<FinishModel>, string> = {
   release: "Trained model on simulated throughput",
-  any_stage: "Trained model",
-  no_history: "Trained model, rough estimate",
+  pace: "Finish date at this pace",
+  counts: "Rough estimate from the number of tasks",
 };
 
 /** Why there is no finish date, for people (MATH_SPEC 7.1, 28.2.3). */
@@ -113,10 +113,10 @@ export function forecastHeadline(m: ProjectMetrics): ForecastHeadline {
     case "monte_carlo":
       return {
         ...base,
-        label: mc?.p85_date ? "Likely by" : mc?.p50_date ? "May take more than 8 years" : "Not finishing within 8 years",
+        label: mc?.p85_date ? "17 chances in 20 by" : mc?.p50_date ? "May take more than 8 years" : "Not finishing within 8 years",
         date: mc?.p85_date ?? null,
         confidence: "85%",
-        rough: mc?.model === "no_history",
+        rough: mc?.model === "counts",
       };
     case "ev_pace": {
       const date = fc.ev_pace.available ? fc.ev_pace.date : null;
@@ -488,7 +488,7 @@ export async function recomputeProjectInTx(tx: Tx, projectId: string, opts: Reco
   const m = res.metrics;
 
   const [prev] = await tx
-    .select({ date: progressSnapshots.date, health: progressSnapshots.health, inputHash: progressSnapshots.inputHash })
+    .select({ date: progressSnapshots.date, health: progressSnapshots.health, inputHash: progressSnapshots.inputHash, specVersion: progressSnapshots.specVersion })
     .from(progressSnapshots)
     .where(and(eq(progressSnapshots.workspaceId, ws), eq(progressSnapshots.projectId, projectId), lte(progressSnapshots.date, built.asOf)))
     .orderBy(desc(progressSnapshots.date))
@@ -510,7 +510,8 @@ export async function recomputeProjectInTx(tx: Tx, projectId: string, opts: Reco
 
   let healthChange: RecomputeResult["healthChange"] = null;
   const to = m.health.level;
-  if (prev && isAlertable(prev.health, to)) {
+  // A level read by another version of the rules is not news about the project.
+  if (prev && prev.specVersion === SPEC_VERSION && isAlertable(prev.health, to)) {
     healthChange = { from: prev.health, to };
     await recordHealthChange(tx, built, prev.health, to, m.explain.health.sentence);
   }

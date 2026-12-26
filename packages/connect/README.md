@@ -75,16 +75,20 @@ A finish is the recorded change into a done status. If there is none, it is the 
 
 ## Where the finish date comes from
 
-The finish date comes from a model trained on 18,216 software releases as they stood on each day, finished or not. Tested on 2021, when the model was fitted on earlier years, the even-chance date held in 49% and the "17 chances in 20" date in 85% of 8,423 forecasts (2,151 releases, 427 workspaces; 90% interval 82% to 88%). The second date is often far off, because many real projects grow or stall.
+The dates answer one question: at the pace so far, when is as much work as is open now finished? They do not say that exactly these tasks are done by then. Work added later does not move them, and the last few tasks often take longer.
+
+They come from a model trained on 17,891 software releases as they stood on each day, finished or not. Tested on 2021 with a model fitted on earlier years (7,436 forecasts, 2,011 releases, 396 workspaces), the even-chance date held in 52% and the "17 chances in 20" date in 87%. The test was not passed everywhere: for work over 90% done the later date held in 80%, and in an older period, for more than 60 tasks, in 72%. For work over 90% done, *exactly the tasks open that day* were all finished by the later date in only 27%.
 
 | The table has | The finish date |
 | --- | --- |
-| At least 3 tasks, one of them started or finished | From how fast tasks were finished lately, the number of tasks and the age of the work |
+| At least 3 tasks, one of them finished | From how fast tasks were finished lately and how many are open |
 | Finish dates for fewer than half of the finished tasks | From the number of tasks and their age only. The report calls it a rough estimate. It needs `createdAt`, rows added on more than one day, and work younger than about a year |
-| No finish in the last 60 working days | None: for projects this quiet the dates proved wrong too often |
-| Nothing started or finished, or under 3 tasks | None |
+| No finish in the last 60 working days | None: there is no pace to go by |
+| Nothing finished yet, or under 3 tasks | None |
 
-A finish recorded on the day the row was added, without a start and for at least 3 rows at once, is read as an import, not as pace. A milestone gets its dates from its own tasks in the same way.
+Against the last due date: "On track" means at least 7 chances in 10 of being finished by then, "Could be late" an even chance or a little better, "Likely late" less than an even chance.
+
+A finish recorded on the day the row was added, without a start and for at least 3 rows at once, is read as an import, not as pace; the list of gaps then says that these tasks were added already finished. A milestone gets its dates from its own tasks in the same way.
 
 A task's chance of being done in time was tested for 5 and 20 working days ahead. Too few tasks in the test data had real due dates to test those.
 

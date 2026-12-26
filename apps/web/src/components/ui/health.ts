@@ -25,7 +25,7 @@ export interface HealthMeta {
 export const HEALTH: Record<Health, HealthMeta> = {
   "on-track": {
     label: "On track",
-    description: "The 85% forecast finishes on or before the target date.",
+    description: "At this pace, the open work has a good chance of being finished by the target date.",
     Icon: IconOnTrack,
     arc: "var(--health-on-track)",
     ink: "var(--health-on-track-ink)",
@@ -33,7 +33,7 @@ export const HEALTH: Record<Health, HealthMeta> = {
   },
   "at-risk": {
     label: "At risk",
-    description: "The 85% forecast is up to 10% past the target date.",
+    description: "At this pace, the open work could be finished after the target date.",
     Icon: IconAtRisk,
     arc: "var(--health-at-risk)",
     ink: "var(--health-at-risk-ink)",
@@ -41,7 +41,7 @@ export const HEALTH: Record<Health, HealthMeta> = {
   },
   "off-track": {
     label: "Off track",
-    description: "The 85% forecast is more than 10% past the target date.",
+    description: "At this pace, the open work is likely to be finished after the target date.",
     Icon: IconOffTrack,
     arc: "var(--health-off-track)",
     ink: "var(--health-off-track-ink)",

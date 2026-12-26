@@ -64,7 +64,7 @@ Or run everything in containers: `cp .env.example .env`, fill in the secrets, th
 pnpm --filter @reckon/metrics test        # engine: golden, property, edge cases
 python3 math-ref/run_all.py               # reference self-check + golden regeneration check
 pnpm --filter @reckon/web test            # unit + integration (needs a test database; see vitest.config.ts)
-pnpm --filter @reckon/web e2e             # Playwright, desktop and phone
+SEED_TODAY=2026-12-11 pnpm --filter @reckon/web db:seed && pnpm --filter @reckon/web e2e   # Playwright, desktop and phone
 pnpm --filter @reckon/web exec next typegen && pnpm --filter @reckon/web typecheck
 ```
 

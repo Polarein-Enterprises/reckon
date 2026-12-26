@@ -79,10 +79,10 @@ def percent_display(x: F | None, work_remaining: bool = False) -> dict:
     return {"bp": bp, "display": pct, "text": text}
 
 
-def probability_display(count: int, n: int) -> dict:
-    """Chance display: half-even whole percent, clamped to 1..99 unless 0 or all runs."""
+def probability_display(count: int, n: int, down: bool = False) -> dict:
+    """Chance display: half-even whole percent (`down`: rounded down), clamped to 1..99 unless 0 or all runs."""
     x = F(count, n)
-    pct = round_half_even(x * 100)
+    pct = count * 100 // n if down else round_half_even(x * 100)
     if 0 < count < n:
         pct = min(max(pct, 1), 99)
     text = f"{pct}%"

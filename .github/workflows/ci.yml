@@ -21,7 +21,7 @@ env:
   BETTER_AUTH_URL: http://localhost:3000
   APP_URL: http://localhost:3000
   ENCRYPTION_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
-  CRON_SECRET: ci-cron-secret
+  CRON_SECRET: ci-only-cron-secret
   NOTION_WEBHOOK_VERIFICATION_TOKEN: secret_ci_webhook_token
 
 jobs:
@@ -135,6 +135,9 @@ jobs:
       - run: bash docker/postgres/init.sh
       - run: pnpm --filter @reckon/web db:migrate
       - run: pnpm --filter @reckon/web db:seed
+        env:
+          # The specs name the dates and counts of the demo project as seeded on this day.
+          SEED_TODAY: "2026-12-11"
       - run: pnpm --filter @reckon/web build
       - run: pnpm --filter @reckon/web e2e
       - if: failure()

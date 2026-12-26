@@ -22,8 +22,9 @@ import { Sfc32, mcSeed } from "./rng";
 import { LearnedWorkspace } from "./learned";
 import { type InputsNote, aiNote, durationAnswer } from "./learned/masked";
 import { type FinishCurve, type NoFinishReason, chanceWithin, curveAt, curveDays, finishCurve } from "./learned/stages";
+import { classifyChance } from "./health";
 import { history } from "./throughput";
-import type { MilestoneInput, ProjectInput, TaskInput } from "./types";
+import type { HealthLevel, MilestoneInput, ProjectInput, TaskInput } from "./types";
 
 export const LOOKBACK_DAYS = 180;
 /** Completions of the size class needed for a survival curve (19.1). */
@@ -568,6 +569,8 @@ export interface MilestoneForecastRow {
   target_days: number | null;
   /** P85 later than the milestone's date (beyond the horizon counts as later); null without a date. */
   p85_after_due: boolean | null;
+  /** 28.3: the health rule of 9.2 for this milestone and its own date; null without either, and with prediction "classic". */
+  level: HealthLevel | null;
 }
 
 export interface MilestoneForecastResult {
@@ -710,6 +713,7 @@ export function milestoneForecast(inp: ProjectInput): MilestoneForecastResult {
         p85_days_raw: null,
         target_days: null,
         p85_after_due: null,
+        level: null,
       });
       return;
     }
@@ -733,6 +737,7 @@ export function milestoneForecast(inp: ProjectInput): MilestoneForecastResult {
         unfinished_runs: null,
         target_days: kt,
         p85_after_due: curve === undefined || kt === null ? null : b === null || b > kt,
+        level: curve === undefined || kt === null ? null : classifyChance((a ?? s.horizon + 1) - kt, (at(0.7) ?? s.horizon + 1) - kt),
       });
       return;
     }
@@ -772,6 +777,7 @@ export function milestoneForecast(inp: ProjectInput): MilestoneForecastResult {
       p85_days_raw: q(srtRaw, P85),
       target_days: targetDays,
       p85_after_due: after,
+      level: null,
     });
   });
   return {

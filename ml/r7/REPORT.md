@@ -236,7 +236,7 @@ CIs are 90%, resampling workspaces. Files: `ml/out/r7/r8_*.json`; scripts `60` t
 **Limits.** A 2021 release had to finish before January 2022 to be in the data, so 2021 coverage reads high. Earned-value pace and the critical path could not be tested: Jira
 holds no plan and no usable dependencies. The live AI reading has still not been scored.
 
-## 13. Round 9: the finish models refitted after an independent review (26 Dec 2026, spec 2.1.0)
+## 13. Round 9: the finish models refitted after an independent review (26 Dec 2026, spec 2.1.0; replaced in section 14)
 
 An independent review found the finish models of section 12 unsound. Its claims were reproduced before anything was changed.
 
@@ -270,7 +270,57 @@ unfinished and abandoned releases right-censored. Censored quantile regression w
 **Failures and limits, plainly.**
 - **The smoothness rule was missed.** One untouched day may move P50 by at most 3 working days; on 5,067 real days 2.9% moved more (median 1, 99% within 5, at most 7). The old jumps were over 170 days. More open work never gave an earlier date in about 21,690 comparisons.
 - **The due-date chance has no test on real due dates.** 32 and 12 tasks had one in the two windows; 300 were needed. It is now described as tested 5 and 20 working days ahead.
-- **P85 is very wide.** Half of all releases took 146 working days or more from a random active day; the median P85 is about 1,000.
+- **P85 is very wide.** The median P50 of the model is 146 working days (a prediction, not an observed length), the median P85 about 1,000.
 - What counts as finished matters: no open task for 20 working days, or published. If publication does not count, P85 held in 0.683. Without abandoned releases P50/P85 held in 0.539/0.896.
 - Of the forecasts followed long enough to see the P85 date itself (467), it held in 0.842. Nothing beyond P85 is tested.
 - No untouched year is left. A fresh test needs new data.
+
+## 14. Round 10: a date that comes closer as work is finished (26 Dec 2026, spec 2.2.0)
+
+A second review showed that the model of section 13 does not converge: 60 tasks at a steady 2.5 a week gave P50/P85 37/244 working days with 30 done and 38/267 with 58 done. Reproduced. It predicted the end of a release, however it grows.
+
+**Design.** PREREG.md, round 10 (hash in `ml/out/r7/r9_prereg_hash.json` before scoring); scripts `74`, `75`, `73`; results `ml/out/r7/r10_*.json`. REAL Jira labels. Two outcomes: all of today's tasks closed or taken off (`list`), and as many tasks closed as are open today (`work`).
+On 2019 and 2020 (16,454 forecasts, 4,009 releases, 506 workspaces) no candidate converged on `list`; on `work` B2 and B3 passed and B3 was chosen: loss 23.34 against 31.39 (constant), 28.86 (open / pace) and 24.64 (scaled pace).
+
+**Scored once on 2021** (7,436 forecasts, 2,011 releases, 396 workspaces; not fresh). **B3 failed two of the registered rules: the groups by stage and size, and the untouched day.**
+
+| Check, set before the score | Limit | Result | |
+|---|---|---|---|
+| All forecasts of 2021: even-chance date held | 0.42-0.58 | 0.518 [0.490, 0.546] | pass |
+| All forecasts of 2021: 17-in-20 date held | 0.80-0.92 | 0.868 [0.849, 0.887] | pass |
+| Nothing finished yet: even-chance date held | 0.42-0.58 | **0.679** | **fail**; no date is shown there |
+| Under 50% done: 17-in-20 date held | 0.80-0.92 | **0.945** | **fail**, too cautious |
+| Over 90% done: 17-in-20 date held | 0.80-0.92 | **0.799** | **fail**, just below |
+| 50-90% done, and all three size groups | both ranges | 0.431-0.548 / 0.818-0.877 | pass |
+| Better than a constant, open / pace, scaled pace and the simulation | interval below 0 (simulation: lower) | loss 12.48 against 16.63, 15.62, 13.11; 12.49 against 14.47 | pass |
+| The date comes closer as work is finished (synthetic, steady pace) | see 28.2 | in the engine, all three projects | pass |
+| One more open task never gives an earlier date | never | never, for a task no older than the list | pass |
+| An untouched day moves the even-chance date by at most 3 working days | 99% of days | **98.6%** (at most 6) | **fail** |
+| 2016 and 2017, followed for years, all forecasts | both ranges | 0.512 / 0.837 | pass |
+| The same, over 60 tasks (no limit was set) | – | **0.393 / 0.720** | too early on large lists |
+| The same, over 90% done (no limit was set) | – | 0.426 / 0.783 | slightly too early |
+
+**What it does not say.** Post hoc: exactly the tasks open on the day were all finished by the 17-in-20 date in 58% of forecasts, and in **27%** where over 90% was done.
+
+**Health.** The registered rule for replacing the old one was **not met**: balanced error 0.163 against 0.181 on 2021, interval of the difference -0.045 to +0.018 (includes 0); equal on 2019 and 2020. On-time projects called off track: 6% against 32%. Late ones called on track: 12% against 1%.
+
+**Decision (coordinator, after the failure was reported).** B3 replaces the model of section 13 because that one does not converge, not because B3 passed. Rule B ships because red on a third of on-time projects makes the signal useless; it misses 12% of late ones.
+No further round on the same years. The shipped coefficients are refitted on all years (85,407 forecast days, 17,891 releases, 850 workspaces) and are themselves not scored. Convergence in the engine: MATH_SPEC 28.2.
+**Open.** A fresh test needs new data. Large lists were predicted too early in 2016 and 2017.
+
+### 14.1 After a review: one more finish must not move the date later (2.2.1)
+
+On large lists one more finish could move the date later (SYNTHETIC: 1,000 tasks, 120 days old, one finished: 567 to 660 working days; 162 of 889 cases, none at 50 to 100 tasks). Cause: the interaction turns the slope of `regular` positive on a high load. Three fixes without a refit (`76_finish_cap.py`,
+`ml/out/r7/r10_cap.json`), scored on the same REAL panels only to see that nothing got worse; the choice follows from that, so it is not fresh evidence:
+
+| | 2.2.0 | load capped | slope capped | earliest answer (shipped) |
+|---|---|---|---|---|
+| 2021, all: P50 / P85 held | 0.518 / 0.868 | 0.488 / 0.868 | 0.533 / 0.869 | 0.518 / 0.868 |
+| 2021, all: loss | 12.484 | 12.555 | 12.551 | 12.484 |
+| 2021, over 60 tasks: P50 / P85 held | 0.431 / 0.818 | **0.378** / 0.818 | 0.428 / 0.819 | 0.431 / 0.818 |
+| 2016-17, all: P50 / P85 held | 0.512 / 0.837 | 0.495 / 0.835 | 0.536 / 0.840 | 0.512 / 0.837 |
+| 2016-17, over 60 tasks: P50 / P85 held | 0.393 / 0.720 | 0.361 / 0.716 | 0.407 / 0.732 | 0.392 / 0.720 |
+| Untouched day moves P50 by over 3 days (limit 1%) | 1.4% | 0% | **4.3%** | 1.25% |
+| One more finish today, later P50 (with a finish before) | 0.25%, up to 67 days | 0 | 0 | 0 |
+
+The cap was the simplest, but it makes lists over 60 tasks fail their limit (0.42) and moves the even-chance date up to 3.6 times sooner than open / pace (SYNTHETIC, 500 tasks). The earliest answer changes 0.8% of the dates. Rules and the health comparison are otherwise unchanged; the failures above remain.

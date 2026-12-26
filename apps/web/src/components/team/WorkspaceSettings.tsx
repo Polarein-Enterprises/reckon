@@ -227,7 +227,7 @@ export function WorkspaceSettings({ view }: { view: WorkspaceSettingsViewDTO }) 
           <Field label="At risk from (SPI)" className="w-40" error={thError}>
             {(p) => <Input type="number" step="0.01" min={0.1} max={1.5} value={th.atRiskSpi} disabled={!canEdit} onChange={(e) => setTh({ ...th, atRiskSpi: e.target.value })} {...p} />}
           </Field>
-          <Field label="At risk if P85 overruns by (%)" className="w-48">
+          <Field label="At risk if late by up to (%)" hint="Not used while trained models predict" className="w-48">
             {(p) => <Input type="number" step="1" min={0} max={100} value={th.atRiskOverrunPct} disabled={!canEdit} onChange={(e) => setTh({ ...th, atRiskOverrunPct: e.target.value })} {...p} />}
           </Field>
           <Button type="submit" variant="secondary" disabled={!canEdit || !!thError}>

@@ -232,9 +232,9 @@ export interface ProbabilityDisplay {
 }
 
 /** Chance display: whole percent half-even, clamped to 1..99 unless 0 or all runs; `<1%` / `>99%` in those bands. */
-export function probabilityDisplay(count: number, n: number): ProbabilityDisplay {
+export function probabilityDisplay(count: number, n: number, down = false): ProbabilityDisplay {
   const x = Rational.of(count, n);
-  let pct = int(x.mul(100).roundHalfEven());
+  let pct = down ? Math.floor((count * 100) / n) : int(x.mul(100).roundHalfEven());
   const partial = count > 0 && count < n;
   if (partial) pct = Math.min(Math.max(pct, 1), 99);
   let text = `${pct}%`;
