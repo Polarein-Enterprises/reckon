@@ -1,0 +1,970 @@
+{
+ "test_from": "2026-11-01",
+ "label": "REAL Notion data; starts inferred (41_infer_start.py); tier A = real start evidence",
+ "results": {
+  "tier_A_real_start": {
+   "metrics": {
+    "engine_1.7.0": {
+     "n": 88,
+     "MAE50": 0.511,
+     "exact50": 0.614,
+     "cov50": 0.909,
+     "cov85": 0.909,
+     "pinball85": 0.699,
+     "mean_p85": 5.11,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "engine_factor": {
+     "n": 88,
+     "MAE50": 0.136,
+     "exact50": 0.886,
+     "cov50": 0.886,
+     "cov85": 0.886,
+     "pinball85": 0.147,
+     "mean_p85": 1.2,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "engine_learned": {
+     "n": 88,
+     "MAE50": 1.432,
+     "exact50": 0.023,
+     "cov50": 1.0,
+     "cov85": 1.0,
+     "pinball85": 2.071,
+     "mean_p85": 14.94,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "naive_1": {
+     "n": 88,
+     "MAE50": 0.136,
+     "exact50": 0.886,
+     "cov50": 0.886,
+     "cov85": 0.898,
+     "pinball85": 0.137,
+     "mean_p85": 1.3,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "notion_gbm": {
+     "n": 88,
+     "MAE50": 0.125,
+     "exact50": 0.875,
+     "cov50": 0.898,
+     "cov85": 0.943,
+     "pinball85": 0.127,
+     "mean_p85": 1.6,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "notion_ridge": {
+     "n": 88,
+     "MAE50": 0.17,
+     "exact50": 0.83,
+     "cov50": 0.909,
+     "cov85": 1.0,
+     "pinball85": 0.123,
+     "mean_p85": 1.95,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "notion_stack": {
+     "n": 88,
+     "MAE50": 0.182,
+     "exact50": 0.818,
+     "cov50": 0.909,
+     "cov85": 1.0,
+     "pinball85": 0.123,
+     "mean_p85": 1.95,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "owner_history": {
+     "n": 88,
+     "MAE50": 0.17,
+     "exact50": 0.83,
+     "cov50": 0.909,
+     "cov85": 0.932,
+     "pinball85": 0.128,
+     "mean_p85": 1.53,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    }
+   },
+   "p50_abs_error_diff_vs_engine_1_7_0": {
+    "engine_factor": {
+     "diff": -0.375,
+     "ci95": [
+      -0.534,
+      -0.227
+     ],
+     "n": 88
+    },
+    "engine_learned": {
+     "diff": 0.92,
+     "ci95": [
+      0.727,
+      1.114
+     ],
+     "n": 88
+    },
+    "naive_1": {
+     "diff": -0.375,
+     "ci95": [
+      -0.534,
+      -0.239
+     ],
+     "n": 88
+    },
+    "notion_gbm": {
+     "diff": -0.386,
+     "ci95": [
+      -0.534,
+      -0.25
+     ],
+     "n": 88
+    },
+    "notion_ridge": {
+     "diff": -0.341,
+     "ci95": [
+      -0.489,
+      -0.193
+     ],
+     "n": 88
+    },
+    "notion_stack": {
+     "diff": -0.33,
+     "ci95": [
+      -0.489,
+      -0.182
+     ],
+     "n": 88
+    },
+    "owner_history": {
+     "diff": -0.341,
+     "ci95": [
+      -0.489,
+      -0.193
+     ],
+     "n": 88
+    },
+    "engine_1.7.0_vs_naive_1": {
+     "diff": 0.375,
+     "ci95": [
+      0.239,
+      0.534
+     ],
+     "n": 88
+    },
+    "notion_gbm_vs_naive_1": {
+     "diff": -0.011,
+     "ci95": [
+      -0.068,
+      0.034
+     ],
+     "n": 88
+    },
+    "notion_ridge_vs_naive_1": {
+     "diff": 0.034,
+     "ci95": [
+      -0.034,
+      0.102
+     ],
+     "n": 88
+    },
+    "notion_stack_vs_naive_1": {
+     "diff": 0.045,
+     "ci95": [
+      -0.034,
+      0.125
+     ],
+     "n": 88
+    }
+   }
+  },
+  "tier_A_excl_pbs": {
+   "metrics": {
+    "engine_1.7.0": {
+     "n": 88,
+     "MAE50": 0.511,
+     "exact50": 0.614,
+     "cov50": 0.909,
+     "cov85": 0.909,
+     "pinball85": 0.699,
+     "mean_p85": 5.11,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "engine_factor": {
+     "n": 88,
+     "MAE50": 0.136,
+     "exact50": 0.886,
+     "cov50": 0.886,
+     "cov85": 0.886,
+     "pinball85": 0.147,
+     "mean_p85": 1.2,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "engine_learned": {
+     "n": 88,
+     "MAE50": 1.432,
+     "exact50": 0.023,
+     "cov50": 1.0,
+     "cov85": 1.0,
+     "pinball85": 2.071,
+     "mean_p85": 14.94,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "naive_1": {
+     "n": 88,
+     "MAE50": 0.136,
+     "exact50": 0.886,
+     "cov50": 0.886,
+     "cov85": 0.898,
+     "pinball85": 0.137,
+     "mean_p85": 1.3,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "notion_gbm": {
+     "n": 88,
+     "MAE50": 0.125,
+     "exact50": 0.875,
+     "cov50": 0.898,
+     "cov85": 0.943,
+     "pinball85": 0.127,
+     "mean_p85": 1.6,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "notion_ridge": {
+     "n": 88,
+     "MAE50": 0.17,
+     "exact50": 0.83,
+     "cov50": 0.909,
+     "cov85": 1.0,
+     "pinball85": 0.123,
+     "mean_p85": 1.95,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "notion_stack": {
+     "n": 88,
+     "MAE50": 0.182,
+     "exact50": 0.818,
+     "cov50": 0.909,
+     "cov85": 1.0,
+     "pinball85": 0.123,
+     "mean_p85": 1.95,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "owner_history": {
+     "n": 88,
+     "MAE50": 0.17,
+     "exact50": 0.83,
+     "cov50": 0.909,
+     "cov85": 0.932,
+     "pinball85": 0.128,
+     "mean_p85": 1.53,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    }
+   },
+   "p50_abs_error_diff_vs_engine_1_7_0": {
+    "engine_factor": {
+     "diff": -0.375,
+     "ci95": [
+      -0.534,
+      -0.227
+     ],
+     "n": 88
+    },
+    "engine_learned": {
+     "diff": 0.92,
+     "ci95": [
+      0.738,
+      1.114
+     ],
+     "n": 88
+    },
+    "naive_1": {
+     "diff": -0.375,
+     "ci95": [
+      -0.523,
+      -0.239
+     ],
+     "n": 88
+    },
+    "notion_gbm": {
+     "diff": -0.386,
+     "ci95": [
+      -0.534,
+      -0.25
+     ],
+     "n": 88
+    },
+    "notion_ridge": {
+     "diff": -0.341,
+     "ci95": [
+      -0.5,
+      -0.193
+     ],
+     "n": 88
+    },
+    "notion_stack": {
+     "diff": -0.33,
+     "ci95": [
+      -0.489,
+      -0.193
+     ],
+     "n": 88
+    },
+    "owner_history": {
+     "diff": -0.341,
+     "ci95": [
+      -0.5,
+      -0.193
+     ],
+     "n": 88
+    },
+    "engine_1.7.0_vs_naive_1": {
+     "diff": 0.375,
+     "ci95": [
+      0.239,
+      0.523
+     ],
+     "n": 88
+    },
+    "notion_gbm_vs_naive_1": {
+     "diff": -0.011,
+     "ci95": [
+      -0.057,
+      0.034
+     ],
+     "n": 88
+    },
+    "notion_ridge_vs_naive_1": {
+     "diff": 0.034,
+     "ci95": [
+      -0.034,
+      0.114
+     ],
+     "n": 88
+    },
+    "notion_stack_vs_naive_1": {
+     "diff": 0.045,
+     "ci95": [
+      -0.034,
+      0.125
+     ],
+     "n": 88
+    }
+   }
+  },
+  "all_incl_imputed": {
+   "metrics": {
+    "engine_1.7.0": {
+     "n": 417,
+     "MAE50": 0.11,
+     "exact50": 0.916,
+     "cov50": 0.981,
+     "cov85": 0.981,
+     "pinball85": 0.152,
+     "mean_p85": 1.9,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    },
+    "engine_factor": {
+     "n": 417,
+     "MAE50": 0.029,
+     "exact50": 0.976,
+     "cov50": 0.976,
+     "cov85": 0.976,
+     "pinball85": 0.031,
+     "mean_p85": 1.05,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    },
+    "engine_learned": {
+     "n": 417,
+     "MAE50": 1.873,
+     "exact50": 0.005,
+     "cov50": 1.0,
+     "cov85": 1.0,
+     "pinball85": 2.481,
+     "mean_p85": 17.57,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    },
+    "naive_1": {
+     "n": 417,
+     "MAE50": 0.029,
+     "exact50": 0.976,
+     "cov50": 0.976,
+     "cov85": 0.978,
+     "pinball85": 0.029,
+     "mean_p85": 1.06,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    },
+    "notion_gbm": {
+     "n": 417,
+     "MAE50": 0.036,
+     "exact50": 0.964,
+     "cov50": 0.978,
+     "cov85": 0.988,
+     "pinball85": 0.099,
+     "mean_p85": 1.61,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    },
+    "notion_ridge": {
+     "n": 417,
+     "MAE50": 0.036,
+     "exact50": 0.964,
+     "cov50": 0.981,
+     "cov85": 1.0,
+     "pinball85": 0.141,
+     "mean_p85": 1.97,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    },
+    "notion_stack": {
+     "n": 417,
+     "MAE50": 0.038,
+     "exact50": 0.962,
+     "cov50": 0.981,
+     "cov85": 1.0,
+     "pinball85": 0.141,
+     "mean_p85": 1.97,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    },
+    "owner_history": {
+     "n": 417,
+     "MAE50": 0.038,
+     "exact50": 0.962,
+     "cov50": 0.981,
+     "cov85": 0.986,
+     "pinball85": 0.028,
+     "mean_p85": 1.12,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    }
+   },
+   "p50_abs_error_diff_vs_engine_1_7_0": {
+    "engine_factor": {
+     "diff": -0.082,
+     "ci95": [
+      -0.118,
+      -0.048
+     ],
+     "n": 417
+    },
+    "engine_learned": {
+     "diff": 1.763,
+     "ci95": [
+      1.683,
+      1.837
+     ],
+     "n": 417
+    },
+    "naive_1": {
+     "diff": -0.082,
+     "ci95": [
+      -0.118,
+      -0.05
+     ],
+     "n": 417
+    },
+    "notion_gbm": {
+     "diff": -0.074,
+     "ci95": [
+      -0.11,
+      -0.041
+     ],
+     "n": 417
+    },
+    "notion_ridge": {
+     "diff": -0.074,
+     "ci95": [
+      -0.11,
+      -0.043
+     ],
+     "n": 417
+    },
+    "notion_stack": {
+     "diff": -0.072,
+     "ci95": [
+      -0.108,
+      -0.038
+     ],
+     "n": 417
+    },
+    "owner_history": {
+     "diff": -0.072,
+     "ci95": [
+      -0.108,
+      -0.038
+     ],
+     "n": 417
+    },
+    "engine_1.7.0_vs_naive_1": {
+     "diff": 0.082,
+     "ci95": [
+      0.05,
+      0.118
+     ],
+     "n": 417
+    },
+    "notion_gbm_vs_naive_1": {
+     "diff": 0.007,
+     "ci95": [
+      -0.007,
+      0.022
+     ],
+     "n": 417
+    },
+    "notion_ridge_vs_naive_1": {
+     "diff": 0.007,
+     "ci95": [
+      -0.007,
+      0.024
+     ],
+     "n": 417
+    },
+    "notion_stack_vs_naive_1": {
+     "diff": 0.01,
+     "ci95": [
+      -0.007,
+      0.026
+     ],
+     "n": 417
+    }
+   }
+  },
+  "all_excl_pbs": {
+   "metrics": {
+    "engine_1.7.0": {
+     "n": 161,
+     "MAE50": 0.286,
+     "exact50": 0.783,
+     "cov50": 0.95,
+     "cov85": 0.95,
+     "pinball85": 0.393,
+     "mean_p85": 3.32,
+     "mean_y": 1.075,
+     "share_y1": 0.938
+    },
+    "engine_factor": {
+     "n": 161,
+     "MAE50": 0.075,
+     "exact50": 0.938,
+     "cov50": 0.938,
+     "cov85": 0.938,
+     "pinball85": 0.081,
+     "mean_p85": 1.12,
+     "mean_y": 1.075,
+     "share_y1": 0.938
+    },
+    "engine_learned": {
+     "n": 161,
+     "MAE50": 1.354,
+     "exact50": 0.012,
+     "cov50": 1.0,
+     "cov85": 1.0,
+     "pinball85": 1.978,
+     "mean_p85": 14.26,
+     "mean_y": 1.075,
+     "share_y1": 0.938
+    },
+    "naive_1": {
+     "n": 161,
+     "MAE50": 0.075,
+     "exact50": 0.938,
+     "cov50": 0.938,
+     "cov85": 0.944,
+     "pinball85": 0.075,
+     "mean_p85": 1.16,
+     "mean_y": 1.075,
+     "share_y1": 0.938
+    },
+    "notion_gbm": {
+     "n": 161,
+     "MAE50": 0.068,
+     "exact50": 0.932,
+     "cov50": 0.944,
+     "cov85": 0.969,
+     "pinball85": 0.072,
+     "mean_p85": 1.35,
+     "mean_y": 1.075,
+     "share_y1": 0.938
+    },
+    "notion_ridge": {
+     "n": 161,
+     "MAE50": 0.093,
+     "exact50": 0.907,
+     "cov50": 0.95,
+     "cov85": 1.0,
+     "pinball85": 0.135,
+     "mean_p85": 1.98,
+     "mean_y": 1.075,
+     "share_y1": 0.938
+    },
+    "notion_stack": {
+     "n": 161,
+     "MAE50": 0.099,
+     "exact50": 0.901,
+     "cov50": 0.95,
+     "cov85": 1.0,
+     "pinball85": 0.135,
+     "mean_p85": 1.98,
+     "mean_y": 1.075,
+     "share_y1": 0.938
+    },
+    "owner_history": {
+     "n": 161,
+     "MAE50": 0.099,
+     "exact50": 0.901,
+     "cov50": 0.95,
+     "cov85": 0.963,
+     "pinball85": 0.072,
+     "mean_p85": 1.3,
+     "mean_y": 1.075,
+     "share_y1": 0.938
+    }
+   },
+   "p50_abs_error_diff_vs_engine_1_7_0": {
+    "engine_factor": {
+     "diff": -0.211,
+     "ci95": [
+      -0.304,
+      -0.13
+     ],
+     "n": 161
+    },
+    "engine_learned": {
+     "diff": 1.068,
+     "ci95": [
+      0.944,
+      1.186
+     ],
+     "n": 161
+    },
+    "naive_1": {
+     "diff": -0.211,
+     "ci95": [
+      -0.298,
+      -0.124
+     ],
+     "n": 161
+    },
+    "notion_gbm": {
+     "diff": -0.217,
+     "ci95": [
+      -0.311,
+      -0.137
+     ],
+     "n": 161
+    },
+    "notion_ridge": {
+     "diff": -0.193,
+     "ci95": [
+      -0.286,
+      -0.112
+     ],
+     "n": 161
+    },
+    "notion_stack": {
+     "diff": -0.186,
+     "ci95": [
+      -0.273,
+      -0.106
+     ],
+     "n": 161
+    },
+    "owner_history": {
+     "diff": -0.186,
+     "ci95": [
+      -0.28,
+      -0.099
+     ],
+     "n": 161
+    },
+    "engine_1.7.0_vs_naive_1": {
+     "diff": 0.211,
+     "ci95": [
+      0.13,
+      0.304
+     ],
+     "n": 161
+    },
+    "notion_gbm_vs_naive_1": {
+     "diff": -0.006,
+     "ci95": [
+      -0.037,
+      0.019
+     ],
+     "n": 161
+    },
+    "notion_ridge_vs_naive_1": {
+     "diff": 0.019,
+     "ci95": [
+      -0.019,
+      0.062
+     ],
+     "n": 161
+    },
+    "notion_stack_vs_naive_1": {
+     "diff": 0.025,
+     "ci95": [
+      -0.019,
+      0.068
+     ],
+     "n": 161
+    }
+   }
+  },
+  "multi_day_only_tierA": {
+   "metrics": {
+    "engine_1.7.0": {
+     "n": 10,
+     "MAE50": 1.1,
+     "exact50": 0.0,
+     "cov50": 0.2,
+     "cov85": 0.2,
+     "pinball85": 1.245,
+     "mean_p85": 4.5,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    },
+    "engine_factor": {
+     "n": 10,
+     "MAE50": 1.2,
+     "exact50": 0.0,
+     "cov50": 0.0,
+     "cov85": 0.0,
+     "pinball85": 1.02,
+     "mean_p85": 1.0,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    },
+    "engine_learned": {
+     "n": 10,
+     "MAE50": 1.1,
+     "exact50": 0.2,
+     "cov50": 1.0,
+     "cov85": 1.0,
+     "pinball85": 2.325,
+     "mean_p85": 17.7,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    },
+    "naive_1": {
+     "n": 10,
+     "MAE50": 1.2,
+     "exact50": 0.0,
+     "cov50": 0.0,
+     "cov85": 0.1,
+     "pinball85": 0.85,
+     "mean_p85": 1.2,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    },
+    "notion_gbm": {
+     "n": 10,
+     "MAE50": 0.9,
+     "exact50": 0.1,
+     "cov50": 0.1,
+     "cov85": 0.5,
+     "pinball85": 0.47,
+     "mean_p85": 2.0,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    },
+    "notion_ridge": {
+     "n": 10,
+     "MAE50": 0.8,
+     "exact50": 0.2,
+     "cov50": 0.2,
+     "cov85": 1.0,
+     "pinball85": 0.03,
+     "mean_p85": 2.4,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    },
+    "notion_stack": {
+     "n": 10,
+     "MAE50": 0.8,
+     "exact50": 0.2,
+     "cov50": 0.2,
+     "cov85": 1.0,
+     "pinball85": 0.03,
+     "mean_p85": 2.4,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    },
+    "owner_history": {
+     "n": 10,
+     "MAE50": 0.8,
+     "exact50": 0.2,
+     "cov50": 0.2,
+     "cov85": 0.4,
+     "pinball85": 0.555,
+     "mean_p85": 1.9,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    }
+   },
+   "p50_abs_error_diff_vs_engine_1_7_0": {
+    "engine_factor": {
+     "diff": 0.1,
+     "ci95": [
+      0.0,
+      0.3
+     ],
+     "n": 10
+    },
+    "engine_learned": {
+     "diff": 0.0,
+     "ci95": [
+      -0.6,
+      0.5
+     ],
+     "n": 10
+    },
+    "naive_1": {
+     "diff": 0.1,
+     "ci95": [
+      0.0,
+      0.3
+     ],
+     "n": 10
+    },
+    "notion_gbm": {
+     "diff": -0.2,
+     "ci95": [
+      -0.5,
+      0.0
+     ],
+     "n": 10
+    },
+    "notion_ridge": {
+     "diff": -0.3,
+     "ci95": [
+      -0.6,
+      0.0
+     ],
+     "n": 10
+    },
+    "notion_stack": {
+     "diff": -0.3,
+     "ci95": [
+      -0.6,
+      0.0
+     ],
+     "n": 10
+    },
+    "owner_history": {
+     "diff": -0.3,
+     "ci95": [
+      -0.6,
+      0.0
+     ],
+     "n": 10
+    },
+    "engine_1.7.0_vs_naive_1": {
+     "diff": -0.1,
+     "ci95": [
+      -0.3,
+      0.0
+     ],
+     "n": 10
+    },
+    "notion_gbm_vs_naive_1": {
+     "diff": -0.3,
+     "ci95": [
+      -0.6,
+      0.0
+     ],
+     "n": 10
+    },
+    "notion_ridge_vs_naive_1": {
+     "diff": -0.4,
+     "ci95": [
+      -0.7,
+      -0.1
+     ],
+     "n": 10
+    },
+    "notion_stack_vs_naive_1": {
+     "diff": -0.4,
+     "ci95": [
+      -0.7,
+      -0.1
+     ],
+     "n": 10
+    }
+   }
+  }
+ },
+ "ship_rule": {
+  "best_notion_model": "notion_gbm",
+  "passes": true,
+  "detail": {
+   "n": 88,
+   "ci_vs_engine": {
+    "diff": -0.386,
+    "ci95": [
+     -0.534,
+     -0.25
+    ],
+    "n": 88
+   },
+   "cov85": 0.943,
+   "vs_naive": {
+    "diff": -0.011,
+    "ci95": [
+     -0.068,
+     0.034
+    ],
+    "n": 88
+   }
+  }
+ },
+ "last_fit": {
+  "n_train": 532,
+  "coef_stack": {
+   "prio_P0": 0.014,
+   "prio_P1": 0.002,
+   "prio_none": 0.002,
+   "phase_pre": 0.013,
+   "phase_post": 0.0,
+   "phase_none": 0.078,
+   "origin_git": 0.002,
+   "origin_meeting": 0.013,
+   "origin_none": -0.009,
+   "log_title_words": -0.006,
+   "log_desc_len": -0.015,
+   "log_uat_len": -0.017,
+   "blocker_note": 0.025,
+   "has_due": -0.141,
+   "log_planned_days_to_due": 0.198,
+   "log_owner_wip": 0.038,
+   "owner_past_logdays": -0.045,
+   "project_past_logdays": -0.04,
+   "sqrt_owner_history_n": 0.011,
+   "jira_centre": 0.0
+  }
+ },
+ "engine_sources": {
+  "learned": 27,
+  "project": 336,
+  "workspace": 54
+ }
+}

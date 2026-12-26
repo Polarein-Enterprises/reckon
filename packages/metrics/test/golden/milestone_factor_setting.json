@@ -10,6 +10,7 @@
         "cumulative_c": 0,
         "due_date": "2026-03-06",
         "milestone_id": "m1",
+        "model": null,
         "name": "Core",
         "p50_date": null,
         "p50_days": null,
@@ -20,6 +21,7 @@
         "p95_date": null,
         "p95_days": null,
         "position": 1,
+        "reason": null,
         "remaining_c": 0,
         "status": "no_open_work",
         "target_days": null,
@@ -29,20 +31,22 @@
         "cumulative_c": 300,
         "due_date": "2026-03-27",
         "milestone_id": "m2",
+        "model": null,
         "name": "Polish",
-        "p50_date": "2026-03-25",
-        "p50_days": 8,
-        "p85_after_due": true,
-        "p85_date": "2026-04-17",
-        "p85_days": 25,
-        "p85_days_raw": 25,
-        "p95_date": "2026-04-17",
-        "p95_days": 25,
+        "p50_date": null,
+        "p50_days": null,
+        "p85_after_due": null,
+        "p85_date": null,
+        "p85_days": null,
+        "p85_days_raw": null,
+        "p95_date": null,
+        "p95_days": null,
         "position": 2,
+        "reason": "too_few_tasks",
         "remaining_c": 300,
-        "status": "forecast",
+        "status": "no_forecast",
         "target_days": 10,
-        "unfinished_runs": 0
+        "unfinished_runs": null
       }
     ],
     "order_rule": "due_date",
@@ -286,5 +290,5 @@
       }
     ]
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

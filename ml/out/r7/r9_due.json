@@ -1,0 +1,25 @@
+{
+ "rule": "9.5",
+ "windows": {
+  "W1": {
+   "rows": 68,
+   "tasks": 32,
+   "workspaces": 16
+  },
+  "W2": {
+   "rows": 44,
+   "tasks": 12,
+   "workspaces": 8
+  }
+ },
+ "needed_tasks": 300,
+ "needed_workspaces": 20,
+ "due_rows_scored_in_round_8": 0,
+ "all_2019_2021": {
+  "rows": 836,
+  "tasks": 282,
+  "workspaces": 48,
+  "largest_workspace_tasks": 90
+ },
+ "result": "too few real due dates: the claim is renamed to \"within 5 or 20 working days\""
+}

@@ -33,6 +33,8 @@ const TYPICAL_MIN_SAMPLES = 5;
 const TYPICAL_LOOKBACK_DAYS = 180;
 
 export interface CollaborationInput {
+  /** false when the workspace has no source for reviews, cleared blockers or check-ins (11.2): component null. */
+  available?: boolean;
   reviews_for_others?: number;
   blockers_cleared_for_others?: number;
   checkins_expected?: number;
@@ -81,6 +83,8 @@ export interface ScoreResult {
   score_display: number | null;
   tasks_counted: number;
   confidence: "low" | "normal";
+  /** Share of the configured weight whose component has data, and why each missing one is missing (11.2). */
+  coverage: { weight_share: string; missing: { component: Component; reason: string }[] };
   /** "closed" from the period's last day on (as_of >= end); "in_progress" before. */
   period_state: "in_progress" | "closed";
   /** Last due date that counts: the period end when closed, the day before as_of while in progress. */
@@ -107,9 +111,11 @@ export interface ScoreResult {
 
 /**
  * Collaboration component: mean of min(help, target)/target and on-time check-ins (or help alone if none expected).
- * target = 4 x elapsed share of the period (4 for a closed period), MATH_SPEC 11.1.
+ * target = 4 x elapsed share of the period (4 for a closed period), MATH_SPEC 11.1. Null (no data, not zero) when no
+ * collaboration source is given or it is marked unavailable (11.2, 1.8.0).
  */
-export function collaborationScore(c: CollaborationInput = {}, elapsed: Rational = Rational.ONE): Rational {
+export function collaborationScore(c: CollaborationInput | undefined, elapsed: Rational = Rational.ONE): Rational | null {
+  if (c === undefined || c === null || c.available === false) return null;
   const help = Rational.of(Math.trunc(c.reviews_for_others ?? 0) + Math.trunc(c.blockers_cleared_for_others ?? 0));
   const target = elapsed.mul(4);
   const helpScore = (help.lt(target) ? help : target).div(target);
@@ -119,6 +125,25 @@ export function collaborationScore(c: CollaborationInput = {}, elapsed: Rational
     return helpScore.add(chk).mul(100).div(2);
   }
   return helpScore.mul(100);
+}
+
+export const MISSING_REASON: Record<Component, string> = {
+  delivery: "no_assigned_work",
+  reliability: "no_due_work",
+  estimate_accuracy: "no_typical_cycle",
+  quality: "nothing_delivered",
+  collaboration: "no_collaboration_source",
+};
+
+/** Share of the configured weight whose component has data (11.2); 0 when no weight is set. */
+export function coverageShare(comp: Record<Component, Rational | null>, weights: Weights): Rational {
+  let tot = 0;
+  let have = 0;
+  for (const c of COMPONENTS) {
+    tot += weights[c];
+    if (comp[c] !== null) have += weights[c];
+  }
+  return tot ? Rational.of(have, tot) : Rational.ZERO;
 }
 
 /** Weighted mean over non-null components, weights renormalised; null when no weight applies. */
@@ -151,7 +176,7 @@ export interface ScoreRowFlags {
 export interface ScoreDetail {
   result: ScoreResult;
   rows: ScoreRowFlags[];
-  collaboration: Rational;
+  collaboration: Rational | null;
   weights: Weights;
 }
 
@@ -289,7 +314,7 @@ export function scoreDetail(inp: ScoreInput): ScoreDetail {
     }
   }
 
-  const collab = collaborationScore(inp.collaboration ?? {}, elapsed);
+  const collab = collaborationScore(inp.collaboration, elapsed);
   const comp: Record<Component, Rational | null> = {
     delivery: A > 0 ? Rational.of(100 * D, A) : null,
     reliability: T > 0 ? Rational.of(100 * ON, T) : null,
@@ -298,6 +323,7 @@ export function scoreDetail(inp: ScoreInput): ScoreDetail {
     collaboration: collab,
   };
   const score = weightedScore(comp, weights);
+  const covShare = coverageShare(comp, weights);
   const n = counted.length;
   const components = {} as Record<Component, string | null>;
   const display = {} as Record<Component, number | null>;
@@ -317,7 +343,11 @@ export function scoreDetail(inp: ScoreInput): ScoreDetail {
     score: frac(score),
     score_display: score === null ? null : roundHalfEven(score),
     tasks_counted: n,
-    confidence: n < THIN_DATA_TASKS ? "low" : "normal",
+    confidence: n < THIN_DATA_TASKS || covShare.lt(Rational.of(1, 2)) ? "low" : "normal",
+    coverage: {
+      weight_share: covShare.toString(),
+      missing: COMPONENTS.filter((c) => comp[c] === null).map((c) => ({ component: c, reason: MISSING_REASON[c] })),
+    },
     period_state: closed ? "closed" : "in_progress",
     counts_through: isoDate(cutoff),
     period_elapsed: elapsed.toString(),

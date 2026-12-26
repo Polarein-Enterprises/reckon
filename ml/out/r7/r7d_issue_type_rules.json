@@ -1,0 +1,282 @@
+{
+ "data": "REAL: Public Jira Dataset, random sample of the training tasks",
+ "asked": 39999,
+ "found": 39999,
+ "strict": {
+  "n": 39999,
+  "answered": 0.5744,
+  "accuracy_when_answered": 0.2762,
+  "accuracy_all": 0.1587,
+  "majority_class": "bug",
+  "majority_accuracy": 0.5213,
+  "majority_when_answered": 0.4482,
+  "per_type": {
+   "bug": {
+    "filed": 20853,
+    "predicted": 4348,
+    "precision": 0.7767,
+    "recall": 0.1619
+   },
+   "epic": {
+    "filed": 179,
+    "predicted": 0,
+    "precision": null,
+    "recall": 0.0
+   },
+   "feature": {
+    "filed": 2252,
+    "predicted": 0,
+    "precision": null,
+    "recall": 0.0
+   },
+   "improvement": {
+    "filed": 6278,
+    "predicted": 3726,
+    "precision": 0.201,
+    "recall": 0.1193
+   },
+   "other": {
+    "filed": 1863,
+    "predicted": 0,
+    "precision": null,
+    "recall": 0.0
+   },
+   "story": {
+    "filed": 1103,
+    "predicted": 8256,
+    "precision": 0.0342,
+    "recall": 0.2557
+   },
+   "task": {
+    "filed": 7471,
+    "predicted": 6644,
+    "precision": 0.2917,
+    "recall": 0.2594
+   }
+  }
+ },
+ "feature_as_story": {
+  "n": 39999,
+  "answered": 0.5744,
+  "accuracy_when_answered": 0.3236,
+  "accuracy_all": 0.1859,
+  "majority_class": "bug",
+  "majority_accuracy": 0.5213,
+  "majority_when_answered": 0.4482,
+  "per_type": {
+   "bug": {
+    "filed": 20853,
+    "predicted": 4348,
+    "precision": 0.7767,
+    "recall": 0.1619
+   },
+   "epic": {
+    "filed": 179,
+    "predicted": 0,
+    "precision": null,
+    "recall": 0.0
+   },
+   "improvement": {
+    "filed": 6278,
+    "predicted": 3726,
+    "precision": 0.201,
+    "recall": 0.1193
+   },
+   "other": {
+    "filed": 1863,
+    "predicted": 0,
+    "precision": null,
+    "recall": 0.0
+   },
+   "story": {
+    "filed": 3355,
+    "predicted": 8256,
+    "precision": 0.1661,
+    "recall": 0.4086
+   },
+   "task": {
+    "filed": 7471,
+    "predicted": 6644,
+    "precision": 0.2917,
+    "recall": 0.2594
+   }
+  }
+ },
+ "confusion": [
+  {
+   "filed": "bug",
+   "rule": null,
+   "n": 10556
+  },
+  {
+   "filed": "bug",
+   "rule": "bug",
+   "n": 3377
+  },
+  {
+   "filed": "bug",
+   "rule": "improvement",
+   "n": 1292
+  },
+  {
+   "filed": "bug",
+   "rule": "story",
+   "n": 2982
+  },
+  {
+   "filed": "bug",
+   "rule": "task",
+   "n": 2646
+  },
+  {
+   "filed": "epic",
+   "rule": null,
+   "n": 73
+  },
+  {
+   "filed": "epic",
+   "rule": "bug",
+   "n": 6
+  },
+  {
+   "filed": "epic",
+   "rule": "improvement",
+   "n": 19
+  },
+  {
+   "filed": "epic",
+   "rule": "story",
+   "n": 43
+  },
+  {
+   "filed": "epic",
+   "rule": "task",
+   "n": 38
+  },
+  {
+   "filed": "feature",
+   "rule": null,
+   "n": 678
+  },
+  {
+   "filed": "feature",
+   "rule": "bug",
+   "n": 46
+  },
+  {
+   "filed": "feature",
+   "rule": "improvement",
+   "n": 151
+  },
+  {
+   "filed": "feature",
+   "rule": "story",
+   "n": 1089
+  },
+  {
+   "filed": "feature",
+   "rule": "task",
+   "n": 288
+  },
+  {
+   "filed": "improvement",
+   "rule": null,
+   "n": 2594
+  },
+  {
+   "filed": "improvement",
+   "rule": "bug",
+   "n": 368
+  },
+  {
+   "filed": "improvement",
+   "rule": "improvement",
+   "n": 749
+  },
+  {
+   "filed": "improvement",
+   "rule": "story",
+   "n": 1584
+  },
+  {
+   "filed": "improvement",
+   "rule": "task",
+   "n": 983
+  },
+  {
+   "filed": "other",
+   "rule": null,
+   "n": 537
+  },
+  {
+   "filed": "other",
+   "rule": "bug",
+   "n": 122
+  },
+  {
+   "filed": "other",
+   "rule": "improvement",
+   "n": 353
+  },
+  {
+   "filed": "other",
+   "rule": "story",
+   "n": 415
+  },
+  {
+   "filed": "other",
+   "rule": "task",
+   "n": 436
+  },
+  {
+   "filed": "story",
+   "rule": null,
+   "n": 327
+  },
+  {
+   "filed": "story",
+   "rule": "bug",
+   "n": 49
+  },
+  {
+   "filed": "story",
+   "rule": "improvement",
+   "n": 130
+  },
+  {
+   "filed": "story",
+   "rule": "story",
+   "n": 282
+  },
+  {
+   "filed": "story",
+   "rule": "task",
+   "n": 315
+  },
+  {
+   "filed": "task",
+   "rule": null,
+   "n": 2260
+  },
+  {
+   "filed": "task",
+   "rule": "bug",
+   "n": 380
+  },
+  {
+   "filed": "task",
+   "rule": "improvement",
+   "n": 1032
+  },
+  {
+   "filed": "task",
+   "rule": "story",
+   "n": 1861
+  },
+  {
+   "filed": "task",
+   "rule": "task",
+   "n": 1938
+  }
+ ]
+}

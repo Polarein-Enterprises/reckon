@@ -13,6 +13,9 @@ import type {
   TaskInput,
 } from "./types";
 
+/** Which duration model answers for a task (27.2.6). */
+export type DurationMode = "standard" | "masked" | "blend";
+
 export interface ResolvedSettings {
   mc: {
     runs: number;
@@ -25,6 +28,8 @@ export interface ResolvedSettings {
     scope_mode: "none" | "recent";
     scope_recent_days: number;
     correction: "learned" | "factor";
+    prediction: "ml" | "classic";
+    duration_model: DurationMode;
   };
   health: { spi_on_track: Rational; spi_at_risk: Rational; p85_overrun_at_risk: Rational };
   ewma_alpha: Rational;
@@ -43,6 +48,7 @@ export const DEFAULT_SETTINGS = {
     scope_mode: "none",
     scope_recent_days: 10,
     correction: "learned",
+    prediction: "ml",
   },
   health: { spi_on_track: "19/20", spi_at_risk: "17/20", p85_overrun_at_risk: "1/10" },
   ewma_alpha: "1/10",
@@ -51,6 +57,8 @@ export const DEFAULT_SETTINGS = {
 
 export function resolveSettings(s: ProjectInput["settings"] = {}): ResolvedSettings {
   const mc = { ...DEFAULT_SETTINGS.mc, ...(s.mc ?? {}) };
+  const prediction = mc.correction === "factor" || mc.prediction === "classic" ? "classic" : "ml";
+  const dm = s.mc?.duration_model;
   const h = { ...DEFAULT_SETTINGS.health, ...(s.health ?? {}) };
   const intOf = (x: unknown, name: string): number => {
     const n = typeof x === "string" ? Number(x) : (x as number);
@@ -70,6 +78,8 @@ export function resolveSettings(s: ProjectInput["settings"] = {}): ResolvedSetti
       scope_mode: scopeMode,
       scope_recent_days: intOf(mc.scope_recent_days, "mc.scope_recent_days"),
       correction: mc.correction === "factor" ? "factor" : "learned",
+      prediction,
+      duration_model: dm === "masked" || dm === "standard" || dm === "blend" ? dm : prediction === "ml" ? "blend" : "standard",
     },
     health: {
       spi_on_track: Rational.from(h.spi_on_track),

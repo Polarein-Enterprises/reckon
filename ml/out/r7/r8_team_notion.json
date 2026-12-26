@@ -1,0 +1,142 @@
+{
+ "fired": {
+  "own": 390,
+  "adj": 347.0
+ },
+ "tasks": 417,
+ "tierA": {
+  "metrics": {
+   "model_only": {
+    "n": 88,
+    "MAE50": 1.432,
+    "exact50": 0.023,
+    "cov50": 1.0,
+    "cov85": 1.0,
+    "pinball85": 2.071,
+    "mean_p85": 14.94,
+    "mean_y": 1.136,
+    "share_y1": 0.886
+   },
+   "own_switch": {
+    "n": 88,
+    "MAE50": 0.511,
+    "exact50": 0.614,
+    "cov50": 0.909,
+    "cov85": 0.909,
+    "pinball85": 0.699,
+    "mean_p85": 5.11,
+    "mean_y": 1.136,
+    "share_y1": 0.886
+   },
+   "team_adjusted": {
+    "n": 88,
+    "MAE50": 0.67,
+    "exact50": 0.466,
+    "cov50": 0.92,
+    "cov85": 0.932,
+    "pinball85": 0.878,
+    "mean_p85": 6.53,
+    "mean_y": 1.136,
+    "share_y1": 0.886
+   }
+  },
+  "ci95_adj_minus_own": {
+   "diff": 0.159,
+   "ci95": [
+    0.057,
+    0.261
+   ],
+   "n": 88
+  }
+ },
+ "all": {
+  "metrics": {
+   "model_only": {
+    "n": 417,
+    "MAE50": 1.873,
+    "exact50": 0.005,
+    "cov50": 1.0,
+    "cov85": 1.0,
+    "pinball85": 2.481,
+    "mean_p85": 17.57,
+    "mean_y": 1.029,
+    "share_y1": 0.976
+   },
+   "own_switch": {
+    "n": 417,
+    "MAE50": 0.11,
+    "exact50": 0.916,
+    "cov50": 0.981,
+    "cov85": 0.981,
+    "pinball85": 0.152,
+    "mean_p85": 1.9,
+    "mean_y": 1.029,
+    "share_y1": 0.976
+   },
+   "team_adjusted": {
+    "n": 417,
+    "MAE50": 0.434,
+    "exact50": 0.645,
+    "cov50": 0.983,
+    "cov85": 0.986,
+    "pinball85": 0.387,
+    "mean_p85": 3.51,
+    "mean_y": 1.029,
+    "share_y1": 0.976
+   }
+  },
+  "ci95_adj_minus_own": {
+   "diff": 0.324,
+   "ci95": [
+    0.269,
+    0.388
+   ],
+   "n": 417
+  }
+ },
+ "tierA_multiday": {
+  "metrics": {
+   "model_only": {
+    "n": 10,
+    "MAE50": 1.1,
+    "exact50": 0.2,
+    "cov50": 1.0,
+    "cov85": 1.0,
+    "pinball85": 2.325,
+    "mean_p85": 17.7,
+    "mean_y": 2.2,
+    "share_y1": 0.0
+   },
+   "own_switch": {
+    "n": 10,
+    "MAE50": 1.1,
+    "exact50": 0.0,
+    "cov50": 0.2,
+    "cov85": 0.2,
+    "pinball85": 1.245,
+    "mean_p85": 4.5,
+    "mean_y": 2.2,
+    "share_y1": 0.0
+   },
+   "team_adjusted": {
+    "n": 10,
+    "MAE50": 0.9,
+    "exact50": 0.1,
+    "cov50": 0.3,
+    "cov85": 0.4,
+    "pinball85": 0.99,
+    "mean_p85": 4.8,
+    "mean_y": 2.2,
+    "share_y1": 0.0
+   }
+  },
+  "ci95_adj_minus_own": {
+   "diff": -0.2,
+   "ci95": [
+    -0.5,
+    0.0
+   ],
+   "n": 10
+  }
+ }
+}

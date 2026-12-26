@@ -30,6 +30,7 @@
       },
       "monte_carlo": {
         "available": true,
+        "beyond_training": false,
         "calibration_factor": "9/8",
         "correction": "factor",
         "correction_note": "learned_too_few_done",
@@ -893,6 +894,7 @@
         ],
         "horizon_days": 2000,
         "learned_days": null,
+        "model": null,
         "p50_date": "2026-09-29",
         "p50_days": 161,
         "p50_days_raw": 143,
@@ -1103,6 +1105,7 @@
     "schema": "reckon.project.v1",
     "settings": {
       "mc": {
+        "prediction": "classic",
         "runs": 1000
       }
     },
@@ -1366,5 +1369,5 @@
       }
     ]
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

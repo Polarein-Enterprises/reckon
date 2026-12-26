@@ -25,7 +25,8 @@ import { people } from "../../db/schema";
 import { resolveWorkspaceSettings } from "../../db/workspace-settings";
 import { invalid } from "../result";
 import { getCalibration, type CalibrationDTO } from "./calibration";
-import { getProjectMetrics, type ForecastHeadline, type ForecastSummary } from "./forecast";
+import { getProjectMetrics, noDateText, type ForecastHeadline, type ForecastSummary } from "./forecast";
+import { dataGaps, type DataGapDTO } from "./data-gaps";
 import { formatHundredths, localDate, safeTimeZone, workspaceSettingsKey, type ProjectRows } from "./metrics-input";
 import { listProjectsForDashboard, type ProjectCardDTO } from "./projects";
 import {
@@ -317,6 +318,10 @@ export interface ProjectHeaderDTO {
       unfinishedRuns: number;
       calibrationFactor: string;
       calibrationSource: string;
+      /** The trained model that set the dates (27.1, 28.2); null: none did. */
+      model: "release" | "any_stage" | "no_history" | null;
+      /** Larger or faster than any project the model was trained on. */
+      beyondTraining: boolean;
       /** 27.1: "learned" when the learned finish-date model set the quantiles, else "factor". */
       correction: "learned" | "factor";
       /** Why the learned model did not apply (null when it did). */
@@ -360,6 +365,8 @@ export interface BurnUpDTO {
     p85: { date: string; totalC: number } | null;
     p95: { date: string; totalC: number } | null;
   };
+  /** Points the trained task lengths predicted done by each day of `points`; null when that cannot be said. */
+  predicted: { date: string; plotDone: number }[] | null;
   /** Days where the total changed between consecutive snapshots (drawn as steps). */
   scopeChanges: { date: string; fromC: number; toC: number; deltaC: number; delta: string }[];
 }
@@ -474,6 +481,8 @@ export interface PrdCoverageDTO {
 export interface ProjectViewDTO {
   header: ProjectHeaderDTO;
   burnUp: BurnUpDTO;
+  /** What is missing or contradictory in the tasks, worst first. */
+  gaps: DataGapDTO[];
   milestones: MilestoneViewDTO[];
   contributors: ContributorDTO[];
   activity: ActivityPageDTO;
@@ -506,6 +515,22 @@ export async function getProjectView(
   const burnUp = await buildBurnUp(tx, rows, m, pr);
   const withMeasures = opts.measures !== false;
   const cached = withMeasures ? await projectMeasuresFor(tx, res.built, m, res.storedMeasures, { persist: opts.persist }) : null;
+  const tz = safeTimeZone(rows.workspace.timezone);
+  const gaps = dataGaps(
+    rows.tasks
+      .filter((t) => !t.deletedAt)
+      .map((t) => ({
+        id: t.id,
+        title: t.title,
+        status: t.status,
+        startDate: t.startDate,
+        dueDate: t.dueDate,
+        startedOn: t.startedAt ? localDate(t.startedAt, tz) : null,
+        completedOn: t.completedAt ? localDate(t.completedAt, tz) : null,
+        sized: t.size !== null || t.estimatePoints !== null || !!t.estimateHours,
+        assigned: t.assignees.length > 0,
+      })),
+  );
   const milestones = buildMilestones(rows, m, pr, res.built.input.baseline?.milestones ?? [], cached ? cached.measures.milestones : undefined);
   const contributors = await buildContributors(tx, rows, m, pr);
   const activity = await getActivity(tx, ctx, projectId, opts.activity ?? {});
@@ -515,7 +540,8 @@ export async function getProjectView(
   let measures: ProjectMeasuresDTO | null = null;
   let taskSignals: Record<string, TaskSignalsDTO> = {};
   if (cached) {
-    const tm = await taskMeasures(tx, res.built);
+    const tm = await taskMeasures(tx, res.built, burnUp.points.map((p) => p.date));
+    if (tm.predicted) burnUp.predicted = tm.predicted.points.map((p, i) => ({ date: p.date, plotDone: toPoints(Math.min(p.done_c, burnUp.points[i]?.totalC ?? p.done_c)) }));
     const titles = new Map(rows.tasks.map((t) => [t.id, t.title]));
     const names = new Map(contributors.map((c) => [c.personId, c.displayName]));
     const missing = cached.measures.concentration.people.map((p) => p.person_id).filter((id) => !names.has(id));
@@ -541,9 +567,9 @@ export async function getProjectView(
     const me = await actorPersonId(tx, ctx);
     const own = <T extends { personId: string }>(xs: T[]) => xs.filter((x) => x.personId === me);
     if (measures) measures = { ...measures, concentration: { ...measures.concentration, people: own(measures.concentration.people) } };
-    return { header, burnUp, milestones, contributors: own(contributors), activity, prd, risks, calibration, measures, taskSignals };
+    return { header, burnUp, gaps, milestones, contributors: own(contributors), activity, prd, risks, calibration, measures, taskSignals };
   }
-  return { header, burnUp, milestones, contributors, activity, prd, risks, calibration, measures, taskSignals };
+  return { header, burnUp, gaps, milestones, contributors, activity, prd, risks, calibration, measures, taskSignals };
 }
 
 /** 20 quantile dots from the Monte Carlo histogram (finite corrected durations; unfinished runs sort last). */
@@ -579,7 +605,7 @@ export function buildHeader(rows: ProjectRows, m: ProjectMetrics, s: ForecastSum
   const mc = fc.monte_carlo.available ? fc.monte_carlo : null;
   const sched = m.schedule.available ? m.schedule : null;
   const unavailable: ProjectHeaderDTO["forecasts"]["unavailable"] = [];
-  if (!fc.monte_carlo.available) unavailable.push({ method: "monte_carlo", reason: fc.monte_carlo.reason });
+  if (!fc.monte_carlo.available) unavailable.push({ method: "monte_carlo", reason: noDateText(fc.monte_carlo.reason) });
   if (!fc.ev_pace.available) unavailable.push({ method: "ev_pace", reason: fc.ev_pace.reason });
   if (!fc.ewma.available) unavailable.push({ method: "ewma", reason: fc.ewma.reason });
   return {
@@ -637,6 +663,8 @@ export function buildHeader(rows: ProjectRows, m: ProjectMetrics, s: ForecastSum
             unfinishedRuns: mc.unfinished_runs,
             calibrationFactor: mc.calibration_factor,
             calibrationSource: rows.workspace.calibrationFactor ? `from ${rows.workspace.calibrationForecasts} of your forecasts` : "default from backtest",
+            model: mc.model,
+            beyondTraining: mc.beyond_training,
             correction: mc.correction,
             correctionNote: mc.correction_note,
             dots: pr ? quantileDots(mc.histogram ?? [], mc.runs, (k) => isoDate(pr.cal.add(pr.asOf, k))) : [],
@@ -709,7 +737,7 @@ export async function buildBurnUp(tx: Tx, rows: ProjectRows, m: ProjectMetrics, 
   const total = m.progress.total_c;
   const at = (d: string | null) => (d ? { date: d, totalC: total } : null);
   const cone = mc ? { from: { date: m.as_of, doneC: m.progress.done_c }, p50: at(mc.p50_date), p85: at(mc.p85_date), p95: at(mc.p95_date) } : null;
-  return { points, baseline, cone, scopeChanges };
+  return { points, baseline, cone, predicted: null, scopeChanges };
 }
 
 const NOT_FORECAST = "Milestones are not forecast individually here. The project forecast above covers all remaining work.";
@@ -718,10 +746,13 @@ const ALL_DONE = "Every task is done.";
 const P85_NOTE =
   "Each milestone's forecast is its P85 date: 85% of simulated futures finish it by then. These dates are deliberately cautious, so the last milestone can read later than the project forecast.";
 
+const ML_NOTE =
+  "Each milestone's forecast is its 85% date from a model trained on releases in public Jira projects, finished or not, read from the milestone's own tasks: 17 chances in 20 of finishing by then. A milestone gets none with fewer than 3 tasks, before anything has started, or when nothing was finished in the last 60 working days.";
+
 /** One note for the whole milestone list (the page shows it once, above the rows). */
 function milestonesNote(mf: MilestoneForecastResult | undefined): string {
   if (!mf) return NOT_FORECAST;
-  if (mf.available) return P85_NOTE;
+  if (mf.available) return mf.milestones.some((m) => m.model || m.reason) ? ML_NOTE : P85_NOTE;
   if (mf.reason === "done") return ALL_DONE;
   if (mf.reason === "no_milestones" || mf.reason === "no_tasks") return NOT_FORECAST;
   return NOT_ENOUGH;

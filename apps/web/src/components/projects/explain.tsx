@@ -164,20 +164,24 @@ export function forecastExplain(h: ProjectHeaderDTO, cal: CalibrationDTO, asOf: 
   if (fc.primary === "monte_carlo" && fc.monteCarlo) {
     const mc = fc.monteCarlo;
     steps.push({ label: "Work left", value: remainingText });
-    steps.push({ label: "Simulated runs", value: mc.runs.toLocaleString("en-GB") });
-    steps.push({ label: "History used", value: `${mc.windowDays} working days` });
-    steps.push({ label: "Half of runs done by", value: <span className="forecast">{formatDay(mc.p50Date)}</span> });
-    steps.push({ label: "85% done by", value: <span className="forecast">{formatDay(mc.p85Date)}</span> });
-    steps.push({ label: "95% done by", value: <span className="forecast">{formatDay(mc.p95Date)}</span> });
+    const simulated = mc.model === null || mc.model === "release";
+    if (simulated) {
+      steps.push({ label: "Simulated runs", value: mc.runs.toLocaleString("en-GB") });
+      steps.push({ label: "History used", value: `${mc.windowDays} working days` });
+    }
+    steps.push({ label: "Even chance by", value: <span className="forecast">{formatDay(mc.p50Date)}</span> });
+    steps.push({ label: "17 chances in 20 by", value: <span className="forecast">{formatDay(mc.p85Date) || "beyond 8 years"}</span> });
+    if (simulated) steps.push({ label: "19 chances in 20 by", value: <span className="forecast">{formatDay(mc.p95Date)}</span> });
     if (mc.chance && h.project.targetDate) steps.push({ label: `Chance by ${formatDay(h.project.targetDate)}`, value: <span className="forecast">{mc.chance.text}</span> });
     if (mc.correction === "learned") {
-      steps.push({ label: "Correction", value: "Learned model (finished releases in public Jira projects)" });
+      steps.push({ label: "Model", value: simulated ? "Trained on finished releases in public Jira projects" : "Trained on 18,216 releases in public Jira projects, finished or not" });
+      if (mc.beyondTraining) steps.push({ label: "Note", value: "Larger or faster than any project the model has seen, so the real date may be later" });
     } else {
       steps.push({ label: "Calibration factor", value: `${fraction(mc.calibrationFactor)}, ${mc.calibrationSource}` });
       const why = LEARNED_NOT_USED[mc.correctionNote ?? ""];
       if (why) steps.push({ label: "Learned model", value: why });
     }
-    method = `${method}${fe.monte_carlo?.scope_sampling ? ", scope growth sampled" : ", scope growth not sampled"}`;
+    if (simulated) method = `${method}${fe.monte_carlo?.scope_sampling ? ", scope growth sampled" : ", scope growth not sampled"}`;
   } else if (fc.primary === "ev_pace" && fc.evPace) {
     steps.push({ label: "Pace, SPI(t)", value: `${fc.evPace.paceDisplay ?? "—"}×` });
     steps.push({ label: "Done by", value: <span className="forecast">{formatDay(fc.evPace.date) || "beyond 8 years"}</span> });
@@ -195,7 +199,11 @@ export function forecastExplain(h: ProjectHeaderDTO, cal: CalibrationDTO, asOf: 
     footnote: (
       <>
         {calendarLine(h)} {fc.primary === "monte_carlo"
-          ? fc.monteCarlo?.correction === "learned"
+          ? fc.monteCarlo?.model === "any_stage"
+            ? "The model reads how fast tasks were finished lately, how many there are and how old the work is. Tested on Jira releases of 2021 as they stood on each day, finished or not, with a model fitted on earlier years: 49% were done by the even-chance date and 85% by the 17-in-20 date (8,423 forecasts of 2,151 releases in 427 workspaces; 82% to 88%). The later date is often far off, because many projects grow or stall."
+            : fc.monteCarlo?.model === "no_history"
+            ? "A rough estimate: too few finished tasks have a finish date, so the model reads only the number of tasks and the age of the work. Tested on Jira releases of 2021 as they stood on each day, finished or not, with a model fitted on earlier years: 47% were done by the even-chance date and 82% by the 17-in-20 date (8,423 forecasts of 2,151 releases in 427 workspaces; 76% to 87%)."
+            : fc.monteCarlo?.correction === "learned"
             ? "Each run replays real days from the recent history until the remaining points are done. A model learned from finished releases then sets the 50%, 85% and 95% dates, keeping the runs' order; dates are working days after today."
             : "Each run replays real days from the recent history until the remaining points are done; dates are working days after today."
           : null}

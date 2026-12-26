@@ -217,7 +217,15 @@ export function ProjectHeader({
   );
 }
 
-const METHOD_LABEL = { monte_carlo: "Monte Carlo on throughput", ev_pace: "Earned-value pace", ewma: "Recent velocity" } as const;
+const METHOD_LABEL = { monte_carlo: "Main forecast", ev_pace: "Earned-value pace", ewma: "Recent velocity" } as const;
+
+/** Where the main forecast's dates come from, per trained model. */
+const MAIN_BASIS: Record<"release" | "any_stage" | "no_history" | "none", (runs: string, days: number) => string> = {
+  release: (runs, days) => `A model trained on finished releases, on ${runs} runs drawn from the last ${days} working days of completed points`,
+  any_stage: () => "A model trained on real releases, finished or not, from the recent pace, the number of tasks and the age of the work",
+  no_history: () => "A rough estimate from the number of tasks and the age of the work, because too few finished tasks have a finish date",
+  none: (runs, days) => `${runs} runs drawn from the last ${days} working days of completed points`,
+};
 
 /** "All three forecasts": Monte Carlo, earned-value pace and recent velocity, with the reasons any is missing. */
 function ForecastsPanel({ header, calibration }: { header: ProjectHeaderDTO; calibration: CalibrationDTO }) {
@@ -229,15 +237,15 @@ function ForecastsPanel({ header, calibration }: { header: ProjectHeaderDTO; cal
       finish: fc.monteCarlo ? (
         fc.monteCarlo.p85Date ? (
           <span className="forecast">
-            {formatRange(fc.monteCarlo.p50Date ?? fc.monteCarlo.p85Date, fc.monteCarlo.p85Date)}
-            {fc.monteCarlo.p95Date ? <span className="text-ink-3">, 95% by {formatDay(fc.monteCarlo.p95Date)}</span> : null}
+            {fc.monteCarlo.p50Date ? `50% by ${formatDay(fc.monteCarlo.p50Date)}, ` : ""}85% by {formatDay(fc.monteCarlo.p85Date)}
+            {fc.monteCarlo.p95Date && (fc.monteCarlo.model === null || fc.monteCarlo.model === "release") ? <span className="text-ink-3">, 95% by {formatDay(fc.monteCarlo.p95Date)}</span> : null}
           </span>
         ) : (
-          "Beyond 8 years"
+          fc.monteCarlo.p50Date ? <span className="forecast">50% by {formatDay(fc.monteCarlo.p50Date)}, 85% beyond 8 years</span> : "Beyond 8 years"
         )
       ) : null,
       basis: fc.monteCarlo
-        ? `${fc.monteCarlo.runs.toLocaleString("en-GB")} runs drawn from the last ${fc.monteCarlo.windowDays} working days of completed points${fc.monteCarlo.chance && header.project.targetDate ? `; ${fc.monteCarlo.chance.text} chance by ${formatDay(header.project.targetDate)}` : ""}.`
+        ? `${MAIN_BASIS[fc.monteCarlo.model ?? "none"](fc.monteCarlo.runs.toLocaleString("en-GB"), fc.monteCarlo.windowDays)}${fc.monteCarlo.chance && header.project.targetDate ? `; ${fc.monteCarlo.chance.text} chance by ${formatDay(header.project.targetDate)}` : ""}.`
         : humanizeDates(reason("monte_carlo")),
     },
     {
@@ -275,7 +283,7 @@ function ForecastsPanel({ header, calibration }: { header: ProjectHeaderDTO; cal
           {rows.map((r) => (
             <tr key={r.key} className="border-b border-line align-top last:border-b-0">
               <th scope="row" className="py-2 pr-3 text-left font-medium whitespace-nowrap text-ink">
-                {METHOD_LABEL[r.key]}
+                {r.key === "monte_carlo" && fc.monteCarlo?.model ? (header.forecast.methodName ?? METHOD_LABEL[r.key]) : METHOD_LABEL[r.key]}
                 {fc.primary === r.key ? <span className="block text-xs font-normal text-ink-3">Shown</span> : null}
               </th>
               <td className="py-2 pr-3 whitespace-nowrap text-ink">{r.finish ?? <span className="text-ink-3">–</span>}</td>

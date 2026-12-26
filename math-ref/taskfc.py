@@ -107,19 +107,29 @@ def km_conditional(sample: dict, age: int, horizon: int) -> tuple[F, F, int]:
     return 1 - cond, cond * cond * gsum, longer
 
 
+def _band(p: F) -> str:
+    return "unlikely" if p < CHANCE_BANDS[0] else "toss_up" if p < CHANCE_BANDS[1] else "likely"
+
+
 def task_chance(inp: dict) -> dict:
     """`reckon.task_risk.v1` -> for each open, started work item of the project: chance of finishing by its due date."""
     pr, prs = _projects(inp)
     cache: dict = {}
     units = effort_units({"tasks": pr.tasks})["units_cu"]
     rows = []
+    # 28.1: the trained duration model answers, unless the team's own history has proved much closer (27.2.4) and can
+    ws = learned.Workspace(prs) if pr.settings["mc"]["prediction"] == "ml" else None
+    mode = pr.settings["mc"]["duration_model"]
+    own = None
     for t in sorted(pr.items, key=lambda t: t["id"]):
         if t["status"] == "done" or not t.get("started_date"):
             continue
         cls = size_class(units[t["id"]])
         age = pr.cal.index(d(t["started_date"]), pr.as_of)
         due = d(t.get("due_date"))
-        source, sample = _pool(pr, prs, cls, KM_MIN_COMPLETED, cache)
+        if ws is not None and own is None and due is not None and due > pr.as_of and pr.cal.between(pr.as_of, due) > 0:
+            own = track_record(prs, ws, mode)["switched"]
+        source, sample = (None, None) if ws is not None and not own else _pool(pr, prs, cls, KM_MIN_COMPLETED, cache)
         row = {"task_id": t["id"], "size_class": cls, "age_days": age, "due_date": iso(due), "remaining_days": None,
                "source": source, "completed_in_sample": None if sample is None else len(sample["done"]),
                "open_in_sample": None if sample is None else len(sample["open"]), "longer_than_age": None,
@@ -135,6 +145,12 @@ def task_chance(inp: dict) -> dict:
         if r == 0:
             rows.append({**row, "status": "due_now"})
             continue
+        if ws is not None and (sample is None or km_conditional(sample, age, r)[2] < KM_MIN_LONGER):
+            _, _, _, c, kind = learned.duration_answer(pr, ws, t, mode)
+            p = F(learned.chance_within(kind, c, age, r), 1000000)
+            rows.append({**row, "source": "learned", "completed_in_sample": None, "open_in_sample": None,
+                         "status": "estimated", "chance": chance_display(p), "band": _band(p)})
+            continue
         if sample is None:
             rows.append({**row, "status": "not_enough_history"})
             continue
@@ -145,7 +161,7 @@ def task_chance(inp: dict) -> dict:
             continue
         half = Z95 * sqrt_floor(v)
         lo, hi = max(F(0), p - half), min(F(1), p + half)
-        band = "unlikely" if p < CHANCE_BANDS[0] else "toss_up" if p < CHANCE_BANDS[1] else "likely"
+        band = _band(p)
         rows.append({**row, "status": "estimated", "chance": chance_display(p), "band": band,
                      "interval": {"lo": frac(lo), "hi": frac(hi), "lo_display": round_half_even(lo * 100),
                                   "hi_display": round_half_even(hi * 100)}})
@@ -168,11 +184,12 @@ def _sample_before(p: Project, units: dict, cls: str, day) -> list[int]:
     return out
 
 
-def track_record(prs: list[Project], ws) -> dict:
+def track_record(prs: list[Project], ws, mode: str = "standard") -> dict:
     """27.2.4: on the workspace's latest TRACK_WINDOW finished work items for which both methods had an answer on the
     item's start day, the absolute P50 errors of the learned model and of the size-class sample (19.2, own project
     with 5 completions of the class, else the workspace pool). The sample takes over when there are at least TRACK_MIN
-    such items and its total error is at most half the learned model's."""
+    such items and its total error is at most half the learned model's. The learned P50 is the one the engine would have
+    shown for the item: with its `ai_inputs` if it has usable ones and `mode` lets them in (27.2.5-6)."""
     units = {p.id: effort_units({"tasks": p.tasks})["units_cu"] for p in prs}
     done = [(d(t["completed_date"]), p.id, t["id"], p, t) for p in prs for t in p.items
             if t["status"] == "done" and t.get("started_date") and t.get("completed_date")]
@@ -191,7 +208,7 @@ def track_record(prs: list[Project], ws) -> dict:
                 continue
         y = max(1, p.cal.index(s, cd))
         e50 = quantile_type1(sorted(sample), F(1, 2))
-        l50 = learned.duration_quantiles(learned.duration_features(p, ws, t))[0]
+        l50 = learned.duration_answer(p, ws, t, mode)[0]
         n, el, ee = n + 1, el + abs(l50 - y), ee + abs(e50 - y)
     return {"tasks": n, "learned_abs_error": el, "history_abs_error": ee,
             "switched": n >= TRACK_MIN and 2 * ee <= el}
@@ -205,7 +222,8 @@ def ageing_wip(inp: dict) -> dict:
     units = effort_units({"tasks": pr.tasks})["units_cu"]
     use_model = pr.settings["mc"]["correction"] == "learned"
     ws = learned.Workspace(prs) if use_model else None
-    record = track_record(prs, ws) if use_model else None
+    mode = pr.settings["mc"]["duration_model"]
+    record = track_record(prs, ws, mode) if use_model else None
     own = record is not None and record["switched"]
     rows = []
     for t in sorted(pr.items, key=lambda t: t["id"]):
@@ -215,21 +233,24 @@ def ageing_wip(inp: dict) -> dict:
         age = pr.cal.index(d(t["started_date"]), pr.as_of)
         source, sample = _pool(pr, prs, cls, AGEING_MIN_COMPLETED, cache) if (own or not use_model) else (None, None)
         if use_model and sample is None:  # 27.2: the learned duration model replaces the size-class sample (27.2.4)
-            p50, p85 = learned.duration_quantiles(learned.duration_features(pr, ws, t))
+            p50, p85, note, _, _ = learned.duration_answer(pr, ws, t, mode)
             band = "above_p85" if age > p85 else "p50_to_p85" if age > p50 else "below_p50"
             rows.append({"task_id": t["id"], "status": t["status"], "size_class": cls, "age_days": age,
                          "source": "learned", "p50_days": p50, "p85_days": p85, "band": band,
-                         "ageing": band == "above_p85"})
+                         "ageing": band == "above_p85", **({} if note is None else {"inputs": note})})
             continue
+        # 27.2.5: a task that carries ai_inputs always says what became of them
+        raw = t.get("ai_inputs")
+        note = {} if raw is None else {"inputs": learned.ai_note(raw, None, "own_history_used" if own else "learned_off")}
         if sample is None:
             rows.append({"task_id": t["id"], "status": t["status"], "size_class": cls, "age_days": age,
-                         "source": None, "p50_days": None, "p85_days": None, "band": None, "ageing": False})
+                         "source": None, "p50_days": None, "p85_days": None, "band": None, "ageing": False, **note})
             continue
         cts = sorted(sample["done"])
         p50, p85 = quantile_type1(cts, F(1, 2)), quantile_type1(cts, F(17, 20))
         band = "above_p85" if age > p85 else "p50_to_p85" if age > p50 else "below_p50"
         rows.append({"task_id": t["id"], "status": t["status"], "size_class": cls, "age_days": age, "source": source,
-                     "p50_days": p50, "p85_days": p85, "band": band, "ageing": band == "above_p85"})
+                     "p50_days": p50, "p85_days": p85, "band": band, "ageing": band == "above_p85", **note})
     return {"schema": "reckon.ageing_result.v1", "project_id": pr.id, "as_of": iso(pr.as_of),
             "ageing_items": sum(1 for r in rows if r["ageing"]), "track_record": record, "tasks": rows}
 
@@ -327,7 +348,14 @@ def milestone_forecast(inp: dict) -> dict:
         return {**base, "available": False, "reason": "done", "milestones": []}
     h = history(pr)
     ok, why = mc_eligibility(pr, h, prog["done_items"])
-    if not ok:
+    # 28.3: each milestone's own items through the trained finish models, and nothing else
+    curves = {}
+    ml = pr.settings["mc"]["prediction"] == "ml"
+    if ml:
+        for m in pr.milestones:
+            mine = [t for t in pr.items if t.get("milestone_id") == m["id"]]
+            curves[m["id"]] = learned.finish_curve(pr, mine)
+    if not ml and not ok:
         return {**base, "available": False, "reason": why, "milestones": []}
     s = pr.settings["mc"]
     runs, horizon = int(s["runs"]), int(s["horizon"])
@@ -349,12 +377,12 @@ def milestone_forecast(inp: dict) -> dict:
     cum, thresholds, which = 0, [], []
     for i, m in enumerate(ordered):
         cum += rem[m["id"]]
-        if rem[m["id"]] > 0:
+        if rem[m["id"]] > 0 and not ml:
             thresholds.append(cum)
             which.append(i)
     seed = mc_seed(pr)
-    durs_raw, _ = simulate_milestones(total, h["done_c"], recent if use_scope else None, runs, horizon, seed,
-                                      thresholds)
+    durs_raw = simulate_milestones(total, h["done_c"], recent if use_scope else None, runs, horizon, seed,
+                                   thresholds)[0] if thresholds else []
     durs_raw = straggler_bound(pr, [ordered[i]["id"] for i in which], durs_raw, runs)
     mfac = s.get("milestone_factor")
     factor = MILESTONE_FACTOR if mfac is None else F(mfac)
@@ -369,15 +397,30 @@ def milestone_forecast(inp: dict) -> dict:
         row = {"milestone_id": m["id"], "name": m.get("name"), "due_date": iso(due), "position": i + 1,
                "remaining_c": rem[m["id"]], "cumulative_c": cum}
         if rem[m["id"]] == 0:
-            rows.append({**row, "status": "no_open_work", "unfinished_runs": None, "p50_days": None,
+            rows.append({**row, "status": "no_open_work", "reason": None, "model": None, "unfinished_runs": None, "p50_days": None,
                          "p85_days": None, "p95_days": None, "p50_date": None, "p85_date": None, "p95_date": None,
                          "p85_days_raw": None, "target_days": None, "p85_after_due": None})
+            continue
+        if i not in which:
+            c = curves[m["id"]]
+            why = c if isinstance(c, str) else None
+            c = None if why else c
+            kt = None if due is None else pr.cal.between(pr.as_of, due)
+            out = {**row, "status": "forecast" if c else "not_started" if why == "nothing_started" else "no_forecast", "reason": why, "model": None if c is None else c[0],
+                   "unfinished_runs": None, "p85_days_raw": None, "target_days": kt}
+            for name, p in QUANTILES.items():
+                k = None if c is None else learned.curve_days(learned.curve_at(c, float(p)))
+                k = None if k is None or k > horizon else k
+                out[f"{name}_days"] = k
+                out[f"{name}_date"] = None if k is None else iso(pr.cal.add(pr.as_of, k))
+            out["p85_after_due"] = None if c is None or kt is None else out["p85_days"] is None or out["p85_days"] > kt
+            rows.append(out)
             continue
         raw = durs_raw[which.index(i)]
         cor = [None if x is None else ceil_frac(factor * x) for x in raw]
         srt = sorted(x if x is not None else INF for x in cor)
         srt_raw = sorted(x if x is not None else INF for x in raw)
-        out = {**row, "status": "forecast", "unfinished_runs": sum(1 for x in raw if x is None)}
+        out = {**row, "status": "forecast", "reason": None, "model": None, "unfinished_runs": sum(1 for x in raw if x is None)}
         for name, p in QUANTILES.items():
             k = quantile_type1(srt, p)
             out[f"{name}_days"] = None if k == INF else k

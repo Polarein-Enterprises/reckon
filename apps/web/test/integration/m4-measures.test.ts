@@ -76,10 +76,11 @@ const POOL_DONE = ["2026-10-09", "2026-10-15", "2026-10-21", "2026-10-27", "2026
 
 /**
  * Project "Measures" (started 1 Sep 2026): milestones Beta (due 18 Dec) and Launch (due 29 Jan 2027); 14 finished M
- * tasks (6 in Beta), and open work: o1, o2 in Beta (o2 started 23 Nov: past its usual time, not yet ageing under 27.2), o3 and o4 (size L, no L history
+ * tasks (6 in Beta), and open work: o1, o2 in Beta (o2 started 23 Nov: open 15 working days), o3 and o4 (size L, no L history
  * in this project) in Launch, o5 -> o3 and o6 -> o5 dependencies, o7 unplanned. Project "History" has 12 finished L tasks.
+ * `daysBack(i)`: how many working days before its done date finished M task i started (default 2, a cycle of 3 days).
  */
-async function build(f: Fixture): Promise<Built> {
+async function build(f: Fixture, daysBack: (i: number) => number = () => 2): Promise<Built> {
   return f.run(async (tx, ctx) => {
     const { project } = await createProject(tx, ctx, { name: "Measures", progressMethod: "weighted_effort", startDate: "2026-09-01" } as never, { at: at("2026-09-01", 8) });
     const { project: pool } = await createProject(tx, ctx, { name: "History", progressMethod: "weighted_effort", startDate: "2026-09-01" } as never, { at: at("2026-09-01", 8) });
@@ -93,7 +94,7 @@ async function build(f: Fixture): Promise<Built> {
     };
     for (const [i, d] of DONE.entries()) {
       const id = await mk(project.id, `Done ${i}`, "M", i < 6 ? m1 : null);
-      await run(id, back(d, 2), d);
+      await run(id, back(d, daysBack(i)), d);
       await addAssignee(tx, ctx, { taskId: id, name: i % 3 === 2 ? "Ben" : "Ana" }, { at: at("2026-09-03") });
     }
     for (const [i, d] of POOL_DONE.entries()) {
@@ -153,11 +154,11 @@ describe("project measures DTO = engine on the input built from the database", (
       const view = v.milestones.find((x) => x.id === row.milestone_id)!;
       expect(view.forecast).toEqual(milestoneRowDTO(row));
       expect(view.forecastDate).toBe(row.p85_date);
-      expect(JSON.stringify(view)).not.toMatch(/chance/i);
+      expect(JSON.stringify({ ...view, forecastNote: null })).not.toMatch(/chance/i); // no percentage per milestone; the shared note explains the 85% date
     }
     expect(v.milestones.find((x) => x.id === main.ms.m1)!.forecast!.p85AfterDue).not.toBeNull();
     expect(new Set(v.milestones.map((x) => x.forecastNote)).size).toBe(1);
-    expect(v.milestones[0]!.forecastNote).toMatch(/P85 date/);
+    expect(v.milestones[0]!.forecastNote).toMatch(/85% date from a model trained on releases in public Jira projects, finished or not/);
 
     // 19.4 and 19.5 (change points on the same daily counts the risks use).
     expect(ms.predictability).toEqual(predictabilityDTO(throughputPredictability(b.input)));
@@ -183,21 +184,50 @@ describe("project measures DTO = engine on the input built from the database", (
     const ageing = ageingWip(risk);
     expect(v.taskSignals).toEqual(taskSignalsDTO(chance, ageing));
     expect(Object.keys(v.taskSignals).sort()).toEqual([main.open.o1, main.open.o2, main.open.o3, main.open.o4].sort());
-    // o4 is size L: no L history in the project, so the due-date chance uses the workspace's history (19.1). Ageing
-    // P50/P85 come from the learned duration model for every started task (MATH_SPEC 27.2, 1.6.0).
-    expect(v.taskSignals[main.open.o4]!.dueChance!.source).toBe("workspace");
-    for (const sig of Object.values(v.taskSignals)) expect(sig.ageing.source).toBe("learned");
+    // o4 is size L: none of the workspace's L tasks took longer than its age, so its history has no answer (19.1) and the
+    // trained model gives the chance (28.1). The others are read from the history, which proved closer (below).
+    expect(v.taskSignals[main.open.o4]!.dueChance).toMatchObject({ status: "estimated", source: "learned" });
+    const classic = taskChance({ ...risk, projects: risk.projects.map((p) => ({ ...p, settings: { ...p.settings, mc: { prediction: "classic" as const } } })) });
+    expect(classic.tasks.find((t) => t.task_id === main.open.o4)).toMatchObject({ source: "workspace", status: "older_than_history" });
+    // Every finished M task took exactly 3 days, so on the tasks that could be checked the workspace's own history was
+    // far closer than the learned model, and the track-record switch (MATH_SPEC 27.2.4) hands ageing to it: this
+    // project's for M, the workspace's for o4. The next test has a history that does not switch.
+    const record = ageing.track_record!;
+    expect(record).toMatchObject({ tasks: 15, switched: true });
+    expect(record.history_abs_error * 2).toBeLessThanOrEqual(record.learned_abs_error);
+    for (const k of ["o1", "o2", "o3"] as const) expect(v.taskSignals[main.open[k]]!.ageing).toMatchObject({ source: "project", p50Days: 3, p85Days: 3 });
+    expect(v.taskSignals[main.open.o4]!.ageing.source).toBe("workspace");
     for (const sig of Object.values(v.taskSignals)) if (sig.dueChance) expect(sig.dueChance.text).not.toMatch(/%/);
     expect(ms.ageing).toEqual({ items: ageing.ageing_items, taskIds: ageing.tasks.filter((t) => t.ageing).map((t) => t.task_id) });
-    // o2 (open 15 working days) is past the learned P50 but inside the learned P85, which is wider than the old
-    // size-class P85 (27.2: P85 covered 81% of unseen tasks, so it flags fewer young tasks than the M-class sample did).
-    const o2 = v.taskSignals[main.open.o2]!.ageing;
-    expect(o2.band).toBe("p50_to_p85");
-    expect(o2.ageDays).toBeGreaterThan(o2.p50Days!);
-    expect(o2.ageDays).toBeLessThanOrEqual(o2.p85Days!);
+    // o2 (open 15 working days) is past the 3 days every M task here took.
+    expect(v.taskSignals[main.open.o2]!.ageing).toMatchObject({ ageDays: 15, band: "above_p85" });
+    expect(ms.ageing.taskIds).toContain(main.open.o2);
     const counted = ms.dueRisk.unlikely + ms.dueRisk.tossUp + ms.dueRisk.likely + ms.dueRisk.overdue;
     expect(counted).toBe(chance.tasks.filter((t) => t.status === "overdue" || t.band !== null).length);
   });
+
+  it("ageing comes from the learned duration model when the workspace's own history is not clearly better (27.2, 27.2.4)", async () => {
+    const g = await newFixture("m4m-learned");
+    const p = await build(g, (i) => [1, 9, 3, 14, 0, 6, 11][i % 7]!);
+    const v = await g.run((tx, ctx) => getProjectView(tx, ctx, p.projectId, { now: NOW, persist: false }));
+    const b = await g.run((tx) => buildProjectInput(tx, p.projectId, undefined, { now: NOW }));
+    const other = await g.run((tx) => buildProjectInput(tx, p.poolProjectId, undefined, { now: NOW }));
+    const risk = { project_id: p.projectId, projects: [b.input, other.input] };
+    const ageing = ageingWip(risk);
+    // Enough tasks to judge, and the workspace's own history did not halve the learned model's error.
+    expect(ageing.track_record!.tasks).toBeGreaterThanOrEqual(10);
+    expect(ageing.track_record!.switched).toBe(false);
+    expect(v.taskSignals).toEqual(taskSignalsDTO(taskChance(risk), ageing));
+    expect(Object.keys(v.taskSignals).sort()).toEqual([p.open.o1, p.open.o2, p.open.o3, p.open.o4].sort());
+    for (const sig of Object.values(v.taskSignals)) expect(sig.ageing.source).toBe("learned");
+    // The due-date chance comes from the same model (28.1): no sample size, no interval.
+    expect(v.taskSignals[p.open.o4]!.dueChance).toMatchObject({ source: "learned", interval: null });
+    // o2 (open 15 working days) is past the learned P50 but inside the learned P85.
+    const o2 = v.taskSignals[p.open.o2]!.ageing;
+    expect(o2.band).toBe("p50_to_p85");
+    expect(o2.ageDays).toBeGreaterThan(o2.p50Days!);
+    expect(o2.ageDays).toBeLessThanOrEqual(o2.p85Days!);
+  }, 60_000);
 
   it("the fallback pool read in one query has the same size-class samples as the other project's canonical input", async () => {
     const b = await f.run((tx) => buildProjectInput(tx, main.projectId, undefined, { now: NOW }));

@@ -238,7 +238,7 @@ def score_detail(inp: dict) -> dict:
             counted.append(row)
             rows.append(flags)
 
-    collab = collaboration(inp.get("collaboration", {}), elapsed)
+    collab = collaboration(inp.get("collaboration"), elapsed)
     comp: dict[str, F | None] = {
         "delivery": F(100 * D, A) if A > 0 else None,
         "reliability": F(100 * ON, T) if T > 0 else None,
@@ -247,6 +247,7 @@ def score_detail(inp: dict) -> dict:
         "collaboration": collab,
     }
     score = weighted_score(comp, weights)
+    cov_share = coverage_share(comp, weights)
     n_tasks = len(counted)
     headline = ("no_tasks" if n_tasks == 0 else
                 "too_early" if not closed and n_tasks < THIN_DATA_TASKS else "shown")
@@ -259,7 +260,9 @@ def score_detail(inp: dict) -> dict:
         "score": frac(score),
         "score_display": None if score is None else round_half_even(score),
         "tasks_counted": n_tasks,
-        "confidence": "low" if n_tasks < THIN_DATA_TASKS else "normal",
+        "confidence": "low" if n_tasks < THIN_DATA_TASKS or cov_share < F(1, 2) else "normal",
+        "coverage": {"weight_share": frac(cov_share),
+                     "missing": [{"component": c, "reason": MISSING_REASON[c]} for c in COMPONENTS if comp[c] is None]},
         "period_state": "closed" if closed else "in_progress",
         "counts_through": iso(cutoff),
         "period_elapsed": frac(elapsed),
@@ -304,8 +307,22 @@ def score_person(inp: dict) -> dict:
     return score_detail(inp)["result"]
 
 
-def collaboration(c: dict, elapsed: F = F(1)) -> F:
-    """Help target is 4 per period, scaled to the elapsed share while the period is in progress (11.1)."""
+MISSING_REASON = {"delivery": "no_assigned_work", "reliability": "no_due_work",
+                  "estimate_accuracy": "no_typical_cycle", "quality": "nothing_delivered",
+                  "collaboration": "no_collaboration_source"}
+
+
+def coverage_share(comp: dict, weights: dict) -> F:
+    """Share of the configured weight whose component has data (11.2, 1.8.0); 0 when no weight is set."""
+    tot = sum(weights[c] for c in COMPONENTS)
+    return F(sum(weights[c] for c in COMPONENTS if comp[c] is not None), tot) if tot else F(0)
+
+
+def collaboration(c: dict | None, elapsed: F = F(1)) -> F | None:
+    """Help target is 4 per period, scaled to the elapsed share while the period is in progress (11.1).
+    None (no data, not zero) when no collaboration source is given or it is marked unavailable (11.2, 1.8.0)."""
+    if c is None or c.get("available") is False:
+        return None
     help_n = int(c.get("reviews_for_others", 0)) + int(c.get("blockers_cleared_for_others", 0))
     target = 4 * elapsed
     help_score = min(F(help_n), target) / target

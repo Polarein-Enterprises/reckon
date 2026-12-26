@@ -6,6 +6,9 @@ import { ageingWip, analyzeProject, computeProjectMetrics, finishQuantiles, gbmC
 import { bigProject } from "./bench.test";
 import clipped from "./golden/learned_finish_clipped.json";
 import type { ProjectInput } from "../src/index";
+import * as engine from "../src/index";
+import { partialDuration } from "../src/learned/masked";
+import MASKED from "../src/learned/masked.json";
 import MODELS from "../src/learned/models.json";
 import basic from "./golden/learned_finish_basic.json";
 import fewDone from "./golden/learned_finish_too_few_done.json";
@@ -122,8 +125,9 @@ describe("27.1 monotone map", () => {
   });
 });
 
+// 28.2 replaced 27.1 with trained predictions on: it answers only with prediction "classic".
 describe("27.1 in the forecast", () => {
-  const inp = basic.input as unknown as ProjectInput;
+  const inp = withMc(basic.input as unknown as ProjectInput, { prediction: "classic" });
   it("puts each Monte Carlo quantile on the model's value", () => {
     const mc = mcOf(inp);
     expect(mc.correction).toBe("learned");
@@ -144,7 +148,7 @@ describe("27.1 in the forecast", () => {
     expect(n + mc.unfinished_runs).toBe(mc.runs);
   });
   it("falls back to the factor 9/8 with a reason when there is too little history", () => {
-    const mc = mcOf(fewDone.input as unknown as ProjectInput);
+    const mc = mcOf(withMc(fewDone.input as unknown as ProjectInput, { prediction: "classic" }));
     expect(mc.correction).toBe("factor");
     expect(mc.correction_note).toBe("learned_too_few_done");
     expect(mc.p85_days).toBe(Math.ceil((9 / 8) * mc.p85_days_raw));
@@ -200,6 +204,62 @@ describe("27.2.4 track-record switch (1.7.0)", () => {
     expect(r.track_record?.tasks).toBeLessThanOrEqual(20);
     expect(Date.now() - t0).toBeLessThan(5_000);
   }, 60_000);
+});
+
+describe("27.2.5 masked model and AI-filled inputs (1.9.0)", () => {
+  type Inp = { project_id: string; projects: ProjectInput[] };
+  const plain = ageingInputs.input as unknown as Inp;
+  const run = (inp: Inp, mc: Record<string, unknown> = {}) =>
+    ageingWip({ ...inp, projects: inp.projects.map((p) => withMc(p, mc)) } as never);
+  const withAi = (ai: unknown): Inp => ({
+    ...plain,
+    projects: plain.projects.map((p) => ({ ...p, tasks: (p.tasks ?? []).map((t) => ({ ...t, ai_inputs: ai as never })) })),
+  });
+  const quantiles = (r: ReturnType<typeof ageingWip>) => r.tasks.map((t) => [t.task_id, t.p50_days, t.p85_days, t.band]);
+
+  it("without ai_inputs the setting changes nothing, and no row has an inputs block", () => {
+    const a = run(plain);
+    expect(run(plain, { duration_model: "masked" })).toEqual(a);
+    expect(a).toEqual(ageingInputs.expected);
+    for (const t of a.tasks) expect("inputs" in t).toBe(false);
+  });
+  it("with duration_model standard, or classic predictions, ai_inputs never change a number", () => {
+    expect(quantiles(run(withAi({ prio: 5, type_bug: 1 }), { prediction: "classic" }))).toEqual(quantiles(run(plain, { prediction: "classic" })));
+    const r = run(withAi({ prio: 5, type_bug: 1 }), { duration_model: "standard" });
+    expect(quantiles(r)).toEqual(quantiles(run(plain)));
+    expect(r.track_record).toEqual(run(plain).track_record);
+    for (const t of r.tasks) expect(t.inputs?.model).toBe("standard_18");
+  });
+  it("only refused values: the standard model answers even with the setting on", () => {
+    const r = run(withAi({ prio: Number.NaN, n_labels: Number.POSITIVE_INFINITY, log_desc_len: 6000, nope: 1 }), { duration_model: "masked" });
+    expect(quantiles(r)).toEqual(quantiles(run(plain)));
+    expect(r.tasks[0]?.inputs?.ai_ignored.map((x) => x.reason)).toEqual(["out_of_range", "not_a_number", "unknown_name", "not_a_number"]);
+  });
+  it("every supplied non-null value is either used or listed with a reason", () => {
+    const ai = { prio: 4, title_len: 6, dow: 9, foo: 1, log_wip: 0.5, type_bug: 1, log_wait: null };
+    for (const mc of [{}, { duration_model: "masked" }, { correction: "factor" }]) {
+      for (const t of run(withAi(ai), mc).tasks) {
+        const n = t.inputs as NonNullable<typeof t.inputs>;
+        expect([...n.ai_used, ...n.ai_ignored.map((x) => x.name)].sort()).toEqual(["dow", "foo", "log_wip", "prio", "title_len", "type_bug"]);
+      }
+    }
+  });
+  it("answers from any subset with P50 <= P85, and ignores key order", () => {
+    const lo = MASKED.lo as number[];
+    for (let k = 1; k <= 46; k++) {
+      const names = MASKED.features.slice(0, k);
+      const inputs = Object.fromEntries(names.map((f, i) => [f, f.startsWith("type_") ? 0 : (lo[i] as number)]));
+      if (k >= 10) inputs.type_bug = 1;
+      const r = partialDuration({ inputs });
+      expect(r.known).toBe(k);
+      expect(r.p50_days as number).toBeGreaterThanOrEqual(1);
+      expect(r.p50_days as number).toBeLessThanOrEqual(r.p85_days as number);
+      expect(partialDuration({ inputs: Object.fromEntries(Object.entries(inputs).reverse()) })).toEqual(r);
+    }
+  });
+  it("is not part of the package's public functions (rule P1 of round 7c failed)", () => {
+    expect("partialDuration" in engine).toBe(false);
+  });
 });
 
 describe("helpers", () => {

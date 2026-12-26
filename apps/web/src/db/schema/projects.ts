@@ -279,7 +279,7 @@ export const milestoneForecasts = pgTable(
     madeOn: date("made_on", { mode: "string" }).notNull(),
     /** Milestone due date when the forecast was made. */
     dueDate: date("due_date", { mode: "string" }),
-    /** Working days from made_on, before the milestone factor (null: beyond the horizon). */
+    /** Working days from made_on, before the milestone factor (null: beyond the horizon, or a trained model gave the dates, 28.3). */
     p85DaysRaw: integer("p85_days_raw"),
     p85Days: integer("p85_days"),
     p85Date: date("p85_date", { mode: "string" }),

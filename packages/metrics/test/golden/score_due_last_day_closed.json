@@ -3,14 +3,14 @@
   "description": "Same range read on its last day (the 27th): the period counts as closed, so x, due that day and open, is not_finished_by_due. Equals the result on any later day with nothing changed.",
   "expected": {
     "components": {
-      "collaboration": "0/1",
+      "collaboration": null,
       "delivery": "50/1",
       "estimate_accuracy": null,
       "quality": "100/1",
       "reliability": "50/1"
     },
     "components_display": {
-      "collaboration": 0,
+      "collaboration": null,
       "delivery": 50,
       "estimate_accuracy": null,
       "quality": 100,
@@ -18,6 +18,19 @@
     },
     "confidence": "low",
     "counts_through": "2026-02-27",
+    "coverage": {
+      "missing": [
+        {
+          "component": "estimate_accuracy",
+          "reason": "no_typical_cycle"
+        },
+        {
+          "component": "collaboration",
+          "reason": "no_collaboration_source"
+        }
+      ],
+      "weight_share": "4/5"
+    },
     "headline": "shown",
     "in_flight": [],
     "late": [
@@ -31,8 +44,8 @@
     "period_state": "closed",
     "person_id": "u1",
     "schema": "reckon.score_result.v1",
-    "score": "475/9",
-    "score_display": 53,
+    "score": "475/8",
+    "score_display": 59,
     "tasks": [
       {
         "completed": null,
@@ -140,5 +153,5 @@
     ],
     "schema": "reckon.score.v1"
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

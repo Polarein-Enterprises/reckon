@@ -59,43 +59,60 @@ def mc_eligibility(pr: Project, h: dict, done_items_total: int) -> tuple[bool, s
 
 def forecast_monte_carlo(pr: Project, h: dict, remaining_c: int, done_items_total: int) -> dict:
     ok, why = mc_eligibility(pr, h, done_items_total)
-    if not ok:
-        return {"available": False, "reason": why}
     s = pr.settings["mc"]
+    ml = s["prediction"] == "ml"
     runs, horizon = int(s["runs"]), int(s["horizon"])
     factor = F(s["calibration_factor"])
     recent = h["added_c"][-int(s["scope_recent_days"]):] if s["scope_mode"] == "recent" else []
-    use_scope = sum(recent) > 0
+    scope = sum(recent) > 0
+    use_scope = False
     seed = mc_seed(pr)
-    raw = simulate(remaining_c, h["done_c"], recent if use_scope else None, runs, horizon, seed)
     INF = 10 ** 9
-    srt_raw = sorted(x if x is not None else INF for x in raw)
-    # Correction (27.1): the learned finish-date model maps raw days onto its quantiles; when it does not apply,
-    # the conformal factor of 7.6: corrected = ceil(factor * raw). None stays None.
-    correction, reason, learned_days = "factor", None, None
-    if s["correction"] == "learned":
+    raw = srt_raw = durs = None
+    correction, model, reason, learned_days = "factor", None, "setting", None
+
+    def simulated():
+        return simulate(remaining_c, h["done_c"], recent if scope else None, runs, horizon, seed)
+
+    # 28.2: the trained finish model answers alone, its runs read off its own quantiles
+    beyond = False
+    if ml:
+        curve = learned.finish_curve(pr)
+        if isinstance(curve, str):
+            return {"available": False, "reason": curve}
+        durs = learned.curve_runs(curve, runs, horizon)
+        learned_days = [learned.curve_days(learned.curve_at(curve, p)) for p in (0.5, 0.85, 0.95)]
+        correction, model, reason, beyond = "learned", curve[0], None, curve[3]
+    # Classic, correction (27.1): the learned finish-date model maps raw days onto its quantiles
+    if not ml and ok and s["correction"] == "learned":
         x, reason = learned.finish_features(pr)
-        anchors = [quantile_type1(srt_raw, p) for p in QUANTILES.values()]
-        if x is not None and INF in anchors:
-            x, reason = None, "learned_runs_unfinished"
         if x is not None:
-            learned_days = learned.finish_quantiles(x)
-            g = learned.learned_map(anchors, learned_days)
-            # 27.1.3: a corrected run past the horizon is beyond the horizon, as a raw one is.
-            durs = [None if v is None or g(v) > horizon else g(v) for v in raw]
-            correction, reason = "learned", None
-    else:
-        reason = "setting"
-    if correction == "factor":
-        durs = [None if v is None else ceil_frac(factor * v) for v in raw]
+            raw, use_scope = simulated(), scope
+            srt_raw = sorted(v if v is not None else INF for v in raw)
+            anchors = [quantile_type1(srt_raw, p) for p in QUANTILES.values()]
+            if INF in anchors:
+                reason = "learned_runs_unfinished"
+            else:
+                learned_days = learned.finish_quantiles(x)
+                g = learned.learned_map(anchors, learned_days)
+                # 27.1.3: a corrected run past the horizon is beyond the horizon, as a raw one is.
+                durs = [None if v is None or g(v) > horizon else g(v) for v in raw]
+                correction, model, reason = "learned", "release", None
+    if durs is None:
+        if not ok:
+            return {"available": False, "reason": why}
+        if raw is None:
+            raw, use_scope = simulated(), scope
+            srt_raw = sorted(v if v is not None else INF for v in raw)
+        durs = [None if v is None else ceil_frac(factor * v) for v in raw]  # the conformal factor of 7.6
     srt = sorted(x if x is not None else INF for x in durs)
     out = {"available": True, "runs": runs, "seed": seed, "window_days": len(h["done_c"]),
            "scope_mode": s["scope_mode"], "scope_sampling": use_scope, "horizon_days": horizon,
-           "calibration_factor": frac(factor), "correction": correction, "correction_note": reason,
-           "learned_days": learned_days, "unfinished_runs": sum(1 for x in raw if x is None)}
+           "calibration_factor": frac(factor), "correction": correction, "model": model, "correction_note": reason,
+           "learned_days": learned_days, "beyond_training": beyond, "unfinished_runs": sum(1 for x in (durs if raw is None else raw) if x is None)}
     for name, p in QUANTILES.items():
         k = quantile_type1(srt, p)
-        kr = quantile_type1(srt_raw, p)
+        kr = INF if raw is None else quantile_type1(srt_raw, p)
         out[f"{name}_days_raw"] = None if kr == INF else kr
         out[f"{name}_days"] = None if k == INF else k
         out[f"{name}_date"] = None if k == INF else iso(pr.cal.add(pr.as_of, k))
@@ -220,7 +237,7 @@ def analyze_project(inp: dict) -> dict:
         ev = forecast_ev_pace(pr, sched)
         ew = forecast_ewma(pr, h, remaining)
         primary = "monte_carlo" if mc["available"] else "ev_pace" if ev["available"] else \
-            "ewma" if ew["available"] else "none"
+            "ewma" if ew["available"] and pr.settings["mc"]["prediction"] == "classic" else "none"
         fc = {"primary": primary, "monte_carlo": mc, "ev_pace": ev, "ewma": ew}
     health = compute_health(pr, prog, sched, fc, stale)
     return {

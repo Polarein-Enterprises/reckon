@@ -10,6 +10,7 @@ import { Rational, int, probabilityDisplay, quantileType1 } from "../rational";
 import { Sfc32, mcSeed } from "../rng";
 import type { History } from "../throughput";
 import { finishFeatures, finishQuantiles, learnedMap } from "../learned";
+import { type FinishCurve, curveAt, curveDays, curveRuns, finishCurve } from "../learned/stages";
 import type { MonteCarloResult, Unavailable } from "../types";
 
 /** Marker for a run that did not finish within the horizon. */
@@ -40,6 +41,13 @@ export function simulate(p: SimulateParams): Int32Array {
   const nr = recent ? recent.length : 0;
   const out = new Int32Array(p.runs);
   const { remainingC, horizon } = p;
+  if (recent === null && horizon >= 1) {
+    for (let run = 0; run < p.runs; run++) {
+      const day = rng.daysToFinish(remainingC, pool, horizon);
+      out[run] = day > horizon ? BEYOND_HORIZON : day;
+    }
+    return out;
+  }
   for (let run = 0; run < p.runs; run++) {
     let r = remainingC;
     let day = 0;
@@ -88,7 +96,7 @@ function sortedWithInf(xs: Int32Array): Int32Array {
 
 export type McReason = "history_too_short" | "not_enough_history" | "no_completions_in_window";
 
-/** Section 7.1 availability rule. */
+/** Section 7.1 availability rule (classic forecasts only). */
 export function mcEligibility(pr: Project, h: History, doneItemsTotal: number): { ok: boolean; reason: McReason | "ok" } {
   const s = pr.settings.mc;
   if (h.historyDays < s.min_history_floor) return { ok: false, reason: "history_too_short" };
@@ -108,45 +116,78 @@ export function forecastMonteCarlo(
   doneItemsTotal: number,
 ): MonteCarloResult | Unavailable {
   const el = mcEligibility(pr, h, doneItemsTotal);
-  if (!el.ok) return { available: false, reason: el.reason };
   const s = pr.settings.mc;
+  const ml = s.prediction === "ml";
   const { runs, horizon } = s;
   const factor = s.calibration_factor;
-  const recent = s.scope_mode === "recent" ? h.addedC.slice(-s.scope_recent_days) : [];
-  let recentSum = 0;
-  for (const x of recent) recentSum += x;
-  const useScope = recentSum > 0;
   const seed = mcSeed(pr.id, pr.asOfIso);
-  const raw = simulate({ remainingC, doneC: h.doneC, addedRecentC: useScope ? recent : null, runs, horizon, seed });
-  const srtRaw = sortedWithInf(raw);
-  // Correction (27.1): the learned finish-date model when it applies, else the conformal factor of 7.6.
+  let srtRaw: Int32Array | null = null;
+  let useScope = false;
   let correction: "learned" | "factor" = "factor";
+  let model: FinishCurve["model"] | null = null;
   let note: string | null = "setting";
   let learnedDays: number[] | null = null;
   let durs: Int32Array | null = null;
-  if (s.correction === "learned") {
+  let raw: Int32Array | null = null;
+  // Simulated once, and only when something reads it: 27.1 maps the runs, the factor stretches them.
+  const simulated = (): { raw: Int32Array; sorted: Int32Array } => {
+    if (raw === null || srtRaw === null) {
+      const recent = s.scope_mode === "recent" ? h.addedC.slice(-s.scope_recent_days) : [];
+      let recentSum = 0;
+      for (const x of recent) recentSum += x;
+      useScope = recentSum > 0;
+      raw = simulate({ remainingC, doneC: h.doneC, addedRecentC: useScope ? recent : null, runs, horizon, seed });
+      srtRaw = sortedWithInf(raw);
+    }
+    return { raw, sorted: srtRaw };
+  };
+  // 28.2: the trained finish model, its runs read off its own quantiles. It answers alone: on real releases the
+  // simulation, stretched or not, was right far less often than it claimed.
+  let beyond = false;
+  if (ml) {
+    const curve = finishCurve(pr);
+    if ("reason" in curve) return { available: false, reason: curve.reason };
+    durs = curveRuns(curve, runs, horizon);
+    learnedDays = [0.5, 0.85, 0.95].map((p) => curveDays(curveAt(curve, p)));
+    correction = "learned";
+    model = curve.model;
+    note = null;
+    beyond = curve.beyond_training;
+  }
+  // Classic, correction (27.1): the learned finish-date model when it applies.
+  if (!ml && el.ok && s.correction === "learned") {
     const f = finishFeatures(pr);
-    const anchors = [P50, P85, P95].map((p) => quantileType1(srtRaw, p));
     if (f.x === null) note = f.reason;
-    else if (anchors.includes(INF)) note = "learned_runs_unfinished";
     else {
-      learnedDays = finishQuantiles(f.x);
-      const g = learnedMap(anchors, learnedDays);
-      durs = new Int32Array(raw.length);
-      for (let i = 0; i < raw.length; i++) {
-        const x = raw[i] as number;
-        // 27.1.3: a corrected run past the horizon is beyond the horizon, as a raw one is.
-        const gx = x === BEYOND_HORIZON ? BEYOND_HORIZON : g(x);
-        durs[i] = gx !== BEYOND_HORIZON && gx > horizon ? BEYOND_HORIZON : gx;
+      const sim = simulated();
+      const anchors = [P50, P85, P95].map((p) => quantileType1(sim.sorted, p));
+      if (anchors.includes(INF)) note = "learned_runs_unfinished";
+      else {
+        learnedDays = finishQuantiles(f.x);
+        const g = learnedMap(anchors, learnedDays);
+        durs = new Int32Array(runs);
+        for (let i = 0; i < runs; i++) {
+          const x = sim.raw[i] as number;
+          // 27.1.3: a corrected run past the horizon is beyond the horizon, as a raw one is.
+          const gx = x === BEYOND_HORIZON ? BEYOND_HORIZON : g(x);
+          durs[i] = gx !== BEYOND_HORIZON && gx > horizon ? BEYOND_HORIZON : gx;
+        }
+        correction = "learned";
+        model = "release";
+        note = null;
       }
-      correction = "learned";
-      note = null;
     }
   }
-  if (durs === null) durs = correctDurations(raw, factor);
+  if (durs === null) {
+    if (!el.ok) return { available: false, reason: el.reason };
+    durs = correctDurations(simulated().raw, factor); // the conformal factor of 7.6
+  }
+  const from = raw as Int32Array | null;
+  const sortedRaw = from === null ? null : (srtRaw as unknown as Int32Array);
   const srt = sortedWithInf(durs);
   let unfinished = 0;
-  for (let i = 0; i < raw.length; i++) if (raw[i] === BEYOND_HORIZON) unfinished++;
+  const counted: Int32Array = from ?? durs;
+  for (let i = 0; i < counted.length; i++) if (counted[i] === BEYOND_HORIZON) unfinished++;
 
   const q = (sorted: Int32Array, p: Rational): number | null => {
     const v = quantileType1(sorted, p);
@@ -184,16 +225,18 @@ export function forecastMonteCarlo(
     horizon_days: horizon,
     calibration_factor: factor.toString(),
     correction,
+    model,
     correction_note: note,
     learned_days: learnedDays,
+    beyond_training: beyond,
     unfinished_runs: unfinished,
-    p50_days_raw: q(srtRaw, P50),
+    p50_days_raw: sortedRaw === null ? null : q(sortedRaw, P50),
     p50_days: p50,
     p50_date: dateOf(p50),
-    p85_days_raw: q(srtRaw, P85),
+    p85_days_raw: sortedRaw === null ? null : q(sortedRaw, P85),
     p85_days: p85,
     p85_date: dateOf(p85),
-    p95_days_raw: q(srtRaw, P95),
+    p95_days_raw: sortedRaw === null ? null : q(sortedRaw, P95),
     p95_days: p95,
     p95_date: dateOf(p95),
     target_days: targetDays,

@@ -54,7 +54,19 @@ class RidgeR(M.Ridge):
 # Round 4 (ml/r4/22_new_workspace_calibration.py): added to the P85 shift so P85 covers 85% of tasks in workspaces the
 # model never saw, chosen on 2020 (2021 check: 75% -> 82%, open tasks counted half). P50 is left as fitted: the same
 # offset there raised its error on finished 2021 tasks (MAE 15.64 -> 15.81 working days).
-NEW_WS_OFFSET_085 = json.load(open(os.path.join(os.path.dirname(C.OUT), "r4", "r4_new_workspace_calibration.json")))["delta"]["0.85"]
+# 1.7.0 (ml/r5/32_label.py, 36_label_confirm.py): the duration model is fitted on the engine's own day count, working
+# days in [start, finish] (same day = 1), and its P85 offset was re-chosen on 2020 for that count.
+NEW_WS_OFFSET_085 = json.load(open(os.path.join(os.path.dirname(C.OUT), "r5", "r5_label.json")))["select_2020"]["offset_new"]
+
+
+def start_finish_days(df):
+    """Working days (Mon-Fri) in [start, finish], at least 1; NaN for open tasks."""
+    a = pd.to_datetime(df.t0).values.astype("datetime64[D]")
+    b = pd.to_datetime(df.done).values.astype("datetime64[D]")
+    out = np.full(len(df), np.nan)
+    ok = df.event.to_numpy() & ~np.isnat(b)
+    out[ok] = np.maximum(1, np.busday_count(a[ok], b[ok] + np.timedelta64(1, "D")))
+    return out
 
 
 class LGBMR(M.LGBM):
@@ -177,7 +189,9 @@ def f1(df, res):
           fr["RidgeR"]["unseen"]["ci"], flush=True)
     # production fit: every workspace, outcomes up to the dump
     cut = df.done.max().normalize() + pd.Timedelta(days=1)
-    pfit, pinner = C.make_fit(df[df.t0 < cut], cut)
+    dfi = df.assign(cycle_wd=start_finish_days(df))  # 1.7.0: target on [start, finish]
+    pfit, pinner = C.make_fit(dfi[dfi.t0 < cut], cut)
+    pfit.loc[~pfit.ev_obs, "y_obs"] += 1  # censored: still running on the cut day, so at least age + 1 on [s, f]
     gp = dict(json.load(open(os.path.join(C.OUT, "search_LGBM.json")))["best"]["params"])
     gp.pop("drop_year", None)
     b = Blend(alpha, gp).fit(pfit, pinner)
@@ -195,7 +209,8 @@ def f1(df, res):
     gm = float(np.median(np.log(df.loc[df.event, "cycle_wd"].to_numpy(float))))
     res["f1"] = dict(posthoc_cv=cv, posthoc_fresh=fr, alpha=alpha)
     return dict(
-        method="mean of ridge and LightGBM centres on log working-day cycle time + split-conformal shifts (Round 4)",
+        method="mean of ridge and LightGBM centres on log working days in [start, finish] + split-conformal shifts (Rounds 4-5)",
+        day_count="start_finish_inclusive",
         features=RFEATS, mean=[float(x) for x in m.mu], sd=[float(x) for x in m.sd],
         coef=[float(x) for x in m.m.coef_], intercept=float(m.m.intercept_),
         shifts={str(k): float(v) + (NEW_WS_OFFSET_085 if k == 0.85 else 0.0) for k, v in b.shifts.items()},
@@ -302,7 +317,7 @@ def main():
     model = dict(schema="reckon.learned_models.v1", source="The Public Jira Dataset v7 (CC BY 4.0), round 2",
                  generated_by="ml/r2/17_production.py", task_duration=m1, finish_date=m2)
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
-    json.dump(model, open(OUT_JSON, "w"), indent=1)
+    json.dump(model, open(OUT_JSON, "w"), separators=(",", ":"))  # compact: the engine bundles this file
     json.dump(res, open(os.path.join(C.OUT, "production_checks.json"), "w"), indent=1, default=float)
     C.runlog(stage="production", checks=res)
     print("wrote", OUT_JSON)

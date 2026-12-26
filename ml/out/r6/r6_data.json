@@ -1,0 +1,22 @@
+{
+ "rows": 789,
+ "task_tables": 10,
+ "finished": 565,
+ "finished_by_tier": {
+  "A": 218,
+  "B": 347
+ },
+ "finished_by_start_rule": {
+  "created": 114,
+  "backfill_same_day": 347,
+  "planned_start": 104
+ },
+ "open_started": 63,
+ "fields_filled_on_any_row": {
+  "rework_count": 0,
+  "rework_confirmed": 0,
+  "client_rating_CA": 0,
+  "kpi_link": 0
+ },
+ "note": "PBS is the operations log table (one Date per item). Names of tables, clients and people are not written here."
+}

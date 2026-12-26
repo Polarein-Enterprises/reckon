@@ -70,7 +70,11 @@
       "target_date": "2026-03-27"
     },
     "schema": "reckon.project.v1",
-    "settings": {},
+    "settings": {
+      "mc": {
+        "prediction": "classic"
+      }
+    },
     "status_updates": [],
     "tasks": [
       {
@@ -139,5 +143,5 @@
       }
     ]
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

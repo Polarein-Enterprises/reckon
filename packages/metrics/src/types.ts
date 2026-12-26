@@ -54,6 +54,109 @@ export interface TaskInput {
   revisions?: number | null;
   /** GitHub evidence linked to the task, per person id (25.5). */
   code?: Record<string, CodeStats> | null;
+  /** Variables an AI step read from the task's source, as known on the START day (27.2.5). Leave out what the source does
+   * not say. A value the engine computes itself always wins; every value not used is listed with a reason. */
+  ai_inputs?: AiInputs | null;
+}
+
+/**
+ * 27.2.5: the 46 variables of the masked duration model, names and units as in ml/r7/ai_fill.py SCHEMA. All optional;
+ * null or absent = not known. Values must be finite and inside the fitted range (masked.json lo / hi); counts, flags
+ * and codes must be whole numbers; at most one type_* is 1.
+ */
+export interface AiInputs {
+  /** ln(1 + story points) */
+  log_points?: number | null;
+  /** 1 if the team gave points, else 0 */
+  has_points?: number | null;
+  /** 1 lowest .. 5 blocker (Jira scale) */
+  prio?: number | null;
+  /** count of labels/tags */
+  n_labels?: number | null;
+  /** count of components/modules */
+  n_components?: number | null;
+  /** ln(1 + estimate hours) */
+  log_est_h?: number | null;
+  /** 1 if an hours estimate exists */
+  has_est?: number | null;
+  /** count of 'blocks'/'depends on' links */
+  n_deps?: number | null;
+  /** 1 if blocked at start */
+  blocked?: number | null;
+  /** issue type one-hot */
+  type_bug?: number | null;
+  /** issue type one-hot */
+  type_story?: number | null;
+  /** issue type one-hot */
+  type_task?: number | null;
+  /** issue type one-hot */
+  type_improvement?: number | null;
+  /** issue type one-hot */
+  type_feature?: number | null;
+  /** issue type one-hot */
+  type_epic?: number | null;
+  /** issue type one-hot */
+  type_other?: number | null;
+  /** title length in WORDS */
+  title_len?: number | null;
+  /** ln(1 + description characters) */
+  log_desc_len?: number | null;
+  /** 1 if acceptance criteria / UAT written before start */
+  has_acceptance?: number | null;
+  /** comments before the start day */
+  n_comments_t0?: number | null;
+  /** ln(1 + assignee's open tasks on the start day) */
+  log_wip?: number | null;
+  /** assignee's shrunk mean ln(days) minus team pace */
+  person_pace?: number | null;
+  /** ln(1 + assignee's finished tasks) */
+  person_n?: number | null;
+  /** project's shrunk mean ln(days) (prior ln 5) */
+  team_pace?: number | null;
+  /** 1 if the project's workflow uses a review status (the training definition) */
+  has_reviewer?: number | null;
+  /** 1 if the assignee wrote the task */
+  assignee_is_reporter?: number | null;
+  /** ln(1 + working days created -> start) */
+  log_wait?: number | null;
+  /** ln(1 + working days created -> first assignee) */
+  log_assign_lag?: number | null;
+  /** 1 if a due date was set before start */
+  has_due?: number | null;
+  /** working days start -> due (0 if none) */
+  due_slack?: number | null;
+  /** ln(project finishes last 10 wd / per-10-wd rate of the 30 before) */
+  thr_regime?: number | null;
+  /** ln(1 + tasks created per week, last 4 weeks) */
+  scope_week?: number | null;
+  /** ln(1 + project's open tasks) */
+  log_open?: number | null;
+  /** ln(1 + working days since the project's first task) */
+  log_age?: number | null;
+  /** start weekday, 0 = Monday */
+  dow?: number | null;
+  /** assignee's pace on this type minus team pace on it */
+  person_type_pace?: number | null;
+  /** team pace on this type minus team pace */
+  team_type_pace?: number | null;
+  /** team pace at this priority minus team pace */
+  team_prio_pace?: number | null;
+  /** assignee's last-60-days pace minus team pace */
+  person_recent_pace?: number | null;
+  /** ln(1 + working days since the assignee's first task here) */
+  person_tenure?: number | null;
+  /** ln(1 + working days since the assignee's last finish) */
+  person_idle?: number | null;
+  /** ln(1 + people seen in the project) */
+  team_people?: number | null;
+  /** ln(1 + project's tasks in progress) */
+  ws_wip?: number | null;
+  /** 1 if a release/version was set before start */
+  has_fixversion?: number | null;
+  /** sin(2 pi month / 12) of the start */
+  month_sin?: number | null;
+  /** cos(2 pi month / 12) of the start */
+  month_cos?: number | null;
 }
 
 export interface Difficulty {
@@ -126,6 +229,13 @@ export interface McSettings {
   /** 27.1 (1.6.0): "learned" (default) maps raw days onto the learned finish-date model when it applies, else the
    * factor; "factor" always uses calibration_factor (7.6) and keeps the size-class ageing sample (19.2). */
   correction?: "learned" | "factor";
+  /** 28 (2.0.0): "ml" (default) lets the trained models answer every prediction they were tested for; "classic" keeps
+   * 1.9.0: trained models for ageing and the main finish forecast only. `correction: "factor"` implies "classic". */
+  prediction?: "ml" | "classic";
+  /** 27.2.5-6: what answers for a task whose `ai_inputs` fill a variable the engine lacks. "blend" (default with "ml"):
+   * half the 18-input, half the 46-variable model; "masked": the 46-variable model alone; "standard" (default with
+   * "classic"): neither, supplied values are ignored. */
+  duration_model?: "standard" | "masked" | "blend";
   /** Conformal factor for milestone forecasts (section 19.3); default MILESTONE_FACTOR. Read only by milestoneForecast. */
   milestone_factor?: RationalSetting;
 }
@@ -263,10 +373,16 @@ export interface MonteCarloResult {
   calibration_factor: Frac;
   /** 27.1: which correction produced the corrected days. */
   correction: "learned" | "factor";
+  /** 28.2: the trained model behind the dates: "any_stage", or "no_history" when most finished items have no known finish
+   * day (a rough estimate). The runs are then read off the model's own quantiles, not simulated. With prediction
+   * "classic": "release" (27.1) or null. */
+  model: "release" | "any_stage" | "no_history" | null;
   /** Why the learned model did not apply (null when it did). */
   correction_note: string | null;
   /** The learned model's P50 / P85 / P95 in working days after as_of (null when it did not apply). */
   learned_days: number[] | null;
+  /** 28.2.4: the project is larger or faster than any the model was fitted on; its inputs were held at that limit. */
+  beyond_training: boolean;
   unfinished_runs: number;
   p50_days_raw: number | null;
   p50_days: number | null;

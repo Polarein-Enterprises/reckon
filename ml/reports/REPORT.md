@@ -642,6 +642,33 @@ the ridge for task duration; the finish-date model stayed; the task P85 got an o
 ## Round 5: Polarein's Notion task lists and the track-record switch (25 Dec 2026)
 
 Full report: `ml/r5/REPORT.md`. On Polarein's own Notion tasks the learned duration model was far off (P50 error 2.10
-working days vs 0.24 for the size-class sample). Spec 1.7.0 adds a per-workspace track-record switch (27.2.4): Notion
-2.10 -> 0.92, Jira 2021 Q3 unchanged (9.21 -> 9.22, CI -0.16 to +0.19). Four other tries failed their rules and were
-not shipped.
+working days vs 0.24 for the size-class sample). Spec 1.7.0 refits the duration model on the chart's own day count
+(2021 Q3: 9.71 vs 9.86, CI -0.20 to -0.09) and adds a per-workspace track-record switch (27.2.4). Together: Notion
+2.10 -> 0.76, Jira 2021 Q3 9.86 -> 9.74. Three other tries failed their rules and were not shipped.
+
+## Round 6: every Notion teamspace, inferred starts, Polarein-trained models (25 Dec 2026)
+
+See ml/r6/REPORT.md. 10 task tables, 565 finished tasks (218 with real start evidence). A LightGBM model trained on
+Polarein's tasks reaches P50 MAE 0.125 working days on tier-A test tasks vs 0.511 for the shipped engine, but only
+ties a plain "1 day" (0.136); nothing shipped. Rating, rework and KPI fields are empty in Notion. Finish-date model:
+pinball 7.8 vs 18.2 for Monte Carlo x 9/8.
+
+## Round 7: 46 variables, missing-variable training, AI-filled inputs, score coverage (25 Dec 2026)
+
+See `ml/r7/REPORT.md`; the chart is `ml/reports/progress/r7_variables.png`.
+- Jira 2021 Q4, real labels: the masked model's P50 MAE is 6.44 with 46 variables, 6.51 with the engine's 18, 6.35
+  with 10 and 6.39 with 5. P85 coverage is 0.80–0.85 throughout. The plain model gets 21.2 with the 18 engine inputs,
+  and its coverage ranges 0.53–0.96.
+- The pre-registered rules R1, R3 and R5 failed, so the masked model is not the engine default.
+- Notion (n = 88, tier A): the Jira model with AI-filled fields and team-normalised shifts gets 0.136 on 5 or 11
+  fields, against 0.511 for engine 1.7.0. That ties the "1 day" rule.
+- Spec 1.8.0 adds 11.2: a missing source is null, and the score reports coverage.
+
+### Rounds 7b and 7c: calibration fix and engine port (25 Dec 2026)
+
+Sections 6-10 of `ml/r7/REPORT.md`. Real Jira labels, unseen workspaces, windows already used by earlier rounds.
+- Kaplan-Meier calibration passed S1 (P85 coverage 0.80-0.88). **S2 and S3 failed**: P50 MAE 17.08 (engine inputs) and 16.55 (plus AI
+  fields) vs 16.26 for 1.7.0. **P1 failed**: with 10 variables known 16.74 vs 16.84 (CI upper end +0.31, allowed +0.17); with 5 it is
+  better, 16.67 vs 18.59.
+- The model is ported to both engines (spec 1.9.0, 27.2.5) and off by default. No existing forecast changes.
+- On the company's Notion tasks (n = 88, reported only) turning it on is worse: 0.693 vs 0.511.

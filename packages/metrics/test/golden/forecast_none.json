@@ -21,7 +21,7 @@
       },
       "monte_carlo": {
         "available": false,
-        "reason": "not_enough_history"
+        "reason": "too_few_tasks"
       },
       "primary": "none"
     },
@@ -171,5 +171,5 @@
       }
     ]
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

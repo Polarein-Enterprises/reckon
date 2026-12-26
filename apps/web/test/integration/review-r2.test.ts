@@ -123,7 +123,10 @@ describe("R2-2: PRD routes", () => {
   it("planning is rate limited per person", async () => {
     access = f.ctx;
     const { setRateLimitClock } = await import("../../src/db/rls");
-    setRateLimitClock(() => new Date("2026-12-12T10:00:30Z"));
+    // One frozen instant, so the 21 hits share a window. It must be within a day of the database's now(): the limiter
+    // refuses any other instant, and the route then allows the request (it fails open by design).
+    const at = new Date();
+    setRateLimitClock(() => at);
     try {
       const statuses: number[] = [];
       for (let i = 0; i < 21; i++) {

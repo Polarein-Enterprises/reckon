@@ -277,7 +277,6 @@ function Row({ p, index, owner }: { p: DashboardCardDTO; index: number; owner: s
       {f.value ? (
         <span>
           {f.lead} <span className="forecast">{f.value}</span>
-          {p.forecast.confidence ? ` (${p.forecast.confidence} by ${formatDay(p.forecast.p85Date)})` : ""}
         </span>
       ) : (
         <span className="text-ink-2">{f.lead}</span>
@@ -286,7 +285,7 @@ function Row({ p, index, owner }: { p: DashboardCardDTO; index: number; owner: s
   );
 
   const forecastText = f.value ? (
-    <span className={f.forecast ? "forecast text-ink" : "text-ink"}>{f.value}</span>
+    <span className={f.forecast ? "forecast text-ink" : "text-ink"}>{f.range ?? f.value}</span>
   ) : (
     <span className="text-ink-3">{f.lead}</span>
   );

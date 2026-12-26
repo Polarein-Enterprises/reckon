@@ -1,0 +1,228 @@
+{
+ "features": {
+  "n": 342,
+  "equal_share": {
+   "month_sin": 1.0,
+   "month_cos": 1.0,
+   "ws_wip": 0.97953216374269,
+   "team_people": 1.0,
+   "person_tenure": 1.0,
+   "person_idle": 1.0,
+   "person_recent_pace": 0.9415204678362573
+  },
+  "max_gap": {
+   "month_sin": 0.0,
+   "month_cos": 0.0,
+   "ws_wip": 0.08004270767353638,
+   "team_people": 4.440892098500626e-16,
+   "person_tenure": 8.881784197001252e-16,
+   "person_idle": 8.881784197001252e-16,
+   "person_recent_pace": 0.22245032734381587
+  }
+ },
+ "notion": {
+  "answered_by": {
+   "engine_masked_ai": {
+    "masked_46": 27,
+    "own_history": 390,
+    "known_mean": 35.77777777777778
+   },
+   "masked_ai_no_switch": {
+    "masked_46": 417,
+    "known_mean": 31.31654676258993
+   }
+  },
+  "tierA": {
+   "metrics": {
+    "default_no_switch": {
+     "n": 88,
+     "MAE50": 1.432,
+     "exact50": 0.023,
+     "cov50": 1.0,
+     "cov85": 1.0,
+     "pinball85": 2.071,
+     "mean_p85": 14.94,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "engine_default": {
+     "n": 88,
+     "MAE50": 0.511,
+     "exact50": 0.614,
+     "cov50": 0.909,
+     "cov85": 0.909,
+     "pinball85": 0.699,
+     "mean_p85": 5.11,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "engine_masked_ai": {
+     "n": 88,
+     "MAE50": 0.693,
+     "exact50": 0.614,
+     "cov50": 0.909,
+     "cov85": 0.909,
+     "pinball85": 0.682,
+     "mean_p85": 5.0,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    },
+    "masked_ai_no_switch": {
+     "n": 88,
+     "MAE50": 1.943,
+     "exact50": 0.011,
+     "cov50": 1.0,
+     "cov85": 1.0,
+     "pinball85": 1.974,
+     "mean_p85": 14.3,
+     "mean_y": 1.136,
+     "share_y1": 0.886
+    }
+   },
+   "ci95_masked_minus_default": {
+    "diff": 0.182,
+    "ci95": [
+     0.08,
+     0.295
+    ],
+    "n": 88
+   },
+   "ci95_no_switch": {
+    "diff": 0.511,
+    "ci95": [
+     0.341,
+     0.682
+    ],
+    "n": 88
+   }
+  },
+  "all": {
+   "metrics": {
+    "default_no_switch": {
+     "n": 417,
+     "MAE50": 1.873,
+     "exact50": 0.005,
+     "cov50": 1.0,
+     "cov85": 1.0,
+     "pinball85": 2.481,
+     "mean_p85": 17.57,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    },
+    "engine_default": {
+     "n": 417,
+     "MAE50": 0.11,
+     "exact50": 0.916,
+     "cov50": 0.981,
+     "cov85": 0.981,
+     "pinball85": 0.152,
+     "mean_p85": 1.9,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    },
+    "engine_masked_ai": {
+     "n": 417,
+     "MAE50": 0.151,
+     "exact50": 0.916,
+     "cov50": 0.981,
+     "cov85": 0.981,
+     "pinball85": 0.148,
+     "mean_p85": 1.87,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    },
+    "masked_ai_no_switch": {
+     "n": 417,
+     "MAE50": 1.547,
+     "exact50": 0.002,
+     "cov50": 1.0,
+     "cov85": 1.0,
+     "pinball85": 1.803,
+     "mean_p85": 13.05,
+     "mean_y": 1.029,
+     "share_y1": 0.976
+    }
+   },
+   "ci95_masked_minus_default": {
+    "diff": 0.041,
+    "ci95": [
+     0.017,
+     0.067
+    ],
+    "n": 417
+   },
+   "ci95_no_switch": {
+    "diff": -0.326,
+    "ci95": [
+     -0.405,
+     -0.245
+    ],
+    "n": 417
+   }
+  },
+  "tierA_multiday": {
+   "metrics": {
+    "default_no_switch": {
+     "n": 10,
+     "MAE50": 1.1,
+     "exact50": 0.2,
+     "cov50": 1.0,
+     "cov85": 1.0,
+     "pinball85": 2.325,
+     "mean_p85": 17.7,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    },
+    "engine_default": {
+     "n": 10,
+     "MAE50": 1.1,
+     "exact50": 0.0,
+     "cov50": 0.2,
+     "cov85": 0.2,
+     "pinball85": 1.245,
+     "mean_p85": 4.5,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    },
+    "engine_masked_ai": {
+     "n": 10,
+     "MAE50": 1.2,
+     "exact50": 0.0,
+     "cov50": 0.2,
+     "cov85": 0.2,
+     "pinball85": 1.26,
+     "mean_p85": 4.6,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    },
+    "masked_ai_no_switch": {
+     "n": 10,
+     "MAE50": 1.4,
+     "exact50": 0.1,
+     "cov50": 1.0,
+     "cov85": 1.0,
+     "pinball85": 2.34,
+     "mean_p85": 17.8,
+     "mean_y": 2.2,
+     "share_y1": 0.0
+    }
+   },
+   "ci95_masked_minus_default": {
+    "diff": 0.1,
+    "ci95": [
+     0.0,
+     0.3
+    ],
+    "n": 10
+   },
+   "ci95_no_switch": {
+    "diff": 0.3,
+    "ci95": [
+     -0.1,
+     0.7
+    ],
+    "n": 10
+   }
+  }
+ }
+}

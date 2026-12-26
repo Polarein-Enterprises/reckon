@@ -1,0 +1,38 @@
+{
+ "walk_gap": 2.5505819678528496e-11,
+ "rows": 3000,
+ "snap_rows_changed": 0,
+ "snap_max": 0.0,
+ "n_train": 173495,
+ "n_cal": 4508,
+ "cal_ws": 31,
+ "cal_open": 0.15394853593611357,
+ "buckets": [
+  {
+   "min_known": 30,
+   "shift_50": 0.13031260072016426,
+   "shift_85": 1.8229088806866298,
+   "confidence": "high"
+  },
+  {
+   "min_known": 15,
+   "shift_50": 0.1871875917286997,
+   "shift_85": 2.0298689002439243,
+   "confidence": "medium"
+  },
+  {
+   "min_known": 8,
+   "shift_50": 0.3775964312311155,
+   "shift_85": 2.193465930904216,
+   "confidence": "low"
+  },
+  {
+   "min_known": 0,
+   "shift_50": 0.4517731425194127,
+   "shift_85": 2.3565203978535654,
+   "confidence": "very_low"
+  }
+ ],
+ "bytes": 945183,
+ "trees": 800
+}

@@ -13,6 +13,8 @@ Mapping to Reckon's task input (assumptions, stated because Notion does not reco
   project  each database is a project; all 9 together are the workspace.
 
 Replays (each forecast uses only what was known on its date):
+  Results: r5_notion_v161.json with the 1.6.1 model file, r5_notion.json with the current one (1.7.0).
+
   A. Task duration: for each finished task, P50/P85 on its start day from (1) the size-class sample (Reckon's
      method before 1.6), (2) the learned model (1.6.1), (3) the learned model with residual adaptation (30_adapt.py,
      not shipped), (4) the engine's default since 1.7.0: learned model plus the track-record switch (27.2.4).
@@ -231,7 +233,8 @@ def main():
     D = json.load(open(SRC))
     a = json.load(open(os.path.join(OUT, "r5_adapt.json")))["chosen"]
     dur = replay_duration(D)
-    dur += adapted(dur, a["k50"], a["window50"], a["k85"], a["window85"])
+    if "day_count" not in learned.DUR:  # residual adaptation was tried on the 1.6.1 model only (r5_notion_v161.json)
+        dur += adapted(dur, a["k50"], a["window50"], a["k85"], a["window85"])
     fin = replay_finish(D)
     sizes = sorted((len(v) for v in D.values()), reverse=True)  # database names are client names: not written out
     res = dict(data=dict(n_tasks=sum(sizes), databases=len(D), tasks_per_database=sizes,

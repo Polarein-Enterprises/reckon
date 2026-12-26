@@ -1,0 +1,44 @@
+{
+  "name": "@reckon/connect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./react": "./src/react/index.ts",
+    "./react/styles.css": "./src/react/styles.css"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/react",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "engine": "tsx server/engine.ts",
+    "export": "node ../../scripts/export-connect.mjs"
+  },
+  "dependencies": {
+    "@reckon/metrics": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
+    "fast-check": "^4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}

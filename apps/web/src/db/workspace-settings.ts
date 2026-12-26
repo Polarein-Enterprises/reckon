@@ -31,6 +31,16 @@ export const workspaceSettingsSchema = z.object({
   showOwnBreakdown: z.boolean().default(true),
   /** Slice 13: count AI/rule-suggested difficulty in scores as if a lead had confirmed it. */
   trustSuggestedDifficulty: z.boolean().default(false),
+  /**
+   * Predictions (finish dates, milestones, due-date chances, task lengths) from the trained models of MATH_SPEC 27-28.
+   * Off = as before 2.0.0: trained models only for ageing and the main finish forecast, other forecasts from the project's own history.
+   */
+  mlPredictions: z.boolean().default(true).catch(true),
+  /**
+   * Consent for the start-day AI step (ARCHITECTURE.md, "Start-day inputs") to send task text to Anthropic. Off unless
+   * it is exactly `true`: a missing or malformed value means off. Difficulty suggestions and PRD import ignore it.
+   */
+  startDayAi: z.boolean().default(false).catch(false),
 });
 
 export type WorkspaceSettings = z.infer<typeof workspaceSettingsSchema>;

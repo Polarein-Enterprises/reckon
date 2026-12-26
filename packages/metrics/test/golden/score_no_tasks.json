@@ -18,6 +18,27 @@
     },
     "confidence": "low",
     "counts_through": "2026-03-31",
+    "coverage": {
+      "missing": [
+        {
+          "component": "delivery",
+          "reason": "no_assigned_work"
+        },
+        {
+          "component": "reliability",
+          "reason": "no_due_work"
+        },
+        {
+          "component": "estimate_accuracy",
+          "reason": "no_typical_cycle"
+        },
+        {
+          "component": "quality",
+          "reason": "nothing_delivered"
+        }
+      ],
+      "weight_share": "1/10"
+    },
     "headline": "no_tasks",
     "in_flight": [],
     "late": [],
@@ -83,5 +104,5 @@
     ],
     "schema": "reckon.score.v1"
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

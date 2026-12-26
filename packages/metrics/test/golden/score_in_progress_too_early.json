@@ -18,6 +18,19 @@
     },
     "confidence": "low",
     "counts_through": "2026-12-10",
+    "coverage": {
+      "missing": [
+        {
+          "component": "estimate_accuracy",
+          "reason": "no_typical_cycle"
+        },
+        {
+          "component": "quality",
+          "reason": "nothing_delivered"
+        }
+      ],
+      "weight_share": "3/4"
+    },
     "headline": "too_early",
     "in_flight": [
       {
@@ -367,5 +380,5 @@
     ],
     "schema": "reckon.score.v1"
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

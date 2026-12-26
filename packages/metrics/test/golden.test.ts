@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
+  predictedDone,
   timeInStatus,
   cumulativeFlow,
   littlesLaw,
@@ -42,6 +43,7 @@ import {
   orgLeaderboard,
   projectLeaderboard,
 } from "../src/index";
+import { partialDuration } from "../src/learned/masked";
 import type { EffortContext, TaskInput } from "../src/index";
 
 interface GoldenCase {
@@ -106,6 +108,8 @@ const FNS: Record<string, (input: never) => unknown> = {
   orgLeaderboard,
   projectLeaderboard,
   rng: runRng,
+  partialDuration,
+  predictedDone: (inp: Parameters<typeof predictedDone>[0] & { dates: string[] }) => predictedDone(inp, inp.dates),
 };
 
 /** Round-trip through JSON so the comparison sees exactly what would be serialised. */
@@ -114,8 +118,8 @@ function json(x: unknown): unknown {
 }
 
 describe("golden cases", () => {
-  it("has all 207 cases", () => {
-    expect(cases.length).toBe(207);
+  it("has all 229 cases", () => {
+    expect(cases.length).toBe(229);
   });
   it("every case was generated under the spec version the engine exports", () => {
     expect(new Set(cases.map((c) => c.spec_version))).toEqual(new Set([SPEC_VERSION]));

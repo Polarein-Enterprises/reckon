@@ -54,6 +54,10 @@ The seed prints the demo sign-in address (`demo@reckon.local`). Add it to `ALLOW
 
 Or run everything in containers: `cp .env.example .env`, fill in the secrets, then `docker compose up -d --build` (Postgres, migrations, app and job worker).
 
+### Only the engine, for another app
+
+`pnpm install && pnpm engine` starts Reckon's engine alone at http://127.0.0.1:3300, without a database. Another app sends it a task table and shows the report; see `packages/connect/server/engine.ts` and `connectors/pbs/README.md`.
+
 ### Tests
 
 ```bash

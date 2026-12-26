@@ -8,10 +8,10 @@ export const METRICS_VERSION = "1.0.0";
  * SPEC_VERSION and every golden file's `spec_version` (golden.test.ts checks the last). It is part of the
  * project-metrics cache key (apps/web metrics-input.ts `inputHash`), so a bump recomputes every cached result.
  */
-export const SPEC_VERSION = "1.7.0";
+export const SPEC_VERSION = "2.1.0";
 
 // Report and page data
-export { analyzeProject, computeProjectMetrics, toSnapshot } from "./analyze";
+export { analyzeProject, computeProjectMetrics, NO_DATE, toSnapshot } from "./analyze";
 export type { ProjectMetrics, ProjectExplain, SnapshotRow } from "./analyze";
 
 // Numbers and display rules (section 1)
@@ -124,6 +124,8 @@ export type {
   XmrResult,
   PersonThroughputResult,
 } from "./person";
+
+export { predictedDone, type PredictedDone } from "./predicted";
 
 // Task and milestone forecasting (section 19)
 export {
@@ -325,3 +327,5 @@ export {
   wordCount,
 } from "./learned";
 export type { LearnedReason } from "./learned";
+// 27.2.5: only the types. `partialDuration` is not exported: rule P1 of ml/r7/PREREG.md (round 7c) failed.
+export type { AiIgnored, AiIgnoredReason, InputsNote } from "./learned/masked";

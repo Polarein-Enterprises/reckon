@@ -350,3 +350,105 @@ export const taskEvents = pgTable(
     index("task_events_task_time_idx").on(t.workspaceId, t.taskId, t.occurredAt),
   ],
 );
+
+export const START_INPUT_SOURCES = ["ai", "rule"] as const;
+export type StartInputSource = (typeof START_INPUT_SOURCES)[number];
+
+/** Raw source values of a task at the moment it started (written by the reckon_capture_task_start trigger, 0020). */
+export interface StartFacts {
+  priority: string;
+  category: string | null;
+  module: string | null;
+  uat_criteria: boolean;
+  desc_len: number;
+  /** Written in Reckon by hand: a blank then means "none". Imported or synced: a blank means "not known". */
+  by_hand: boolean;
+  /** Synced from another tool, whose comments and links Reckon does not see. */
+  synced: boolean;
+  depends_on: number;
+  blocks: number;
+  comments: number;
+  has_blocked_reason: boolean;
+  review_used: boolean;
+  /** The workspace's switch for AI reading was on when the task started. */
+  ai_allowed: boolean;
+  /** The creator is an assignee; null when the creator or the assignee is unknown. */
+  assignee_is_creator: boolean | null;
+}
+
+/** P50 / P85 one duration model gave on the start day. Logged for a later test, never shown (MATH_SPEC 27.2.5). */
+export interface StartForecast {
+  source: string | null;
+  p50_days: number | null;
+  p85_days: number | null;
+  model: string | null;
+  known: number | null;
+  of: number | null;
+  /** Supplied names the model read, and the ones it refused with the reason. */
+  used: string[];
+  refused: { name: string; reason: string }[];
+}
+
+export interface StartShadow {
+  spec_version: string;
+  as_of: string;
+  standard: StartForecast;
+  masked: StartForecast;
+}
+
+/**
+ * What was known about a task on the day it started (migration 0020; MATH_SPEC 27.2.5 `ai_inputs`). The database trigger
+ * writes the row when started_at is first set, with the start-day title and description. The recompute job then reads
+ * the issue type (services/start-inputs.ts), stores `inputs` once and erases the text, at the latest in the first run after 7 days. A filled row cannot be changed
+ * (trigger reckon_start_inputs_frozen). Tasks that started before 0020 have no row: their start-day text is gone.
+ */
+export const taskStartInputs = pgTable(
+  "task_start_inputs",
+  {
+    workspaceId: workspaceId(),
+    taskId: uuid("task_id").notNull(),
+    projectId: uuid("project_id").notNull(),
+    /** Workspace-local day of started_at; the row exists only when the capture ran on that same day. */
+    startedOn: date("started_on", { mode: "string" }).notNull(),
+    capturedAt: tstz("captured_at").notNull().defaultNow(),
+    /** Start-day text, erased when `inputs` is stored. */
+    title: text("title"),
+    description: text("description"),
+    facts: jsonb("facts").$type<StartFacts>().notNull(),
+    /** A run is reading this row since then (a crashed run's claim lapses). */
+    claimedAt: tstz("claimed_at"),
+    /** Set just before the text goes to the AI, so it can never go twice. */
+    sentAt: tstz("sent_at"),
+    inputs: jsonb("inputs").$type<Record<string, number>>(),
+    /** Issue types as read by the AI and by the rules; null = the text does not say. */
+    aiType: text("ai_type"),
+    ruleType: text("rule_type"),
+    /** ai: Claude read the type. rule: it did not, so `inputs` has no type_* (the rules are too often wrong to use). */
+    source: text("source").$type<StartInputSource>(),
+    /** Version of the prompt, the rules and the field mapping. */
+    version: text("version"),
+    /** Model that answered; null for rules. */
+    model: text("model"),
+    /** Why the rules answered although AI was on (plain reason, no task text). */
+    fallbackReason: text("fallback_reason"),
+    shadow: jsonb("shadow").$type<StartShadow>(),
+    filledAt: tstz("filled_at"),
+  },
+  (t) => [
+    primaryKey({ name: "task_start_inputs_pk", columns: [t.workspaceId, t.taskId] }),
+    foreignKey({
+      name: "task_start_inputs_project_fk",
+      columns: [t.workspaceId, t.projectId],
+      foreignColumns: [projects.workspaceId, projects.id],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "task_start_inputs_task_fk",
+      columns: [t.workspaceId, t.taskId],
+      foreignColumns: [tasks.workspaceId, tasks.id],
+    }).onDelete("cascade"),
+    check("task_start_inputs_source_check", sql`${t.source} is null or ${t.source} in ('ai', 'rule')`),
+    check("task_start_inputs_filled_check", sql`(${t.inputs} is null) = (${t.filledAt} is null) and (${t.inputs} is null) = (${t.source} is null)`),
+    check("task_start_inputs_text_erased_check", sql`${t.inputs} is null or (${t.title} is null and ${t.description} is null)`),
+    index("task_start_inputs_pending_idx").on(t.workspaceId, t.projectId).where(sql`${t.inputs} is null`),
+  ],
+);

@@ -13,6 +13,8 @@ import { DEFAULT_MILESTONE_FACTOR, fitMilestoneFactor, loadMilestoneRecords } fr
  *
  * A forecast record is a daily snapshot whose primary forecast was Monte Carlo, of a project that
  * has since finished (its latest snapshot says "done"; the finish date is the last completion).
+ * Only snapshots made the way the workspace predicts now count (`details.prediction`; rows from before 2.0.0 have none and
+ * are "classic"), so records of the trained models and of the previous forecasts are never mixed.
  * The engine keeps one per project per ISO week, counts hits (finish <= P85 date) and fits the
  * factor from `actual working days / raw P85 days`.
  */
@@ -22,6 +24,9 @@ export const CALIBRATION_MIN_PROJECTS = 3;
 /** Held-out backtest figure on synthetic data (math-ref/BACKTEST.md), shown until there is enough history. */
 export const NOT_ENOUGH_HISTORY_TEXT =
   "Not enough finished projects yet. In testing on synthetic data our 85% forecasts covered 86% of outcomes.";
+/** The same with trained predictions on: P85 coverage 0.854 [0.822, 0.884] on 2021 (MATH_SPEC 28.2). */
+export const NOT_ENOUGH_HISTORY_TEXT_ML =
+  "Not enough finished projects yet. In testing on 2,151 releases in public Jira projects, finished or not, 85% were done by our 85% date.";
 
 export interface CalibrationDTO {
   /** True when N >= 20 forecasts from at least 3 projects (MATH_SPEC 13). */
@@ -74,6 +79,7 @@ export async function loadForecastRecords(tx: Tx, workspaceId: string): Promise<
     .orderBy(asc(workspaceHolidays.date));
   const cal = new Calendar({ working_weekdays: settings.workingWeekdays, holidays: hol.map((h) => h.date) });
 
+  const way = settings.mlPredictions ? "ml" : "classic";
   const rows = await tx.execute<{ project_id: string; made_on: string; p85_date: string; p85_days_raw: number | null; finished: string }>(sql`
     with latest as (
       select distinct on (ps.project_id) ps.project_id, ps.forecast_primary, ps.details ->> 'finished' as finished
@@ -85,6 +91,7 @@ export async function loadForecastRecords(tx: Tx, workspaceId: string): Promise<
     from progress_snapshots s
     join latest l on l.project_id = s.project_id and l.forecast_primary = 'done' and l.finished is not null
     where s.workspace_id = ${workspaceId} and s.forecast_primary = 'monte_carlo' and s.forecast_p85 is not null
+      and coalesce(s.details ->> 'prediction', 'classic') = ${way}
       and s.date <= l.finished::date
     order by s.project_id, s.date`);
   return Array.from(rows).map((r) => ({
@@ -103,6 +110,8 @@ export async function loadForecastRecords(tx: Tx, workspaceId: string): Promise<
  */
 export async function getCalibration(tx: Tx, workspaceId: string): Promise<CalibrationDTO> {
   const records = await loadForecastRecords(tx, workspaceId);
+  const [ws] = await tx.select({ settings: workspaces.settings }).from(workspaces).where(eq(workspaces.id, workspaceId)).limit(1);
+  const ml = resolveWorkspaceSettings(ws?.settings ?? {}).mlPredictions;
   const r = calibration({ forecasts: records, min_forecasts: CALIBRATION_MIN_FORECASTS, min_projects: CALIBRATION_MIN_PROJECTS });
   const [stored] = await tx
     .select({
@@ -118,7 +127,7 @@ export async function getCalibration(tx: Tx, workspaceId: string): Promise<Calib
   const inUse = stored?.factor ?? null;
   return {
     shown: r.shown,
-    text: r.shown && r.text ? r.text : NOT_ENOUGH_HISTORY_TEXT,
+    text: r.shown && r.text ? r.text : ml ? NOT_ENOUGH_HISTORY_TEXT_ML : NOT_ENOUGH_HISTORY_TEXT,
     state: r.shown ? "measured" : "not_enough_history",
     forecasts: r.forecasts,
     hits: r.hits,

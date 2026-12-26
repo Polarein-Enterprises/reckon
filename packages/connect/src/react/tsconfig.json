@@ -1,0 +1,5 @@
+{
+  "extends": "../../../metrics/tsconfig.json",
+  "compilerOptions": { "jsx": "react-jsx", "exactOptionalPropertyTypes": false, "noUncheckedIndexedAccess": false, "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": ["node"] },
+  "include": [".", "../../server/ui.tsx"]
+}

@@ -1,0 +1,1633 @@
+{
+  "category": "trained_models",
+  "description": "9 of 12 finished tasks have a finish day: 28.2.2 blends the two models 3 to 1 in log days.",
+  "expected": {
+    "as_of": "2026-02-13",
+    "cycle_time": {
+      "excluded_never_started": 0,
+      "items": 9,
+      "p50_days": 7,
+      "p85_days": 7,
+      "values": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "forecast": {
+      "ev_pace": {
+        "available": false,
+        "reason": "no_baseline"
+      },
+      "ewma": {
+        "alpha": "1/10",
+        "available": true,
+        "date": "2026-03-18",
+        "days": 22,
+        "label": "rough estimate, not enough history yet",
+        "rate_c_per_day": "1091385177081347203514294433201/29000000000000000000000000000"
+      },
+      "monte_carlo": {
+        "available": true,
+        "beyond_training": false,
+        "calibration_factor": "9/8",
+        "correction": "learned",
+        "correction_note": null,
+        "histogram": [
+          [
+            2,
+            42
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            32
+          ],
+          [
+            5,
+            25
+          ],
+          [
+            6,
+            30
+          ],
+          [
+            7,
+            32
+          ],
+          [
+            8,
+            28
+          ],
+          [
+            9,
+            25
+          ],
+          [
+            10,
+            22
+          ],
+          [
+            11,
+            20
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            13,
+            23
+          ],
+          [
+            14,
+            20
+          ],
+          [
+            15,
+            19
+          ],
+          [
+            16,
+            18
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            18,
+            16
+          ],
+          [
+            19,
+            15
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            21,
+            13
+          ],
+          [
+            22,
+            13
+          ],
+          [
+            23,
+            12
+          ],
+          [
+            24,
+            11
+          ],
+          [
+            25,
+            9
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            27,
+            9
+          ],
+          [
+            28,
+            9
+          ],
+          [
+            29,
+            8
+          ],
+          [
+            30,
+            9
+          ],
+          [
+            31,
+            8
+          ],
+          [
+            32,
+            7
+          ],
+          [
+            33,
+            8
+          ],
+          [
+            34,
+            7
+          ],
+          [
+            35,
+            7
+          ],
+          [
+            36,
+            7
+          ],
+          [
+            37,
+            7
+          ],
+          [
+            38,
+            6
+          ],
+          [
+            39,
+            6
+          ],
+          [
+            40,
+            6
+          ],
+          [
+            41,
+            6
+          ],
+          [
+            42,
+            6
+          ],
+          [
+            43,
+            6
+          ],
+          [
+            44,
+            6
+          ],
+          [
+            45,
+            5
+          ],
+          [
+            46,
+            5
+          ],
+          [
+            47,
+            6
+          ],
+          [
+            48,
+            5
+          ],
+          [
+            49,
+            5
+          ],
+          [
+            50,
+            5
+          ],
+          [
+            51,
+            4
+          ],
+          [
+            52,
+            5
+          ],
+          [
+            53,
+            3
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            55,
+            3
+          ],
+          [
+            56,
+            3
+          ],
+          [
+            57,
+            3
+          ],
+          [
+            58,
+            2
+          ],
+          [
+            59,
+            3
+          ],
+          [
+            60,
+            2
+          ],
+          [
+            61,
+            3
+          ],
+          [
+            62,
+            2
+          ],
+          [
+            63,
+            3
+          ],
+          [
+            64,
+            2
+          ],
+          [
+            65,
+            2
+          ],
+          [
+            66,
+            3
+          ],
+          [
+            67,
+            2
+          ],
+          [
+            68,
+            2
+          ],
+          [
+            69,
+            3
+          ],
+          [
+            70,
+            2
+          ],
+          [
+            71,
+            2
+          ],
+          [
+            72,
+            2
+          ],
+          [
+            73,
+            2
+          ],
+          [
+            74,
+            2
+          ],
+          [
+            75,
+            2
+          ],
+          [
+            76,
+            2
+          ],
+          [
+            77,
+            2
+          ],
+          [
+            78,
+            2
+          ],
+          [
+            79,
+            2
+          ],
+          [
+            80,
+            2
+          ],
+          [
+            81,
+            2
+          ],
+          [
+            82,
+            2
+          ],
+          [
+            83,
+            2
+          ],
+          [
+            84,
+            1
+          ],
+          [
+            85,
+            2
+          ],
+          [
+            86,
+            2
+          ],
+          [
+            87,
+            2
+          ],
+          [
+            88,
+            1
+          ],
+          [
+            89,
+            2
+          ],
+          [
+            90,
+            2
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            92,
+            1
+          ],
+          [
+            93,
+            2
+          ],
+          [
+            94,
+            2
+          ],
+          [
+            95,
+            1
+          ],
+          [
+            96,
+            2
+          ],
+          [
+            97,
+            1
+          ],
+          [
+            98,
+            2
+          ],
+          [
+            99,
+            1
+          ],
+          [
+            100,
+            2
+          ],
+          [
+            101,
+            1
+          ],
+          [
+            102,
+            2
+          ],
+          [
+            103,
+            1
+          ],
+          [
+            104,
+            2
+          ],
+          [
+            105,
+            1
+          ],
+          [
+            106,
+            2
+          ],
+          [
+            107,
+            1
+          ],
+          [
+            108,
+            2
+          ],
+          [
+            109,
+            1
+          ],
+          [
+            110,
+            1
+          ],
+          [
+            111,
+            2
+          ],
+          [
+            112,
+            1
+          ],
+          [
+            113,
+            1
+          ],
+          [
+            114,
+            2
+          ],
+          [
+            115,
+            1
+          ],
+          [
+            116,
+            1
+          ],
+          [
+            117,
+            2
+          ],
+          [
+            118,
+            1
+          ],
+          [
+            119,
+            1
+          ],
+          [
+            120,
+            2
+          ],
+          [
+            121,
+            1
+          ],
+          [
+            122,
+            1
+          ],
+          [
+            123,
+            1
+          ],
+          [
+            124,
+            2
+          ],
+          [
+            125,
+            1
+          ],
+          [
+            126,
+            1
+          ],
+          [
+            127,
+            1
+          ],
+          [
+            128,
+            1
+          ],
+          [
+            129,
+            2
+          ],
+          [
+            130,
+            1
+          ],
+          [
+            131,
+            1
+          ],
+          [
+            132,
+            1
+          ],
+          [
+            133,
+            1
+          ],
+          [
+            134,
+            1
+          ],
+          [
+            135,
+            1
+          ],
+          [
+            136,
+            2
+          ],
+          [
+            137,
+            1
+          ],
+          [
+            138,
+            1
+          ],
+          [
+            139,
+            1
+          ],
+          [
+            140,
+            1
+          ],
+          [
+            141,
+            1
+          ],
+          [
+            142,
+            1
+          ],
+          [
+            144,
+            1
+          ],
+          [
+            146,
+            1
+          ],
+          [
+            147,
+            1
+          ],
+          [
+            149,
+            1
+          ],
+          [
+            150,
+            1
+          ],
+          [
+            152,
+            1
+          ],
+          [
+            154,
+            1
+          ],
+          [
+            156,
+            1
+          ],
+          [
+            157,
+            1
+          ],
+          [
+            159,
+            1
+          ],
+          [
+            161,
+            1
+          ],
+          [
+            163,
+            1
+          ],
+          [
+            165,
+            1
+          ],
+          [
+            167,
+            1
+          ],
+          [
+            169,
+            1
+          ],
+          [
+            171,
+            1
+          ],
+          [
+            173,
+            1
+          ],
+          [
+            175,
+            1
+          ],
+          [
+            177,
+            1
+          ],
+          [
+            179,
+            1
+          ],
+          [
+            182,
+            1
+          ],
+          [
+            184,
+            1
+          ],
+          [
+            186,
+            1
+          ],
+          [
+            189,
+            1
+          ],
+          [
+            191,
+            1
+          ],
+          [
+            194,
+            1
+          ],
+          [
+            196,
+            1
+          ],
+          [
+            199,
+            1
+          ],
+          [
+            202,
+            1
+          ],
+          [
+            204,
+            1
+          ],
+          [
+            207,
+            1
+          ],
+          [
+            210,
+            1
+          ],
+          [
+            213,
+            1
+          ],
+          [
+            216,
+            1
+          ],
+          [
+            219,
+            1
+          ],
+          [
+            222,
+            1
+          ],
+          [
+            225,
+            1
+          ],
+          [
+            228,
+            1
+          ],
+          [
+            232,
+            1
+          ],
+          [
+            235,
+            1
+          ],
+          [
+            239,
+            1
+          ],
+          [
+            242,
+            1
+          ],
+          [
+            246,
+            1
+          ],
+          [
+            250,
+            1
+          ],
+          [
+            253,
+            1
+          ],
+          [
+            257,
+            1
+          ],
+          [
+            262,
+            1
+          ],
+          [
+            266,
+            1
+          ],
+          [
+            270,
+            1
+          ],
+          [
+            274,
+            1
+          ],
+          [
+            279,
+            1
+          ],
+          [
+            283,
+            1
+          ],
+          [
+            288,
+            1
+          ],
+          [
+            293,
+            1
+          ],
+          [
+            298,
+            1
+          ],
+          [
+            303,
+            1
+          ],
+          [
+            309,
+            1
+          ],
+          [
+            314,
+            1
+          ],
+          [
+            320,
+            1
+          ],
+          [
+            325,
+            1
+          ],
+          [
+            331,
+            1
+          ],
+          [
+            338,
+            1
+          ],
+          [
+            344,
+            1
+          ],
+          [
+            350,
+            1
+          ],
+          [
+            357,
+            1
+          ],
+          [
+            364,
+            1
+          ],
+          [
+            371,
+            1
+          ],
+          [
+            379,
+            1
+          ],
+          [
+            386,
+            1
+          ],
+          [
+            394,
+            1
+          ],
+          [
+            402,
+            1
+          ],
+          [
+            411,
+            1
+          ],
+          [
+            419,
+            1
+          ],
+          [
+            428,
+            1
+          ],
+          [
+            438,
+            1
+          ],
+          [
+            447,
+            1
+          ],
+          [
+            457,
+            1
+          ],
+          [
+            468,
+            1
+          ],
+          [
+            478,
+            1
+          ],
+          [
+            490,
+            1
+          ],
+          [
+            501,
+            1
+          ],
+          [
+            513,
+            1
+          ],
+          [
+            526,
+            1
+          ],
+          [
+            539,
+            1
+          ],
+          [
+            552,
+            1
+          ],
+          [
+            567,
+            1
+          ],
+          [
+            581,
+            1
+          ],
+          [
+            597,
+            1
+          ],
+          [
+            613,
+            1
+          ],
+          [
+            630,
+            1
+          ],
+          [
+            647,
+            1
+          ],
+          [
+            665,
+            1
+          ],
+          [
+            685,
+            1
+          ],
+          [
+            705,
+            1
+          ],
+          [
+            726,
+            1
+          ],
+          [
+            748,
+            1
+          ],
+          [
+            771,
+            1
+          ],
+          [
+            795,
+            1
+          ],
+          [
+            821,
+            1
+          ],
+          [
+            848,
+            1
+          ],
+          [
+            877,
+            1
+          ],
+          [
+            907,
+            1
+          ],
+          [
+            939,
+            1
+          ],
+          [
+            973,
+            1
+          ],
+          [
+            1008,
+            1
+          ],
+          [
+            1046,
+            1
+          ],
+          [
+            1086,
+            1
+          ],
+          [
+            1129,
+            1
+          ],
+          [
+            1175,
+            1
+          ],
+          [
+            1224,
+            1
+          ],
+          [
+            1276,
+            1
+          ],
+          [
+            1332,
+            1
+          ],
+          [
+            1392,
+            1
+          ],
+          [
+            1456,
+            1
+          ],
+          [
+            1526,
+            1
+          ],
+          [
+            1600,
+            1
+          ],
+          [
+            1682,
+            1
+          ],
+          [
+            1770,
+            1
+          ],
+          [
+            1865,
+            1
+          ],
+          [
+            1970,
+            1
+          ]
+        ],
+        "horizon_days": 2000,
+        "learned_days": [
+          23,
+          141,
+          821
+        ],
+        "model": "any_stage",
+        "p50_date": "2026-03-19",
+        "p50_days": 23,
+        "p50_days_raw": null,
+        "p85_date": "2026-09-01",
+        "p85_days": 141,
+        "p85_days_raw": null,
+        "p95_date": "2029-04-10",
+        "p95_days": 821,
+        "p95_days_raw": null,
+        "prob_by_target": {
+          "display": 56,
+          "exact": "139/250",
+          "text": "56%"
+        },
+        "runs": 1000,
+        "scope_mode": "none",
+        "scope_sampling": false,
+        "seed": "p1|2026-02-13|mc",
+        "target_days": 29,
+        "unfinished_runs": 29,
+        "window_days": 29
+      },
+      "primary": "monte_carlo"
+    },
+    "health": {
+      "level": "off_track",
+      "overrun_days": 112,
+      "planned_days": 58,
+      "signal": "p85_vs_target",
+      "stale": true,
+      "target": "2026-03-27"
+    },
+    "progress": {
+      "bp": 6000,
+      "by_method": {
+        "count": "3/5",
+        "effort": "3/5",
+        "manual": null,
+        "milestone": "3/5"
+      },
+      "cancelled_items": 0,
+      "display": 60,
+      "done_c": 1200,
+      "done_items": 12,
+      "imputation": "median",
+      "imputed_points_c": null,
+      "items": 20,
+      "manual_set_date": null,
+      "method": "effort",
+      "milestone_fallback_to_effort": true,
+      "milestone_unassigned_items": 0,
+      "remaining_c": 800,
+      "text": "60%",
+      "total_c": 2000,
+      "unestimated_items": 0,
+      "value": "3/5"
+    },
+    "schedule": {
+      "available": false,
+      "reason": "no_baseline"
+    },
+    "schema": "reckon.report.v1",
+    "scope": {
+      "added_last_5_days_c": 0,
+      "baseline_total_c": null,
+      "current_total_c": 2000,
+      "growth": null,
+      "growth_display": null
+    },
+    "stale": {
+      "idle_working_days": 5,
+      "last_activity": "2026-02-06",
+      "stale": true,
+      "stale_after_days": 5
+    },
+    "throughput": {
+      "added_c": [
+        0,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_c": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "done_items": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_days": 29,
+      "items_per_week_display": "1.6",
+      "mean_daily_c": "900/29",
+      "points_per_week_display": "1.6",
+      "window_added_c": 2000,
+      "window_days": 29,
+      "window_done_c": 900,
+      "window_done_items": 9,
+      "window_end": "2026-02-13",
+      "window_start": "2026-01-05"
+    }
+  },
+  "fn": "analyzeProject",
+  "id": "ml_finish_part_dated",
+  "input": {
+    "as_of": "2026-02-13",
+    "baseline": null,
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "events": [],
+    "milestones": [],
+    "project": {
+      "id": "p1",
+      "progress_method": "effort",
+      "start_date": "2026-01-05",
+      "target_date": "2026-03-27"
+    },
+    "schema": "reckon.project.v1",
+    "settings": {
+      "mc": {
+        "runs": 1000
+      }
+    },
+    "status_updates": [],
+    "tasks": [
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": "2026-01-27",
+        "created_at": "2026-01-06T09:00:00Z",
+        "created_date": "2026-01-06",
+        "due_date": null,
+        "id": "u00",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": "2026-01-16",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": "2026-01-28",
+        "created_at": "2026-01-07T09:00:00Z",
+        "created_date": "2026-01-07",
+        "due_date": null,
+        "id": "u01",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": "2026-01-19",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": "2026-01-29",
+        "created_at": "2026-01-08T09:00:00Z",
+        "created_date": "2026-01-08",
+        "due_date": null,
+        "id": "u02",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": "2026-01-20",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": "2026-01-30",
+        "created_at": "2026-01-09T09:00:00Z",
+        "created_date": "2026-01-09",
+        "due_date": null,
+        "id": "u03",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": "2026-01-21",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": "2026-02-02",
+        "created_at": "2026-01-12T09:00:00Z",
+        "created_date": "2026-01-12",
+        "due_date": null,
+        "id": "u04",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": "2026-01-22",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": "2026-02-03",
+        "created_at": "2026-01-13T09:00:00Z",
+        "created_date": "2026-01-13",
+        "due_date": null,
+        "id": "u05",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": "2026-01-23",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": "2026-02-04",
+        "created_at": "2026-01-14T09:00:00Z",
+        "created_date": "2026-01-14",
+        "due_date": null,
+        "id": "u06",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": "2026-01-27",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": "2026-02-05",
+        "created_at": "2026-01-15T09:00:00Z",
+        "created_date": "2026-01-15",
+        "due_date": null,
+        "id": "u07",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": "2026-01-28",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": "2026-02-06",
+        "created_at": "2026-01-16T09:00:00Z",
+        "created_date": "2026-01-16",
+        "due_date": null,
+        "id": "u08",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": "2026-01-29",
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-19T09:00:00Z",
+        "created_date": "2026-01-19",
+        "due_date": null,
+        "id": "u09",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-20T09:00:00Z",
+        "created_date": "2026-01-20",
+        "due_date": null,
+        "id": "u10",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-21T09:00:00Z",
+        "created_date": "2026-01-21",
+        "due_date": null,
+        "id": "u11",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "done"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-22T09:00:00Z",
+        "created_date": "2026-01-22",
+        "due_date": null,
+        "id": "u12",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "in_progress"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-23T09:00:00Z",
+        "created_date": "2026-01-23",
+        "due_date": null,
+        "id": "u13",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "in_progress"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-27T09:00:00Z",
+        "created_date": "2026-01-27",
+        "due_date": null,
+        "id": "u14",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "in_progress"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-28T09:00:00Z",
+        "created_date": "2026-01-28",
+        "due_date": null,
+        "id": "u15",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-29T09:00:00Z",
+        "created_date": "2026-01-29",
+        "due_date": null,
+        "id": "u16",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-01-30T09:00:00Z",
+        "created_date": "2026-01-30",
+        "due_date": null,
+        "id": "u17",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-02-02T09:00:00Z",
+        "created_date": "2026-02-02",
+        "due_date": null,
+        "id": "u18",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      },
+      {
+        "assignees": [],
+        "completed_at": null,
+        "completed_date": null,
+        "created_at": "2026-02-03T09:00:00Z",
+        "created_date": "2026-02-03",
+        "due_date": null,
+        "id": "u19",
+        "milestone_id": null,
+        "parent_id": null,
+        "points_c": 100,
+        "size": null,
+        "started_at": null,
+        "started_date": null,
+        "status": "todo"
+      }
+    ]
+  },
+  "spec_version": "2.1.0"
+}

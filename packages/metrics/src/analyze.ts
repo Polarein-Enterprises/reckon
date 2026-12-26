@@ -293,17 +293,37 @@ function groupThousands(n: number): string {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
+/** Why no finish date is shown (28.2.3). */
+export const NO_DATE: Record<string, string> = {
+  too_few_tasks: "No finish date yet: it needs at least 3 tasks.",
+  nothing_started: "No finish date yet: nothing has started.",
+  no_recent_finish: "No finish date: nothing was finished in the last 60 working days, and for projects this quiet the dates proved wrong too often.",
+  no_finish_dates: "No finish date: most finished tasks have no usable finish day.",
+  no_start_dates: "No finish date yet: nothing is finished and no start day is known.",
+};
+
 function forecastSentence(r: ProjectReport): string {
   const fc = r.forecast;
   switch (fc.primary) {
     case "done":
       return `All tasks are done; the last one finished on ${fc.finished ?? "an unknown date"}.`;
     case "none":
-      return r.progress.items === 0 ? "No tasks yet, so there is nothing to forecast." : "Not enough history to forecast yet.";
+      if (r.progress.items === 0) return "No tasks yet, so there is nothing to forecast.";
+      return NO_DATE[(fc.monte_carlo.available ? null : fc.monte_carlo.reason) ?? ""] ?? "Not enough history to forecast yet.";
     case "monte_carlo": {
       const mc = fc.monte_carlo;
       if (!mc.available) return "";
+      if (mc.model === "any_stage" || mc.model === "no_history") {
+        const from =
+          mc.model === "any_stage"
+            ? "From a model trained on real releases, finished or not, using how fast tasks were finished lately, how many there are and how old the work is"
+            : "A rough estimate from the number of tasks and the age of the work, because too few finished tasks have a finish date";
+        const even = mc.p50_date === null ? "" : `an even chance of finishing by ${mc.p50_date}, `;
+        return `${from}; ${even}${mc.p85_date === null ? "and it may take more than 8 years" : `17 chances in 20 by ${mc.p85_date}`}.`;
+      }
       if (mc.p85_date === null) return "At the current pace the remaining work does not finish within 8 years.";
+      if (mc.model === "release")
+        return `Simulated ${groupThousands(mc.runs)} times from daily throughput over the last ${mc.window_days} working days, then set to the dates of a model trained on finished releases; 17 chances in 20 of finishing by ${mc.p85_date}.`;
       return `Simulated ${groupThousands(mc.runs)} times from daily throughput over the last ${mc.window_days} working days; 85% of runs finish by ${mc.p85_date}.`;
     }
     case "ev_pace": {

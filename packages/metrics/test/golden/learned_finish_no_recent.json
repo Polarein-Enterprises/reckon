@@ -299,7 +299,11 @@
       "target_date": "2026-09-30"
     },
     "schema": "reckon.project.v1",
-    "settings": {},
+    "settings": {
+      "mc": {
+        "prediction": "classic"
+      }
+    },
     "status_updates": [],
     "tasks": [
       {
@@ -656,5 +660,5 @@
       }
     ]
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

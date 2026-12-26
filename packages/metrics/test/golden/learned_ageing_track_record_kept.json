@@ -11,8 +11,8 @@
         "age_days": 1,
         "ageing": false,
         "band": "below_p50",
-        "p50_days": 6,
-        "p85_days": 38,
+        "p50_days": 5,
+        "p85_days": 32,
         "size_class": "M",
         "source": "learned",
         "status": "in_progress",
@@ -22,8 +22,8 @@
         "age_days": 4,
         "ageing": false,
         "band": "below_p50",
-        "p50_days": 10,
-        "p85_days": 73,
+        "p50_days": 9,
+        "p85_days": 58,
         "size_class": "M",
         "source": "learned",
         "status": "in_review",
@@ -32,7 +32,7 @@
     ],
     "track_record": {
       "history_abs_error": 49,
-      "learned_abs_error": 50,
+      "learned_abs_error": 51,
       "switched": false,
       "tasks": 16
     }
@@ -595,5 +595,5 @@
     ],
     "schema": "reckon.task_risk.v1"
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

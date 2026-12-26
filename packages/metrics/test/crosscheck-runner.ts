@@ -6,6 +6,7 @@
  * error becomes {"error": true, "message": "..."} so both engines can be compared on rejected input too.
  */
 import {
+  predictedDone,
   timeInStatus,
   cumulativeFlow,
   littlesLaw,
@@ -36,6 +37,7 @@ import {
   personLoad,
   scorePerson,
 } from "../src/index";
+import { partialDuration } from "../src/learned/masked";
 
 declare const process: { argv: string[]; exitCode?: number };
 
@@ -46,6 +48,7 @@ interface FsLike {
 
 const FNS: Record<string, (input: never) => unknown> = {
   analyzeProject,
+  predictedDone: (inp: Parameters<typeof predictedDone>[0] & { dates: string[] }) => predictedDone(inp, inp.dates),
   scorePerson,
   leaderboard,
   calibration,
@@ -74,6 +77,7 @@ const FNS: Record<string, (input: never) => unknown> = {
   collaborationNetwork,
   analysePerson,
   analyseTeam,
+  partialDuration,
 };
 
 const fs = (await import("node:fs" as string)) as FsLike;

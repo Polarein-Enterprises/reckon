@@ -50,6 +50,7 @@
       },
       "monte_carlo": {
         "available": true,
+        "beyond_training": false,
         "calibration_factor": "1/1",
         "correction": "factor",
         "correction_note": "setting",
@@ -165,6 +166,7 @@
         ],
         "horizon_days": 2000,
         "learned_days": null,
+        "model": null,
         "p50_date": "2026-03-09",
         "p50_days": 15,
         "p50_days_raw": 15,
@@ -1056,5 +1058,5 @@
       }
     ]
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

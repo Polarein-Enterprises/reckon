@@ -235,7 +235,8 @@
     "schema": "reckon.project.v1",
     "settings": {
       "mc": {
-        "min_history_days": 20
+        "min_history_days": 20,
+        "prediction": "classic"
       }
     },
     "status_updates": [],
@@ -322,5 +323,5 @@
       }
     ]
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

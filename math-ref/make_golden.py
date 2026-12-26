@@ -10,6 +10,8 @@ import os
 from datetime import date, timedelta
 
 from forecast import analyze_project
+import predicted
+from learned import partial_duration
 from load import person_load
 from metrics import Calendar
 from rng import Sfc32, cyrb128
@@ -20,7 +22,7 @@ from taskfc import ageing_wip, milestone_forecast, task_chance, throughput_predi
 from team import critical_path, work_concentration, workload_balance
 
 # MATH_SPEC.md version these goldens encode; must equal SPEC_VERSION in packages/metrics/src/index.ts.
-SPEC_VERSION = "1.7.0"
+SPEC_VERSION = "2.1.0"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "packages", "metrics", "test", "golden")
 
@@ -476,6 +478,18 @@ case("score_custom_weights", "score", "Workspace weights 50/20/10/10/10.", "scor
      {**score_input, "weights": {"delivery": 50, "reliability": 20, "estimate_accuracy": 10, "quality": 10,
                                  "collaboration": 10}})
 
+# 1.8.0 (11.2): a missing source is no data, not zero; coverage says how much of the weight had data.
+case("score_no_collaboration_source", "score",
+     "No collaboration source given: collaboration is null (not 0) and the other four renormalise; coverage 90/100.",
+     "scorePerson", {k: v for k, v in score_input.items() if k != "collaboration"})
+case("score_collaboration_unavailable", "score",
+     "Collaboration marked unavailable for the workspace: null, same as no source, whatever the counts say.",
+     "scorePerson", {**score_input, "collaboration": {**score_input["collaboration"], "available": False}})
+case("score_low_coverage", "score",
+     "No tasks and no collaboration source: every component null, score null, coverage 0, confidence low.",
+     "scorePerson", {**{k: v for k, v in score_input.items() if k != "collaboration"},
+                     "projects": [{"id": "p1", "owner_id": "u3", "tasks": [], "events": []}]})
+
 
 # ---------------------------------------------------------------- score: a period still in progress (11.1)
 def state_on(t, **kw):
@@ -910,6 +924,54 @@ case("learned_ageing_track_record_kept", "learned_ageing",
      "ageingWip", {"schema": "reckon.task_risk.v1", "project_id": "p1",
                    "projects": [P(tr_mixed + tr_open, RISK_ASOF, pid="p1")]})
 
+# ---------------------------------------------------------------- 27.2.5 masked model and AI-filled inputs (1.9.0)
+def PD(inputs):
+    return {"schema": "reckon.partial_duration.v1", "inputs": inputs}
+
+
+AI5 = {"type_bug": 1, "type_story": 0, "prio": 4, "title_len": 7, "has_due": 0}
+AI10 = {**AI5, "log_desc_len": 5.25, "has_acceptance": 1, "log_wait": 1.5, "dow": 2, "team_pace": 1.1}
+case("partial_duration_5", "partial_duration",
+     "27.2.5: 5 of 46 variables known, no project. The 41 others take the trees' missing branch; the shifts are those "
+     "of the smallest bucket (7 or fewer known), so confidence is very_low.", "partialDuration", PD(AI5))
+case("partial_duration_10", "partial_duration",
+     "27.2.5: 10 variables known (the 5 of the case before plus 5): bucket 8-14, confidence low.", "partialDuration", PD(AI10))
+case("partial_duration_invalid", "partial_duration",
+     "27.2.5 validation: each refused value is listed with its reason and counts as not known; null is 'not known' and "
+     "is not listed. 6000 characters given raw instead of ln(1 + characters) is out of range. Two issue types set to 1 "
+     "contradict each other, so every type is dropped. dow and has_due survive.",
+     "partialDuration", PD({"dow": 2, "has_due": 1, "log_desc_len": 6000, "prio": 3.5, "title_len": "7", "blocked": True,
+                            "n_labels": -1, "type_bug": 1, "type_story": 1, "type_epic": 0, "sprint": 4, "log_wait": None}))
+case("partial_duration_nothing", "partial_duration",
+     "27.2.5: nothing usable, so no forecast.", "partialDuration", PD({"prio": 9}))
+ai_story = {"type_bug": 0, "type_story": 1, "type_task": 0, "type_improvement": 0, "type_feature": 0, "type_epic": 0,
+            "type_other": 0, "prio": 3, "log_desc_len": 6.2, "has_acceptance": 1}
+ai_done = [{**t, "ai_inputs": {**ai_story, "prio": 2 + i % 3}} if i % 2 else t for i, t in enumerate(la_done)]
+ai_open = [{**la_open[0], "ai_inputs": {**ai_story, "title_len": 40, "team_pace": 3.0}},
+           {**la_open[1], "ai_inputs": {"title_len": 6, "type_bug": 1, "prio": "high", "log_wip": 0.7}},
+           la_open[2],
+           {**la_open[2], "id": "d_unused", "ai_inputs": {"title_len": 6, "dow": 1, "sprint": 2}}]
+
+
+def ai_risk(done, open_, mc):
+    return {"schema": "reckon.task_risk.v1", "project_id": "p1",
+            "projects": [P(done + open_, RISK_ASOF, events=la_events, pid="p1", settings={"mc": mc})]}
+
+
+case("learned_ageing_ai", "learned_ageing",
+     "27.2.5 with mc.duration_model 'masked'. a_full: 10 AI values fill gaps, title_len and team_pace lose to the engine's "
+     "own. b_bare: the AI's title_len and log_wip fill what the task lacks, prio 'high' is refused. c_old has no "
+     "ai_inputs: standard model, no inputs block. d_unused: nothing fills a gap, so the standard model answers. "
+     "Finished tasks with ai_inputs are checked with the masked model in track_record.",
+     "ageingWip", ai_risk(ai_done, ai_open, {"duration_model": "masked"}))
+case("learned_ageing_ai_off", "learned_ageing",
+     "27.2.5: the same tasks with the default setting. Every P50 / P85 is the standard model's and each valid AI value "
+     "is listed as model_off.", "ageingWip", ai_risk(ai_done, ai_open, {}))
+case("learned_ageing_ai_history", "learned_ageing",
+     "27.2.4 with 27.2.5: the team that finishes in a day keeps its own sample even with the masked model on; the row "
+     "says own_history_used and names no model.",
+     "ageingWip", ai_risk(tr_done, [{**tr_open[0], "ai_inputs": ai_story}, tr_open[1]], {"duration_model": "masked"}))
+
 # ---------------------------------------------------------------- 19.3 milestone forecasts
 ms_hist = generated(25, 0, "2026-02-13", "golden-ms")
 ms_open = [T(f"m1_{i}", "todo", 300, ms="m1") for i in range(4)] + \
@@ -1074,13 +1136,13 @@ def run_rng(inp):
     return out
 
 
-FNS = {"analyzeProject": analyze_project, "scorePerson": score_person, "leaderboard": leaderboard,
+FNS = {"predictedDone": predicted.predicted_done, "analyzeProject": analyze_project, "scorePerson": score_person, "leaderboard": leaderboard,
        "calibration": calibration, "effortUnits": effort_units, "personLoad": person_load, "rng": run_rng,
        "scoreInterval": score_interval, "estimationBias": estimation_bias, "flowEfficiency": flow_efficiency,
        "scoreControlChart": score_control_chart, "personThroughput": person_throughput, "taskChance": task_chance,
        "ageingWip": ageing_wip, "milestoneForecast": milestone_forecast,
        "throughputPredictability": throughput_predictability, "changePoints": change_points,
-       "workloadBalance": workload_balance, "workConcentration": work_concentration, "criticalPath": critical_path}
+       "workloadBalance": workload_balance, "workConcentration": work_concentration, "criticalPath": critical_path, "partialDuration": partial_duration}
 
 # ---------------------------------------------------------------- M5 (sections 21-23), in their own module
 import golden_m5  # noqa: E402
@@ -1093,6 +1155,68 @@ import golden_contribution  # noqa: E402
 
 golden_contribution.register(globals())
 FNS.update(golden_contribution.FNS)
+
+# ---------------------------------------------------------------- 28 (2.0.0): trained models behind every prediction
+# These worked examples show the classic rules by hand (EV pace, EWMA, the factor, size-class samples): pinned to them.
+CLASSIC = {"forecast_ev_pace", "forecast_ewma_beyond_horizon", "forecast_ewma_fallback", "health_off_track_spi",
+           "health_thresholds_setting", "learned_ageing_ai_off", "learned_finish_no_recent", "learned_finish_too_few_done",
+           "learned_finish_too_few_remaining", "mc_not_converging", "critical_path_chain", "critical_path_cycle",
+           "critical_path_project_median", "task_chance_km", "task_chance_workspace_only", "milestone_not_eligible"}
+_by = {c["id"]: c for c in CASES}
+
+
+def _with(inp: dict, **mc) -> dict:
+    if "projects" in inp:
+        return {**inp, "projects": [_with(p, **mc) for p in inp["projects"]]}
+    s = inp.get("settings") or {}
+    return {**inp, "settings": {**s, "mc": {**s.get("mc", {}), **mc}}}
+
+
+for _new, _old, _desc in (
+        ("ml_finish_no_recent", "learned_finish_no_recent", "Nothing finished in the last 60 working days: 28.2.3 gives no date (no_recent_finish)."),
+        ("ml_finish_too_few_done", "learned_finish_too_few_done", "Fewer than 5 items done: 28.2.1 answers at every stage; its quantiles become the runs."),
+        ("ml_finish_runs_unfinished", "mc_not_converging", "A pace so slow that simulated runs never end: 28.2.1 answers from its own quantiles."),
+        ("ml_task_chance", "task_chance_km", "28.1: the chance comes from the duration model's centre and the residual table; no sample counts, no interval."),
+        ("ml_critical_path", "critical_path_chain", "28.4: each open item's length is the duration model's median time left."),
+        ("ml_ageing_blend", "learned_ageing_ai_off", "27.2.6: values the engine lacks bring the 46-variable model in at half weight; a task without them keeps 27.2.2.")):
+    case(_new, "trained_models", _desc, _by[_old]["fn"], json.loads(json.dumps(_by[_old]["input"])))
+for _c in CASES:
+    if _c["id"] in CLASSIC:
+        _c["input"] = _with(_c["input"], prediction="classic")
+ml_u = [{**T(f"u{i:02d}", "done" if i < 12 else "in_progress" if i < 15 else "todo", 100, created=wd_back("2026-02-13", 28 - i)), "assignees": []}
+        for i in range(20)]
+case("ml_finish_undated", "trained_models", "12 of 20 tasks are done but none has a finish date: 28.2.2 answers from the counts and the age alone.",
+     "analyzeProject", P(ml_u, "2026-02-13", settings={"mc": {"runs": 1000}}))
+case("ml_finish_nothing_started", "trained_models", "8 open tasks, none started or done: no date (nothing_started).",
+     "analyzeProject", P([T(f"n{i}", "todo", 100) for i in range(8)], "2026-02-13", settings={"mc": {"runs": 1000}}))
+ml_ms = [{**t, "milestone_id": "m1"} for t in ml_u[:6] + ml_u[12:14]] + \
+        [ct_task(f"d{i}", "M", wd_back("2026-02-13", 24 - 3 * i), 4) | {"milestone_id": "m2", "points_c": 200, "created_date": START, "created_at": f"{START}T09:00:00Z"} for i in range(6)] + \
+        [T(f"o{i}", "in_progress" if i < 2 else "todo", 200, ms="m2", started="2026-02-10" if i < 2 else None) for i in range(4)] + \
+        [T(f"e{i}", "in_progress" if i == 0 else "todo", 200, ms="m3", started="2026-02-11" if i == 0 else None) for i in range(8)] + \
+        [T(f"z{i}", "todo", 200, ms="m4") for i in range(3)]
+case("ml_finish_pasted", "trained_models", "12 tasks added as done on the first day, with that day as finish day: no pace and no age to read, so no date (no_finish_dates).",
+     "analyzeProject", P([{**t, "created_date": wd_back("2026-02-13", 20), "created_at": f"{wd_back('2026-02-13', 20)}T09:00:00Z",
+                           **({"completed_date": wd_back("2026-02-13", 20), "completed_at": f"{wd_back('2026-02-13', 20)}T09:00:00Z"} if t["status"] == "done" else {})}
+                          for t in ml_u], "2026-02-13", settings={"mc": {"runs": 1000}}))
+ml_half = [{**t, **({"started_date": wd_back("2026-02-13", 20 - i), "completed_date": wd_back("2026-02-13", 14 - i)} if i < 9 else {})} for i, t in enumerate(ml_u)]
+case("ml_finish_part_dated", "trained_models", "9 of 12 finished tasks have a finish day: 28.2.2 blends the two models 3 to 1 in log days.",
+     "analyzeProject", P(ml_half, "2026-02-13", settings={"mc": {"runs": 1000}}))
+case("ml_milestones", "trained_models",
+     "28.3, one milestone per case: m1 has no finish dates (no_history), m2 has 6 done and 4 open and m3 has only started "
+     "(any_stage), m4 has nothing started (no dates).",
+     "milestoneForecast", P(ml_ms, "2026-02-13", milestones=[
+         {"id": f"m{k}", "name": f"M{k}", "due_date": f"2026-0{k + 2}-20", "weight": 1, "status": "active", "order": k} for k in range(1, 5)],
+         settings={"mc": {"runs": 1000}}))
+
+
+pd_done = [ct_task(f"h{i}", None, wd_back("2026-02-13", 30 - 2 * i), 3 + i % 4) for i in range(10)]
+pd_moved = {**pd_done[0], "id": "moved", "due_date": "2026-02-27", "points_c": 800, "assignees": ["b"]}
+case("predicted_done", "trained_models",
+     "28.6: predicted work done by day. 'moved' had its due date, estimate and assignee changed after it started; its length is predicted from the values of its start day.",
+     "predictedDone", {"schema": "reckon.task_risk.v1", "project_id": "p", "dates": ["2026-01-09", "2026-01-16", "2026-01-23", "2026-01-30", "2026-02-13"],
+                       "projects": [P(pd_done + [pd_moved, T("now", "in_progress", 300, started="2026-02-02"), T("late", "todo", 200)], "2026-02-13", pid="p", events=[
+                           {"task_id": "moved", "type": k, "from": a, "to": b, "at": "2026-02-12T09:00:00Z", "date": "2026-02-12", "actor_id": None}
+                           for k, a, b in (("due_date", "2026-01-20", "2026-02-27"), ("estimate", 200, 800), ("assignee", "a", None), ("assignee", None, "b"))])]})
 
 
 def main() -> list[str]:

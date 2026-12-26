@@ -239,7 +239,8 @@
         "spi_on_track": "7/10"
       },
       "mc": {
-        "min_history_days": 30
+        "min_history_days": 30,
+        "prediction": "classic"
       }
     },
     "status_updates": [],
@@ -326,5 +327,5 @@
       }
     ]
   },
-  "spec_version": "1.7.0"
+  "spec_version": "2.1.0"
 }

@@ -420,7 +420,7 @@ A fifth series folds into "Other". Health colours are reserved for health.
 
 **Burn-up.** x = dates, y = points from 0. "Total scope" = ink-2 1.5 px step line (each step has a tooltip with what was added). "Done" = `--series-1`, 2 px, no area wash. "Baseline plan" = dashed reference line in ink-2. Today = 1 px `--line-strong` vertical with "Today". **Forecast cone** from today's done value: outer band P50–P95 at 8% of series-1, inner band P50–P85 at 14%; P50 line 1.5 px solid; P85 line 1 px dashed, labelled "85%". Labels in italic. Fallback method: no cone, one dashed line labelled "Rough estimate, not enough history yet".
 
-**Quantile dot plot ("chance of finishing by date X").** 20 dots, each 5% of simulated finish dates, stacked in date bins (Wilkinson). Dot diameter 9 px with 2 px gap. Target date = dashed reference line labelled "Target 12 Dec". Dots on or before the target are filled `--series-1`; after are hollow (1 px ink-3 stroke). Sentence beside it: "14 of 20 likely outcomes finish by 12 Dec: about a 70% chance."
+**Predicted and actual work.** Two lines on one scale, nothing else drawn as data. Actual = `--series-1`, 2 px, solid, ending in a dot today. Predicted = ink-2, 1.5 px, dashed (6/4), ending in a hollow dot. Up to today it shows the points that would be done if every started task had taken its P50 length from the trained model; after today it runs straight to the even-chance finish. Today and the target are reference lines. It replaced the quantile dot plot (owner, 26 Dec 2026).
 
 **Score components.** Stem-and-dot on a shared 0–100 scale (§10 score page).
 

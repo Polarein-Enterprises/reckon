@@ -55,13 +55,13 @@ function forecastValue(v: SharedProjectView) {
   if (f.primary === "done") return { value: <span className="num">{shortDate(f.date, ref)}</span>, label: "Finished", detail: null };
   if (f.primary === "monte_carlo" && f.p50Date && f.p85Date) {
     return {
-      label: "Likely finish",
+      label: "Forecast finish",
       value: <i className="num">{dateRange(f.p50Date, f.p85Date, ref)}</i>,
-      detail: <>The middle of the range is the 50% date, the end the 85% date: 85 times in 100 simulated runs, the work finishes by <i className="num">{shortDate(f.p85Date, ref)}</i>.</>,
+      detail: <>An even chance by <i className="num">{shortDate(f.p50Date, ref)}</i>, 17 chances in 20 by <i className="num">{shortDate(f.p85Date, ref)}</i>. {f.methodName}.</>,
     };
   }
   if (f.date) return { label: f.label, value: <i className="num">{shortDate(f.date, ref)}</i>, detail: f.methodName };
-  return { label: "Likely finish", value: <span className="text-ink-2">{f.label}</span>, detail: null };
+  return { label: "Forecast finish", value: <span className="text-ink-2">{f.label}</span>, detail: null };
 }
 
 export function SharedProjectPage({ view: v }: { view: SharedProjectView }) {

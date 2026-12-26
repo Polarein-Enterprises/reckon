@@ -87,6 +87,40 @@ export class Sfc32 {
     if (!(n > 0) || n > MAX_INDEX_N || !Number.isInteger(n)) throw new RangeError("n out of range");
     return Math.floor((this.nextU32() * n) / TWO_32);
   }
+
+  /**
+   * Days until draws from `days` (one `index` draw a day) add up to at least `left`, or `max` + 1 when they do not within
+   * `max` days. The same draws as calling `index` in a loop; this one runs millions of times, so it keeps the state in
+   * local variables and, where 32 bits are enough, takes floor(u32 x n / 2^32) in whole numbers (the two halves of u32).
+   */
+  daysToFinish(left: number, days: Int32Array, max: number): number {
+    const n = days.length;
+    if (!(n > 0 && n <= 1 << 14 && left <= 0x7fffffff)) {
+      for (let k = 1; k <= max; k++) {
+        left -= days[this.index(n)] as number;
+        if (left <= 0) return k;
+      }
+      return max + 1;
+    }
+    let { a, b, c, d } = this;
+    let rest = left | 0;
+    let k = 0;
+    while (k < max) {
+      const t = (((a + b) | 0) + d) | 0;
+      d = (d + 1) | 0;
+      a = b ^ (b >>> 9);
+      b = (c + (c << 3)) | 0;
+      c = (((c << 21) | (c >>> 11)) + t) | 0;
+      rest = (rest - (days[(Math.imul(t >>> 16, n) + (Math.imul(t & 65535, n) >>> 16)) >>> 16] as number)) | 0;
+      k = (k + 1) | 0;
+      if (rest <= 0) break;
+    }
+    this.a = a;
+    this.b = b;
+    this.c = c;
+    this.d = d;
+    return rest <= 0 ? k : max + 1;
+  }
 }
 
 /** Monte Carlo seed string (section 2.3): forecast reproducible per project per day. */

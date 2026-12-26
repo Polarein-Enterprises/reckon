@@ -6,9 +6,9 @@
  */
 import { dayNum, isoDate, type DayNum } from "./calendar";
 import { P50, P85, P95 } from "./cycle-time";
-import { cmpStr, effortUnits, sizeClass } from "./effort";
+import { cmpStr, unitsOf, sizeClass } from "./effort";
 import { BEYOND_HORIZON, correctDurations, mcEligibility } from "./forecast/montecarlo";
-import { Project } from "./project";
+import { type DurationMode, Project } from "./project";
 import {
   Rational,
   chanceDisplay,
@@ -19,7 +19,9 @@ import {
   type ProbabilityDisplay,
 } from "./rational";
 import { Sfc32, mcSeed } from "./rng";
-import { LearnedWorkspace, durationFeatures, durationQuantiles } from "./learned";
+import { LearnedWorkspace } from "./learned";
+import { type InputsNote, aiNote, durationAnswer } from "./learned/masked";
+import { type FinishCurve, type NoFinishReason, chanceWithin, curveAt, curveDays, finishCurve } from "./learned/stages";
 import { history } from "./throughput";
 import type { MilestoneInput, ProjectInput, TaskInput } from "./types";
 
@@ -73,7 +75,7 @@ function parseProjects(inp: TaskRiskInput): { target: Project; all: Project[] } 
  * started work items (censored).
  */
 export function classSamples(pr: Project): Map<string, ClassSample> {
-  const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
+  const units = unitsOf(pr);
   const out = new Map<string, ClassSample>();
   const lo = pr.asOf - LOOKBACK_DAYS;
   const get = (cls: string): ClassSample => {
@@ -150,6 +152,15 @@ export function kmConditional(sample: ClassSample, age: number, horizon: number)
   return { p: Rational.ONE.sub(cond), v: cond.mul(cond).mul(gsum), longer };
 }
 
+/** The value for `key`, computed the first time it is asked for. */
+function once<K, V>(m: Map<K, V>, key: K, make: () => V): V {
+  let v = m.get(key);
+  if (v === undefined) m.set(key, (v = make()));
+  return v;
+}
+
+const bandOf = (p: Rational): "unlikely" | "toss_up" | "likely" => (p.lt(CHANCE_BANDS[0]) ? "unlikely" : p.lt(CHANCE_BANDS[1]) ? "toss_up" : "likely");
+
 export type TaskChanceStatus =
   | "estimated"
   | "no_due_date"
@@ -164,7 +175,8 @@ export interface TaskChanceRow {
   age_days: number;
   due_date: string | null;
   remaining_days: number | null;
-  source: PoolSource | null;
+  /** 28.1: "learned" = the trained duration model; the sample counts and the interval are then null. */
+  source: PoolSource | "learned" | null;
   completed_in_sample: number | null;
   open_in_sample: number | null;
   longer_than_age: number | null;
@@ -182,18 +194,28 @@ export interface TaskChanceResult {
   tasks: TaskChanceRow[];
 }
 
-/** For each open, started work item: chance of finishing by its due date (19.1). */
+/**
+ * For each open, started work item: chance of finishing by its due date. 28.1: from the trained duration model, unless
+ * the team's own history has proved much closer (27.2.4) and can answer; with `prediction: "classic"`, always 19.1.
+ */
 export function taskChance(inp: TaskRiskInput): TaskChanceResult {
   const { target: pr, all } = parseProjects(inp);
   const cache = new Map<string, Map<string, ClassSample>>();
-  const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
+  const units = unitsOf(pr);
+  const ws = pr.settings.mc.prediction === "ml" ? new LearnedWorkspace(all) : null;
+  const mode = pr.settings.mc.duration_model;
+  let own: boolean | null = null;
+  const pools = new Map<string, ReturnType<typeof pool>>();
+  const kms = new Map<string, ReturnType<typeof kmConditional>>();
   const rows: TaskChanceRow[] = [];
   for (const t of [...pr.items].sort((a, b) => cmpStr(a.id, b.id))) {
     if (t.status === "done" || !t.started_date) continue;
     const cls = sizeClass(units[t.id] as number);
     const age = pr.cal.index(dayNum(t.started_date), pr.asOf);
     const due: DayNum | null = t.due_date ? dayNum(t.due_date) : null;
-    const { source, sample } = pool(pr, all, cls, KM_MIN_COMPLETED, cache);
+    const asks = due !== null && due > pr.asOf && pr.cal.between(pr.asOf, due) > 0;
+    if (ws !== null && asks && own === null) own = trackRecord(all, ws, mode).switched;
+    const { source, sample } = ws !== null && !own ? { source: null, sample: null } : once(pools, cls, () => pool(pr, all, cls, KM_MIN_COMPLETED, cache));
     const row: Omit<TaskChanceRow, "status"> = {
       task_id: t.id,
       size_class: cls,
@@ -222,14 +244,20 @@ export function taskChance(inp: TaskRiskInput): TaskChanceResult {
       rows.push({ ...row, status: "due_now" });
       continue;
     }
+    const byModel = (): TaskChanceRow => {
+      const { c, kind } = durationAnswer(pr, ws as LearnedWorkspace, t, mode);
+      const p = Rational.of(chanceWithin(kind, c, age, r), 1000000);
+      const none = { completed_in_sample: null, open_in_sample: null, longer_than_age: null, interval: null };
+      return { ...row, ...none, source: "learned", status: "estimated", chance: chanceDisplay(p), band: bandOf(p) };
+    };
     if (sample === null) {
-      rows.push({ ...row, status: "not_enough_history" });
+      rows.push(ws !== null ? byModel() : { ...row, status: "not_enough_history" });
       continue;
     }
-    const km = kmConditional(sample, age, r);
+    const km = once(kms, `${cls}|${age}|${r}`, () => kmConditional(sample, age, r));
     row.longer_than_age = km.longer;
     if (km.longer < KM_MIN_LONGER) {
-      rows.push({ ...row, status: "older_than_history" });
+      rows.push(ws !== null ? byModel() : { ...row, status: "older_than_history" });
       continue;
     }
     const half = Z95.mul(sqrtFloor(km.v));
@@ -241,7 +269,7 @@ export function taskChance(inp: TaskRiskInput): TaskChanceResult {
       ...row,
       status: "estimated",
       chance: chanceDisplay(km.p),
-      band: km.p.lt(CHANCE_BANDS[0]) ? "unlikely" : km.p.lt(CHANCE_BANDS[1]) ? "toss_up" : "likely",
+      band: bandOf(km.p),
       interval: {
         lo: lo.toString(),
         hi: hi.toString(),
@@ -265,6 +293,8 @@ export interface AgeingRow {
   p85_days: number | null;
   band: "below_p50" | "p50_to_p85" | "above_p85" | null;
   ageing: boolean;
+  /** 27.2.5: only on tasks that carry `ai_inputs`. */
+  inputs?: InputsNote;
 }
 
 export interface AgeingResult {
@@ -292,14 +322,16 @@ export interface TrackRecord {
  * project id, then task id) for which both methods had an answer on the item's start day, the absolute P50 errors of
  * the learned model and of the size-class sample (19.2 as it stood on the morning of the start day: own project with 5
  * completions of the class in the 180 days before, else the workspace pool). The sample takes over when at least
- * TRACK_MIN items were checked and its total error is at most half the learned model's.
+ * TRACK_MIN items were checked and its total error is at most half the learned model's. The learned P50 is the one the
+ * engine would have shown for the item, with its `ai_inputs` if it has usable ones and `duration` lets them in (27.2.5-6).
  */
-export function trackRecord(all: readonly Project[], ws: LearnedWorkspace): TrackRecord {
+export function trackRecord(all: readonly Project[], ws: LearnedWorkspace, duration: DurationMode | boolean = "standard"): TrackRecord {
+  const mode: DurationMode = typeof duration === "string" ? duration : duration ? "masked" : "standard";
   // Per project and class: completion days (ascending) and cycle times, for "finished in [day - 180, day)".
   const byProject = new Map<string, Map<string, { cd: number[]; ct: number[] }>>();
   const done: { cd: DayNum; p: Project; t: TaskInput; cls: string }[] = [];
   for (const p of all) {
-    const units = effortUnits({ tasks: [...p.tasks] }).units_cu;
+    const units = unitsOf(p);
     const m = new Map<string, { cd: number[]; ct: number[]; pairs: [number, number][] }>();
     for (const t of p.items) {
       if (t.status !== "done" || !t.started_date || !t.completed_date) continue;
@@ -351,7 +383,7 @@ export function trackRecord(all: readonly Project[], ws: LearnedWorkspace): Trac
     }
     const y = Math.max(1, p.cal.index(s, cd));
     const e50 = quantileType1(sample.sort((a, b) => a - b), P50);
-    const l50 = durationQuantiles(durationFeatures(p, ws, t)).p50;
+    const l50 = durationAnswer(p, ws, t, mode).p50;
     n++;
     el += Math.abs(l50 - y);
     ee += Math.abs(e50 - y);
@@ -363,34 +395,41 @@ export function trackRecord(all: readonly Project[], ws: LearnedWorkspace): Trac
 export function ageingWip(inp: TaskRiskInput): AgeingResult {
   const { target: pr, all } = parseProjects(inp);
   const cache = new Map<string, Map<string, ClassSample>>();
-  const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
+  const units = unitsOf(pr);
   const useModel = pr.settings.mc.correction === "learned";
   const ws = useModel ? new LearnedWorkspace(all) : null;
-  const record = useModel ? trackRecord(all, ws as LearnedWorkspace) : null;
+  const mode = pr.settings.mc.duration_model;
+  const record = useModel ? trackRecord(all, ws as LearnedWorkspace, mode) : null;
   const own = record !== null && record.switched;
+  const pools = new Map<string, ReturnType<typeof pool>>();
+  const typical = new Map<string, { p50: number; p85: number }>();
   const rows: AgeingRow[] = [];
   for (const t of [...pr.items].sort((a, b) => cmpStr(a.id, b.id))) {
     if (t.status === "done" || !t.started_date) continue;
     const cls = sizeClass(units[t.id] as number);
     const age = pr.cal.index(dayNum(t.started_date), pr.asOf);
-    const { source, sample } = own || !useModel ? pool(pr, all, cls, AGEING_MIN_COMPLETED, cache) : { source: null, sample: null };
+    const { source, sample } = own || !useModel ? once(pools, cls, () => pool(pr, all, cls, AGEING_MIN_COMPLETED, cache)) : { source: null, sample: null };
     if (useModel && sample === null) {
       // 27.2: the learned duration model replaces the size-class sample (unless the workspace's track record says
       // otherwise, 27.2.4).
-      const { p50, p85 } = durationQuantiles(durationFeatures(pr, ws as LearnedWorkspace, t));
+      const { p50, p85, note } = durationAnswer(pr, ws as LearnedWorkspace, t, mode);
       const band = age > p85 ? "above_p85" : age > p50 ? "p50_to_p85" : "below_p50";
-      rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source: "learned", p50_days: p50, p85_days: p85, band, ageing: band === "above_p85" });
+      rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source: "learned", p50_days: p50, p85_days: p85, band, ageing: band === "above_p85", ...(note ? { inputs: note } : {}) });
       continue;
     }
+    // 27.2.5: a task that carries ai_inputs always says what became of them.
+    const raw = t.ai_inputs ?? null;
+    const extra = raw === null ? {} : { inputs: aiNote(raw, null, own ? "own_history_used" : "learned_off") };
     if (sample === null) {
-      rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source: null, p50_days: null, p85_days: null, band: null, ageing: false });
+      rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source: null, p50_days: null, p85_days: null, band: null, ageing: false, ...extra });
       continue;
     }
-    const cts = [...sample.done].sort((a, b) => a - b);
-    const p50 = quantileType1(cts, P50);
-    const p85 = quantileType1(cts, P85);
+    const { p50, p85 } = once(typical, cls, () => {
+      const cts = [...sample.done].sort((a, b) => a - b);
+      return { p50: quantileType1(cts, P50), p85: quantileType1(cts, P85) };
+    });
     const band = age > p85 ? "above_p85" : age > p50 ? "p50_to_p85" : "below_p50";
-    rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source, p50_days: p50, p85_days: p85, band, ageing: band === "above_p85" });
+    rows.push({ task_id: t.id, status: t.status, size_class: cls, age_days: age, source, p50_days: p50, p85_days: p85, band, ageing: band === "above_p85", ...extra });
   }
   let ageing = 0;
   for (const r of rows) if (r.ageing) ageing++;
@@ -461,7 +500,7 @@ export function stragglerSeed(projectId: string, asOfIso: string): string {
  * completion of its class sets no bound (no draw). Duration = max(throughput day, slowest remaining); beyond-horizon runs stay beyond. Modifies `durs`.
  */
 export function stragglerBound(pr: Project, milestoneIds: readonly string[], durs: Int32Array[], runs: number): void {
-  const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
+  const units = unitsOf(pr);
   const samples = classSamples(pr);
   const items = [...pr.items].sort((a, b) => cmpStr(a.id, b.id));
   const perMs: { age: number; longer: number[] }[][] = milestoneIds.map((mid) => {
@@ -513,7 +552,11 @@ export interface MilestoneForecastRow {
   position: number;
   remaining_c: number;
   cumulative_c: number;
-  status: "forecast" | "no_open_work";
+  /** No dates (28.3): "not_started" when nothing in it has started, else "no_forecast"; `reason` says why. */
+  status: "forecast" | "no_open_work" | "not_started" | "no_forecast";
+  reason: NoFinishReason | null;
+  /** 28.3: the trained model behind the dates; null without dates, and with prediction "classic" (19.3). */
+  model: FinishCurve["model"] | null;
   unfinished_runs: number | null;
   p50_days: number | null;
   p50_date: string | null;
@@ -575,7 +618,20 @@ export function milestoneForecast(inp: ProjectInput): MilestoneForecastResult {
   let doneItems = 0;
   for (const t of pr.items) if (t.status === "done") doneItems++;
   const el = mcEligibility(pr, h, doneItems);
-  if (!el.ok) return { ...base, available: false, reason: el.reason, milestones: [] };
+  // 28.3: each milestone's own items through the trained finish models, and nothing else.
+  const curves = new Map<string, FinishCurve>();
+  const why = new Map<string, NoFinishReason>();
+  const ml = pr.settings.mc.prediction === "ml";
+  if (ml) {
+    const own = new Map<string, TaskInput[]>(pr.milestones.map((m) => [m.id, []]));
+    for (const t of pr.items) if (t.milestone_id) own.get(t.milestone_id)?.push(t);
+    for (const [id, items] of own) {
+      const c = finishCurve(pr, items);
+      if ("reason" in c) why.set(id, c.reason);
+      else curves.set(id, c);
+    }
+  }
+  if (!ml && !el.ok) return { ...base, available: false, reason: el.reason, milestones: [] };
   const s = pr.settings.mc;
   const mf = inp.settings?.mc?.milestone_factor;
   const factor = mf === undefined || mf === null ? MILESTONE_FACTOR : Rational.from(mf);
@@ -597,18 +653,19 @@ export function milestoneForecast(inp: ProjectInput): MilestoneForecastResult {
     else unassigned += pts;
   }
   const thresholds: number[] = [];
+  const simulated = !ml && ordered.some((m) => (rem.get(m.id) as number) > 0);
   const which = new Map<number, number>();
   let cum = 0;
   ordered.forEach((m, i) => {
     const r = rem.get(m.id) as number;
     cum += r;
-    if (r > 0) {
+    if (r > 0 && simulated) {
       which.set(i, thresholds.length);
       thresholds.push(cum);
     }
   });
   const seed = mcSeed(pr.id, pr.asOfIso);
-  const sim = simulateMilestones({
+  const sim = !simulated ? { milestones: [] } : simulateMilestones({
     remainingC: total,
     doneC: h.doneC,
     addedRecentC: useScope ? recent : null,
@@ -641,6 +698,8 @@ export function milestoneForecast(inp: ProjectInput): MilestoneForecastResult {
       rows.push({
         ...row,
         status: "no_open_work",
+        reason: null,
+        model: null,
         unfinished_runs: null,
         p50_days: null,
         p50_date: null,
@@ -651,6 +710,29 @@ export function milestoneForecast(inp: ProjectInput): MilestoneForecastResult {
         p85_days_raw: null,
         target_days: null,
         p85_after_due: null,
+      });
+      return;
+    }
+    const curve = curves.get(m.id);
+    const blank = { p50_days: null, p50_date: null, p85_days: null, p85_date: null, p95_days: null, p95_date: null, p85_days_raw: null };
+    if (curve !== undefined || !which.has(i)) {
+      const at = (p: number): number | null => {
+        const k = curve === undefined ? INF : curveDays(curveAt(curve, p));
+        return k > s.horizon ? null : k;
+      };
+      const on = (k: number | null): string | null => (k === null ? null : isoDate(pr.cal.add(pr.asOf, k)));
+      const [a, b, c] = [at(0.5), at(0.85), at(0.95)];
+      const kt = due === null ? null : pr.cal.between(pr.asOf, due);
+      rows.push({
+        ...row,
+        ...blank,
+        ...(curve === undefined ? {} : { p50_days: a, p50_date: on(a), p85_days: b, p85_date: on(b), p95_days: c, p95_date: on(c) }),
+        status: curve !== undefined ? "forecast" : why.get(m.id) === "nothing_started" ? "not_started" : "no_forecast",
+        reason: why.get(m.id) ?? null,
+        model: curve?.model ?? null,
+        unfinished_runs: null,
+        target_days: kt,
+        p85_after_due: curve === undefined || kt === null ? null : b === null || b > kt,
       });
       return;
     }
@@ -678,6 +760,8 @@ export function milestoneForecast(inp: ProjectInput): MilestoneForecastResult {
     rows.push({
       ...row,
       status: "forecast",
+      reason: null,
+      model: null,
       unfinished_runs: unfinished,
       p50_days: p50,
       p50_date: dateOf(p50),

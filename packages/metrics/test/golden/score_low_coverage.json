@@ -1,0 +1,109 @@
+{
+  "category": "score",
+  "description": "No tasks and no collaboration source: every component null, score null, coverage 0, confidence low.",
+  "expected": {
+    "components": {
+      "collaboration": null,
+      "delivery": null,
+      "estimate_accuracy": null,
+      "quality": null,
+      "reliability": null
+    },
+    "components_display": {
+      "collaboration": null,
+      "delivery": null,
+      "estimate_accuracy": null,
+      "quality": null,
+      "reliability": null
+    },
+    "confidence": "low",
+    "counts_through": "2026-03-31",
+    "coverage": {
+      "missing": [
+        {
+          "component": "delivery",
+          "reason": "no_assigned_work"
+        },
+        {
+          "component": "reliability",
+          "reason": "no_due_work"
+        },
+        {
+          "component": "estimate_accuracy",
+          "reason": "no_typical_cycle"
+        },
+        {
+          "component": "quality",
+          "reason": "nothing_delivered"
+        },
+        {
+          "component": "collaboration",
+          "reason": "no_collaboration_source"
+        }
+      ],
+      "weight_share": "0/1"
+    },
+    "headline": "no_tasks",
+    "in_flight": [],
+    "late": [],
+    "period_elapsed": "1/1",
+    "period_state": "closed",
+    "person_id": "u1",
+    "schema": "reckon.score_result.v1",
+    "score": null,
+    "score_display": null,
+    "tasks": [],
+    "tasks_counted": 0,
+    "typical_cycle_days": {},
+    "units": {
+      "assigned_cu": 0,
+      "delivered_cu": 0,
+      "due_cu": 0,
+      "in_flight_cu": 0,
+      "never_reopened_cu": 0,
+      "on_time_cu": 0
+    },
+    "waiting_24h": [],
+    "weights": {
+      "collaboration": 10,
+      "delivery": 40,
+      "estimate_accuracy": 10,
+      "quality": 15,
+      "reliability": 25
+    }
+  },
+  "fn": "scorePerson",
+  "id": "score_low_coverage",
+  "input": {
+    "as_of": "2026-03-31",
+    "as_of_at": "2026-03-31T09:00:00Z",
+    "calendar": {
+      "holidays": [
+        "2026-01-26",
+        "2026-03-04"
+      ],
+      "working_weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "period": {
+      "end": "2026-03-31",
+      "start": "2026-03-01"
+    },
+    "person_id": "u1",
+    "projects": [
+      {
+        "events": [],
+        "id": "p1",
+        "owner_id": "u3",
+        "tasks": []
+      }
+    ],
+    "schema": "reckon.score.v1"
+  },
+  "spec_version": "2.1.0"
+}

@@ -15,6 +15,8 @@ All evaluation data is synthetic and labelled as such (`eval/`). No real custome
 | Duplicate tasks | TF-IDF words + char trigrams, threshold 0.25 | Jaccard | CV F1 81.6% (Jaccard 71.4%) | none |
 | Task difficulty rubric, no API key | Keyword and estimate rules | median label per factor | Held-out mean exact 50.0% (baseline 43.8%), within-1 91.7% (91.7%) | 16 tasks, scored once |
 | Task difficulty rubric, with API key | Claude `claude-sonnet-5-5` | rule path | **Not evaluated: no `ANTHROPIC_API_KEY`** | not evaluated |
+| Issue type at task start, no API key | none (type left out) | most common type | Title rules rejected: right on 32.4% of the titles they answered vs 44.8% (real Jira) | 39,999 tasks, scored once |
+| Issue type at task start, with API key | Claude (same model as the difficulty step) | most common type | **Not evaluated: no `ANTHROPIC_API_KEY`** | not evaluated |
 | Throughput drop signal | PELT, Poisson cost, penalty 2·ln n | "last 10 days < 70% of prior 30" | False alarms 2.0–6.0% vs 3.5–34.5% | simulation only |
 
 Re-run 2026-12-11 after the PRD import flow (ticket A2) was wired up: every number above is unchanged. A2 did not touch the rule parser, the verifier, the planner prompt or any threshold; it uses them as shipped (`traceToSections` at 0.16 to link the person's own tasks to sections, `similarTasks` at 0.25 to flag duplicates, confidence below 0.6 flagged). The held-out document was not looked at again, so it is still clean.
@@ -217,6 +219,44 @@ Dev (n=48, optimistic): rule mean exact 81.6%, within-1 96.2%, MAE 0.22, ai_leve
 - Keyword rules miss synonyms and are easy to game by writing "legal", "payments" or "production" into a title. Gaming only moves a suggestion, which a lead must confirm.
 - A prompt-injected task text can at worst move Claude's ratings inside the 1-5 range; it cannot change the format (schema-validated) or reach scores without a lead.
 - The anchors are provisional until MATH_SPEC §25; if §25 changes an anchor, labels and prompt must be updated and both paths re-measured.
+
+## 7. Issue type at task start (MATH_SPEC 27.2.5)
+
+**Purpose.** One input of the 46-variable duration model. Since spec 2.0.0 that model answers at half weight for tasks with stored start-day inputs (MATH_SPEC 27.2.6), so a type read here can move that task's typical times and its due-date chance. Reading is off until the workspace turns it on.
+
+**Method** (`apps/web/src/server/ai/start-inputs.ts`). When a task starts, its title, description and source fields are captured. Claude answers bug, story, improvement, task, epic, other or unclear; "unclear" leaves the type out. Same model, structured output, Zod check and refusal fallback as section 6, effort `low`, at most 1,500 output tokens. Every other field is mapped by code. Without a key, with the workspace switch off at the start or at the reading, or on any failure, no type is supplied. A task held back by a limit waits for the next run, at most 7 days; a sent task is never sent again, also after a timeout.
+
+**What is sent.** Nothing unless the workspace has turned it on (Settings, Privacy; off by default). Then: title (300 characters), description (2,000) and category name of a top-level task, once, after it starts. No names, comments, project name, dates or ids are added, but the text can contain anything its author typed. The switch does not cover the difficulty step, which sends the title, up to 4,000 characters of description, the category and the project name when a task is created.
+
+**Cost.** About $0.002 to $0.003 per task: 1,100 to 3,100 characters at 4 per token, an assumed 300 tokens for the schema and 100 for the answer, at list price. Not measured. Reserved worst case $0.035 to $0.038 per task; caps $0.25 per run and 200 tasks per workspace per day, so at most $7.60 per workspace per day in the worst case and about $0.60 at the expected price.
+
+**Title rules, measured on real data** (`ml/r7/59_issue_type_rules.py`; Public Jira Dataset, 39,999 random training tasks, "New Feature" counted as story): they answer 57% of titles and are right on 32.4% of those; always saying "bug" is right on 44.8%. The bar written beforehand was 5 points above that, so they are not used. When they say "bug" they are right 77.7% of the time (52% of tasks are bugs); that was seen after scoring and is not acted on. Limits: titles are the last version, not the start-day one; the filed type is a team's habit; Jira is mostly software work.
+
+**Claude: not evaluated.** `eval/issue-type/run.ts` scores it on `tasks.json` (48 synthetic tasks, one labeller) or on your own set of the same shape (`--file data/...`). On the synthetic set the rules score 20.8% and always answering "task" 27.1%. Run it before trusting the type, ideally on real tasks labelled by a second person.
+
+**Limits.** A task text can at worst steer the answer to another of the seven words. The blend it feeds tied with the 18-input model on real Jira tasks and missed its pre-registered rule (`ml/r7/REPORT.md` section 12), so do not expect AI inputs to make forecasts more accurate.
+
+## 8. Trained forecasts (spec 2.1.0)
+
+Not generative AI: fixed coefficients fitted on the Public Jira Dataset v7 (CC BY 4.0) and shipped with the engine. On by default; Settings, Predictions
+goes back to the previous method. REAL labels, workspaces or years not in the fit, but **not fresh data** (earlier rounds had seen the windows).
+
+| Prediction | Before | Now | Error before → now | P85 coverage | n |
+|---|---|---|---|---|---|
+| Task duration, ageing | trained, 18 inputs | same | 16.26 days (MAE), unchanged | 0.842 / 0.808 | 1,585 tasks |
+| The same with AI inputs | 18 inputs, AI ignored | 50/50 blend | 16.26 → 16.29 (tie, rule missed) | 0.869 / 0.804 | 1,585 tasks |
+| Chance within 5 or 20 working days (used for due dates; never tested on real ones, too few) | Kaplan-Meier | residual model | 0.1384 → 0.1260 (Brier) | calibrated by decile, slightly high above 40% | 16,600 rows |
+| Finish date, every stage, milestones | simulation × 9/8, one-date pace | one model for every stage (2.1.0) | 12.9 (constant) → 10.7 (loss) | 0.460 → 0.854 [0.822, 0.884] | 8,423 forecasts, 2,151 releases, 427 workspaces |
+| Finish date, too few finish days | nothing | counts and age, "rough estimate" | 12.9 (constant) → 12.1 | 0.818 [0.760, 0.865] | the same |
+| Finish date, quiet for 60 days; counts only and older than a year | – | **no date: both failed** | no better than a constant | 0.523; 0.635 | 987; 6,089 |
+| Critical path lengths | size-class median | duration model | not testable on Jira | – | – |
+
+**Worse, or not better.** The masked model alone with the engine's inputs: 17.08 against 16.26. A learned per-team correction: 0.67 against 0.51 days for the
+team's own history on 88 real Notion tasks, so own history still replaces the model where it is clearly closer (27.2.4).
+**Corrected 26 Dec.** The finish figures of 2.0.0 (P85 0.914, 0.868, 0.880) counted only releases that finished and are withdrawn. Tested on ordinary calendar days with
+unfinished releases, those models held in 0.69 and 0.60. The table shows the refit (`ml/r7/REPORT.md` section 13, MATH_SPEC 28.2).
+**Limits.** Jira software teams; 2021 was scored twice in this round and seen before. The P85 date is often years away, because many releases grow or never end. With nothing finished
+yet the model is hardly better than a constant. An untouched day moved P50 by more than the 3 days allowed on 2.9% of days (at most 7). Nothing beyond P85 is tested.
 
 ## Configuration
 

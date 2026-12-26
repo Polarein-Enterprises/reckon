@@ -1,0 +1,96 @@
+{
+ "features": [
+  "log_points",
+  "has_points",
+  "prio",
+  "n_labels",
+  "n_components",
+  "log_est_h",
+  "has_est",
+  "n_deps",
+  "blocked",
+  "type_bug",
+  "type_story",
+  "type_task",
+  "type_improvement",
+  "type_feature",
+  "type_epic",
+  "type_other",
+  "title_len",
+  "log_desc_len",
+  "has_acceptance",
+  "n_comments_t0",
+  "log_wip",
+  "person_pace",
+  "person_n",
+  "team_pace",
+  "has_reviewer",
+  "assignee_is_reporter",
+  "log_wait",
+  "log_assign_lag",
+  "has_due",
+  "due_slack",
+  "thr_regime",
+  "scope_week",
+  "log_open",
+  "log_age",
+  "dow",
+  "person_type_pace",
+  "team_type_pace",
+  "team_prio_pace",
+  "person_recent_pace",
+  "person_tenure",
+  "person_idle",
+  "team_people",
+  "ws_wip",
+  "has_fixversion",
+  "month_sin",
+  "month_cos"
+ ],
+ "buckets": [
+  [
+   30,
+   99
+  ],
+  [
+   15,
+   29
+  ],
+  [
+   8,
+   14
+  ],
+  [
+   0,
+   7
+  ]
+ ],
+ "shifts": {
+  "0": {
+   "0.1": -1.433473601702104,
+   "0.5": -0.10523737888660278,
+   "0.85": 1.0606769431323735,
+   "0.9": 1.3758273014529978
+  },
+  "1": {
+   "0.1": -1.466949100743674,
+   "0.5": -0.08366406304244922,
+   "0.85": 1.214675152551092,
+   "0.9": 1.5295616277820274
+  },
+  "2": {
+   "0.1": -1.6463235562433631,
+   "0.5": -0.22758377854015444,
+   "0.85": 1.4364906517274747,
+   "0.9": 1.816936568740312
+  },
+  "3": {
+   "0.1": -1.746213254316383,
+   "0.5": -0.16124239655426842,
+   "0.85": 1.6567809840692724,
+   "0.9": 1.9122866193497239
+  }
+ },
+ "label": "working days in [start, finish], Mon-Fri, same day = 1",
+ "fit_until": "2021-01-01"
+}

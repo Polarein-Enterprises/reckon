@@ -1,0 +1,83 @@
+/** The hover text of the badge. One place, so every host says the same. */
+export const RECKON_ABOUT = "Reckon is in use on this page. It reads the task table and works out progress, the likely finish date, risks and workload.";
+
+/** Every word the renderer itself writes, so a host can pass its own language. Holes are {name}. */
+export const RECKON_LABELS = {
+  table: "Table",
+  chart: "Chart",
+  showAsTable: "Show {title} as a table",
+  showAsChart: "Show {title} as a chart",
+  showAll: "Show all {count}",
+  showFewer: "Show fewer",
+  date: "Date",
+  item: "Item",
+  note: "Note",
+  chances: "Chances in 20",
+  byThen: "Chances in 20 by then",
+  moveHint: "Use the left and right arrow keys to read the values.",
+  noValue: "no value",
+  open: "Open {name}",
+  good: "Good",
+  warning: "Needs attention",
+  bad: "At risk",
+  chooseColumn: "Choose a column",
+  gaps: "Missing or unclear in this table",
+  gapEffect: "Possible issue",
+  gapFix: "Fix",
+  andMore: "and {count} more",
+  reckon: "Reckon",
+  about: RECKON_ABOUT,
+  showReport: "Show the report",
+  readAs: "Read from",
+  noColumn: "None",
+  automatic: "{name}",
+  notFound: "Not found",
+  automaticNone: "Find it automatically",
+  why: "Why?",
+  statuses: "Statuses",
+  fields: "Columns",
+  reset: "Undo all changes",
+  loading: "Working out the report",
+  error: "The report could not be worked out.",
+  noAccess: "You do not have access to this table.",
+  notTaskSheet: "This table does not look like a task sheet.",
+  empty: "No tasks yet.",
+  retry: "Try again",
+  chooseColumns: "Choose the columns",
+  "confidence.certain": "Certain",
+  "confidence.likely": "Likely",
+  "confidence.guess": "A guess",
+  "confidence.set_by_person": "Set by a person",
+  "confidence.none": "Not found",
+  "field.title": "Task name",
+  "field.status": "Status",
+  "field.start": "Start date",
+  "field.due": "Due date",
+  "field.completed": "Finished on",
+  "field.assignee": "Assignee",
+  "field.points": "Points",
+  "field.size": "Size",
+  "field.estimate_hours": "Estimate",
+  "field.milestone": "Milestone",
+  "field.priority": "Priority",
+  "field.category": "Category",
+  "field.parent": "Parent task",
+  "field.blocked_by": "Blocked by",
+  "field.blocked_reason": "Blocked reason",
+  "field.created": "Created",
+  "meaning.todo": "To do",
+  "meaning.in_progress": "In progress",
+  "meaning.blocked": "Blocked",
+  "meaning.in_review": "In review",
+  "meaning.done": "Done",
+  "meaning.cancelled": "Cancelled",
+} satisfies Record<string, string>;
+
+export type LabelKey = keyof typeof RECKON_LABELS;
+export type Labels = Partial<Record<LabelKey, string>>;
+export type Say = (key: LabelKey, values?: Record<string, string | number>) => string;
+
+export const sayWith =
+  (labels: Labels = {}): Say =>
+  (key, values = {}) =>
+    (labels[key] ?? RECKON_LABELS[key]).replace(/\{(\w+)\}/g, (hole, k: string) => (k in values ? String(values[k]) : hole));

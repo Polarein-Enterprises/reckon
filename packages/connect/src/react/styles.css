@@ -1,0 +1,774 @@
+/*
+ * The report's look. A host sets --reckon-* variables on an element around it (or on :root) and everything follows. What
+ * it leaves out has the default here, light or dark by the CSS `color-scheme` in force where the report stands.
+ */
+.rk,
+.rk-badge {
+  --_surface: var(--reckon-surface, light-dark(#fff, #191919));
+  --_overlay: var(--reckon-overlay, light-dark(#fff, #252525));
+  --_ink: var(--reckon-ink, light-dark(#191919, #efefef));
+  --_ink-2: var(--reckon-ink-2, light-dark(#666, #a3a3a3));
+  --_ink-3: var(--reckon-ink-3, light-dark(#808080, #8c8c8c));
+  --_line: var(--reckon-line, light-dark(#e6e6e6, #333));
+  --_line-strong: var(--reckon-line-strong, light-dark(#c4c4c4, #505050));
+  --_hover: var(--reckon-hover, light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08)));
+  --_accent: var(--reckon-accent, light-dark(#257de0, #338ced));
+  --_forecast: var(--reckon-forecast, var(--_ink-2));
+  --_good: var(--reckon-good, light-dark(#00845e, #2fc497));
+  --_warning: var(--reckon-warning, light-dark(#b86e00, #e0a030));
+  --_bad: var(--reckon-bad, light-dark(#d6453d, #ff6b62));
+  --_radius: var(--reckon-radius, 8px);
+  color: var(--_ink);
+  font-family: var(--reckon-font, inherit);
+}
+.rk {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: start;
+  transition: opacity 0.15s;
+}
+.rk[aria-busy="true"] {
+  opacity: 0.6;
+}
+.rk :where(p, dl, dt, dd, ul, li, figure, figcaption, h2, h3, h4) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rk strong {
+  font-weight: 600;
+}
+.rk button,
+.rk-badge button {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rk :is(button, select, summary, [tabindex="0"]):focus-visible,
+.rk-badge button:focus-visible {
+  outline: 2px solid var(--_accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.rk-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.rk-soft {
+  color: var(--_ink-2);
+}
+.rk-summary {
+  display: flex;
+  gap: 8px;
+  max-width: 72ch;
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+.rk-summary .rk-sign {
+  margin-top: 5px;
+}
+
+/* Sections */
+.rk-section > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 28px;
+  list-style: none;
+  cursor: pointer;
+}
+.rk-section > summary::-webkit-details-marker {
+  display: none;
+}
+.rk .rk-h {
+  color: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.rk-chevron {
+  flex: none;
+  color: var(--_ink-3);
+}
+.rk-section[open] > summary .rk-chevron {
+  transform: rotate(90deg);
+}
+.rk-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 10px;
+}
+.rk-sign {
+  flex: none;
+}
+.rk-sign path {
+  stroke: currentColor;
+}
+.rk-tone-good {
+  color: var(--_good);
+}
+.rk-tone-warning {
+  color: var(--_warning);
+}
+.rk-tone-bad {
+  color: var(--_bad);
+}
+
+/* Figures */
+.rk-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px 24px;
+}
+.rk-stat dt {
+  color: var(--_ink-2);
+  font-size: 13px;
+}
+.rk-stat .rk-stat-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.rk-stat-value > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rk-stat-note {
+  color: var(--_ink-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+.rk .rk-tip {
+  text-align: start;
+  text-decoration: underline dotted var(--_ink-3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.rk-pop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 8px 10px;
+  border: 1px solid var(--_line);
+  border-radius: var(--_radius);
+  background: var(--_overlay);
+  color: var(--_ink);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.16);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.rk-badge .rk-pop-go {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* Charts */
+.rk-figure {
+  min-width: 0;
+}
+.rk-cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.rk-cap-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+.rk .rk-quiet {
+  flex: none;
+  margin: 0 -6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--_ink-2);
+  font-size: 13px;
+}
+.rk .rk-cap > .rk-quiet {
+  margin-inline-start: auto;
+}
+.rk .rk-quiet:hover {
+  background: var(--_hover);
+  color: var(--_ink);
+}
+.rk .rk-more {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+.rk .rk-link {
+  text-align: start;
+}
+.rk .rk-link:hover,
+.rk .rk-underlined {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.rk-plot {
+  position: relative;
+  touch-action: pan-y;
+}
+.rk-plot svg {
+  display: block;
+  overflow: visible;
+}
+.rk-grid {
+  stroke: var(--_line);
+}
+.rk-axis,
+.rk-cross {
+  stroke: var(--_line-strong);
+}
+.rk-tick {
+  fill: var(--_ink-2);
+  font-size: 12px;
+}
+.rk-halo {
+  paint-order: stroke;
+  stroke: var(--_surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.rk-marker {
+  stroke: var(--_ink-3);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.rk-marker:is(.rk-tone-good, .rk-tone-warning, .rk-tone-bad) {
+  stroke: currentColor;
+}
+.rk-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.rk-line-actual {
+  stroke: var(--_accent);
+}
+.rk-line-scope {
+  stroke: var(--_ink-2);
+  stroke-width: 1.5;
+}
+.rk-line-plan {
+  stroke: var(--_ink-3);
+  stroke-dasharray: 1 5;
+}
+.rk-line-forecast {
+  stroke: var(--_forecast);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.rk-second {
+  opacity: 0.6;
+}
+.rk-line.rk-second {
+  stroke-dasharray: 2 5;
+}
+.rk-key.rk-second {
+  border-top-style: dotted;
+}
+.rk-band {
+  fill: var(--_forecast);
+  opacity: 0.14;
+}
+.rk-end {
+  fill: var(--_ink-2);
+  stroke: var(--_surface);
+  stroke-width: 2;
+}
+.rk-end-actual {
+  fill: var(--_accent);
+}
+.rk-end-forecast {
+  fill: var(--_surface);
+  stroke: var(--_forecast);
+  stroke-width: 1.5;
+}
+.rk-dot {
+  fill: var(--_accent);
+}
+.rk-dot-later {
+  opacity: 0.3;
+}
+.rk-readout {
+  position: absolute;
+  top: 6px;
+  z-index: 1;
+  max-width: 60%;
+  padding: 6px 10px;
+  border: 1px solid var(--_line);
+  border-radius: var(--_radius);
+  background: var(--_overlay);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+  font-size: 13px;
+  line-height: 18px;
+  pointer-events: none;
+}
+.rk-readout-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rk .rk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  color: var(--_ink-2);
+  font-size: 13px;
+}
+.rk-legend > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rk-legend strong {
+  color: var(--_ink);
+}
+.rk-unit {
+  margin-bottom: 4px;
+  color: var(--_ink-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+.rk-key {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 0;
+  border-top: 2px solid var(--_ink-2);
+}
+.rk-key-actual {
+  border-color: var(--_accent);
+}
+.rk-key-plan {
+  border-top-style: dotted;
+  border-color: var(--_ink-3);
+}
+.rk-key-forecast {
+  border-top-style: dashed;
+  border-color: var(--_forecast);
+}
+.rk-key-band {
+  height: 12px;
+  border: 0;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--_forecast) 22%, transparent);
+}
+.rk-key-mark {
+  width: 0;
+  height: 12px;
+  border: 0;
+  border-inline-start: 1.5px dashed var(--_ink-2);
+}
+.rk-key-square {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 3px;
+}
+/* One grid for all rows, so every bar is drawn on a track of the same width: they share one scale. */
+.rk .rk-bars {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) fit-content(40%);
+  column-gap: 12px;
+  margin: 0 -6px;
+}
+.rk .rk-bar {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.rk-bar:hover {
+  background: var(--_hover);
+}
+.rk-bar-name {
+  display: flex;
+  min-width: 0;
+}
+.rk-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rk-bar-track {
+  position: relative;
+  height: 14px;
+}
+.rk-bar-fill {
+  position: absolute;
+  inset-block: 0;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+}
+.rk-bar-back {
+  border-radius: 4px 0 0 4px;
+}
+.rk-bar-mark {
+  position: absolute;
+  inset-block: -5px;
+  border-inline-start: 1.5px dashed var(--_ink);
+}
+.rk-bar-value {
+  overflow-wrap: anywhere;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.rk-bar-note {
+  grid-column: 2 / -1;
+  color: var(--_ink-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+.rk-fill-neutral {
+  background: var(--_accent);
+}
+.rk-fill-part {
+  background: var(--_ink-3);
+}
+.rk-fill-good {
+  background: var(--_good);
+}
+.rk-fill-warning {
+  background: var(--_warning);
+}
+.rk-fill-bad {
+  background: var(--_bad);
+}
+.rk-progress {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--_hover);
+  overflow: hidden;
+}
+.rk-progress > span {
+  min-width: 3px;
+}
+
+/* Tables */
+.rk-scroll {
+  position: relative; /* holds what is hidden for the eye only, which would else widen the page */
+  overflow-x: auto;
+}
+.rk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+}
+.rk-table caption {
+  padding: 20px 0 4px;
+  text-align: start;
+  font-weight: 600;
+}
+.rk-table :is(th, td) {
+  padding: 6px 16px 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--_line);
+  background: none;
+  text-align: start;
+  vertical-align: top;
+  font-weight: 400;
+}
+.rk-table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+.rk-table thead th {
+  color: var(--_ink-2);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.rk-table .rk-right {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.rk-cell {
+  display: inline-flex;
+  gap: 6px;
+  min-width: 0;
+}
+.rk-cell .rk-sign {
+  margin-top: 3px;
+}
+.rk-table .rk-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.rk-table td:first-child .rk-name {
+  display: inline-block;
+  min-width: 9rem;
+}
+.rk-note {
+  display: flex;
+  gap: 8px;
+  max-width: 72ch;
+}
+.rk-note .rk-sign {
+  margin-top: 3px;
+}
+.rk-gaps {
+  display: flex;
+  flex-direction: column;
+  color: var(--_ink);
+}
+.rk-gaps li {
+  padding: 12px 0;
+  border-top: 1px solid var(--_line);
+}
+.rk-gaps li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.rk-gaps p {
+  margin: 0 0 2px;
+}
+.rk-gap-what {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.rk-gap-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+.rk-gaps .rk-link {
+  color: var(--_ink);
+}
+.rk-columns {
+  container-type: normal;
+  gap: 0;
+}
+.rk-columns .rk-table {
+  table-layout: fixed;
+}
+.rk-columns .rk-table :is(th, td) {
+  vertical-align: middle;
+}
+.rk-columns .rk-table th[scope="row"] {
+  overflow-wrap: anywhere;
+}
+.rk-columns select {
+  width: 100%;
+  min-height: 28px;
+  padding: 2px 4px;
+  border: 1px solid var(--_line-strong);
+  border-radius: 6px;
+  background: var(--_surface);
+  color: var(--_ink);
+  font: inherit;
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+/* In the report's place */
+.rk-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  color: var(--_ink-2);
+}
+.rk .rk-button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--_line-strong);
+  border-radius: 6px;
+  color: var(--_ink);
+  font-weight: 500;
+}
+.rk .rk-button:hover {
+  background: var(--_hover);
+}
+.rk-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.rk-skeleton > span {
+  height: 20px;
+  border-radius: 6px;
+  background: var(--_hover);
+}
+.rk-skeleton > .rk-skeleton-row {
+  height: 56px;
+}
+.rk-skeleton > .rk-skeleton-chart {
+  height: 200px;
+}
+
+/* The logo in a page's heading: 24 px of room, a larger place to press, and no say in the line's height. */
+.rk-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 1em;
+  vertical-align: middle;
+}
+.rk-badge > button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+.rk-badge > button::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.rk-badge > button:hover {
+  background: var(--_hover);
+}
+
+@container (max-width: 520px) {
+  .rk-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .rk .rk-bars {
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
+  }
+  .rk-scroll .rk-table :is(th, td):first-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .rk-stack :is(tbody, tr, td) {
+    display: block;
+  }
+  .rk-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .rk-stack tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--_line);
+  }
+  .rk-table.rk-stack tr > td {
+    padding: 2px 0;
+    border: 0;
+    text-align: start;
+  }
+  .rk-stack td:not(:first-child) {
+    display: grid;
+    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .rk-stack td:not(:first-child)::before {
+    content: attr(data-label) / "";
+    color: var(--_ink-2);
+  }
+  .rk-stack td {
+    overflow-wrap: anywhere;
+  }
+  .rk-stack td:first-child {
+    font-weight: 500;
+  }
+  .rk-bar-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 10px;
+    margin-bottom: 4px;
+  }
+  .rk-bar-mark {
+    inset-block: -3px;
+  }
+  .rk-bar-note {
+    grid-column: 1 / -1;
+  }
+}
+@media (pointer: coarse) {
+  .rk-badge > button::after {
+    inset: -10px;
+  }
+  .rk-section > summary,
+  .rk .rk-button,
+  .rk-columns select {
+    min-height: 44px;
+  }
+  .rk-columns select {
+    font-size: 16px;
+  }
+  /* The place to press is 44 px high; the words stay where they were. */
+  .rk :is(.rk-quiet, .rk-link, .rk-tip) {
+    position: relative;
+  }
+  .rk :is(.rk-quiet, .rk-link, .rk-tip)::after {
+    content: "";
+    position: absolute;
+    inset: -12px -6px;
+  }
+  .rk .rk-bar {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rk-chevron {
+    transition: transform 0.15s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rk {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .rk-bar-fill,
+  .rk-progress > span,
+  .rk-key-square {
+    forced-color-adjust: none;
+  }
+}
+@media print {
+  .rk .rk-quiet {
+    display: none;
+  }
+}

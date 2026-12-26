@@ -5,7 +5,8 @@
  * over its recent history (`getWorkspacePace` in services/prd-import.ts). Without history the answer
  * is "can't tell", never a guessed pace. Pure, so the client recomputes it as the person edits.
  */
-import { Calendar, dayNum, isoDate, type CalendarInput } from "@reckon/metrics";
+// Runs in the browser too (Review.tsx): the package index would bring the learned model files with it.
+import { Calendar, dayNum, isoDate, type CalendarInput } from "@reckon/metrics/calendar";
 import { points } from "./format";
 
 export type Pace =
