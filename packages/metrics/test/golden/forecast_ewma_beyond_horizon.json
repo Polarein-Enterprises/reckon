@@ -311,7 +311,8 @@
     "settings": {
       "mc": {
         "min_done_items": 100,
-        "min_history_days": 1000
+        "min_history_days": 1000,
+        "prediction": "classic"
       }
     },
     "status_updates": [],
@@ -814,5 +815,5 @@
       }
     ]
   },
-  "spec_version": "1.5.1"
+  "spec_version": "2.2.1"
 }

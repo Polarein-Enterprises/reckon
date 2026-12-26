@@ -1,6 +1,6 @@
 {
   "category": "health",
-  "description": "P85 on or before target: on track.",
+  "description": "P85 on or before target: on track. Correction pinned to the factor (7.6); section 27 covers the learned default.",
   "expected": {
     "as_of": "2026-02-13",
     "cycle_time": {
@@ -51,7 +51,10 @@
       },
       "monte_carlo": {
         "available": true,
+        "beyond_training": false,
         "calibration_factor": "9/8",
+        "correction": "factor",
+        "correction_note": "setting",
         "histogram": [
           [
             4,
@@ -167,9 +170,12 @@
           ]
         ],
         "horizon_days": 2000,
+        "learned_days": null,
+        "model": null,
         "p50_date": "2026-03-05",
         "p50_days": 13,
         "p50_days_raw": 11,
+        "p70_days": null,
         "p85_date": "2026-03-16",
         "p85_days": 20,
         "p85_days_raw": 17,
@@ -186,6 +192,7 @@
         "scope_sampling": false,
         "seed": "p1|2026-02-13|mc",
         "target_days": 29,
+        "undated": null,
         "unfinished_runs": 0,
         "window_days": 29
       },
@@ -377,6 +384,7 @@
     "schema": "reckon.project.v1",
     "settings": {
       "mc": {
+        "correction": "factor",
         "runs": 1000
       }
     },
@@ -944,5 +952,5 @@
       }
     ]
   },
-  "spec_version": "1.5.1"
+  "spec_version": "2.2.1"
 }

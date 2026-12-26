@@ -27,17 +27,14 @@
       },
       "monte_carlo": {
         "available": false,
-        "reason": "not_enough_history"
+        "reason": "too_few_tasks"
       },
-      "primary": "ewma"
+      "primary": "none"
     },
     "health": {
-      "level": "on_track",
-      "overrun_days": -38,
-      "planned_days": 58,
-      "signal": "ewma_vs_target",
-      "stale": true,
-      "target": "2026-03-27"
+      "level": "unknown",
+      "signal": "not_enough_data",
+      "stale": true
     },
     "progress": {
       "bp": 5000,
@@ -192,5 +189,5 @@
       }
     ]
   },
-  "spec_version": "1.5.1"
+  "spec_version": "2.2.1"
 }

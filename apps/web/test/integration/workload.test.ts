@@ -30,7 +30,8 @@ beforeAll(async () => {
     for (const [who, status] of rows) {
       const [t] = await tx
         .insert(s.tasks)
-        .values({ workspaceId: ctx.workspaceId, projectId: project.id, title: `${status}`, status, size: "M" })
+        // Created before NOW: the default is the database's now(), and a task created after NOW is not open as of NOW.
+        .values({ workspaceId: ctx.workspaceId, projectId: project.id, title: `${status}`, status, size: "M", createdAt: new Date("2026-12-01T09:00:00Z") })
         .returning({ id: s.tasks.id });
       await tx.insert(s.taskAssignees).values({ workspaceId: ctx.workspaceId, taskId: t!.id, personId: personOf(who) });
     }

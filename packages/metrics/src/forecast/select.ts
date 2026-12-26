@@ -11,7 +11,8 @@ import { forecastEwma } from "./ewma";
 import { forecastMonteCarlo } from "./montecarlo";
 
 /**
- * All three forecasts plus the primary one: the first available of Monte Carlo, earned-value pace, EWMA.
+ * All three forecasts plus the primary one. With prediction "ml" only 28.2 gives the main date: the others answer another
+ * question. "classic": the first available of Monte Carlo, earned-value pace and EWMA.
  * All items done -> "done"; no work items -> "none".
  */
 export function computeForecast(
@@ -42,7 +43,7 @@ export function computeForecast(
   const mc = forecastMonteCarlo(pr, h, remainingC, doneItems);
   const ev = forecastEvPace(pr, sched);
   const ew = forecastEwma(pr, h, remainingC);
-  const primary = mc.available ? "monte_carlo" : ev.available ? "ev_pace" : ew.available ? "ewma" : "none";
+  const primary = mc.available ? "monte_carlo" : pr.settings.mc.prediction === "ml" ? "none" : ev.available ? "ev_pace" : ew.available ? "ewma" : "none";
   return { primary, monte_carlo: mc, ev_pace: ev, ewma: ew };
 }
 

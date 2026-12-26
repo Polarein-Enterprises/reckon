@@ -54,13 +54,17 @@ The seed prints the demo sign-in address (`demo@reckon.local`). Add it to `ALLOW
 
 Or run everything in containers: `cp .env.example .env`, fill in the secrets, then `docker compose up -d --build` (Postgres, migrations, app and job worker).
 
+### Only the engine, for another app
+
+`pnpm install && pnpm engine` starts Reckon's engine alone at http://127.0.0.1:3300, without a database. Another app sends it a task table and shows the report; see `packages/connect/server/engine.ts` and `connectors/pbs/README.md`.
+
 ### Tests
 
 ```bash
 pnpm --filter @reckon/metrics test        # engine: golden, property, edge cases
 python3 math-ref/run_all.py               # reference self-check + golden regeneration check
 pnpm --filter @reckon/web test            # unit + integration (needs a test database; see vitest.config.ts)
-pnpm --filter @reckon/web e2e             # Playwright, desktop and phone
+SEED_TODAY=2026-12-11 pnpm --filter @reckon/web db:seed && pnpm --filter @reckon/web e2e   # Playwright, desktop and phone
 pnpm --filter @reckon/web exec next typegen && pnpm --filter @reckon/web typecheck
 ```
 

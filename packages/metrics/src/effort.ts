@@ -98,6 +98,20 @@ export function effortUnits(project: EffortProjectInput): EffortUnitsResult {
     catScale.set(c, sc);
     catInfo[c] = { items: n, sized_items: vals.length, scale_c: frac(sc), source: own !== null ? "category" : "project" };
   }
+  // The same few point values repeat: each is converted once per scale.
+  const convert = (sc: Rational) => {
+    const known = new Map<number, { cu: number; over: boolean }>();
+    return (v: number): { cu: number; over: boolean } => {
+      let r = known.get(v);
+      if (!r) {
+        const exact = Rational.of(v).mul(300).div(sc);
+        r = { cu: Math.min(UNIT_CAP_CU, int(exact.roundHalfEven())), over: exact.gt(UNIT_CAP_CU) };
+        known.set(v, r);
+      }
+      return r;
+    };
+  };
+  const byScale = new Map<Rational, ReturnType<typeof convert>>();
   const units: Record<string, number> = {};
   const capped: string[] = [];
   for (const [id, v] of raw) {
@@ -107,14 +121,25 @@ export function effortUnits(project: EffortProjectInput): EffortUnitsResult {
       units[id] = DEFAULT_UNITS_CU;
       continue;
     }
-    const exact = Rational.of(v).mul(300).div(sc);
-    units[id] = Math.min(UNIT_CAP_CU, int(exact.roundHalfEven()));
-    if (exact.gt(UNIT_CAP_CU)) capped.push(id);
+    let of = byScale.get(sc);
+    if (!of) byScale.set(sc, (of = convert(sc)));
+    const { cu, over } = of(v);
+    units[id] = cu;
+    if (over) capped.push(id);
   }
   capped.sort(cmpStr);
   const out: EffortUnitsResult = { basis, scale_c: frac(scale), units_cu: units, capped };
   if (cats.length > 0) out.categories = catInfo;
   return out;
+}
+
+const UNITS = new WeakMap<object, Record<string, number>>();
+
+/** `units_cu` of a parsed project's tasks, worked out once per parsed project. */
+export function unitsOf(pr: { readonly tasks: readonly TaskInput[] }): Record<string, number> {
+  let u = UNITS.get(pr);
+  if (!u) UNITS.set(pr, (u = effortUnits({ tasks: pr.tasks as TaskInput[] }).units_cu));
+  return u;
 }
 
 function sizePoints(s: string): number {

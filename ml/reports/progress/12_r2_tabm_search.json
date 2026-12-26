@@ -1,0 +1,317 @@
+{
+ "stage": "ROUND 2 - TabM search",
+ "percent": 60.0,
+ "rows_used": null,
+ "data_label": "real",
+ "metrics": {
+  "LightGBM quantile (round 1)": {
+   "search best": 1.1821139385176336,
+   "trials": 1,
+   "best epoch/round": 75
+  },
+  "Hier. AFT (survival)": {
+   "search best": 1.1655141334351637,
+   "trials": 10,
+   "best epoch/round": 74
+  },
+  "LightGBM tuned": {
+   "search best": 1.1702073372309534,
+   "trials": 40,
+   "best epoch/round": 1139
+  },
+  "XGBoost tuned": {
+   "search best": 1.1968513544677326,
+   "trials": 40,
+   "best epoch/round": 893
+  },
+  "CatBoost tuned": {
+   "search best": 1.157511161100381,
+   "trials": 25,
+   "best epoch/round": 2093
+  },
+  "XGBoost AFT (survival)": {
+   "search best": 1.107055688662169,
+   "trials": 30,
+   "best epoch/round": 89
+  },
+  "RealMLP": {
+   "search best": 1.1245215591483795,
+   "trials": 10,
+   "best epoch/round": 19
+  }
+ },
+ "baselines": {
+  "Reckon current (median by size)": {
+   "search best": 1.2282148315414143,
+   "trials": 1,
+   "best epoch/round": null
+  },
+  "Ridge": {
+   "search best": 1.1536908546318205,
+   "trials": 12,
+   "best epoch/round": null
+  }
+ },
+ "variables": [
+  {
+   "name": "log_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "prio",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_labels",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_components",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_est_h",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_est",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_deps",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "blocked",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_bug",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_story",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_task",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_improvement",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_feature",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_epic",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_other",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "title_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_desc_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_comments_t0",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wip",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_n",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "team_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_reviewer",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "assignee_is_reporter",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wait",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_due",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "due_slack",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "thr_regime",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "scope_week",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_open",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_age",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "dow",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "year",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  }
+ ],
+ "analysis": [
+  "TabM search, 4 of 6 trials: best 1.133 search logMAE (trial 3: 54 epochs run, best epoch 37, 6 min); trial 2 ran 139 epochs (best 128) before the 25-min cap. Every epoch's train/val loss and learning rate is logged.",
+  "TabM is now the best neural model on the search split (RealMLP 1.125 overall, but TabM is better on unseen workspaces: 1.156 vs 1.166). XGBoost AFT still leads at 1.107.",
+  "F2 re-score with the leak-free team_pace feature is rebuilding origin features (10,000-run MC per origin), running at low priority beside the F1 search.",
+  "Remaining: 2 TabM trials, 5 FT-Transformer trials, then 3-fold grouped CV of all 12 F1 models and the single fresh-holdout pass."
+ ],
+ "next_step": "finish neural searches; F1 CV",
+ "time": "2026-12-22T10:13:44Z"
+}

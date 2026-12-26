@@ -8,10 +8,10 @@ export const METRICS_VERSION = "1.0.0";
  * SPEC_VERSION and every golden file's `spec_version` (golden.test.ts checks the last). It is part of the
  * project-metrics cache key (apps/web metrics-input.ts `inputHash`), so a bump recomputes every cached result.
  */
-export const SPEC_VERSION = "1.5.1";
+export const SPEC_VERSION = "2.2.1";
 
 // Report and page data
-export { analyzeProject, computeProjectMetrics, toSnapshot } from "./analyze";
+export { analyzeProject, computeProjectMetrics, NO_DATE, toSnapshot } from "./analyze";
 export type { ProjectMetrics, ProjectExplain, SnapshotRow } from "./analyze";
 
 // Numbers and display rules (section 1)
@@ -60,7 +60,7 @@ export { computeForecast, calibration, sampleForecasts, workspaceFactor } from "
 export type { CalibrationInput, CalibrationResult, ForecastRecord } from "./forecast/select";
 export { handleWorkerRequest } from "./forecast/worker-handler";
 export type { WorkerRequest, WorkerResponse } from "./forecast/worker-handler";
-export { computeHealth, computeStale, classifyOverrun, classifySpiT, lastActivity } from "./health";
+export { computeHealth, computeStale, classifyChance, classifyOverrun, classifySpiT, lastActivity } from "./health";
 
 // Scoring (sections 10-12)
 export {
@@ -125,6 +125,8 @@ export type {
   PersonThroughputResult,
 } from "./person";
 
+export { predictedDone, type PredictedDone } from "./predicted";
+
 // Task and milestone forecasting (section 19)
 export {
   taskChance,
@@ -143,6 +145,9 @@ export {
   KM_MIN_COMPLETED,
   KM_MIN_LONGER,
   AGEING_MIN_COMPLETED,
+  TRACK_WINDOW,
+  TRACK_MIN,
+  trackRecord,
 } from "./tasks";
 export type {
   TaskRiskInput,
@@ -151,6 +156,7 @@ export type {
   TaskChanceResult,
   AgeingRow,
   AgeingResult,
+  TrackRecord,
   MilestoneForecastRow,
   MilestoneForecastResult,
   PredictabilityResult,
@@ -305,3 +311,22 @@ export type { LoadInput, ProjectLoad, WorkspaceLoad, PersonLoad } from "./load";
 export { replayTasks, projectAsOf, baselineAsOf } from "./replay";
 
 export type * from "./types";
+export {
+  LEARNED_SOURCE,
+  LearnedWorkspace,
+  busdayCount,
+  durationFeatures,
+  durationQuantiles,
+  gbmCentre,
+  finishFeatures,
+  finishQuantiles,
+  itemSimulation,
+  learnedMap,
+  learnedSeed,
+  linearQuantile,
+  wordCount,
+} from "./learned";
+export type { LearnedReason } from "./learned";
+// 27.2.5: only the types. `partialDuration` is not exported: rule P1 of ml/r7/PREREG.md (round 7c) failed.
+export type { AiIgnored, AiIgnoredReason, InputsNote } from "./learned/masked";
+export { addedFinished } from "./learned/stages";

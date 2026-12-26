@@ -1,0 +1,313 @@
+{
+ "stage": "ROUND 2 - search classical done",
+ "percent": 30.0,
+ "rows_used": null,
+ "data_label": "real",
+ "metrics": {
+  "LightGBM quantile (round 1)": {
+   "search best": 1.1821139385176336,
+   "trials": 1,
+   "best epoch/round": 75
+  },
+  "Hier. AFT (survival)": {
+   "search best": 1.1655141334351637,
+   "trials": 10,
+   "best epoch/round": 74
+  },
+  "LightGBM tuned": {
+   "search best": 1.1702073372309534,
+   "trials": 40,
+   "best epoch/round": 1139
+  },
+  "XGBoost tuned": {
+   "search best": 1.1968513544677326,
+   "trials": 40,
+   "best epoch/round": 893
+  },
+  "CatBoost tuned": {
+   "search best": 1.157511161100381,
+   "trials": 25,
+   "best epoch/round": 2093
+  },
+  "XGBoost AFT (survival)": {
+   "search best": 1.107055688662169,
+   "trials": 30,
+   "best epoch/round": 89
+  }
+ },
+ "baselines": {
+  "Reckon current (median by size)": {
+   "search best": 1.2282148315414143,
+   "trials": 1,
+   "best epoch/round": null
+  },
+  "Ridge": {
+   "search best": 1.1536908546318205,
+   "trials": 12,
+   "best epoch/round": null
+  }
+ },
+ "variables": [
+  {
+   "name": "log_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_points",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "prio",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_labels",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_components",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_est_h",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_est",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_deps",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "blocked",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_bug",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_story",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_task",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_improvement",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_feature",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_epic",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "type_other",
+   "group": "task",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "title_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_desc_len",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "n_comments_t0",
+   "group": "text",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wip",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "person_n",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "team_pace",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_reviewer",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "assignee_is_reporter",
+   "group": "people",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_wait",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "has_due",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "due_slack",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "thr_regime",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "scope_week",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_open",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "log_age",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "dow",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  },
+  {
+   "name": "year",
+   "group": "time",
+   "weight": null,
+   "kind": "pending",
+   "source": "real"
+  }
+ ],
+ "analysis": [
+  "Hyper-parameter search finished for 8 classical/survival/GBDT models (Optuna TPE; 1-40 trials each; every trial and its per-round train/val loss is in ml/out/r2/runs.jsonl).",
+  "Search-split leader: XGBoost AFT (survival, uses censored open tasks) at 1.107 logMAE vs ridge 1.154 and Reckon's median-by-size 1.228. CatBoost 1.158, LightGBM 1.170, XGBoost 1.197.",
+  "Finding: 'year' let tree models learn a censoring artefact (recent tasks look short because only short ones had finished by the cut). It is now a searched on/off hyper-parameter; LightGBM, XGBoost and ridge chose to drop it.",
+  "Search numbers come from one split (2017H2) and are noisy (3.4k unseen-workspace rows); model choice will come from the 3 grouped time-series CV folds, not from these.",
+  "Neural searches running now: RealMLP (10 trials), TabM (6), FT-Transformer (5); ceilings 400 epochs, early stopping patience 16 on the inner slice."
+ ],
+ "next_step": "neural searches, then 3-fold grouped CV of every model",
+ "time": "2026-12-22T07:51:51Z"
+}

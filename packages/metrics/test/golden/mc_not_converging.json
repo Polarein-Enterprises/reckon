@@ -36,12 +36,18 @@
       },
       "monte_carlo": {
         "available": true,
+        "beyond_training": false,
         "calibration_factor": "9/8",
+        "correction": "factor",
+        "correction_note": "learned_runs_unfinished",
         "histogram": [],
         "horizon_days": 250,
+        "learned_days": null,
+        "model": null,
         "p50_date": null,
         "p50_days": null,
         "p50_days_raw": null,
+        "p70_days": null,
         "p85_date": null,
         "p85_days": null,
         "p85_days_raw": null,
@@ -58,6 +64,7 @@
         "scope_sampling": true,
         "seed": "p1|2026-02-27|mc",
         "target_days": 19,
+        "undated": null,
         "unfinished_runs": 500,
         "window_days": 39
       },
@@ -526,6 +533,7 @@
     "settings": {
       "mc": {
         "horizon": 250,
+        "prediction": "classic",
         "runs": 500,
         "scope_mode": "recent"
       }
@@ -1750,5 +1758,5 @@
       }
     ]
   },
-  "spec_version": "1.5.1"
+  "spec_version": "2.2.1"
 }

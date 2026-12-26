@@ -57,6 +57,7 @@ One line of reasoning per decision. Newest at the bottom of each section.
 - **Work-mix spread is 1/HHI, not exp(Shannon entropy).** Both are Hill numbers ("effective number of areas"); 1/HHI is rational, so both engines agree exactly, and it matches the effective people of §20.2. Descriptive only, not a score.
 - **Little's law tolerance is [2/3, 3/2] on WIP ÷ (throughput × cycle time)**, a judgement (not fitted on real data) that absorbs window-edge effects and still flags boards with stale cards (4.33 in the golden case). Outside it the board's status data is flagged, never the team.
 - **Percent breakdowns use largest remainder** so they always add to 100.
+- **Learned forecasts replace the fixed rules (MATH_SPEC 1.6.0, section 27; owner, 22 Dec: "whichever is the best, build that only").** Finish date: a linear quantile regression sets the Monte Carlo P50/P85/P95 (P85 held 82% of 2020 releases from unseen Jira projects, the factor 9/8 60%); the factor 9/8 stays only as the fallback for projects with fewer than 5 done, fewer than 3 open or no completion in 60 working days, and the reason is shown. Ageing chart: ridge P50/P85 per task in place of the size-class sample (2020 unseen error 19.9 vs 21.0 working days). Both use only inputs Reckon stores; doubles in a fixed order, results rounded up to whole working days so TS and Python agree exactly. Not shipped: anything trained on TAWOS, Deep-SE or ApacheJIT, and client feedback.
 
 ## Security and permissions
 - **Guests see only projects they were invited to; viewers see every project in the workspace, read-only.** Keeps "guest" useful for clients without leaking the portfolio.
@@ -102,3 +103,124 @@ One line of reasoning per decision. Newest at the bottom of each section.
 - **No explanatory copy and no needless options (owner, 13 Dec).** Headings only; explanations live behind a (?) on numbers. The new-project progress-method choice is removed: Reckon always computes progress from difficulty-weighted effort.
 - **Phase 2 is on in local development (13 Dec).** Leaderboards, roles and project leads are core to what the owner asked for, so `FEATURE_PHASE2=true` in `apps/web/.env.local` and the demo workspace switch is on. Production still needs both set deliberately.
 - **Learned models, decided by backtest (13 Dec).** Owner asked for trained ML/DL wherever it is best. A learned model replaces a current method only if it wins out of sample (CRPS/pinball and coverage for forecasts; MAE/Spearman for effort). Models are trained per workspace on that company's own history, with a fallback below a minimum amount of data. TAWOS is excluded because it is licensed for research only. Public pretraining data needs a licence check and the owner's approval to download.
+- **Client feedback enters the score (owner, 22 Dec; reverses "No customer-acceptance input in any score", 13 Dec).** A
+  client rating r (1-5) becomes CF = (r-1) x 25 and is corrected for strict or lenient clients and shrunk (empirical
+  Bayes). It adds w x (CF_adj - mean) to the person's own score, with w = 15% x their rated-client unit share. Internal
+  work is not applicable and an unrated client task is missing: both carry weight 0, never 0 or 5. The draft (CF as a
+  plain 0-100 component) was rejected because two people with identical work and average feedback would score
+  differently. Prototype and tests are in `ml/score/`; the spec text is in `ml/reports/PROPOSED_MATH_SPEC_client_feedback.md`.
+  The TypeScript engine is not changed yet.
+- **Base composite weights stay MATH_SPEC §11 (40/25/10/15/10) (owner, 22 Dec).** The brief's 45/20/15/10/10 is
+  reported only as a sensitivity run.
+- **TAWOS, Deep-SE and ApacheJIT stay out, even as offline benchmarks (owner, 22 Dec).**
+- **Public Jira backtest (22 Dec, `ml/reports/REPORT.md`).** The Public Jira Dataset v7 (CC BY 4.0) was streamed from
+  its mongodump archive (no restore: 15 GB RAM / 60 GB disk here). No learned model met the shipping rule:
+  - F1 LightGBM beats both baselines on the time split, but not on held-out workspaces, and its intervals are too wide.
+  - The AFT does not beat ridge.
+  - The F2 task-level Monte Carlo has worse P85 pinball than MC x 9/8.
+  - The D learned scope ratio (1.60 per level) loses Spearman.
+  - Current methods stay.
+- **Finding to act on:** on real Jira, MC x 9/8 covers only 54% at P85 (nominal 85%; the factor came from the synthetic
+  backtest). The §7.6 workspace factor is the safeguard.
+
+- **Round 4 (25 Dec, `ml/r4/REPORT.md`).** Pre-registered 2021 forward test of the production recipes.
+  - Task duration: the ridge + LightGBM blend replaces the ridge (2021 unseen MAE 15.64 vs 15.80, CI [-0.37, -0.04]).
+  - Finish date: the linear quantile model stays (LightGBM quantile lost on 2021: pinball +3.0 to +4.7).
+  - Model inputs are clipped to the fitted range instead of falling back (fewer errors on the out-of-range origins),
+    and corrected Monte Carlo runs past the horizon count as beyond it. This fixed a crash on large, fast projects.
+  - Task P85 gets a new-workspace offset (+0.605 log), chosen on 2020: 2021 coverage 75% -> 82%.
+
+## Round 5: Polarein's Notion data and the track-record switch (25 Dec 2026)
+- Tested on Polarein's own 9 Notion task databases (529 tasks, real; raw rows kept out of git). The 1.6.1 learned task
+  model was poor there (P50 error 2.10 working days vs 0.24 for the old size-class sample): Polarein's tasks close the
+  day they start and the model, fitted on Jira, never says less than 2.
+- Shipped (spec 1.7.0, 27.2.4): the track-record switch. Each workspace's last 20 finished tasks decide whether the
+  ageing chart uses the learned model or the team's own size-class sample (only when the sample's error is at most half
+  the model's). Notion 2.10 -> 0.92; Jira 2021 Q3 (untouched) 9.21 -> 9.22, CI [-0.16, +0.19].
+- Shipped (27.2.2): the duration model refitted on the chart's own day count (working days in [start, finish]) with
+  no "+ 1"; it can now say 1 day. Pre-registered on 2021 Q3: 9.71 vs 9.86 working days, CI [-0.20, -0.09]. With the
+  switch on top, Notion 2.10 -> 0.76.
+- Not shipped (each failed its pre-registered rule): residual adaptation, refit plus variance-aware adaptation, and the
+  switch without a margin. See ml/r5/REPORT.md.
+- Finish-date model unchanged; on Notion it beat Monte Carlo x 9/8 (16 origins, P85 pinball 8.3 vs 20.3).
+
+## Round 6: all Notion teamspaces, inferred starts, trained on Polarein data (25 Dec 2026)
+- Read every reachable teamspace (read-only): 10 task tables, 789 rows, 565 finished. Start dates inferred by stated
+  rules (planned start > live creation day > same-day for backfills); tier A = real start evidence (218), tier B = imputed (347).
+- Rating (CA), rework and KPI are empty on every row: not used, not imputed. Role used (People & Roles).
+- Trained Polarein-only models (ridge, LightGBM quantile, Jira-stacked) walk-forward. Tier A test (88): best 0.125 MAE
+  vs engine 1.7.0 0.511 (CI -0.53..-0.25), but tied with "1 day" (0.136, CI -0.07..+0.03). The engine's gap is one
+  day's batch before the track-record switch turned on. Not shipped; candidate kept for when multi-day tasks with real
+  starts reach ~50. Jira prior gets zero weight on Polarein tasks.
+- Finish date on 5 tables: learned correction pinball 7.8 vs 18.2 for MC x 9/8. Unchanged. See ml/r6/REPORT.md.
+- **Round 7 (25 Dec, `ml/r7/REPORT.md`).** Variables can be missing.
+  - Duration: a 46-variable LightGBM was trained with variables hidden at random and in the Notion and engine
+    patterns. Its P85 shifts are set per availability bucket. On 2021 Q4 (real labels, never scored before) its error
+    stays at 6.35–6.53 working days from 46 down to 5 known variables. The plain model collapses to 21 days with the
+    engine's 18 inputs.
+  - The pre-registered rules R1 (k = 10 tie), R3 (coverage 0.80–0.85, not 0.85 ± 0.03) and R5 (a constant median
+    ties at k ≤ 10) failed. It is not the engine default. It is kept as the research service `ml/r7/predict.py`
+    for the AI-fed pipeline.
+  - Score, spec 1.8.0, 11.2: a missing source is null, not 0. Collaboration with no source no longer costs up to
+    10 points. The result gains `coverage`, and confidence is low below half the weight.
+  - Claude acted as the AI step on Notion (`ml/r7/ai_fill.py`). The schema and prompt are kept; a field the source
+    cannot support is left out, never guessed.
+- **Rounds 7b and 7c, spec 1.9.0 (25 Dec, `ml/r7/REPORT.md` sections 6-10).** The duration default stays 1.7.0, number for number.
+  - The calibration fix works (P85 coverage 0.80-0.88 on unseen workspaces), but the pre-registered accuracy rules S2 and S3
+    failed (17.08 and 16.55 vs 16.26 working days), and so did P1 for partial inputs (a tie at 10 variables, better at 5).
+  - (Until 2.0.0.) The 46-variable model is in both engines but **off**: `mc.duration_model = "masked"` plus `ai_inputs` on the task. The setting was
+    added after the rules failed, so the port exists without changing a forecast. Do not turn it on in the app before a test
+    on new data; no untouched Jira window is left.
+  - An engine-computed value always beats an AI value, and a value outside the fitted range is refused, not clipped (it is nearly always
+    a unit mistake). Every unused value is listed with a reason.
+  - Client code imports `@reckon/metrics/rational` or `/calendar`, never the package index: the index was putting 1.16 MB of
+    model coefficients in the browser on the PRD import page.
+- **The AI step in the app (25 Dec, ARCHITECTURE.md "Start-day inputs", `ml/r7/REPORT.md` section 11).** It collected inputs and changed no forecast until 2.0.0 (next entries).
+  - Captured by a database trigger on `started_at`, not in the job: the job runs later, and by then the text may have been edited. One place covers every way a task can start.
+  - Tasks already started get no row. Today's text is not start-day text.
+  - The AI reads the issue type only. Acceptance criteria stay in code because the training label was itself a text pattern, so code reproduces it exactly.
+  - The title rules do not fill the type. The bar was written before scoring: 5 points above always naming the most common type. On 39,999 real Jira tasks they were 12 points below it. Their reading is logged only.
+  - The three pace-by-type and pace-by-priority variables are left out: they need the start-day type or priority of older tasks, which nobody recorded. They can be computed later from the stored rows.
+  - The start-day text is erased once read, so a later prompt cannot be re-run on old tasks. The AI's and the rules' answers are both kept.
+  - `has_reviewer` was described as "a reviewer is named", but the model was trained on "the project uses a review status". The app uses the training meaning; the descriptions are corrected.
+  - A workspace switch, off by default, decides whether this step may send task text to Anthropic (26 Dec, approved by the owner). Only
+    this step: difficulty suggestions and PRD import are unchanged and still have no switch, and the settings screen says so.
+  - The switch lists what is sent, to whom, when and what it does not cover. That is an exception to "headings and labels only"
+    (DESIGN.md section 0): people cannot agree to something the screen does not state.
+  - Consent counts at both ends (26 Dec, review): the switch must be on when the task starts and when it is read. A limit makes a task wait with its text, at most 7 days; a call that failed or timed out is not repeated, because the text may have arrived. Sending once was worth more than reading every task.
+  - Title rules that quoted one or two real task titles were removed (26 Dec). The score on real Jira tasks did not change at the precision shown.
+- **Five integration tests corrected (26 Dec); no product change.** Four mixed a fixed "now" in December 2026 with the real clock and
+  broke once that date had passed. The fifth expected learned ageing for a history that the track-record switch (MATH_SPEC 27.2.4)
+  rightly hands to the workspace's own times; it now checks both outcomes.
+- **`@reckon/connect`: Reckon inside any task sheet (26 Dec).**
+  - Columns are matched by fixed words and by their values, not by AI: it must run in the host with no network call, and a user can check one sentence per match. A tie is "not found".
+  - A finish date is a recorded change, else a "Completed on" column, else unknown. The last-edited time is never used.
+  - No original plan is shown: a sheet saves none. Due dates are compared as they are today, and the text says so.
+  - Performance scores are never shown from a sheet: it holds no ratings, reviews or client feedback, and a count of finished tasks is not a score. A lead sees each person's share of finished work; a member sees only his own.
+  - `projectContribution` is not used: its time grows with the square of the rows (14 s at 20,000).
+  - Recognition on made-up sheets, first run of each unseen set: 67 of 71 columns right, 0 wrong; then 30 of 34, 2 wrong. The misses were fixed afterwards, so those sets are no longer unseen.
+  - After an independent review (26 Dec): the two finish dates are called "even chance" and "17 chances in 20", never "likely between", because only about 7 in 20 outcomes fall between them. Sub-tasks count as open and overdue work but not as effort. A member sees no block whose labels are people, even one he picked by hand; this can hide a harmless column that shares a word with a name, which is the safer mistake.
+- **A finish date that comes closer as work is finished, and a health rule without grace, spec 2.2.0 (26 Dec; `ml/r7/REPORT.md` section 14, MATH_SPEC 28.2 and 9.2). Replaces the next entry's model.**
+  - The model of 2.1.0 predicted the end of a release however it grows, so its date did not come closer as tasks were finished. The new one says when as much work as is open now is finished. One question for project, milestones, due-date chance and connect, and no second model behind it.
+  - **It did not pass every rule set before its score.** Failed on 2021: nothing finished yet (even-chance date held in 0.679), under 50% done (later date 0.945), over 90% done (0.799), and 1.4% of untouched days move the date by more than 3 days (1% allowed). In 2016 and 2017 it was too early for lists over 60 tasks (0.393 / 0.720). It ships because the old one does not converge, not because it passed. No further round on the same years.
+  - The texts say "as much work as is open now", never "all tasks done by": over 90% done, exactly those tasks were all finished by the later date in only 27% of forecasts. One line says that the last few tasks often take longer.
+  - 2.2.1, after a review: on large lists one more finish could move the date later (567 to 660 working days at 1,000 tasks). Capping the load was the smallest change but made lists over 60 tasks fail their limit (0.431 to 0.378), so the model is read after each finish day and the earliest answer counts; the test figures stay the same. The burn-up range ends at 85% for trained dates, because nothing later is tested. A new version of the rules sends no health alert. A chance is rounded down so that it never says more than the health words.
+  - No date before a first task is finished. Without finish dates the counts give a rough estimate; the limit of about a year for those stays.
+  - Health: on track at 7 chances in 10 or more, off track below an even chance. The old rule showed red on a third of the projects that ended on time, which makes the signal useless. The new one misses 12% of the late ones. That it is better overall is not proven (the interval includes 0).
+  - Earned-value pace and recent velocity no longer give the main date while trained predictions are on; they answer another question. They stay in "All forecasts".
+- **One finish model for every stage, spec 2.1.0 (26 Dec, after an independent review; `ml/r7/REPORT.md` section 13, MATH_SPEC 28.2).**
+  - The finish models of 2.0.0 were tested only on releases that finished. On ordinary days their P85 held in 0.69 and 0.60 of cases, not 0.91 and 0.87. The refit holds in 0.854 on 2021 (seen before).
+  - No date is better than a failed one: none after 60 working days without a finish, none from counts alone when the work is older than a year. The old simulation (0.460) and 27.1 (0.594) are not a fallback; they answer only with trained predictions off.
+  - Abandoned releases count as unfinished, not as dropped rows. This makes the "17 in 20" date very late, often years. Whether the app should show it that prominently is the owner's choice.
+  - A date from counts and age alone is always called a rough estimate.
+- **Trained models behind every prediction, spec 2.0.0 (26 Dec, owner's decision; `ml/r7/REPORT.md` section 12, MATH_SPEC 28).**
+  - On by default; the workspace setting "Predict with trained models" gives back the 1.9.0 numbers exactly. Facts stay arithmetic: a model must not guess what can be counted.
+  - One rule per prediction was written before its score. Passed at the time: chance within 5 or 20 days, finish at any stage, finish without recorded dates, milestones. The last three were tested wrongly and are replaced (next entry).
+  - Not passed, used anyway: AI inputs through a 50/50 blend (16.29 against 16.26 days, a tie). The owner wants them to count. Without AI inputs the 18-input model answers alone, because it is better with what the engine knows.
+  - The team's own history still replaces the model where it is clearly closer. It is not ML, but the trained alternative was 31% worse on the company's own tasks (0.67 against 0.51 days).
+  - Nothing started yet: no model answers, since no release in the data looks like that. Milestones say "not started".
+  - Old and new forecasts are never mixed in calibration (`details.prediction` on the snapshot). A workspace that switches starts counting again.
+  - P50 to P85 is never called a "likely" range: about 35% of outcomes fall inside it. The words are "even chance by" and "17 in 20 by".
+  - The charts were not edited. Two of their texts are now slightly off (the dots' "simulated runs"), and a long tail can make its month labels touch.
+  - Speed (26 Dec): the tree walk compares integer ranks, four trees at a time, and remembers repeated inputs; dates are parsed once. Every result is identical. A hard 10,000-row sheet with 200,000 changes went from 6.5 s to 1.6 s.
+  - The daily job no longer stops at a workspace it cannot read, and erases start-day text older than 7 days everywhere.

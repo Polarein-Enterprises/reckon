@@ -125,6 +125,8 @@ export const settingsPatchInput = z
     retentionMonths: z.number().int("Use whole months.").min(1, "At least 1 month.").max(120, "At most 120 months."),
     showOwnBreakdown: z.boolean(),
     phase2Enabled: z.boolean(),
+    startDayAi: z.boolean(),
+    mlPredictions: z.boolean(),
   })
   .partial()
   .strict()

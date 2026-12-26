@@ -67,5 +67,5 @@
     ],
     "schema": "reckon.changepoint.v1"
   },
-  "spec_version": "1.5.1"
+  "spec_version": "2.2.1"
 }

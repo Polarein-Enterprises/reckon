@@ -28,6 +28,20 @@ const WEIGHTS = [
   { key: "collaboration", label: "Collaboration" },
 ] as const;
 
+/**
+ * A consent switch, so it states exactly what leaves Reckon, as facts and not prose. Keep in step with
+ * `buildUserMessage` in server/ai/start-inputs.ts (a unit test compares the limit).
+ */
+const START_DAY_AI = {
+  label: "Let AI read each task once it starts",
+  facts: [
+    ["Sent", "Title, first 2,000 characters of the description, category"],
+    ["To", "Anthropic (Claude)"],
+    ["When", "Once per task, after it starts"],
+    ["Not covered", "Difficulty suggestions and PRD import. They also send text to Anthropic, whether this is on or off."],
+  ],
+} as const;
+
 /** A settings section: heading and controls, no prose (DESIGN.md §0). Listed in the settings nav via `data-settings`. */
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -213,13 +227,25 @@ export function WorkspaceSettings({ view }: { view: WorkspaceSettingsViewDTO }) 
           <Field label="At risk from (SPI)" className="w-40" error={thError}>
             {(p) => <Input type="number" step="0.01" min={0.1} max={1.5} value={th.atRiskSpi} disabled={!canEdit} onChange={(e) => setTh({ ...th, atRiskSpi: e.target.value })} {...p} />}
           </Field>
-          <Field label="At risk if P85 overruns by (%)" className="w-48">
+          <Field label="At risk if late by up to (%)" hint="Not used while trained models predict" className="w-48">
             {(p) => <Input type="number" step="1" min={0} max={100} value={th.atRiskOverrunPct} disabled={!canEdit} onChange={(e) => setTh({ ...th, atRiskOverrunPct: e.target.value })} {...p} />}
           </Field>
           <Button type="submit" variant="secondary" disabled={!canEdit || !!thError}>
             Save thresholds
           </Button>
         </form>
+      </Section>
+
+      <Section title="Predictions">
+        <div className="flex items-start justify-between gap-6">
+          <p className="text-sm text-ink">Predict with trained models</p>
+          <Toggle
+            checked={settings.mlPredictions}
+            disabled={!canEdit}
+            label="Predict with trained models"
+            onCheckedChange={(v) => void save({ mlPredictions: v }, v ? "Forecasts now come from the trained models" : "Forecasts are back to the previous method")}
+          />
+        </div>
       </Section>
 
       <Section title="Stale after">
@@ -290,6 +316,26 @@ export function WorkspaceSettings({ view }: { view: WorkspaceSettingsViewDTO }) 
             disabled={!canEdit}
             label="People can see their own score breakdown"
             onCheckedChange={(v) => void save({ showOwnBreakdown: v }, v ? "People can now see their own score breakdown" : "Score breakdowns are now hidden from the people they belong to")}
+          />
+        </div>
+        <div className="flex items-start justify-between gap-6 border-t border-line pt-3">
+          <div className="flex min-w-0 flex-col gap-2">
+            <p className="text-sm text-ink">{START_DAY_AI.label}</p>
+            <dl id="start-day-ai-facts" className="grid grid-cols-1 gap-x-4 gap-y-1 text-sm sm:grid-cols-[8rem_minmax(0,1fr)]">
+              {START_DAY_AI.facts.map(([term, value]) => (
+                <div key={term} className="contents">
+                  <dt className="text-ink-3">{term}</dt>
+                  <dd className="text-ink-2">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <Toggle
+            checked={settings.startDayAi}
+            disabled={!canEdit}
+            label={START_DAY_AI.label}
+            describedBy="start-day-ai-facts"
+            onCheckedChange={(v) => void save({ startDayAi: v }, v ? "AI now reads tasks once they start" : "AI no longer reads tasks once they start")}
           />
         </div>
       </Section>

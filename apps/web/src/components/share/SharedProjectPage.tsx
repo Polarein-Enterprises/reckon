@@ -53,15 +53,16 @@ function forecastValue(v: SharedProjectView) {
   const f = v.forecast;
   const ref = v.asOfDate;
   if (f.primary === "done") return { value: <span className="num">{shortDate(f.date, ref)}</span>, label: "Finished", detail: null };
+  const trained = f.trained;
   if (f.primary === "monte_carlo" && f.p50Date && f.p85Date) {
     return {
-      label: "Likely finish",
+      label: "Forecast finish",
       value: <i className="num">{dateRange(f.p50Date, f.p85Date, ref)}</i>,
-      detail: <>The middle of the range is the 50% date, the end the 85% date: 85 times in 100 simulated runs, the work finishes by <i className="num">{shortDate(f.p85Date, ref)}</i>.</>,
+      detail: <>An even chance by <i className="num">{shortDate(f.p50Date, ref)}</i>, 17 chances in 20 by <i className="num">{shortDate(f.p85Date, ref)}</i>. {trained ? "At this pace, as much work as is open now is finished by these dates. The last few tasks often take longer." : `${f.methodName}.`}</>,
     };
   }
   if (f.date) return { label: f.label, value: <i className="num">{shortDate(f.date, ref)}</i>, detail: f.methodName };
-  return { label: "Likely finish", value: <span className="text-ink-2">{f.label}</span>, detail: null };
+  return { label: "Forecast finish", value: <span className="text-ink-2">{f.label}</span>, detail: null };
 }
 
 export function SharedProjectPage({ view: v }: { view: SharedProjectView }) {
@@ -108,7 +109,7 @@ export function SharedProjectPage({ view: v }: { view: SharedProjectView }) {
             {fv.value}
           </Fact>
           {v.forecast.chanceText && v.project.targetDate ? (
-            <Fact label="Chance of finishing by the target date">
+            <Fact label={v.forecast.trained ? "Chance that the open work is finished by the target date" : "Chance of finishing by the target date"}>
               <i className="num">{v.forecast.chanceText}</i>
               <span className="ml-2 text-sm text-ink-2">target {shortDate(v.project.targetDate, v.asOfDate)}</span>
             </Fact>

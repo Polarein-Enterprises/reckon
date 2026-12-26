@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import timedelta
 from fractions import Fraction as F
 
+import learned
+import taskfc
 from metrics import Project, cycle_time_days, d, fmt1, fmt2, frac, iso, round_half_even
 from score import effort_units, frac_median, share, size_class
 
@@ -94,7 +96,7 @@ def work_concentration(inp: dict) -> dict:
 
 # ---------------------------------------------------------------- 20.3 dependency critical path
 
-def critical_path(inp: dict) -> dict:
+def critical_path(inp: dict, workspace: list[dict] | None = None) -> dict:
     """`reckon.project.v1` with `dependencies` -> longest chain of open work items by expected remaining cycle time."""
     pr = Project(inp)
     deps = inp.get("dependencies") or []
@@ -126,11 +128,25 @@ def critical_path(inp: dict) -> dict:
             ignored += 1
     if not edges:
         return {**base, **empty, "available": False, "reason": "no_open_dependencies", "edges_ignored": ignored}
-    if not typ and proj_med is None:
+    # 28.4: the trained duration model's median time left, unless the team's own history has proved much closer (27.2.4)
+    ws, mode = None, pr.settings["mc"]["duration_model"]
+    if pr.settings["mc"]["prediction"] == "ml":
+        prs = [pr if p["project"]["id"] == pr.id else Project(p) for p in (workspace or [inp])]
+        ws = learned.Workspace(prs)
+        if (typ or proj_med is not None) and taskfc.track_record(prs, ws, mode)["switched"]:
+            ws = None
+    if ws is None and not typ and proj_med is None:
         return {**base, **empty, "available": False, "reason": "not_enough_history", "edges_used": len(edges),
                 "edges_ignored": ignored}
     dur, src = {}, {}
     for tid, t in open_items.items():
+        if ws is not None:
+            began = bool(t.get("started_date")) and d(t["started_date"]) <= pr.as_of
+            u = t if began else {**t, "started_date": iso(pr.cal.add(pr.as_of, 1))}
+            _, _, _, c, kind = learned.duration_answer(pr, ws, u, mode)
+            dur[tid] = F(learned.median_left(kind, c, pr.cal.index(d(t["started_date"]), pr.as_of) if began else 0))
+            src[tid] = "learned"
+            continue
         cls = size_class(units[tid])
         if cls in typ:
             base_d, src[tid] = typ[cls], "size_class"

@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import {
   Calendar,
   CONC_MIN_ITEMS,
@@ -15,6 +15,7 @@ import {
   effortUnits,
   isoDate,
   milestoneForecast,
+  predictedDone,
   sizeClass,
   taskChance,
   throughputPredictability,
@@ -26,6 +27,7 @@ import {
   type MilestoneForecastResult,
   type MilestoneForecastRow,
   type PredictabilityResult,
+  type PredictedDone,
   type ProjectInput,
   type ProjectMetrics,
   type TaskChanceResult,
@@ -33,7 +35,7 @@ import {
   type TaskInput,
 } from "@reckon/metrics";
 import type { Tx } from "../../db/rls";
-import { projectForecasts } from "../../db/schema";
+import { projectForecasts, taskStartInputs } from "../../db/schema";
 import { memoryCache } from "./measure-cache";
 import { measureStatus, minimum } from "./measure-types";
 import { localDate, optHundredths, type BuiltInput } from "./metrics-input";
@@ -126,8 +128,8 @@ export async function projectMeasuresFor(
 const engineStatus = (s: string) => (s === "backlog" ? "todo" : s);
 
 /**
- * The workspace's other projects as `reckon.project.v1` inputs carrying only what the size-class samples read
- * (tasks with size, points and dates; same as-of and calendar), in one query. Read under the caller's RLS context,
+ * The workspace's other projects as `reckon.project.v1` inputs carrying only what the size-class samples and the
+ * learned duration model's workspace inputs read (27.2: tasks with size, points, dates and assignees; same as-of and calendar), in one query. Read under the caller's RLS context,
  * so a guest's pool holds only the projects they can see. Dates after as-of are dropped (the pool is not replayed).
  */
 export async function loadPoolInputs(tx: Tx, built: BuiltInput): Promise<ProjectInput[]> {
@@ -143,9 +145,13 @@ export async function loadPoolInputs(tx: Tx, built: BuiltInput): Promise<Project
     created_at: Date | string;
     started_at: Date | string | null;
     completed_at: Date | string | null;
+    assignees: string[] | null;
   }>(sql`
     select t.project_id, t.id, t.parent_id, t.status::text as status, t.size::text as size,
-           t.estimate_points::text as estimate_points, t.created_at, t.started_at, t.completed_at
+           t.estimate_points::text as estimate_points, t.created_at, t.started_at, t.completed_at,
+           -- 27.2 reads each person's pace and work in progress across the projects it is given
+           coalesce((select array_agg(ta.person_id::text order by ta.person_id)
+                     from task_assignees ta where ta.workspace_id = t.workspace_id and ta.task_id = t.id), '{}') as assignees
     from tasks t
     where t.workspace_id = ${p.workspaceId} and t.project_id <> ${p.id} and t.deleted_at is null and t.status <> 'cancelled'
     order by t.project_id, t.id`);
@@ -168,6 +174,7 @@ export async function loadPoolInputs(tx: Tx, built: BuiltInput): Promise<Project
       created_date: created,
       started_date: started !== null && started <= asOf ? started : null,
       completed_date: doneNow ? completed : null,
+      assignees: r.assignees ?? [],
     });
     byProject.set(r.project_id, list);
   }
@@ -188,11 +195,29 @@ export function needsPool(input: ProjectInput): boolean {
   return pr.items.some((t) => t.status !== "done" && !!t.started_date && (samples.get(sizeClass(units[t.id] as number))?.done.length ?? 0) < KM_MIN_COMPLETED);
 }
 
+/**
+ * The projects with each task's stored start-day `ai_inputs` (27.2.5) on it. Returns copies: the canonical input keeps its
+ * hash, so stored forecasts stay valid. They take part in the task predictions (27.2.6)
+ * unless the workspace has switched the trained predictions off; the row's `inputs` note is passed on by no DTO.
+ */
+export async function withStartInputs(tx: Tx, workspaceId: string, inputs: ProjectInput[]): Promise<ProjectInput[]> {
+  const rows = await tx
+    .select({ taskId: taskStartInputs.taskId, inputs: taskStartInputs.inputs })
+    .from(taskStartInputs)
+    .where(and(eq(taskStartInputs.workspaceId, workspaceId), inArray(taskStartInputs.projectId, inputs.map((p) => p.project.id)), isNotNull(taskStartInputs.inputs)));
+  if (!rows.length) return inputs;
+  const byTask = new Map(rows.map((r) => [r.taskId, r.inputs]));
+  return inputs.map((p) => ({ ...p, tasks: (p.tasks ?? []).map((t) => (byTask.has(t.id) ? { ...t, ai_inputs: byTask.get(t.id) } : t)) }));
+}
+
 /** 19.1 and 19.2 on the project plus (only when its own history is short) the workspace's other projects. */
-export async function taskMeasures(tx: Tx, built: BuiltInput): Promise<{ chance: TaskChanceResult; ageing: AgeingResult }> {
+/** `dates` also asks for the predicted line of the chart: points predicted done by each of those days. */
+export async function taskMeasures(tx: Tx, built: BuiltInput, dates: readonly string[] = []): Promise<{ chance: TaskChanceResult; ageing: AgeingResult; predicted: PredictedDone | null }> {
   const pool = needsPool(built.input) ? await loadPoolInputs(tx, built) : [];
-  const inp = { schema: "reckon.task_risk.v1" as const, project_id: built.input.project.id, projects: [built.input, ...pool] };
-  return { chance: taskChance(inp), ageing: ageingWip(inp) };
+  const base = { schema: "reckon.task_risk.v1" as const, project_id: built.input.project.id };
+  const [target] = await withStartInputs(tx, built.rows.project.workspaceId, [built.input]);
+  const projects = [target as ProjectInput, ...pool];
+  return { chance: taskChance({ ...base, projects }), ageing: ageingWip({ ...base, projects }), predicted: dates.length ? predictedDone({ ...base, projects }, dates) : null };
 }
 
 /* ------------------------------------------------------------------ DTO builders */
@@ -221,6 +246,11 @@ export function dueChanceDTO(r: TaskChanceRow): TaskDueChanceDTO {
       `(and ${plural(r.open_in_sample ?? 0, "open one", "open ones")}): tasks already open ${plural(r.age_days, "working day", "working days")} ` +
       `finished within ${plural(r.remaining_days ?? 0, "more working day", "more working days")} about ${r.chance.text} of the time ` +
       `(estimate between ${r.interval.lo_display}% and ${r.interval.hi_display}%). Shown as a band because above 60% this estimate has run high in testing.`;
+  } else if (r.status === "estimated" && r.chance && r.source === "learned") {
+    explanation =
+      `From a model trained on finished tasks in public Jira projects, using this task's own details and your team's recent pace: about ${r.chance.text} ` +
+      `of tasks like this, already open ${plural(r.age_days, "working day", "working days")}, finish within ${plural(r.remaining_days ?? 0, "more working day", "more working days")}. ` +
+      "Shown as a band: it was tested for 5 and 20 working days ahead, where it ran a little high above 40%; too few tasks in the test data had real due dates to test those.";
   } else if (r.status === "older_than_history") {
     explanation = `Fewer than 3 finished ${r.size_class} tasks ${where} took longer than this one has been open (${plural(r.age_days, "working day", "working days")}), so the history says nothing about it.`;
   } else if (r.status === "not_enough_history") {
@@ -250,7 +280,12 @@ export function dueChanceDTO(r: TaskChanceRow): TaskDueChanceDTO {
 export function ageingDTO(r: AgeingResult["tasks"][number]): TaskAgeingDTO {
   const open = `Open ${plural(r.age_days, "working day", "working days")}`;
   let text: string | null = null;
-  if (r.band === "above_p85") text = `${open}; 85% of finished ${r.size_class} tasks took ${r.p85_days} or fewer.`;
+  // 27.2: the learned model predicts this task's time from its own inputs, not from tasks of its size.
+  if (r.source === "learned") {
+    if (r.band === "above_p85") text = `${open}; tasks like this finish within ${plural(r.p85_days ?? 0, "working day", "working days")} 85% of the time.`;
+    else if (r.band === "p50_to_p85") text = `${open}; half of tasks like this finish within ${plural(r.p50_days ?? 0, "working day", "working days")}.`;
+    else if (r.band === "below_p50") text = `${open}, within the usual time for a task like this.`;
+  } else if (r.band === "above_p85") text = `${open}; 85% of finished ${r.size_class} tasks took ${r.p85_days} or fewer.`;
   else if (r.band === "p50_to_p85") text = `${open}; half of finished ${r.size_class} tasks took ${r.p50_days} or fewer.`;
   else if (r.band === "below_p50") text = `${open}, within the usual time for ${r.size_class} tasks.`;
   return {
@@ -277,6 +312,8 @@ export function taskSignalsDTO(chance: TaskChanceResult, ageing: AgeingResult): 
   return out;
 }
 
+const ML_MILESTONE_NOTE =
+  "Each date goes by the milestone's own tasks: at this pace, as much work as is open in it now is finished by then. The last few tasks often take longer. There is no date with fewer than 3 tasks, before a first task is finished, or when nothing was finished in the last 60 working days. Milestones can overlap, so a later one can read earlier than the one before it.";
 const MILESTONE_NOTE =
   "Milestones are forecast in due-date order on the team's throughput, and none can finish before its slowest started task. Their dates are deliberately more cautious than the project forecast, so the last milestone can read later than the project.";
 
@@ -284,6 +321,8 @@ export function milestoneRowDTO(r: MilestoneForecastRow): MilestoneForecastDTO {
   return {
     specSection: "19.3",
     status: r.status,
+    reason: r.reason ?? null,
+    model: r.model ?? null,
     position: r.position,
     p50: { days: r.p50_days, date: r.p50_date },
     p85: { days: r.p85_days, date: r.p85_date },
@@ -292,7 +331,7 @@ export function milestoneRowDTO(r: MilestoneForecastRow): MilestoneForecastDTO {
     unfinishedRuns: r.unfinished_runs,
     targetDays: r.target_days,
     p85AfterDue: r.p85_after_due,
-    dueText: r.p85_after_due ? "The P85 date is after the milestone date" : null,
+    dueText: r.p85_after_due ? "The later date is after the milestone date" : null,
     remainingC: r.remaining_c,
     cumulativeC: r.cumulative_c,
   };
@@ -305,6 +344,7 @@ const MC_REASONS: Record<string, string> = {
 };
 
 export function milestoneSummaryDTO(r: MilestoneForecastResult, cal: BuiltInput["milestoneCalibration"]): MilestoneForecastSummaryDTO {
+  const trained = r.milestones.some((m) => m.model || m.reason);
   const value = r.calibration_factor ?? null;
   return {
     specSection: "19.3",
@@ -320,8 +360,10 @@ export function milestoneSummaryDTO(r: MilestoneForecastResult, cal: BuiltInput[
     unassignedRemainingC: r.unassigned_remaining_c ?? null,
     seed: r.seed ?? null,
     stragglerSeed: r.straggler_seed ?? null,
-    note: MILESTONE_NOTE,
-    how: `10,000 simulated futures of the project's daily throughput, working through milestones by due date; each milestone's dates are its simulated finish days times ${value ?? "the milestone factor"}, so that 85% of milestones finish by their P85 date.`,
+    note: trained ? ML_MILESTONE_NOTE : MILESTONE_NOTE,
+    how: trained
+      ? "The dates go by how fast the milestone's tasks were finished lately and how many are open. On 2,011 releases of 2021 in public projects the later date held in 87 of 100 forecasts."
+      : `10,000 simulated futures of the project's daily throughput, working through milestones by due date; each milestone's dates are its simulated finish days times ${value ?? "the milestone factor"}, so that 85% of milestones finish by their P85 date.`,
   };
 }
 
@@ -412,7 +454,9 @@ export function criticalPathDTO(r: CriticalPathResult, titles: ReadonlyMap<strin
     text: r.available && r.length_display !== null
       ? `A chain of ${plural(r.chain.length, "task", "tasks")} sets the earliest finish: about ${plural(r.length_display, "working day", "working days")} (${r.finish_date})`
       : null,
-    how: "The longest chain of open tasks through their dependencies, with each task taking the typical time for its size. It ignores who does the work, so it is the earliest the dependencies allow, not a forecast.",
+    how: r.duration_source === "learned"
+      ? "The longest chain of open tasks through their dependencies, with each task taking the time a model trained on finished tasks expects (half take longer). It ignores who does the work, so it is the earliest the dependencies allow, not a forecast."
+      : "The longest chain of open tasks through their dependencies, with each task taking the typical time for its size. It ignores who does the work, so it is the earliest the dependencies allow, not a forecast.",
   };
 }
 

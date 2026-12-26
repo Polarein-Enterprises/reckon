@@ -1,0 +1,518 @@
+{
+ "stage": "Extract + features + debug fit (71% of stream)",
+ "percent": 40,
+ "rows_used": 174863,
+ "data_label": "mixed",
+ "metrics": {
+  "AFT (calib, raw)": {
+   "n": 6607,
+   "MAE_wd": 29.434080548585218,
+   "MedAE_wd": 9.647027064687702,
+   "within50": 0.3045255032541244,
+   "pinball50": 14.717040274292609,
+   "cov_P10_P90": 0.8185258059633722,
+   "cov_P85": 0.8911760254275768
+  },
+  "LightGBM (calib, raw)": {
+   "n": 6607,
+   "MAE_wd": 29.6440611521308,
+   "MedAE_wd": 6.819839607730081,
+   "within50": 0.290298168609051,
+   "pinball50": 14.8220305760654,
+   "cov_P10_P90": 0.6487059179657939,
+   "cov_P85": 0.6576358407749356
+  }
+ },
+ "baselines": {
+  "median by size (calib)": {
+   "n": 6607,
+   "MAE_wd": 30.248070228545483,
+   "MedAE_wd": 9.0,
+   "within50": 0.3213258665052217,
+   "pinball50": 15.124035114272742,
+   "cov_P10_P90": 0.8203420614499773,
+   "cov_P85": 0.8273043741486302
+  },
+  "ridge (calib)": {
+   "n": 6607,
+   "MAE_wd": 29.10959095874565,
+   "MedAE_wd": 7.546037044052712,
+   "within50": 0.2824277281670955,
+   "pinball50": 14.554795479372824,
+   "cov_P10_P90": 0.8109580747691842,
+   "cov_P85": 0.8362342969577721
+  }
+ },
+ "variables": [
+  {
+   "name": "log_open (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.6000744105390521,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "scope_week (AFT coef/SD)",
+   "group": "F1",
+   "weight": -0.35301128941229826,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "person_n (AFT coef/SD)",
+   "group": "F1",
+   "weight": -0.34694003606588186,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "has_points (AFT coef/SD)",
+   "group": "F1",
+   "weight": -0.22113871769557947,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_points (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.20207483665518325,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_wip (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.19694006059277877,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "team_pace (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.16901088376180864,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "person_pace (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.14940692230164074,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "year (AFT coef/SD)",
+   "group": "F1",
+   "weight": -0.1475143302495392,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.1379640378516191,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_bug (AFT coef/SD)",
+   "group": "F1",
+   "weight": -0.13257135068604756,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_epic (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.11603656049008203,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_age (AFT coef/SD)",
+   "group": "F1",
+   "weight": -0.10865338910578305,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "has_reviewer (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.10606713578570263,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_feature (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.09781241833827081,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_wait (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.09245089920119373,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "thr_regime (AFT coef/SD)",
+   "group": "F1",
+   "weight": -0.06901219630611607,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_story (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.06279591221745594,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_improvement (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.0592631827913537,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_desc_len (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.057723137114475825,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_est_h (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.04149157217820161,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "assignee_is_reporter (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.039477594111783657,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "has_est (AFT coef/SD)",
+   "group": "F1",
+   "weight": -0.028570141761011462,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "title_len (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.01917443803046243,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_other (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.01774243782568846,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.015564199953080584,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "n_comments_t0 (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.013335430153558377,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "has_due (AFT coef/SD)",
+   "group": "F1",
+   "weight": -0.010156145815435284,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_task (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.00900891913666016,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "prio (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.008430569451572417,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "dow (AFT coef/SD)",
+   "group": "F1",
+   "weight": -0.005986493831712581,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "blocked (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.00589999109990784,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "n_deps (AFT coef/SD)",
+   "group": "F1",
+   "weight": -0.004841820681916372,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "due_slack (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.0041776103947228655,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "n_labels (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.0031863000862224805,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "n_components (AFT coef/SD)",
+   "group": "F1",
+   "weight": 0.0014599164005515703,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "team_pace (GBM gain)",
+   "group": "F1",
+   "weight": 0.37857995044891096,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "log_age (GBM gain)",
+   "group": "F1",
+   "weight": 0.1323102875751399,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "log_open (GBM gain)",
+   "group": "F1",
+   "weight": 0.10044777369052299,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "person_pace (GBM gain)",
+   "group": "F1",
+   "weight": 0.07379961911854317,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "person_n (GBM gain)",
+   "group": "F1",
+   "weight": 0.05719803927812649,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "scope_week (GBM gain)",
+   "group": "F1",
+   "weight": 0.05499789920190257,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "year (GBM gain)",
+   "group": "F1",
+   "weight": 0.04358699565877535,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "thr_regime (GBM gain)",
+   "group": "F1",
+   "weight": 0.037451045685433094,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "log_wip (GBM gain)",
+   "group": "F1",
+   "weight": 0.03155300074072298,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "log_wait (GBM gain)",
+   "group": "F1",
+   "weight": 0.021893898442876255,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag (GBM gain)",
+   "group": "F1",
+   "weight": 0.016664044073822177,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "type_bug (GBM gain)",
+   "group": "F1",
+   "weight": 0.013484139840449988,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "has_reviewer (GBM gain)",
+   "group": "F1",
+   "weight": 0.007378760717934896,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "log_points (GBM gain)",
+   "group": "F1",
+   "weight": 0.006154981495165548,
+   "kind": "gain",
+   "source": "real"
+  },
+  {
+   "name": "score:delivery",
+   "group": "score",
+   "weight": 40.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:reliability",
+   "group": "score",
+   "weight": 25.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:estimate_accuracy",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:quality",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:collaboration",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:client_fb (x client share)",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "synthetic"
+  },
+  {
+   "name": "D:scope_base",
+   "group": "D",
+   "weight": 2.5,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:novelty",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:skill_gap",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:iteration",
+   "group": "D",
+   "weight": 1.25,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:coordination",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:risk",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_none",
+   "group": "D",
+   "weight": 1.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_partial",
+   "group": "D",
+   "weight": 0.75,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_heavy",
+   "group": "D",
+   "weight": 0.5,
+   "kind": "fixed",
+   "source": "n/a"
+  }
+ ],
+ "analysis": [
+  "REAL Jira data, DEBUG run on first 2.0M of ~2.8M issues; metrics shown are the CALIBRATION slice (t0 2017-07..2018-01), not test.",
+  "Filters: 2,000,000 raw -> 174,863 tasks (165,977 done, 8,886 open/censored), 165 workspaces, 6,452 people. Biggest drops: cancelled 799,782, never started 681,360, bots 140,550.",
+  "Streaming parser reads the 5.8 GB mongodump archive straight from the zip at ~7k issues/s; no mongod, no extra disk.",
+  "Leakage test (3,000 issues, features with vs without post-t0 events) passes; expanding pools are strictly-before.",
+  "Calib: all models ~29-30 wd MAE (heavy tail: median 9 wd). AFT best on log pinball (0.593 vs ridge 0.606, size-median 0.618).",
+  "LightGBM raw P10-P90 under-covers (65%) -> CQR will widen. LightGBM monotone constraint unsupported for quantile objective; dropped.",
+  "Mendeley sanity set blocked by a Cloudflare browser challenge (cannot download from a script).",
+  "Synthetic-only variables (rubric, AI help, code lines, client) are not in Jira: they feed the score only."
+ ],
+ "next_step": "Finish extraction on the full stream, rebuild features, run the single final test pass.",
+ "blockers": [
+  "Mendeley 249h53865h: Cloudflare challenge on download; sanity check skipped unless a direct file becomes available."
+ ],
+ "time": "2026-12-22T05:46:09Z"
+}

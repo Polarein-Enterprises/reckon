@@ -567,6 +567,9 @@ interface BaselineScopeJson {
   milestones?: { id: string; dueDate: string | null; weight?: string }[];
 }
 
+/** How an engine input asks for its predictions (MATH_SPEC 28). */
+export const predictionOf = (input: ProjectInput): "ml" | "classic" => (input.settings?.mc?.prediction === "classic" ? "classic" : "ml");
+
 export const DEFAULT_CALIBRATION_FACTOR = "9/8";
 
 /** Workspace-level settings that change every project's numbers. */
@@ -579,6 +582,7 @@ export function workspaceSettingsKey(ws: ProjectRows["workspace"], holidays: rea
       health: ws.settings.healthThresholds,
       stale: ws.settings.staleDays,
       factor: ws.calibrationFactor,
+      ...(ws.settings.mlPredictions ? {} : { predictions: "classic" }),
       // Only when set, so keys stored before migration 0014 stay valid for workspaces without one.
       ...(ws.milestoneFactor ? { milestoneFactor: ws.milestoneFactor } : {}),
     }),
@@ -596,7 +600,8 @@ function engineSettings(rows: ProjectRows): ProjectSettings {
       p85_overrun_at_risk: decimalSetting(th.atRiskOverrunPct, "1/10", 100),
     },
     stale_days: ov.staleDays ?? ws.staleDays,
-    mc: {},
+    // Always spelled out: the input hash (and so every cached forecast) then differs between the two ways of predicting.
+    mc: { prediction: ws.mlPredictions ? "ml" : "classic" },
   };
   if (rows.workspace.calibrationFactor) out.mc = { ...out.mc, calibration_factor: rows.workspace.calibrationFactor };
   if (rows.workspace.milestoneFactor) out.mc = { ...out.mc, milestone_factor: rows.workspace.milestoneFactor };

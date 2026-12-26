@@ -43,7 +43,7 @@ export function MilestonesSection({
       ) : (
         <>
           <p className="num flex flex-wrap items-center gap-x-1 text-xs text-ink-3">
-            Milestone forecasts at 85%
+            Milestone dates: 17 chances in 20
             {milestones[0]?.forecastNote ? <HowCalculated triggerLabel="How are milestone forecasts worked out?" title="Milestone forecasts" formula={milestones[0].forecastNote} /> : null}
             {f.value ? (
               <span className="ml-3">

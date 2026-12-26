@@ -41,8 +41,8 @@ denominator. It provides `add/sub/mul/div`, comparisons, `floor`, `ceil`, `round
 **`percentDisplay(x)`** is the progress display rule. It floors to a whole percent, shows `<1%` for 0 < x < 1%, shows
 100% only when x = 1, and also gives basis points `floor(10000 x)` ([§1.1](../../MATH_SPEC.md#11-display-rules)).
 
-**`probabilityDisplay(count, n)`** gives the chance of finishing by the target. It rounds to a whole percent, half to
-even, clamps to 1..99 unless the count is 0 or every run, and uses `<1%` / `>99%` in those bands
+**`probabilityDisplay(count, n, down?)`** gives the chance of finishing by the target. It rounds to a whole percent, half to
+even (`down`, used for trained dates: rounded down), clamps to 1..99 unless the count is 0 or every run, and uses `<1%` / `>99%` in those bands
 ([§1.1](../../MATH_SPEC.md#11-display-rules)).
 
 **`fmt2(x)`**, **`fmt1(x)`** and **`roundHalfEven(x)`** round half to even to two decimals (SPI), one decimal
@@ -125,9 +125,9 @@ golden case.
 
 ## Health ([§9](../../MATH_SPEC.md#9-health-and-stale))
 
-**`computeHealth(project, progress, schedule, forecast, stale)`** applies one signal, in order: Monte Carlo P85 against
-the target, then SPI(t), then EWMA against the target. **`classifyOverrun`** and **`classifySpiT`** apply the thresholds,
-which are settings. **`computeStale`** and **`lastActivity`** set the stale flag after `stale_days` idle working days.
+**`computeHealth(project, progress, schedule, forecast, stale)`** applies one signal, in order: the finish forecast against
+the target, then SPI(t), then EWMA against the target. For the trained date **`classifyChance`** says on track at 7 chances in 10 or more by the
+target and off track below an even chance (9.2); with prediction "classic" **`classifyOverrun`** compares the P85. That and **`classifySpiT`** use thresholds from the settings. **`computeStale`** and **`lastActivity`** set the stale flag after `stale_days` idle working days.
 
 ## Scoring ([§10–12](../../MATH_SPEC.md#10-effort-units-scoring-only))
 

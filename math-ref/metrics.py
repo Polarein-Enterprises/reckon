@@ -79,10 +79,10 @@ def percent_display(x: F | None, work_remaining: bool = False) -> dict:
     return {"bp": bp, "display": pct, "text": text}
 
 
-def probability_display(count: int, n: int) -> dict:
-    """Chance display: half-even whole percent, clamped to 1..99 unless 0 or all runs."""
+def probability_display(count: int, n: int, down: bool = False) -> dict:
+    """Chance display: half-even whole percent (`down`: rounded down), clamped to 1..99 unless 0 or all runs."""
     x = F(count, n)
-    pct = round_half_even(x * 100)
+    pct = count * 100 // n if down else round_half_even(x * 100)
     if 0 < count < n:
         pct = min(max(pct, 1), 99)
     text = f"{pct}%"
@@ -260,8 +260,11 @@ class Project:
 def default_settings(s: dict) -> dict:
     mc = {"runs": 10000, "window_max": 60, "horizon": 2000, "min_done_items": 10,
           "min_history_days": 15, "min_history_floor": 5, "calibration_factor": "9/8",
-          "scope_mode": "none", "scope_recent_days": 10}
+          "scope_mode": "none", "scope_recent_days": 10, "correction": "learned", "prediction": "ml"}
     mc.update(s.get("mc", {}))
+    mc["prediction"] = "classic" if mc["correction"] == "factor" or mc["prediction"] == "classic" else "ml"
+    if mc.get("duration_model") not in ("standard", "masked", "blend"):
+        mc["duration_model"] = "blend" if mc["prediction"] == "ml" else "standard"
     health = {"spi_on_track": "19/20", "spi_at_risk": "17/20", "p85_overrun_at_risk": "1/10"}
     health.update(s.get("health", {}))
     return {

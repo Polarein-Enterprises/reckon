@@ -310,7 +310,7 @@ async function main() {
       }
       if (p.key === 20) {
         const at = when(47);
-        add(at, (tx2, c) => updateTask(tx2, c, { taskId: taskIds.get(p.key)!, dueDate: dateAt(58) }, { at }));
+        add(at, (tx2, c) => updateTask(tx2, c, { taskId: taskIds.get(p.key)!, dueDate: dateAt(58), baselineReason: "The content is ready later than planned" }, { at }));
       }
       if (p.cancelled !== undefined) move(p, when(p.cancelled), "cancelled");
     }

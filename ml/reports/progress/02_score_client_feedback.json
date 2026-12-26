@@ -1,0 +1,550 @@
+{
+ "stage": "Score + client feedback (synthetic)",
+ "percent": 18,
+ "rows_used": null,
+ "data_label": "synthetic",
+ "metrics": {
+  "centered+client+shrink (proposed)": {
+   "twin_gap_pts": 0.0,
+   "client-internal": -0.227,
+   "recovery_r": 0.9254,
+   "mean_|chg|": 0.9164,
+   "max_|chg|": 4.8824000000000005
+  },
+  "centered, no client correction": {
+   "twin_gap_pts": 0.0,
+   "client-internal": -0.23600000000000002,
+   "recovery_r": 0.8029000000000001,
+   "mean_|chg|": 1.0148,
+   "max_|chg|": 5.1828
+  },
+  "centered, no shrinkage": {
+   "twin_gap_pts": 0.0,
+   "client-internal": -0.47050000000000003,
+   "recovery_r": 0.9204,
+   "mean_|chg|": 1.0226,
+   "max_|chg|": 5.5157
+  },
+  "flat weight (ignores client share)": {
+   "twin_gap_pts": 0.0,
+   "client-internal": -0.30910000000000004,
+   "recovery_r": 0.9254,
+   "mean_|chg|": 1.4741,
+   "max_|chg|": 6.516
+  },
+  "proposed, W=0%": {
+   "client-internal": 0.0,
+   "mean_|chg|": 0.0,
+   "max_|chg|": 0.0,
+   "spearman_theta": 0.6243000000000001
+  },
+  "proposed, W=5%": {
+   "client-internal": -0.0757,
+   "mean_|chg|": 0.3055,
+   "max_|chg|": 1.6275,
+   "spearman_theta": 0.6322
+  },
+  "proposed, W=10%": {
+   "client-internal": -0.15130000000000002,
+   "mean_|chg|": 0.6109,
+   "max_|chg|": 3.255,
+   "spearman_theta": 0.6384000000000001
+  },
+  "proposed, W=15%": {
+   "client-internal": -0.227,
+   "mean_|chg|": 0.9164,
+   "max_|chg|": 4.8824000000000005,
+   "spearman_theta": 0.6442
+  },
+  "proposed, W=20%": {
+   "client-internal": -0.30260000000000004,
+   "mean_|chg|": 1.2219,
+   "max_|chg|": 6.5099,
+   "spearman_theta": 0.6494
+  },
+  "proposed, W=25%": {
+   "client-internal": -0.3783,
+   "mean_|chg|": 1.5274,
+   "max_|chg|": 8.1374,
+   "spearman_theta": 0.6544
+  }
+ },
+ "baselines": {
+  "naive raw CF (brief draft)": {
+   "twin_gap_pts": 1.4824,
+   "client-internal": -1.3899,
+   "recovery_r": 0.8,
+   "mean_|chg|": 1.444,
+   "max_|chg|": 7.8082
+  }
+ },
+ "variables": [
+  {
+   "name": "score:delivery",
+   "group": "score",
+   "weight": 40.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:reliability",
+   "group": "score",
+   "weight": 25.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:estimate_accuracy",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:quality",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:collaboration",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:client_fb (x client share)",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "synthetic"
+  },
+  {
+   "name": "D:scope_base",
+   "group": "D",
+   "weight": 2.5,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:novelty",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:skill_gap",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:iteration",
+   "group": "D",
+   "weight": 1.25,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:coordination",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:risk",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_none",
+   "group": "D",
+   "weight": 1.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_partial",
+   "group": "D",
+   "weight": 0.75,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_heavy",
+   "group": "D",
+   "weight": 0.5,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "issue_type [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "priority [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "n_labels [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "component [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "title_len [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "desc_len [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "size_points [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "size_class [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "novelty [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "skill_gap [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "iteration [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "coordination [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "risk [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "ai_help [both]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "n_dependencies [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "blocked_flag [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "lead_estimate [forecast]",
+   "group": "task",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "n_assignees_share [score]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "has_reviewer [forecast]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "team [forecast]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "level [score]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "availability_leave [score]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "assignee_wip [forecast]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "person_pace [forecast]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "team_pace [forecast]",
+   "group": "people",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "wait_time [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "assign_lag [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "has_due [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "due_slack [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "project_planned_end [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "cycle_time [target]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "throughput_regime [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "scope_added_week [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "spi_t [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "project_open [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "project_age [forecast]",
+   "group": "time",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "commits_prs [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "weighted_lines [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "files_touched [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "churn [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "complexity_change [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "review_rounds [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "reopens [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "linked_bugs [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "real"
+  },
+  {
+   "name": "tests_added [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "ci_pass_rate [score]",
+   "group": "code",
+   "weight": null,
+   "kind": "-",
+   "source": "dropped"
+  },
+  {
+   "name": "client_feedback [score]",
+   "group": "client",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "project_kind [score]",
+   "group": "client",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  },
+  {
+   "name": "client_id [score]",
+   "group": "client",
+   "weight": null,
+   "kind": "-",
+   "source": "synthetic"
+  }
+ ],
+ "analysis": [
+  "ALL NUMBERS ON THIS PAGE ARE SYNTHETIC (20 seeds x 120 people). No real performance labels exist; no accuracy claimed.",
+  "Brief draft (CF=(r-1)x25 used directly as a 0-100 component) is UNFAIR: identical internal vs client twin with average feedback differ by 1.48 pts at 15% (= w x |base - mean CF|).",
+  "Fix (proposed): feedback enters as a deviation, score = base + w x (CF_adj - mean). Average feedback -> exactly the internal twin score (gap 0.00).",
+  "Client strictness correction raises recovery of true person feedback quality r 0.80 -> 0.93; EB shrinkage cuts RMSE 0.42 -> 0.39.",
+  "w = 15% x rated-client-unit share. Internal-only: weight 0 (N/A). Client work not yet rated: weight 0 (missing), never 0 or 5.",
+  "Sensitivity: each +5% of W moves the client-vs-internal mean gap by -0.08 pts and the max individual move by ~1.6 pts. 15% max move 4.9 pts.",
+  "Data download at ~2 MB/s; 7 pytest fairness tests pass."
+ ],
+ "next_step": "Inspect zip layout when download completes; stream-extract issues + changelog to parquet.",
+ "blockers": [],
+ "time": "2026-12-22T05:17:05Z"
+}

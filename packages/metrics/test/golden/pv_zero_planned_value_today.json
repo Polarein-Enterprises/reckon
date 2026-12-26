@@ -25,9 +25,9 @@
       },
       "monte_carlo": {
         "available": false,
-        "reason": "history_too_short"
+        "reason": "too_few_tasks"
       },
-      "primary": "ev_pace"
+      "primary": "none"
     },
     "health": {
       "level": "on_track",
@@ -212,5 +212,5 @@
       }
     ]
   },
-  "spec_version": "1.5.1"
+  "spec_version": "2.2.1"
 }

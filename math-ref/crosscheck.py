@@ -6,7 +6,8 @@ every output to be deep-equal. Each project yields four cases: analyzeProject, e
 leaderboard or calibration (alternating); every project from the second on adds a personLoad case over it and up
 to two earlier projects (a separate RNG stream, so the other cases are unchanged). A third stream adds the
 sections 18-20 functions over the same projects (`m4_cases`); a fourth adds sections 21-23 over separate generated
-workspaces with categories, hours, recurring tasks and blocked events (`m5_cases`). Inputs are synthetic; none is real project data.
+workspaces with categories, hours, recurring tasks and blocked events (`m5_cases`); a fifth
+adds the finish date of 28.2 on undated, odd and large lists (`finish_cases`). Inputs are synthetic; none is real project data.
 
 Usage: python3 -I math-ref/crosscheck.py [N=300] [--seed SEED] [--keep]
 Exit code 0 when every case matches, 1 otherwise (the first mismatches are printed with their JSON path).
@@ -32,6 +33,8 @@ from load import person_load  # noqa: E402
 from score import calibration, effort_units, leaderboard, score_person  # noqa: E402
 from changepoint import change_points  # noqa: E402
 from person import estimation_bias, flow_efficiency, person_throughput, score_control_chart, score_interval  # noqa: E402
+import predicted
+import learned  # noqa: E402
 from taskfc import ageing_wip, milestone_forecast, task_chance, throughput_predictability  # noqa: E402
 from team import critical_path, work_concentration, workload_balance  # noqa: E402
 from work import (  # noqa: E402
@@ -58,6 +61,9 @@ def rand_calendar(r: random.Random, lo: date, span: int) -> dict:
 def rand_settings(r: random.Random) -> dict:
     s: dict = {"mc": {"runs": r.randint(50, 600)}}
     mc = s["mc"]
+    k = mc["runs"] % 5  # 28: mostly the default, some classic, some spelled out; no extra draw, older seeds stay the same
+    if k < 2:
+        mc["prediction"] = ("classic", "ml")[k]
     if r.random() < 0.3:
         mc["horizon"] = r.choice([60, 300, 2000])
     if r.random() < 0.3:
@@ -404,6 +410,9 @@ def m4_cases(r: random.Random, i: int, pj: dict, recent: list[dict]) -> list[dic
     risk = {"schema": "reckon.task_risk.v1", "project_id": pj["project"]["id"], "projects": risk_group}
     out.append({"id": f"{i:04d}-taskChance", "fn": "taskChance", "input": risk})
     out.append({"id": f"{i:04d}-ageingWip", "fn": "ageingWip", "input": risk})
+    end = date.fromisoformat(pj["as_of"])
+    out.append({"id": f"{i:04d}-predictedDone", "fn": "predictedDone",
+                "input": {**risk, "dates": [(end - timedelta(days=k)).isoformat() for k in (60, 30, 14, 5, 0)]}})
     mpj = pj
     if r.random() < 0.3:
         mpj = {**pj, "settings": {**pj["settings"], "mc": {**pj["settings"]["mc"],
@@ -425,6 +434,46 @@ def m4_cases(r: random.Random, i: int, pj: dict, recent: list[dict]) -> list[dic
 
 
 M5_CATS = ["build", "fix", "design", "write", "research", "review", "operate", "support", "other"]
+
+
+def rand_ai_inputs(r: random.Random):
+    """27.2.5: a random subset of the 46 variables, mostly valid, some refused for each reason."""
+    if r.random() < 0.03:
+        return r.choice([[], "prio 4", 7, {}])
+    M = learned.MASK
+    k = r.choice([1, 3, 5, 5, 10, 10, 20, 33, 46])
+    out = {}
+    kind = r.choice(M["types"])
+    for f in r.sample(M["features"], k):
+        i = learned.M_INDEX[f]
+        lo, hi = M["lo"][i], M["hi"][i]
+        if f in M["types"]:
+            out[f] = int(f == kind)
+        else:
+            out[f] = r.randint(int(lo), int(hi)) if f in M["integer"] else r.choice([lo, hi, 0.0, r.uniform(lo, hi), r.uniform(lo, hi)])
+        if r.random() < 0.08:
+            out[f] = r.choice([None, "3", True, 0.5, 1e9, -1e9, 1e300, 1, [1]])
+    if r.random() < 0.1:
+        out[r.choice(["sprint", "__proto__", "toString", "Prio"])] = 1
+    return out
+
+
+def ai_cases(r: random.Random, i: int, risk: dict) -> list[dict]:
+    """The ageing input of this round again with titles and AI-filled inputs, and a forecast from a partial set alone."""
+    share = r.choice([0.3, 0.8, 1.0])
+    mc = {} if r.random() < 0.2 else {"duration_model": "masked"}
+    if share == 0.8:
+        mc = {"duration_model": "blend"} if mc else {}
+    if r.random() < 0.07:
+        mc["correction"] = "factor"
+    projects = []
+    for p in risk["projects"]:
+        tasks = [{**t, **({"title": " ".join(["w"] * r.randint(1, 12))} if r.random() < 0.6 else {}),
+                  **({"ai_inputs": rand_ai_inputs(r)} if r.random() < share else {})} for t in p["tasks"]]
+        projects.append({**p, "tasks": tasks, "settings": {**p["settings"], "mc": {**p["settings"].get("mc", {}), **mc}}})
+    return [{"id": f"{i:04d}-ageingWipAi", "fn": "ageingWip", "input": {**risk, "projects": projects}},
+            {"id": f"{i:04d}-partialDuration", "fn": "partialDuration",
+             "input": {"schema": "reckon.partial_duration.v1", "inputs": rand_ai_inputs(r)}}]
 
 
 def m5_project(r: random.Random, i: int, as_of: date, cal: dict) -> dict:
@@ -558,16 +607,45 @@ def m5_cases(r: random.Random, i: int) -> list[dict]:
     return out
 
 
-FNS = {"analyzeProject": analyze_project, "effortUnits": effort_units, "scorePerson": score_person,
+FNS = {"predictedDone": predicted.predicted_done, "analyzeProject": analyze_project, "effortUnits": effort_units, "scorePerson": score_person,
        "leaderboard": leaderboard, "calibration": calibration, "personLoad": person_load,
        "scoreInterval": score_interval, "estimationBias": estimation_bias, "flowEfficiency": flow_efficiency,
        "scoreControlChart": score_control_chart, "personThroughput": person_throughput, "taskChance": task_chance,
-       "ageingWip": ageing_wip, "milestoneForecast": milestone_forecast,
+       "partialDuration": learned.partial_duration, "ageingWip": ageing_wip, "milestoneForecast": milestone_forecast,
        "throughputPredictability": throughput_predictability, "changePoints": change_points,
        "workloadBalance": workload_balance, "workConcentration": work_concentration, "criticalPath": critical_path,
        "timeInStatus": time_in_status, "cumulativeFlow": cumulative_flow, "littlesLaw": littles_law,
        "waitTimes": wait_times, "focus": focus, "commitment": commitment, "effortMix": effort_mix,
        "collaborationNetwork": collaboration_network, "analysePerson": analyse_person, "analyseTeam": analyse_team}
+
+
+def finish_cases(r: random.Random, i: int) -> list[dict]:
+    """28.2 where the ordinary projects do not go: finishes undated, in the future, before the start or on the day the row was
+    added, unknown creation days, and lists of up to 700 tasks."""
+    pj = json.loads(json.dumps(dense_project(r, i) if i % 3 else rand_project(r, i)))
+    as_of = date.fromisoformat(pj["as_of"])
+    mode = i % 5
+    for t in pj["tasks"]:
+        if t["status"] != "done":
+            continue
+        x = r.random()
+        if mode < 2 or (mode == 2 and x < 0.75):
+            t["completed_date"] = t["completed_at"] = None
+        elif mode == 3 and x < 0.35:
+            t["completed_date"] = iso(as_of + timedelta(days=r.randint(1, 90)))
+        elif mode == 3 and x < 0.6 and t.get("started_date"):
+            t["completed_date"] = iso(date.fromisoformat(t["started_date"]) - timedelta(days=r.randint(1, 30)))
+        elif mode == 3 and t.get("created_date"):
+            t["completed_date"], t["started_date"] = t["created_date"], None
+    if mode == 4:
+        t0 = next((t for t in pj["tasks"] if t["status"] == "todo"), None)
+        pj["tasks"] += [{**t0, "id": f"more{k:03d}"} for k in range(r.randint(100, 700))] if t0 else []
+    if r.random() < 0.15:
+        for t in pj["tasks"]:
+            t["created_date"] = None if r.random() < 0.7 else t.get("created_date")
+    pj["settings"].setdefault("mc", {})["prediction"] = "ml"
+    pj["project"]["target_date"] = iso(as_of + timedelta(days=r.randint(-30, 400)))
+    return [{"id": f"{i:04d}-finish-{fn}", "fn": fn, "input": pj} for fn in ("analyzeProject", "milestoneForecast")]
 
 
 def run_py(fn: str, inp: dict):
@@ -615,11 +693,16 @@ def main() -> int:
     rl = random.Random(seed + "|load")
     rm = random.Random(seed + "|m4")
     r5 = random.Random(seed + "|m5")
+    ra = random.Random(seed + "|ai")
+    rf = random.Random(seed + "|finish")
     recent: list[dict] = []
     for i in range(n):
         pj = rand_project(r, i)
-        cases.extend(m4_cases(rm, i, pj, recent))
+        m4 = m4_cases(rm, i, pj, recent)
+        cases.extend(m4)
+        cases.extend(ai_cases(ra, i, next(c["input"] for c in m4 if c["fn"] == "ageingWip")))
         cases.extend(m5_cases(r5, i))
+        cases.extend(finish_cases(rf, i))
         if recent:
             group = [pj] + rl.sample(recent, min(len(recent), rl.randint(1, 2)))
             cases.append({"id": f"{i:04d}-personLoad", "fn": "personLoad",
@@ -654,8 +737,10 @@ def main() -> int:
         got = json.load(fh)
 
     bad = []
-    stats = {"errors_both": 0, "mc_primary": 0, "beyond_horizon": 0}
+    stats = {"errors_both": 0, "mc_primary": 0, "beyond_horizon": 0, "learned": 0, "tr": 0, "tr_switched": 0}
     avail: dict[str, list[int]] = {}
+    ai: dict[str, int] = {}
+    finish: dict[str, int] = {}
     for c in cases:
         e, g = expected[c["id"]], got.get(c["id"])
         if isinstance(e, dict) and e.get("error"):
@@ -664,6 +749,14 @@ def main() -> int:
             if not ok:
                 bad.append(f"{c['id']}: Python rejected ({e['message']}), TypeScript did not")
             continue
+        if c["fn"] == "ageingWip" and e.get("track_record"):
+            stats["tr"] += 1
+            stats["tr_switched"] += e["track_record"]["switched"]
+        if c["fn"] == "ageingWip":
+            for row in e["tasks"]:
+                if "inputs" in row:
+                    m = row["inputs"]["model"] or "none"
+                    ai[m] = ai.get(m, 0) + 1
         if c["fn"] in ("taskChance", "ageingWip"):
             a = avail.setdefault(c["fn"] + " rows estimated", [0, 0])
             for row in e["tasks"]:
@@ -679,14 +772,23 @@ def main() -> int:
         if c["fn"] == "analyzeProject" and e["forecast"]["primary"] == "monte_carlo":
             stats["mc_primary"] += 1
             stats["beyond_horizon"] += e["forecast"]["monte_carlo"]["unfinished_runs"] > 0
+            stats["learned"] += e["forecast"]["monte_carlo"]["correction"] == "learned"
+            m = e["forecast"]["monte_carlo"]["model"] or "none"
+            finish[m] = finish.get(m, 0) + 1
+        if c["fn"] == "milestoneForecast":
+            for row in e["milestones"]:
+                m = "milestone " + (row["model"] or row["status"])
+                finish[m] = finish.get(m, 0) + 1
     if "--keep" in sys.argv:
         print(f"inputs kept in {tmp}")
     else:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"crosscheck: seed {seed!r}, {n} projects, {len(cases)} cases "
-          f"({stats['mc_primary']} with Monte Carlo primary, {stats['beyond_horizon']} with beyond-horizon runs, "
-          f"{stats['errors_both']} rejected by both); python {t_py:.1f}s, typescript {t_ts:.1f}s")
+          f"({stats['mc_primary']} with Monte Carlo primary ({stats['learned']} with the learned correction of 27.1), {stats['beyond_horizon']} with beyond-horizon runs, "
+          f"{stats['errors_both']} rejected by both; track record 27.2.4 switched in {stats['tr_switched']} of {stats['tr']} ageing cases); python {t_py:.1f}s, typescript {t_ts:.1f}s")
     print("available (computed) / total: " + ", ".join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(avail.items())))
+    print("ageing rows with ai_inputs, by answering model (27.2.5): " + ", ".join(f"{k} {v}" for k, v in sorted(ai.items())))
+    print("finish dates by trained model (28): " + ", ".join(f"{k} {v}" for k, v in sorted(finish.items())))
     if bad:
         for b in bad[:20]:
             print("MISMATCH", b)

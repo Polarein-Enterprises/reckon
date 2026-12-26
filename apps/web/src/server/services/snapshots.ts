@@ -8,8 +8,9 @@ import { resolveWorkspaceSettings } from "../../db/workspace-settings";
 import { log } from "../log";
 import { refreshWorkspaceCalibration } from "./calibration";
 import { runRecurrences } from "./recurrences";
+import { expireStartInputs } from "./start-inputs";
 import { recomputeProjectInTx, snapshotRow, upsertSnapshots } from "./forecast";
-import { buildFromRows, inputAsOf, inputHash, loadProjectRows, localDate, localHour, safeTimeZone, type BuiltInput } from "./metrics-input";
+import { buildFromRows, predictionOf, inputAsOf, inputHash, loadProjectRows, localDate, localHour, safeTimeZone, type BuiltInput } from "./metrics-input";
 
 /**
  * Daily progress snapshots (MATH_SPEC 2.1 end-of-day convention, 14 row format).
@@ -34,7 +35,7 @@ export function replaySnapshotRows(built: BuiltInput, dates: readonly string[]) 
   return dates.map((d) => {
     const input = d === built.asOf ? built.input : inputAsOf(built.history, d);
     const hash = d === built.asOf ? built.hash : inputHash(input);
-    return snapshotRow(ws, projectId, computeProjectMetrics(input), hash);
+    return snapshotRow(ws, projectId, computeProjectMetrics(input), hash, predictionOf(input));
   });
 }
 
@@ -122,46 +123,67 @@ export async function runDailySnapshots(opts: DailySnapshotOptions = {}): Promis
   const now = opts.now ?? new Date();
   const out: DailySnapshotResult = { workspaces: 0, skipped: 0, projects: 0, rows: 0, failures: 0, occurrences: 0 };
   for (const workspaceId of await workspaceIds(opts.workspaceId)) {
-    const ids = await withWorkspace({ workspaceId, userId: null }, async (tx) => {
-      const [ws] = await tx.select({ settings: workspaces.settings }).from(workspaces).where(eq(workspaces.id, workspaceId)).limit(1);
-      const tz = safeTimeZone(resolveWorkspaceSettings(ws?.settings ?? {}).timezone);
-      if (!opts.force && localHour(now, tz) !== 0) return null;
-      const rows = await tx
-        .select({ id: projects.id })
-        .from(projects)
-        .where(and(eq(projects.workspaceId, workspaceId), isNull(projects.archivedAt), inArray(projects.status, [...ACTIVE_STATUSES])));
-      return rows.map((r) => r.id);
-    });
-    if (ids === null) {
-      out.skipped++;
-      continue;
-    }
-    out.workspaces++;
+    // Whatever is wrong with one workspace (unreadable settings, say) must not stop the ones after it.
+    let due = true;
     try {
-      // Recurring tasks first, so today's snapshots include the occurrences created today.
-      out.occurrences += await withWorkspace({ workspaceId, userId: null }, (tx) => runRecurrences(tx, workspaceId, now));
+      due = await snapshotWorkspace(workspaceId, now, opts.force ?? false, out);
     } catch (err) {
       out.failures++;
-      log.error("recurring tasks failed", { workspaceId, err });
+      log.error("daily snapshots failed for the workspace", { workspaceId, err });
     }
-    for (const projectId of ids) {
-      try {
-        const written = await withWorkspace({ workspaceId, userId: null }, async (tx) => {
-          const built = buildFromRows(await loadProjectRows(tx, projectId), { now });
-          const filled = await fillMissingSnapshots(tx, built);
-          const r = await recomputeProjectInTx(tx, projectId, { built, now });
-          return filled + (r.snapshotWritten ? 1 : 0);
-        });
-        out.projects++;
-        out.rows += written;
-      } catch (err) {
-        out.failures++;
-        log.error("daily snapshot failed", { workspaceId, projectId, err });
-      }
+    if (!due) continue;
+    // Start-day text waits at most START_TEXT_DAYS for its reading, also in a project nothing recomputes any more.
+    try {
+      await expireStartInputs(workspaceId);
+    } catch (err) {
+      out.failures++;
+      log.error("erasing old start-day text failed", { workspaceId, err });
     }
-    await withWorkspace({ workspaceId, userId: null }, (tx) => refreshWorkspaceCalibration(tx, workspaceId));
   }
   return out;
+}
+
+/** False: not this workspace's hour. */
+async function snapshotWorkspace(workspaceId: string, now: Date, force: boolean, out: DailySnapshotResult): Promise<boolean> {
+  const ids = await withWorkspace({ workspaceId, userId: null }, async (tx) => {
+    const [ws] = await tx.select({ settings: workspaces.settings }).from(workspaces).where(eq(workspaces.id, workspaceId)).limit(1);
+    const tz = safeTimeZone(resolveWorkspaceSettings(ws?.settings ?? {}).timezone);
+    if (!force && localHour(now, tz) !== 0) return null;
+    const rows = await tx
+      .select({ id: projects.id })
+      .from(projects)
+      .where(and(eq(projects.workspaceId, workspaceId), isNull(projects.archivedAt), inArray(projects.status, [...ACTIVE_STATUSES])));
+    return rows.map((r) => r.id);
+  });
+  if (ids === null) {
+    out.skipped++;
+    return false;
+  }
+  out.workspaces++;
+  try {
+    // Recurring tasks first, so today's snapshots include the occurrences created today.
+    out.occurrences += await withWorkspace({ workspaceId, userId: null }, (tx) => runRecurrences(tx, workspaceId, now));
+  } catch (err) {
+    out.failures++;
+    log.error("recurring tasks failed", { workspaceId, err });
+  }
+  for (const projectId of ids) {
+    try {
+      const written = await withWorkspace({ workspaceId, userId: null }, async (tx) => {
+        const built = buildFromRows(await loadProjectRows(tx, projectId), { now });
+        const filled = await fillMissingSnapshots(tx, built);
+        const r = await recomputeProjectInTx(tx, projectId, { built, now });
+        return filled + (r.snapshotWritten ? 1 : 0);
+      });
+      out.projects++;
+      out.rows += written;
+    } catch (err) {
+      out.failures++;
+      log.error("daily snapshot failed", { workspaceId, projectId, err });
+    }
+  }
+  await withWorkspace({ workspaceId, userId: null }, (tx) => refreshWorkspaceCalibration(tx, workspaceId));
+  return true;
 }
 
 /** Local "today" for a workspace (exported for views and tests). */

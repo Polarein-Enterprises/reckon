@@ -18,6 +18,10 @@
     },
     "confidence": "normal",
     "counts_through": "2026-03-19",
+    "coverage": {
+      "missing": [],
+      "weight_share": "1/1"
+    },
     "headline": "shown",
     "in_flight": [
       {
@@ -691,5 +695,5 @@
     ],
     "schema": "reckon.score.v1"
   },
-  "spec_version": "1.5.1"
+  "spec_version": "2.2.1"
 }

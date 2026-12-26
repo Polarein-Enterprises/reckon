@@ -1,0 +1,23 @@
+[
+ {
+  "file": "ml/r7/PREREG.md",
+  "sha256": "ac557f0b910e04458aa325d83ad1be47b3ca53bc3fd20b58d2d62f83c0c1c284",
+  "bytes": 21323,
+  "written_utc": "2026-12-26T04:21:58+00:00",
+  "note": "before any round-9 model was fitted"
+ },
+ {
+  "file": "ml/r7/PREREG.md",
+  "sha256": "4c6cf898dc8022207ae96543e0ecd516da3c6317e15dfe6700d0f9c416abb183",
+  "bytes": 22469,
+  "written_utc": "2026-12-26T04:35:33+00:00",
+  "note": "round 9b, before L2-L4 were fitted; the first hash is that of the first 21323 bytes"
+ },
+ {
+  "file": "ml/r7/PREREG.md",
+  "sha256": "7c61b22cab449e9b8ba1585ca5dc24e06fa06c6051b972ba8f4b0ed446129b65",
+  "bytes": 27223,
+  "written_utc": "2026-12-26T05:13:18+00:00",
+  "note": "round 10, before any round-10 choice, tail or 2021 score"
+ }
+]

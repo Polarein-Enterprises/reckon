@@ -7,9 +7,11 @@ import {
   decimalToHundredths,
   formatHundredths,
   hundredthsToNumeric,
+  inputHash,
   inputAsOf,
   localDate,
   optHundredths,
+  predictionOf,
   type ProjectRows,
   type TaskRowLite,
 } from "./metrics-input";
@@ -143,6 +145,20 @@ function rows(over: Partial<ProjectRows> = {}): ProjectRows {
 
 const NOW = at("2026-01-22T18:00:00Z");
 
+describe("trained predictions (MATH_SPEC 28)", () => {
+  it("are asked for unless the workspace switched them off, under another input hash and settings key", () => {
+    const of = (mlPredictions?: boolean) => {
+      const r = rows();
+      return { ...r, workspace: { ...r.workspace, settings: resolveWorkspaceSettings(mlPredictions === undefined ? {} : { mlPredictions }) } };
+    };
+    const [unset, on, off] = [buildFromRows(of()), buildFromRows(of(true)), buildFromRows(of(false))];
+    expect([unset, on, off].map((b) => predictionOf(b.input))).toEqual(["ml", "ml", "classic"]);
+    expect(inputHash(unset.input)).toBe(inputHash(on.input));
+    expect(inputHash(off.input)).not.toBe(inputHash(on.input));
+    expect(resolveWorkspaceSettings({ mlPredictions: "no" }).mlPredictions).toBe(true);
+  });
+});
+
 describe("buildFromRows", () => {
   it("maps statuses, points, dates, methods and settings into reckon.project.v1", () => {
     const r = rows({
@@ -167,7 +183,7 @@ describe("buildFromRows", () => {
     expect(inp.settings).toEqual({
       health: { spi_on_track: "9/10", spi_at_risk: "4/5", p85_overrun_at_risk: "1/8" },
       stale_days: 7,
-      mc: { calibration_factor: "6/5" },
+      mc: { prediction: "ml", calibration_factor: "6/5" },
     });
     expect(b.calibration).toEqual({ factor: "6/5", source: "workspace", forecasts: 31 });
     const byId = Object.fromEntries((inp.tasks ?? []).map((t) => [t.id, t]));

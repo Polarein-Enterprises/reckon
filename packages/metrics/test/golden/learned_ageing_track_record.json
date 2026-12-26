@@ -1,0 +1,599 @@
+{
+  "category": "learned_ageing",
+  "description": "27.2.4: 24 tasks, each finished the day it started (1 working day). On the 19 that had a size-class sample on their start day (the first 5 had none) the sample's P50 was exact and the learned P50 was not, so track_record.switched is true and the open tasks use the project's own sample (source 'project'): o2, open 4 working days, is ageing.",
+  "expected": {
+    "ageing_items": 1,
+    "as_of": "2026-03-13",
+    "project_id": "p1",
+    "schema": "reckon.ageing_result.v1",
+    "tasks": [
+      {
+        "age_days": 1,
+        "ageing": false,
+        "band": "below_p50",
+        "p50_days": 1,
+        "p85_days": 1,
+        "size_class": "M",
+        "source": "project",
+        "status": "in_progress",
+        "task_id": "o1"
+      },
+      {
+        "age_days": 4,
+        "ageing": true,
+        "band": "above_p85",
+        "p50_days": 1,
+        "p85_days": 1,
+        "size_class": "M",
+        "source": "project",
+        "status": "in_review",
+        "task_id": "o2"
+      }
+    ],
+    "track_record": {
+      "history_abs_error": 0,
+      "learned_abs_error": 41,
+      "switched": true,
+      "tasks": 19
+    }
+  },
+  "fn": "ageingWip",
+  "id": "learned_ageing_track_record",
+  "input": {
+    "project_id": "p1",
+    "projects": [
+      {
+        "as_of": "2026-03-13",
+        "baseline": null,
+        "calendar": {
+          "holidays": [
+            "2026-01-26",
+            "2026-03-04"
+          ],
+          "working_weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "events": [],
+        "milestones": [],
+        "project": {
+          "id": "p1",
+          "progress_method": "effort",
+          "start_date": "2026-01-05",
+          "target_date": "2026-03-27"
+        },
+        "schema": "reckon.project.v1",
+        "settings": {},
+        "status_updates": [],
+        "tasks": [
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-01-30T16:00:00Z",
+            "completed_date": "2026-01-30",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q0",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-30T10:00:00Z",
+            "started_date": "2026-01-30",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-02T16:00:00Z",
+            "completed_date": "2026-02-02",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q1",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-02T10:00:00Z",
+            "started_date": "2026-02-02",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-03T16:00:00Z",
+            "completed_date": "2026-02-03",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q2",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-03T10:00:00Z",
+            "started_date": "2026-02-03",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-04T16:00:00Z",
+            "completed_date": "2026-02-04",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q3",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-04T10:00:00Z",
+            "started_date": "2026-02-04",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-05T16:00:00Z",
+            "completed_date": "2026-02-05",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q4",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-05T10:00:00Z",
+            "started_date": "2026-02-05",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-06T16:00:00Z",
+            "completed_date": "2026-02-06",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q5",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-06T10:00:00Z",
+            "started_date": "2026-02-06",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-09T16:00:00Z",
+            "completed_date": "2026-02-09",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q6",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-09T10:00:00Z",
+            "started_date": "2026-02-09",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-10T16:00:00Z",
+            "completed_date": "2026-02-10",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q7",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-10T10:00:00Z",
+            "started_date": "2026-02-10",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-11T16:00:00Z",
+            "completed_date": "2026-02-11",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q8",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-11T10:00:00Z",
+            "started_date": "2026-02-11",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-12T16:00:00Z",
+            "completed_date": "2026-02-12",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q9",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-12T10:00:00Z",
+            "started_date": "2026-02-12",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-13T16:00:00Z",
+            "completed_date": "2026-02-13",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q10",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-13T10:00:00Z",
+            "started_date": "2026-02-13",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-16T16:00:00Z",
+            "completed_date": "2026-02-16",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q11",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-16T10:00:00Z",
+            "started_date": "2026-02-16",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-17T16:00:00Z",
+            "completed_date": "2026-02-17",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q12",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-17T10:00:00Z",
+            "started_date": "2026-02-17",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-18T16:00:00Z",
+            "completed_date": "2026-02-18",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q13",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-18T10:00:00Z",
+            "started_date": "2026-02-18",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-19T16:00:00Z",
+            "completed_date": "2026-02-19",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q14",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-19T10:00:00Z",
+            "started_date": "2026-02-19",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-20T16:00:00Z",
+            "completed_date": "2026-02-20",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q15",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-20T10:00:00Z",
+            "started_date": "2026-02-20",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-23T16:00:00Z",
+            "completed_date": "2026-02-23",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q16",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-23T10:00:00Z",
+            "started_date": "2026-02-23",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-24T16:00:00Z",
+            "completed_date": "2026-02-24",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q17",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-24T10:00:00Z",
+            "started_date": "2026-02-24",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-25T16:00:00Z",
+            "completed_date": "2026-02-25",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q18",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-25T10:00:00Z",
+            "started_date": "2026-02-25",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-26T16:00:00Z",
+            "completed_date": "2026-02-26",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q19",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-26T10:00:00Z",
+            "started_date": "2026-02-26",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-27T16:00:00Z",
+            "completed_date": "2026-02-27",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q20",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-27T10:00:00Z",
+            "started_date": "2026-02-27",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-02T16:00:00Z",
+            "completed_date": "2026-03-02",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q21",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-02T10:00:00Z",
+            "started_date": "2026-03-02",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-03-03T16:00:00Z",
+            "completed_date": "2026-03-03",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q22",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-03T10:00:00Z",
+            "started_date": "2026-03-03",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-05T16:00:00Z",
+            "completed_date": "2026-03-05",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "q23",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-05T10:00:00Z",
+            "started_date": "2026-03-05",
+            "status": "done",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "o1",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-13T10:00:00Z",
+            "started_date": "2026-03-13",
+            "status": "in_progress",
+            "title": "Post the daily update"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "o2",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-10T10:00:00Z",
+            "started_date": "2026-03-10",
+            "status": "in_review",
+            "title": "Write the client brief"
+          }
+        ]
+      }
+    ],
+    "schema": "reckon.task_risk.v1"
+  },
+  "spec_version": "2.2.1"
+}

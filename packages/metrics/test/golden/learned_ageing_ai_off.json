@@ -1,0 +1,635 @@
+{
+  "category": "learned_ageing",
+  "description": "27.2.5: the same tasks with the default setting. Every P50 / P85 is the standard model's and each valid AI value is listed as model_off.",
+  "expected": {
+    "ageing_items": 0,
+    "as_of": "2026-03-13",
+    "project_id": "p1",
+    "schema": "reckon.ageing_result.v1",
+    "tasks": [
+      {
+        "age_days": 6,
+        "ageing": false,
+        "band": "below_p50",
+        "inputs": {
+          "ai_ignored": [
+            {
+              "name": "has_acceptance",
+              "reason": "model_off"
+            },
+            {
+              "name": "log_desc_len",
+              "reason": "model_off"
+            },
+            {
+              "name": "prio",
+              "reason": "model_off"
+            },
+            {
+              "name": "team_pace",
+              "reason": "model_off"
+            },
+            {
+              "name": "title_len",
+              "reason": "model_off"
+            },
+            {
+              "name": "type_bug",
+              "reason": "model_off"
+            },
+            {
+              "name": "type_epic",
+              "reason": "model_off"
+            },
+            {
+              "name": "type_feature",
+              "reason": "model_off"
+            },
+            {
+              "name": "type_improvement",
+              "reason": "model_off"
+            },
+            {
+              "name": "type_other",
+              "reason": "model_off"
+            },
+            {
+              "name": "type_story",
+              "reason": "model_off"
+            },
+            {
+              "name": "type_task",
+              "reason": "model_off"
+            }
+          ],
+          "ai_used": [],
+          "confidence": null,
+          "coverage": "1/1",
+          "known": 18,
+          "model": "standard_18",
+          "of": 18
+        },
+        "p50_days": 7,
+        "p85_days": 44,
+        "size_class": "M",
+        "source": "learned",
+        "status": "in_progress",
+        "task_id": "a_full"
+      },
+      {
+        "age_days": 2,
+        "ageing": false,
+        "band": "below_p50",
+        "inputs": {
+          "ai_ignored": [
+            {
+              "name": "log_wip",
+              "reason": "model_off"
+            },
+            {
+              "name": "prio",
+              "reason": "not_a_number"
+            },
+            {
+              "name": "title_len",
+              "reason": "model_off"
+            },
+            {
+              "name": "type_bug",
+              "reason": "model_off"
+            }
+          ],
+          "ai_used": [],
+          "confidence": null,
+          "coverage": "7/9",
+          "known": 14,
+          "model": "standard_18",
+          "of": 18
+        },
+        "p50_days": 7,
+        "p85_days": 46,
+        "size_class": "M",
+        "source": "learned",
+        "status": "in_progress",
+        "task_id": "b_bare"
+      },
+      {
+        "age_days": 30,
+        "ageing": false,
+        "band": "p50_to_p85",
+        "p50_days": 8,
+        "p85_days": 52,
+        "size_class": "M",
+        "source": "learned",
+        "status": "in_review",
+        "task_id": "c_old"
+      },
+      {
+        "age_days": 30,
+        "ageing": false,
+        "band": "p50_to_p85",
+        "inputs": {
+          "ai_ignored": [
+            {
+              "name": "dow",
+              "reason": "model_off"
+            },
+            {
+              "name": "sprint",
+              "reason": "unknown_name"
+            },
+            {
+              "name": "title_len",
+              "reason": "model_off"
+            }
+          ],
+          "ai_used": [],
+          "confidence": null,
+          "coverage": "1/1",
+          "known": 18,
+          "model": "standard_18",
+          "of": 18
+        },
+        "p50_days": 8,
+        "p85_days": 52,
+        "size_class": "M",
+        "source": "learned",
+        "status": "in_review",
+        "task_id": "d_unused"
+      }
+    ],
+    "track_record": {
+      "history_abs_error": 4,
+      "learned_abs_error": 17,
+      "switched": false,
+      "tasks": 6
+    }
+  },
+  "fn": "ageingWip",
+  "id": "learned_ageing_ai_off",
+  "input": {
+    "project_id": "p1",
+    "projects": [
+      {
+        "as_of": "2026-03-13",
+        "baseline": null,
+        "calendar": {
+          "holidays": [
+            "2026-01-26",
+            "2026-03-04"
+          ],
+          "working_weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "events": [
+          {
+            "at": "2026-02-09T09:00:00Z",
+            "date": "2026-02-09",
+            "from": null,
+            "task_id": "a_full",
+            "to": "u1",
+            "type": "assignee"
+          }
+        ],
+        "milestones": [],
+        "project": {
+          "id": "p1",
+          "progress_method": "effort",
+          "start_date": "2026-01-05",
+          "target_date": "2026-03-27"
+        },
+        "schema": "reckon.project.v1",
+        "settings": {
+          "mc": {
+            "prediction": "classic"
+          }
+        },
+        "status_updates": [],
+        "tasks": [
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-01-19T16:00:00Z",
+            "completed_date": "2026-01-19",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d0",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-15T10:00:00Z",
+            "started_date": "2026-01-15",
+            "status": "done",
+            "title": "Add export"
+          },
+          {
+            "ai_inputs": {
+              "has_acceptance": 1,
+              "log_desc_len": 6.2,
+              "prio": 3,
+              "type_bug": 0,
+              "type_epic": 0,
+              "type_feature": 0,
+              "type_improvement": 0,
+              "type_other": 0,
+              "type_story": 1,
+              "type_task": 0
+            },
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-01-23T16:00:00Z",
+            "completed_date": "2026-01-23",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d1",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-20T10:00:00Z",
+            "started_date": "2026-01-20",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-01-30T16:00:00Z",
+            "completed_date": "2026-01-30",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d2",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-23T10:00:00Z",
+            "started_date": "2026-01-23",
+            "status": "done",
+            "title": "Add export"
+          },
+          {
+            "ai_inputs": {
+              "has_acceptance": 1,
+              "log_desc_len": 6.2,
+              "prio": 2,
+              "type_bug": 0,
+              "type_epic": 0,
+              "type_feature": 0,
+              "type_improvement": 0,
+              "type_other": 0,
+              "type_story": 1,
+              "type_task": 0
+            },
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-02T16:00:00Z",
+            "completed_date": "2026-02-02",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d3",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-29T10:00:00Z",
+            "started_date": "2026-01-29",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-06T16:00:00Z",
+            "completed_date": "2026-02-06",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d4",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-03T10:00:00Z",
+            "started_date": "2026-02-03",
+            "status": "done",
+            "title": "Add export"
+          },
+          {
+            "ai_inputs": {
+              "has_acceptance": 1,
+              "log_desc_len": 6.2,
+              "prio": 4,
+              "type_bug": 0,
+              "type_epic": 0,
+              "type_feature": 0,
+              "type_improvement": 0,
+              "type_other": 0,
+              "type_story": 1,
+              "type_task": 0
+            },
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-12T16:00:00Z",
+            "completed_date": "2026-02-12",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d5",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-06T10:00:00Z",
+            "started_date": "2026-02-06",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-13T16:00:00Z",
+            "completed_date": "2026-02-13",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d6",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-11T10:00:00Z",
+            "started_date": "2026-02-11",
+            "status": "done",
+            "title": "Add export"
+          },
+          {
+            "ai_inputs": {
+              "has_acceptance": 1,
+              "log_desc_len": 6.2,
+              "prio": 3,
+              "type_bug": 0,
+              "type_epic": 0,
+              "type_feature": 0,
+              "type_improvement": 0,
+              "type_other": 0,
+              "type_story": 1,
+              "type_task": 0
+            },
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-19T16:00:00Z",
+            "completed_date": "2026-02-19",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d7",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-16T10:00:00Z",
+            "started_date": "2026-02-16",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-02-25T16:00:00Z",
+            "completed_date": "2026-02-25",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d8",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-19T10:00:00Z",
+            "started_date": "2026-02-19",
+            "status": "done",
+            "title": "Add export"
+          },
+          {
+            "ai_inputs": {
+              "has_acceptance": 1,
+              "log_desc_len": 6.2,
+              "prio": 2,
+              "type_bug": 0,
+              "type_epic": 0,
+              "type_feature": 0,
+              "type_improvement": 0,
+              "type_other": 0,
+              "type_story": 1,
+              "type_task": 0
+            },
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-02-26T16:00:00Z",
+            "completed_date": "2026-02-26",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d9",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-24T10:00:00Z",
+            "started_date": "2026-02-24",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": "2026-03-05T16:00:00Z",
+            "completed_date": "2026-03-05",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d10",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-02-27T10:00:00Z",
+            "started_date": "2026-02-27",
+            "status": "done",
+            "title": "Add export"
+          },
+          {
+            "ai_inputs": {
+              "has_acceptance": 1,
+              "log_desc_len": 6.2,
+              "prio": 4,
+              "type_bug": 0,
+              "type_epic": 0,
+              "type_feature": 0,
+              "type_improvement": 0,
+              "type_other": 0,
+              "type_story": 1,
+              "type_task": 0
+            },
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": "2026-03-11T16:00:00Z",
+            "completed_date": "2026-03-11",
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "d11",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-05T10:00:00Z",
+            "started_date": "2026-03-05",
+            "status": "done",
+            "title": "Fix the import of large files"
+          },
+          {
+            "ai_inputs": {
+              "has_acceptance": 1,
+              "log_desc_len": 6.2,
+              "prio": 3,
+              "team_pace": 3.0,
+              "title_len": 40,
+              "type_bug": 0,
+              "type_epic": 0,
+              "type_feature": 0,
+              "type_improvement": 0,
+              "type_other": 0,
+              "type_story": 1,
+              "type_task": 0
+            },
+            "assignees": [
+              "u1"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-02-02T09:00:00Z",
+            "created_date": "2026-02-02",
+            "due_date": "2026-03-20",
+            "estimate_hours_c": 1600,
+            "id": "a_full",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-03-06T10:00:00Z",
+            "started_date": "2026-03-06",
+            "status": "in_progress",
+            "title": "Rework the billing page layout and tests"
+          },
+          {
+            "ai_inputs": {
+              "log_wip": 0.7,
+              "prio": "high",
+              "title_len": 6,
+              "type_bug": 1
+            },
+            "assignees": [],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": null,
+            "estimate_hours_c": null,
+            "id": "b_bare",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": null,
+            "size": null,
+            "started_at": "2026-03-12T10:00:00Z",
+            "started_date": "2026-03-12",
+            "status": "in_progress",
+            "title": null
+          },
+          {
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": "2026-02-20",
+            "estimate_hours_c": null,
+            "id": "c_old",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-30T10:00:00Z",
+            "started_date": "2026-01-30",
+            "status": "in_review",
+            "title": "Migrate"
+          },
+          {
+            "ai_inputs": {
+              "dow": 1,
+              "sprint": 2,
+              "title_len": 6
+            },
+            "assignees": [
+              "u2"
+            ],
+            "completed_at": null,
+            "completed_date": null,
+            "created_at": "2026-01-05T09:00:00Z",
+            "created_date": "2026-01-05",
+            "due_date": "2026-02-20",
+            "estimate_hours_c": null,
+            "id": "d_unused",
+            "milestone_id": null,
+            "parent_id": null,
+            "points_c": 300,
+            "size": null,
+            "started_at": "2026-01-30T10:00:00Z",
+            "started_date": "2026-01-30",
+            "status": "in_review",
+            "title": "Migrate"
+          }
+        ]
+      }
+    ],
+    "schema": "reckon.task_risk.v1"
+  },
+  "spec_version": "2.2.1"
+}

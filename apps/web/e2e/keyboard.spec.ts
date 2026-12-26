@@ -52,6 +52,8 @@ test.describe("as the demo founder", () => {
     await expect(palette.getByRole("option", { name: /Go to team/ })).toBeVisible();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/team$/);
+    await expect(palette).toBeHidden(); // an open palette takes the keys
+    await expect(page.getByRole("heading", { name: "Team", level: 1 })).toBeVisible();
     await page.keyboard.press("g");
     await page.keyboard.press("l");
     await expect(page).toHaveURL(/\/leaderboard$/);

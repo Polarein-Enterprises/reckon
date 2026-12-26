@@ -27,7 +27,7 @@ export interface TaskDueChanceDTO {
   ageDays: number;
   sizeClass: string;
   /** Where the history came from: this project, or the workspace when the project has fewer than 10 finished tasks of the size. */
-  source: "project" | "workspace" | null;
+  source: "project" | "workspace" | "learned" | null;
   completedInSample: number | null;
   openInSample: number | null;
   longerThanAge: number | null;
@@ -35,7 +35,7 @@ export interface TaskDueChanceDTO {
   explanation: string | null;
 }
 
-/** 19.2: age against the size class's finished tasks. */
+/** 19.2: age against P50 / P85 from the learned duration model (27.2), or the size class's finished tasks. */
 export interface TaskAgeingDTO {
   specSection: "19.2";
   band: "below_p50" | "p50_to_p85" | "above_p85" | null;
@@ -45,7 +45,7 @@ export interface TaskAgeingDTO {
   p50Days: number | null;
   p85Days: number | null;
   sizeClass: string;
-  source: "project" | "workspace" | null;
+  source: "project" | "workspace" | "learned" | null;
   /** e.g. "Open 9 working days; 85% of finished M tasks took 8 or fewer." Null without history. */
   text: string | null;
 }
@@ -61,21 +61,25 @@ export interface TaskSignalsDTO {
 
 export interface MilestoneForecastDTO {
   specSection: "19.3";
-  status: "forecast" | "no_open_work";
+  /** No dates: "not_started" when nothing in it has started, else "no_forecast"; `reason` is the engine's (MATH_SPEC 28.2.3). */
+  status: "forecast" | "no_open_work" | "not_started" | "no_forecast";
+  reason: string | null;
+  /** The trained model behind the dates; null: no dates, or the simulation of 19.3 with trained predictions off. */
+  model: "release" | "pace" | "counts" | null;
   /** Position in the due-date order the simulation works in (1 = first). */
   position: number;
   /** Working days from as-of and the date; null days/date = beyond the 8-year horizon. */
   p50: { days: number | null; date: string | null };
   p85: { days: number | null; date: string | null };
   p95: { days: number | null; date: string | null };
-  /** P85 before the milestone factor (audit). */
+  /** P85 before the milestone factor (audit); null when a trained model gave the dates. */
   p85DaysRaw: number | null;
   unfinishedRuns: number | null;
   /** Working days to the milestone's due date; null without one. */
   targetDays: number | null;
   /** P85 later than the due date (beyond the horizon counts as later); null without a due date. */
   p85AfterDue: boolean | null;
-  /** "The P85 date is after the milestone date" or null. No percentage chance is given (DECISIONS). */
+  /** "The later date is after the milestone date" or null. No percentage chance is given (DECISIONS). */
   dueText: string | null;
   /** Open effort of this milestone and everything before it in the order, hundredths of a point. */
   remainingC: number;
@@ -146,13 +150,13 @@ export interface ChangePointsDTO {
 export interface CriticalPathDTO {
   specSection: "20.3";
   status: MeasureStatusDTO;
-  durationSource: "size_class" | "project" | "mixed" | null;
+  durationSource: "learned" | "size_class" | "project" | "mixed" | null;
   lengthDays: string | null;
   lengthDisplay: number | null;
   finishDate: string | null;
   chain: { taskId: string; title: string }[];
   criticalTaskIds: string[];
-  tasks: { taskId: string; durationDays: string; durationSource: "size_class" | "project"; earliestStart: string; earliestFinish: string; slackDays: string }[];
+  tasks: { taskId: string; durationDays: string; durationSource: "learned" | "size_class" | "project"; earliestStart: string; earliestFinish: string; slackDays: string }[];
   edgesUsed: number;
   edgesIgnored: number;
   text: string | null;

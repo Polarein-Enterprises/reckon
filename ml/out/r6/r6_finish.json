@@ -1,0 +1,56 @@
+{
+ "label": "REAL Notion data, 10 task tables, inferred starts",
+ "all": {
+  "factor": {
+   "n": 18,
+   "n_unavailable": 1,
+   "reasons": [
+    "not_enough_history"
+   ],
+   "MAE50": 26.333333333333332,
+   "MedAE50": 22.5,
+   "cov85": 0.4444444444444444,
+   "pinball85": 18.177777777777774,
+   "learned_used": 0.0
+  },
+  "learned": {
+   "n": 18,
+   "n_unavailable": 1,
+   "reasons": [
+    "not_enough_history"
+   ],
+   "MAE50": 20.0,
+   "MedAE50": 21.5,
+   "cov85": 0.7777777777777778,
+   "pinball85": 7.788888888888888,
+   "learned_used": 1.0
+  }
+ },
+ "excl_pbs": {
+  "factor": {
+   "n": 16,
+   "n_unavailable": 1,
+   "reasons": [
+    "not_enough_history"
+   ],
+   "MAE50": 28.5625,
+   "MedAE50": 35.0,
+   "cov85": 0.375,
+   "pinball85": 20.253124999999997,
+   "learned_used": 0.0
+  },
+  "learned": {
+   "n": 16,
+   "n_unavailable": 1,
+   "reasons": [
+    "not_enough_history"
+   ],
+   "MAE50": 20.875,
+   "MedAE50": 22.5,
+   "cov85": 0.75,
+   "pinball85": 8.3125,
+   "learned_used": 1.0
+  }
+ },
+ "tables_replayed": 5
+}

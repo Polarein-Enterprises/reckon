@@ -1,0 +1,525 @@
+{
+ "stage": "FINAL",
+ "percent": 100,
+ "rows_used": 281508,
+ "data_label": "mixed",
+ "metrics": {
+  "F1 LightGBM [A]": {
+   "n": 26031,
+   "MAE_wd": 22.572211282622597,
+   "MedAE_wd": 5.867186997952944,
+   "within50": 0.24920287349698436,
+   "pinball50": 11.286105641311298,
+   "cov_P10_P90": 0.8645845338250547,
+   "cov_P85": 0.9161768660443318
+  },
+  "F1 LightGBM [B]": {
+   "n": 6114,
+   "MAE_wd": 22.88398202700004,
+   "MedAE_wd": 5.283755532350096,
+   "within50": 0.24255806346090938,
+   "pinball50": 11.44199101350002,
+   "cov_P10_P90": 0.8738959764474975,
+   "cov_P85": 0.9206738632646385
+  },
+  "F1 AFT [A]": {
+   "n": 26031,
+   "MAE_wd": 24.009210227442907,
+   "MedAE_wd": 5.6390567720074944,
+   "within50": 0.2717913257270178,
+   "pinball50": 12.004605113721453,
+   "cov_P10_P90": 0.8099573585340556,
+   "cov_P85": 0.8576312857746533
+  },
+  "F1 AFT [B]": {
+   "n": 6114,
+   "MAE_wd": 23.623403557577557,
+   "MedAE_wd": 4.979921646245556,
+   "within50": 0.2252208047105005,
+   "pinball50": 11.811701778788779,
+   "cov_P10_P90": 0.8084723585214262,
+   "cov_P85": 0.838567222767419
+  },
+  "F2 task MC+conformal": {
+   "n": 261,
+   "MAE_wd": 102.31123884800913,
+   "MedAE_wd": 51.540230392483195,
+   "within50": 0.37547892720306514,
+   "cov_P85": 0.842911877394636
+  },
+  "D learned ratio": {
+   "n": 2078,
+   "MAE_wd": 12.724444961382561
+  }
+ },
+ "baselines": {
+  "ridge [A]": {
+   "n": 26031,
+   "MAE_wd": 23.243466215500682,
+   "MedAE_wd": 5.656747500746529,
+   "within50": 0.2633782797433829,
+   "pinball50": 11.621733107750341,
+   "cov_P10_P90": 0.8090737966270984,
+   "cov_P85": 0.8738427259805617
+  },
+  "median by size [A]": {
+   "n": 26031,
+   "MAE_wd": 26.021743306058163,
+   "MedAE_wd": 5.9999999999999964,
+   "within50": 0.28542891168222506,
+   "pinball50": 13.010871653029081,
+   "cov_P10_P90": 0.9052667972801659,
+   "cov_P85": 0.8937036610195536
+  },
+  "ridge [B]": {
+   "n": 6114,
+   "MAE_wd": 22.731019203227138,
+   "MedAE_wd": 4.71683569460804,
+   "within50": 0.25417075564278707,
+   "pinball50": 11.365509601613569,
+   "cov_P10_P90": 0.8348053647366699,
+   "cov_P85": 0.8653909061171082
+  },
+  "F2 MC x 9/8": {
+   "n": 261,
+   "MAE_wd": 108.2624521072797,
+   "MedAE_wd": 53.875,
+   "within50": 0.32950191570881227,
+   "cov_P85": 0.5440613026819924
+  },
+  "D published 5/2": {
+   "n": 2078,
+   "MAE_wd": 13.230189050875655
+  }
+ },
+ "variables": [
+  {
+   "name": "team_pace: AFT coef (SHAP 0.676)",
+   "group": "F1",
+   "weight": 0.13700860084298982,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "person_pace: AFT coef (SHAP 0.237)",
+   "group": "F1",
+   "weight": 0.16094528815413955,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "person_n: AFT coef (SHAP 0.192)",
+   "group": "F1",
+   "weight": -0.36391219030245153,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_open: AFT coef (SHAP 0.150)",
+   "group": "F1",
+   "weight": 0.6483350736092142,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "year: AFT coef (SHAP 0.121)",
+   "group": "F1",
+   "weight": -0.151612072459279,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag: AFT coef (SHAP 0.119)",
+   "group": "F1",
+   "weight": 0.1718345877011112,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_wait: AFT coef (SHAP 0.099)",
+   "group": "F1",
+   "weight": 0.10060597928961323,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "thr_regime: AFT coef (SHAP 0.096)",
+   "group": "F1",
+   "weight": -0.0738800393819613,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_age: AFT coef (SHAP 0.090)",
+   "group": "F1",
+   "weight": -0.12365471564910459,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_wip: AFT coef (SHAP 0.086)",
+   "group": "F1",
+   "weight": 0.19316935538982236,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_bug: AFT coef (SHAP 0.080)",
+   "group": "F1",
+   "weight": -0.13469207351745136,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "scope_week: AFT coef (SHAP 0.053)",
+   "group": "F1",
+   "weight": -0.30968091903967204,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_feature: AFT coef (SHAP 0.023)",
+   "group": "F1",
+   "weight": 0.10652810442305782,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_desc_len: AFT coef (SHAP 0.013)",
+   "group": "F1",
+   "weight": 0.07343874115983447,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "prio: AFT coef (SHAP 0.007)",
+   "group": "F1",
+   "weight": 0.00540517009548737,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_points: AFT coef (SHAP 0.006)",
+   "group": "F1",
+   "weight": 0.17642849132701532,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "has_reviewer: AFT coef (SHAP 0.004)",
+   "group": "F1",
+   "weight": 0.06585922831617462,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "has_points: AFT coef (SHAP 0.002)",
+   "group": "F1",
+   "weight": -0.200164284091849,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "has_est: AFT coef (SHAP 0.001)",
+   "group": "F1",
+   "weight": -0.023323124260769313,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "assignee_is_reporter: AFT coef (SHAP 0.001)",
+   "group": "F1",
+   "weight": 0.044630442186796696,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_epic: AFT coef (SHAP 0.001)",
+   "group": "F1",
+   "weight": 0.10721034292457306,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "dow: AFT coef (SHAP 0.001)",
+   "group": "F1",
+   "weight": -0.012943452495381326,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "n_labels: AFT coef (SHAP 0.001)",
+   "group": "F1",
+   "weight": 0.0007931822199169854,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_improvement: AFT coef (SHAP 0.001)",
+   "group": "F1",
+   "weight": 0.05285932727044873,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "n_deps: AFT coef (SHAP 0.001)",
+   "group": "F1",
+   "weight": -0.0035999551905270344,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "n_comments_t0: AFT coef (SHAP 0.000)",
+   "group": "F1",
+   "weight": 0.006360040233602514,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "n_components: AFT coef (SHAP 0.000)",
+   "group": "F1",
+   "weight": 0.0036520859056209704,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_story: AFT coef (SHAP 0.000)",
+   "group": "F1",
+   "weight": 0.053570214091091764,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "title_len: AFT coef (SHAP 0.000)",
+   "group": "F1",
+   "weight": 0.028372562747197485,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "log_est_h: AFT coef (SHAP 0.000)",
+   "group": "F1",
+   "weight": 0.03813635318606521,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "blocked: AFT coef (SHAP 0.000)",
+   "group": "F1",
+   "weight": 0.01360129861213156,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_task: AFT coef (SHAP 0.000)",
+   "group": "F1",
+   "weight": 0.01968809718479395,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "type_other: AFT coef (SHAP 0.000)",
+   "group": "F1",
+   "weight": 0.01242880353984995,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance: AFT coef (SHAP 0.000)",
+   "group": "F1",
+   "weight": 0.012582845724356561,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "has_due: AFT coef (SHAP 0.000)",
+   "group": "F1",
+   "weight": -0.0030397273316848943,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "due_slack: AFT coef (SHAP 0.000)",
+   "group": "F1",
+   "weight": -0.0035791232707941584,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "score:delivery",
+   "group": "score",
+   "weight": 40.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:reliability",
+   "group": "score",
+   "weight": 25.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:estimate_accuracy",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:quality",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:collaboration",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:client_fb (x client share)",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "synthetic"
+  },
+  {
+   "name": "D:scope_base",
+   "group": "D",
+   "weight": 2.5,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:novelty",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:skill_gap",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:iteration",
+   "group": "D",
+   "weight": 1.25,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:coordination",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:risk",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_none",
+   "group": "D",
+   "weight": 1.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_partial",
+   "group": "D",
+   "weight": 0.75,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_heavy",
+   "group": "D",
+   "weight": 0.5,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D scope ratio learned",
+   "group": "D",
+   "weight": 1.6024096866613928,
+   "kind": "coef",
+   "source": "real"
+  },
+  {
+   "name": "F2 P85 factor task MC",
+   "group": "F2",
+   "weight": 0.4824766173015227,
+   "kind": "factor",
+   "source": "real"
+  },
+  {
+   "name": "n_assignees_share",
+   "group": "people",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  },
+  {
+   "name": "commits_prs",
+   "group": "code",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  },
+  {
+   "name": "files_touched",
+   "group": "code",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  },
+  {
+   "name": "churn",
+   "group": "code",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  },
+  {
+   "name": "complexity_change",
+   "group": "code",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  },
+  {
+   "name": "ci_pass_rate",
+   "group": "code",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  }
+ ],
+ "analysis": [
+  "REAL: Public Jira Dataset v7 (CC BY 4.0), 2,686,282 issues -> 281,508 tasks, 229 workspaces. Test sets scored once.",
+  "F1: LightGBM wins on the time split (CI below 0) but not on held-out workspaces, and its intervals are too wide; AFT is calibrated but loses to ridge. NOTHING SHIPS; ridge is the best simple candidate.",
+  "F2: the product's MC x 9/8 covers only 54% at P85 on real data. Task-level MC + conformal reaches 84% with the best P50, but worse P85 pinball -> not shipped.",
+  "D: the real scope ratio is 1.60 per story-point level, not 2.5; it fails the Spearman rule, so 5/2 stays.",
+  "Client feedback (SYNTHETIC): score = base + 15% x client share x (client-corrected, shrunk CF - mean). Identical internal/client twins with average feedback: gap 0.00 (draft formula 1.48). Max individual move at 15%: 4.9 pts.",
+  "Biggest drivers of task time: workspace pace (SHAP 0.68), person pace (0.24), person experience (0.19), project open-issue load (0.15). Person random effect variance 0.025 vs workspace 0.35.",
+  "Not run: Mendeley sanity check (Cloudflare challenge), DL-T (skipped by brief). No real Reckon data reachable; no performance accuracy claimed.",
+  "Report: ml/reports/REPORT.md. Spec proposal: ml/reports/PROPOSED_MATH_SPEC_client_feedback.md. 11 tests pass (leakage, AFT recovery, fairness)."
+ ],
+ "next_step": "Owner review: adopt the client-feedback spec, and act on the MC x 9/8 under-coverage finding.",
+ "blockers": [
+  "Mendeley sanity set needs a manual download (Cloudflare)."
+ ],
+ "time": "2026-12-22T06:05:25Z"
+}

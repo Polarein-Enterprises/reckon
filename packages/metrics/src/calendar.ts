@@ -11,8 +11,21 @@ export type DayNum = number; // days since 1970-01-01
 const MS_PER_DAY = 86_400_000;
 const ISO_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
+/** A project repeats the same few hundred dates many thousand times, so parsed ones are remembered (emptied when full). */
+const PARSED = new Map<IsoDate, DayNum>();
+const PARSED_MAX = 20_000;
+
 /** "2026-01-05" -> day number. Throws on malformed or impossible dates. */
 export function dayNum(s: IsoDate): DayNum {
+  const hit = PARSED.get(s);
+  if (hit !== undefined) return hit;
+  const n = parseDay(s);
+  if (PARSED.size >= PARSED_MAX) PARSED.clear();
+  PARSED.set(s, n);
+  return n;
+}
+
+function parseDay(s: IsoDate): DayNum {
   const m = ISO_RE.exec(s);
   if (!m) throw new RangeError(`not an ISO date: ${s}`);
   const y = Number(m[1]);

@@ -6,7 +6,8 @@ import { dayMs, shortDate } from "./format";
 /**
  * Burn-up (DESIGN.md section 12): done points against total scope over time, the baseline plan,
  * today, the target date, and the forecast cone from today's done value to the P50, P85 and P95
- * finish dates. No fills: the P50 to P95 band is bounded by hairlines and hatched. Without a Monte
+ * finish dates. Trained dates (MATH_SPEC 28.2) have no P95, because nothing beyond P85 is tested: the band and the axis
+ * then end at P85. No fills: the band is bounded by hairlines and hatched. Without a Monte
  * Carlo forecast, the fallback method's single date is drawn as one dashed line, "Rough estimate".
  * A screen-reader table of the series is always in the page; "Show as table" shows the same table.
  *
@@ -66,7 +67,10 @@ function Chart({ burn, asOfDate, targetDate, showCone, fallback, size, id, summa
   const p50 = cone?.p50 ? ([px(cone.p50.date), topY] as [number, number]) : null;
   const p85 = cone?.p85 ? ([px(cone.p85.date), topY] as [number, number]) : null;
   const p95 = cone?.p95 ? ([px(cone.p95.date), topY] as [number, number]) : null;
+  const end = p95 ?? p85;
   const targetX = targetDate ? px(targetDate) : null;
+  // Two dates close together: their labels go on separate lines.
+  const close = targetX !== null && Math.abs(targetX - todayX) < 130;
   const roughEnd: [number, number] | null = rough ? [px(rough), y(scopeNow)] : null;
   const font = size === "phone" ? 11 : 12;
   const lastPlan = burn.baseline[burn.baseline.length - 1];
@@ -94,13 +98,13 @@ function Chart({ burn, asOfDate, targetDate, showCone, fallback, size, id, summa
       {targetX !== null ? (
         <g>
           <line x1={targetX} x2={targetX} y1={t} y2={h - b} stroke="var(--ink-2)" strokeWidth="1" strokeDasharray="4 4" />
-          <text x={targetX} y={t - 18} textAnchor={targetX > w - 80 ? "end" : "middle"} fontSize={font} fill="var(--ink-2)">
+          <text x={targetX} y={close ? t - 21 : t - 18} textAnchor={targetX > w - 80 ? "end" : "middle"} fontSize={font} fill="var(--ink-2)">
             Target {shortDate(targetDate, asOfDate)}
           </text>
         </g>
       ) : null}
-      <line x1={todayX} x2={todayX} y1={t - 8} y2={h - b} stroke="var(--line-strong)" strokeWidth="1" />
-      <text x={todayX} y={t - 8 - 4} textAnchor={targetX !== null && Math.abs(targetX - todayX) < 46 ? "end" : "middle"} fontSize={font} fill="var(--ink-2)">Today</text>
+      <line x1={todayX} x2={todayX} y1={close ? t - 5 : t - 8} y2={h - b} stroke="var(--line-strong)" strokeWidth="1" />
+      <text x={todayX} y={close ? t - 8 : t - 12} textAnchor={todayX > w - 40 ? "end" : "middle"} fontSize={font} fill="var(--ink-2)">Today</text>
 
       {burn.baseline.length > 1 ? (
         <g>
@@ -111,9 +115,9 @@ function Chart({ burn, asOfDate, targetDate, showCone, fallback, size, id, summa
         </g>
       ) : null}
 
-      {p50 && p95 ? (
+      {p50 && end ? (
         <g>
-          <polygon points={`${coneFrom.join(",")} ${p50.join(",")} ${p95.join(",")}`} fill={`url(#${id}-hatch)`} stroke="var(--series-1)" strokeOpacity="0.5" strokeWidth="1" strokeLinejoin="round" />
+          <polygon points={`${coneFrom.join(",")} ${p50.join(",")} ${end.join(",")}`} fill={`url(#${id}-hatch)`} stroke="var(--series-1)" strokeOpacity="0.5" strokeWidth="1" strokeLinejoin="round" />
         </g>
       ) : null}
       {p85 ? <line x1={coneFrom[0]} y1={coneFrom[1]} x2={p85[0]} y2={p85[1]} stroke="var(--series-1)" strokeWidth="1" strokeDasharray="4 3" /> : null}
@@ -156,7 +160,7 @@ export function BurnUpChart(props: Props & { asOfLabel: string }) {
             <Key><svg width="22" height="8" aria-hidden><line x1="0" x2="22" y1="4" y2="4" stroke="var(--ink-2)" strokeWidth="1.5" /></svg>Total scope</Key>
             {burn.baseline.length > 1 ? <Key><svg width="22" height="8" aria-hidden><line x1="0" x2="22" y1="4" y2="4" stroke="var(--ink-2)" strokeWidth="1" strokeDasharray="4 3" /></svg>Plan</Key> : null}
             {!props.showCone && props.fallback?.date && props.fallback.date > props.asOfDate ? <Key><svg width="22" height="8" aria-hidden><line x1="0" x2="22" y1="4" y2="4" stroke="var(--series-1)" strokeWidth="1.5" strokeDasharray="4 4" /></svg><i>Rough estimate, not enough history yet</i></Key> : null}
-            {props.showCone && burn.cone ? <Key><svg width="22" height="10" aria-hidden><defs><pattern id="key-h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="var(--series-1)" strokeOpacity=".55" /></pattern></defs><rect x=".5" y=".5" width="21" height="9" fill="url(#key-h)" stroke="var(--series-1)" strokeOpacity=".5" /></svg><i>Forecast range, 50% to 95%</i></Key> : null}
+            {props.showCone && burn.cone ? <Key><svg width="22" height="10" aria-hidden><defs><pattern id="key-h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="var(--series-1)" strokeOpacity=".55" /></pattern></defs><rect x=".5" y=".5" width="21" height="9" fill="url(#key-h)" stroke="var(--series-1)" strokeOpacity=".5" /></svg><i>Forecast range, 50% to {burn.cone.p95 ? "95%" : "85%"}</i></Key> : null}
           </ul>
         </>
       ) : (

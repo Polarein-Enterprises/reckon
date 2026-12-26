@@ -1,0 +1,21 @@
+/* PBS's colours for Reckon's own parts. The names come from Reckon's package README. */
+.pbs-reckon {
+  --reckon-surface: var(--canvas);
+  --reckon-overlay: var(--surface-overlay);
+  --reckon-ink: var(--ink);
+  --reckon-ink-2: var(--ink-3);
+  --reckon-ink-3: var(--ink-3);
+  --reckon-line: var(--line);
+  --reckon-line-strong: var(--line-strong);
+  --reckon-hover: var(--hover);
+  --reckon-accent: var(--accent);
+  --reckon-good: var(--success-ink);
+  --reckon-warning: var(--warning-ink);
+  --reckon-bad: var(--danger-ink);
+  --reckon-radius: 12px;
+}
+
+/* On a table's own page the report shows under the grid (ReckonSlot): its place in the description takes no room. */
+.pbs-desc .bn-block-outer:has(> .bn-block > [data-content-type="reckon"]) {
+  display: none;
+}

@@ -4,10 +4,14 @@
  */
 import { dayNum, isoDate } from "./calendar";
 import { cycleTimeDays } from "./cycle-time";
-import { cmpStr, effortUnits, shareOf, sizeClass } from "./effort";
+import { cmpStr, unitsOf, shareOf, sizeClass } from "./effort";
+import { LearnedWorkspace } from "./learned";
+import { durationAnswer } from "./learned/masked";
+import { medianLeft } from "./learned/stages";
 import { Project } from "./project";
 import { Rational, fmt1, fmt2, medianExact, roundHalfEven } from "./rational";
 import type { ProjectInput } from "./types";
+import { trackRecord } from "./tasks";
 
 export const GINI_MIN_PEOPLE = 3;
 export const CONC_WINDOW_DAYS = 90;
@@ -121,7 +125,7 @@ export function workConcentration(inp: ConcentrationInput): ConcentrationResult 
   const window = Math.trunc(inp.window_days ?? CONC_WINDOW_DAYS);
   if (!(window >= 1)) throw new RangeError("window_days must be >= 1");
   const lo = pr.asOf - (window - 1);
-  const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
+  const units = unitsOf(pr);
   const by = new Map<string, number>();
   let items = 0;
   let unassigned = 0;
@@ -201,7 +205,7 @@ export interface DependencyInput {
 export interface CriticalPathTask {
   task_id: string;
   duration_days: string;
-  duration_source: "size_class" | "project";
+  duration_source: "learned" | "size_class" | "project";
   earliest_start: string;
   earliest_finish: string;
   slack_days: string;
@@ -213,7 +217,7 @@ export interface CriticalPathResult {
   as_of: string;
   available: boolean;
   reason: "no_dependencies" | "no_open_dependencies" | "not_enough_history" | "cycle" | null;
-  duration_source: "size_class" | "project" | "mixed" | null;
+  duration_source: "learned" | "size_class" | "project" | "mixed" | null;
   length_days: string | null;
   length_display: number | null;
   finish_date: string | null;
@@ -224,8 +228,12 @@ export interface CriticalPathResult {
   edges_ignored: number;
 }
 
-/** Longest chain of open work items by expected remaining cycle time (20.3). Ignores capacity. */
-export function criticalPath(inp: ProjectInput): CriticalPathResult {
+/**
+ * Longest chain of open work items by expected remaining cycle time (20.3). Ignores capacity. 28.4: each length is the
+ * trained duration model's median time left, unless the team's own history has proved much closer (27.2.4).
+ * `workspace`: the workspace's projects, for the model's team inputs; the project alone by default.
+ */
+export function criticalPath(inp: ProjectInput, workspace: readonly ProjectInput[] = [inp]): CriticalPathResult {
   const pr = new Project(inp);
   const deps = inp.dependencies ?? [];
   const base = { schema: "reckon.critical_path_result.v1" as const, project_id: pr.id, as_of: pr.asOfIso };
@@ -241,7 +249,7 @@ export function criticalPath(inp: ProjectInput): CriticalPathResult {
     edges_ignored: 0,
   };
   if (deps.length === 0) return { ...base, ...empty, available: false, reason: "no_dependencies" };
-  const units = effortUnits({ tasks: [...pr.tasks] }).units_cu;
+  const units = unitsOf(pr);
   const lo = pr.asOf - CP_LOOKBACK_DAYS;
   const byCls = new Map<string, number[]>();
   const allCt: number[] = [];
@@ -284,10 +292,26 @@ export function criticalPath(inp: ProjectInput): CriticalPathResult {
     edges_used: edges.length,
     edges_ignored: ignored,
   });
-  if (typ.size === 0 && projMed === null) return fail("not_enough_history");
+  let ws: LearnedWorkspace | null = null;
+  const mode = pr.settings.mc.duration_model;
+  if (pr.settings.mc.prediction === "ml") {
+    const all = workspace.map((p) => (p.project.id === pr.id ? pr : new Project(p)));
+    ws = new LearnedWorkspace(all);
+    if ((typ.size > 0 || projMed !== null) && trackRecord(all, ws, mode).switched) ws = null;
+  }
+  if (ws === null && typ.size === 0 && projMed === null) return fail("not_enough_history");
   const dur = new Map<string, Rational>();
-  const src = new Map<string, "size_class" | "project">();
+  const src = new Map<string, "learned" | "size_class" | "project">();
+  const next = isoDate(pr.cal.add(pr.asOf, 1));
   for (const [id, t] of open) {
+    if (ws !== null) {
+      // A task not started yet is asked as if it started on the next working day.
+      const began = !!t.started_date && dayNum(t.started_date) <= pr.asOf;
+      const { c, kind } = durationAnswer(pr, ws, began ? t : { ...t, started_date: next }, mode);
+      dur.set(id, Rational.of(medianLeft(kind, c, began ? pr.cal.index(dayNum(t.started_date as string), pr.asOf) : 0)));
+      src.set(id, "learned");
+      continue;
+    }
     const cls = sizeClass(units[id] as number);
     let bd = typ.get(cls) ?? null;
     if (bd !== null) src.set(id, "size_class");
@@ -318,15 +342,23 @@ export function criticalPath(inp: ProjectInput): CriticalPathResult {
   for (const id of ids) indeg.set(id, (preds.get(id) as string[]).length);
   const ready = ids.filter((id) => indeg.get(id) === 0);
   const topo: string[] = [];
-  while (ready.length > 0) {
-    const x = ready.shift() as string;
+  let head = 0;
+  while (head < ready.length) {
+    const x = ready[head++] as string;
     topo.push(x);
     for (const y of succs.get(x) as string[]) {
       const k = (indeg.get(y) as number) - 1;
       indeg.set(y, k);
       if (k === 0) {
-        ready.push(y);
-        ready.sort(cmpStr);
+        // Keeps `ready` ascending.
+        let lo = head;
+        let hi = ready.length;
+        while (lo < hi) {
+          const mid = (lo + hi) >> 1;
+          if (cmpStr(ready[mid] as string, y) < 0) lo = mid + 1;
+          else hi = mid;
+        }
+        ready.splice(lo, 0, y);
       }
     }
   }
@@ -364,7 +396,7 @@ export function criticalPath(inp: ProjectInput): CriticalPathResult {
     ...base,
     available: true,
     reason: null,
-    duration_source: sources.size === 1 ? ([...sources][0] as "size_class" | "project") : "mixed",
+    duration_source: sources.size === 1 ? ([...sources][0] as "learned" | "size_class" | "project") : "mixed",
     length_days: length.toString(),
     length_display: roundHalfEven(length),
     finish_date: isoDate(pr.cal.add(pr.asOf, Number(length.ceil()))),
@@ -373,7 +405,7 @@ export function criticalPath(inp: ProjectInput): CriticalPathResult {
     tasks: ids.map((x) => ({
       task_id: x,
       duration_days: (dur.get(x) as Rational).toString(),
-      duration_source: src.get(x) as "size_class" | "project",
+      duration_source: src.get(x) as "learned" | "size_class" | "project",
       earliest_start: (es.get(x) as Rational).toString(),
       earliest_finish: (ef.get(x) as Rational).toString(),
       slack_days: (ls.get(x) as Rational).sub(es.get(x) as Rational).toString(),

@@ -1,0 +1,519 @@
+{
+ "stage": "F1 task duration: final held-out test (REAL)",
+ "percent": 62,
+ "rows_used": 281508,
+ "data_label": "mixed",
+ "metrics": {
+  "AFT [test A]": {
+   "n": 26031,
+   "MAE_wd": 24.009210227442907,
+   "MedAE_wd": 5.6390567720074944,
+   "within50": 0.2717913257270178,
+   "pinball50": 12.004605113721453,
+   "cov_P10_P90": 0.8099573585340556,
+   "cov_P85": 0.8576312857746533
+  },
+  "LightGBM [test A]": {
+   "n": 26031,
+   "MAE_wd": 22.572211282622597,
+   "MedAE_wd": 5.867186997952944,
+   "within50": 0.24920287349698436,
+   "pinball50": 11.286105641311298,
+   "cov_P10_P90": 0.8645845338250547,
+   "cov_P85": 0.9161768660443318
+  },
+  "AFT [test B]": {
+   "n": 6114,
+   "MAE_wd": 23.623403557577557,
+   "MedAE_wd": 4.979921646245556,
+   "within50": 0.2252208047105005,
+   "pinball50": 11.811701778788779,
+   "cov_P10_P90": 0.8084723585214262,
+   "cov_P85": 0.838567222767419
+  },
+  "LightGBM [test B]": {
+   "n": 6114,
+   "MAE_wd": 22.88398202700004,
+   "MedAE_wd": 5.283755532350096,
+   "within50": 0.24255806346090938,
+   "pinball50": 11.44199101350002,
+   "cov_P10_P90": 0.8738959764474975,
+   "cov_P85": 0.9206738632646385
+  }
+ },
+ "baselines": {
+  "median by size [test A]": {
+   "n": 26031,
+   "MAE_wd": 26.021743306058163,
+   "MedAE_wd": 5.9999999999999964,
+   "within50": 0.28542891168222506,
+   "pinball50": 13.010871653029081,
+   "cov_P10_P90": 0.9052667972801659,
+   "cov_P85": 0.8937036610195536
+  },
+  "ridge [test A]": {
+   "n": 26031,
+   "MAE_wd": 23.243466215500682,
+   "MedAE_wd": 5.656747500746529,
+   "within50": 0.2633782797433829,
+   "pinball50": 11.621733107750341,
+   "cov_P10_P90": 0.8090737966270984,
+   "cov_P85": 0.8738427259805617
+  },
+  "median by size [test B]": {
+   "n": 6114,
+   "MAE_wd": 25.41413150147203,
+   "MedAE_wd": 6.999999999999998,
+   "within50": 0.18204121687929342,
+   "pinball50": 12.707065750736016,
+   "cov_P10_P90": 0.9659797186784429,
+   "cov_P85": 0.9419365390906117
+  },
+  "ridge [test B]": {
+   "n": 6114,
+   "MAE_wd": 22.731019203227138,
+   "MedAE_wd": 4.71683569460804,
+   "within50": 0.25417075564278707,
+   "pinball50": 11.365509601613569,
+   "cov_P10_P90": 0.8348053647366699,
+   "cov_P85": 0.8653909061171082
+  }
+ },
+ "variables": [
+  {
+   "name": "log_open: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.6483350736092142,
+   "kind": "shap 0.150",
+   "source": "real"
+  },
+  {
+   "name": "person_n: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.36391219030245153,
+   "kind": "shap 0.192",
+   "source": "real"
+  },
+  {
+   "name": "scope_week: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.30968091903967204,
+   "kind": "shap 0.053",
+   "source": "real"
+  },
+  {
+   "name": "has_points: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.200164284091849,
+   "kind": "shap 0.002",
+   "source": "real"
+  },
+  {
+   "name": "log_wip: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.19316935538982236,
+   "kind": "shap 0.086",
+   "source": "real"
+  },
+  {
+   "name": "log_points: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.17642849132701532,
+   "kind": "shap 0.006",
+   "source": "real"
+  },
+  {
+   "name": "log_assign_lag: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.1718345877011112,
+   "kind": "shap 0.119",
+   "source": "real"
+  },
+  {
+   "name": "person_pace: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.16094528815413955,
+   "kind": "shap 0.237",
+   "source": "real"
+  },
+  {
+   "name": "year: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.151612072459279,
+   "kind": "shap 0.121",
+   "source": "real"
+  },
+  {
+   "name": "team_pace: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.13700860084298982,
+   "kind": "shap 0.676",
+   "source": "real"
+  },
+  {
+   "name": "type_bug: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.13469207351745136,
+   "kind": "shap 0.080",
+   "source": "real"
+  },
+  {
+   "name": "log_age: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.12365471564910459,
+   "kind": "shap 0.090",
+   "source": "real"
+  },
+  {
+   "name": "type_epic: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.10721034292457306,
+   "kind": "shap 0.001",
+   "source": "real"
+  },
+  {
+   "name": "type_feature: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.10652810442305782,
+   "kind": "shap 0.023",
+   "source": "real"
+  },
+  {
+   "name": "log_wait: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.10060597928961323,
+   "kind": "shap 0.099",
+   "source": "real"
+  },
+  {
+   "name": "thr_regime: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.0738800393819613,
+   "kind": "shap 0.096",
+   "source": "real"
+  },
+  {
+   "name": "log_desc_len: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.07343874115983447,
+   "kind": "shap 0.013",
+   "source": "real"
+  },
+  {
+   "name": "has_reviewer: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.06585922831617462,
+   "kind": "shap 0.004",
+   "source": "real"
+  },
+  {
+   "name": "type_story: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.053570214091091764,
+   "kind": "shap 0.000",
+   "source": "real"
+  },
+  {
+   "name": "type_improvement: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.05285932727044873,
+   "kind": "shap 0.001",
+   "source": "real"
+  },
+  {
+   "name": "assignee_is_reporter: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.044630442186796696,
+   "kind": "shap 0.001",
+   "source": "real"
+  },
+  {
+   "name": "log_est_h: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.03813635318606521,
+   "kind": "shap 0.000",
+   "source": "real"
+  },
+  {
+   "name": "title_len: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.028372562747197485,
+   "kind": "shap 0.000",
+   "source": "real"
+  },
+  {
+   "name": "has_est: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.023323124260769313,
+   "kind": "shap 0.001",
+   "source": "real"
+  },
+  {
+   "name": "type_task: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.01968809718479395,
+   "kind": "shap 0.000",
+   "source": "real"
+  },
+  {
+   "name": "blocked: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.01360129861213156,
+   "kind": "shap 0.000",
+   "source": "real"
+  },
+  {
+   "name": "dow: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.012943452495381326,
+   "kind": "shap 0.001",
+   "source": "real"
+  },
+  {
+   "name": "has_acceptance: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.012582845724356561,
+   "kind": "shap 0.000",
+   "source": "real"
+  },
+  {
+   "name": "type_other: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.01242880353984995,
+   "kind": "shap 0.000",
+   "source": "real"
+  },
+  {
+   "name": "n_comments_t0: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.006360040233602514,
+   "kind": "shap 0.000",
+   "source": "real"
+  },
+  {
+   "name": "prio: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.00540517009548737,
+   "kind": "shap 0.007",
+   "source": "real"
+  },
+  {
+   "name": "n_components: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.0036520859056209704,
+   "kind": "shap 0.000",
+   "source": "real"
+  },
+  {
+   "name": "n_deps: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.0035999551905270344,
+   "kind": "shap 0.001",
+   "source": "real"
+  },
+  {
+   "name": "due_slack: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.0035791232707941584,
+   "kind": "shap 0.000",
+   "source": "real"
+  },
+  {
+   "name": "has_due: AFT coef | SHAP",
+   "group": "F1",
+   "weight": -0.0030397273316848943,
+   "kind": "shap 0.000",
+   "source": "real"
+  },
+  {
+   "name": "n_labels: AFT coef | SHAP",
+   "group": "F1",
+   "weight": 0.0007931822199169854,
+   "kind": "shap 0.001",
+   "source": "real"
+  },
+  {
+   "name": "AFT var: person",
+   "group": "F1",
+   "weight": 0.025224268948232164,
+   "kind": "var",
+   "source": "real"
+  },
+  {
+   "name": "AFT var: team",
+   "group": "F1",
+   "weight": 0.3491126848353406,
+   "kind": "var",
+   "source": "real"
+  },
+  {
+   "name": "AFT var: residual",
+   "group": "F1",
+   "weight": 2.7881667225030564,
+   "kind": "var",
+   "source": "real"
+  },
+  {
+   "name": "score:delivery",
+   "group": "score",
+   "weight": 40.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:reliability",
+   "group": "score",
+   "weight": 25.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:estimate_accuracy",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:quality",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:collaboration",
+   "group": "score",
+   "weight": 10.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "score:client_fb (x client share)",
+   "group": "score",
+   "weight": 15.0,
+   "kind": "fixed",
+   "source": "synthetic"
+  },
+  {
+   "name": "D:scope_base",
+   "group": "D",
+   "weight": 2.5,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:novelty",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:skill_gap",
+   "group": "D",
+   "weight": 1.2,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:iteration",
+   "group": "D",
+   "weight": 1.25,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:coordination",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:risk",
+   "group": "D",
+   "weight": 1.1,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_none",
+   "group": "D",
+   "weight": 1.0,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_partial",
+   "group": "D",
+   "weight": 0.75,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "D:ai_heavy",
+   "group": "D",
+   "weight": 0.5,
+   "kind": "fixed",
+   "source": "n/a"
+  },
+  {
+   "name": "n_assignees_share",
+   "group": "people",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  },
+  {
+   "name": "commits_prs",
+   "group": "code",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  },
+  {
+   "name": "files_touched",
+   "group": "code",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  },
+  {
+   "name": "churn",
+   "group": "code",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  },
+  {
+   "name": "complexity_change",
+   "group": "code",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  },
+  {
+   "name": "ci_pass_rate",
+   "group": "code",
+   "weight": null,
+   "kind": "dropped",
+   "source": "dropped"
+  }
+ ],
+ "analysis": [
+  "REAL Public Jira data: 2,686,282 issues -> 281,508 tasks, 229 workspaces, 11,531 people, 15 repos. Test touched once (sha256 07be70c0b1e3).",
+  "Test A (2019, seen workspaces, n=26,031): LightGBM MAE 22.57 wd vs ridge 23.24, size-median 26.02; diff 90% CI [-1.26, -0.20] (wins).",
+  "Test B (held-out workspaces, n=6,114): LightGBM 22.88 vs ridge 22.73; CI [-1.06, 1.60] crosses 0 -> no proven win.",
+  "AFT: MAE 24.01/23.62 -- beats size-median but not ridge. Best calib log-pinball, but the person effect variance is tiny (0.025 vs team 0.35, residual 2.79): who does a task explains little; the project explains more.",
+  "Coverage after CQR: AFT P10-P90 0.81/0.81 (nominal 0.80, OK); LightGBM 0.86/0.87 (too wide).",
+  "SHIP DECISION: neither learned model passes every rule (beat both baselines on BOTH tests, CI<0, coverage +-5 pts). Nothing ships; the product keeps its size-median method, and ridge is the strongest simple candidate.",
+  "Ablation (calib): removing people features hurts LightGBM most (log-pinball 0.633 -> 0.718); for AFT, task and people matter, time features slightly hurt.",
+  "Errors are dominated by a heavy tail: median absolute error is ~5-6 wd while MAE is 22-26 wd; JFrog and Jira repos have the worst error."
+ ],
+ "next_step": "F2 finish date: 10,000-run Monte Carlo per fix version (AFT task durations + throughput) vs MC x 9/8, then REPORT.md.",
+ "blockers": [
+  "Mendeley sanity set: Cloudflare challenge blocks scripted download."
+ ],
+ "time": "2026-12-22T05:59:31Z"
+}

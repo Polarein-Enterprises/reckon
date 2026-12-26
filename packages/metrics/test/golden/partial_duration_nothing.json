@@ -1,0 +1,80 @@
+{
+  "category": "partial_duration",
+  "description": "27.2.5: nothing usable, so no forecast.",
+  "expected": {
+    "available": false,
+    "confidence": null,
+    "coverage": "0/1",
+    "ignored": [
+      {
+        "name": "prio",
+        "reason": "out_of_range"
+      }
+    ],
+    "known": 0,
+    "missing": [
+      "log_points",
+      "has_points",
+      "prio",
+      "n_labels",
+      "n_components",
+      "log_est_h",
+      "has_est",
+      "n_deps",
+      "blocked",
+      "type_bug",
+      "type_story",
+      "type_task",
+      "type_improvement",
+      "type_feature",
+      "type_epic",
+      "type_other",
+      "title_len",
+      "log_desc_len",
+      "has_acceptance",
+      "n_comments_t0",
+      "log_wip",
+      "person_pace",
+      "person_n",
+      "team_pace",
+      "has_reviewer",
+      "assignee_is_reporter",
+      "log_wait",
+      "log_assign_lag",
+      "has_due",
+      "due_slack",
+      "thr_regime",
+      "scope_week",
+      "log_open",
+      "log_age",
+      "dow",
+      "person_type_pace",
+      "team_type_pace",
+      "team_prio_pace",
+      "person_recent_pace",
+      "person_tenure",
+      "person_idle",
+      "team_people",
+      "ws_wip",
+      "has_fixversion",
+      "month_sin",
+      "month_cos"
+    ],
+    "model": "masked_46",
+    "of": 46,
+    "p50_days": null,
+    "p85_days": null,
+    "reason": "no_usable_inputs",
+    "schema": "reckon.partial_duration_result.v1",
+    "used": []
+  },
+  "fn": "partialDuration",
+  "id": "partial_duration_nothing",
+  "input": {
+    "inputs": {
+      "prio": 9
+    },
+    "schema": "reckon.partial_duration.v1"
+  },
+  "spec_version": "2.2.1"
+}

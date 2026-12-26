@@ -266,9 +266,10 @@ describe("difficulty (MATH_SPEC 25.2-25.3)", () => {
 
 describe("Phase 2 project leads count as leads for baseline moves", () => {
   it("a lead's due-date move carries a lead role in both engine inputs", async () => {
-    const t = await f.run((tx, ctx) => createTask(tx, ctx, p1, { title: "Moved by the lead", dueDate: "2026-12-20" }), member);
-    await f.run((tx, ctx) => updateTask(tx, ctx, { taskId: t.id, dueDate: "2026-12-22", baselineReason: "Scope grew" } as never), lead);
-    await f.run((tx, ctx) => updateTask(tx, ctx, { taskId: t.id, status: "in_progress" }), member);
+    // Dated before NOW: the canonical input replays the log as of NOW, so on the real clock these would lie after it.
+    const t = await f.run((tx, ctx) => createTask(tx, ctx, p1, { title: "Moved by the lead", dueDate: "2026-12-20" }, { at: day("2026-12-14", "09:00:00") }), member);
+    await f.run((tx, ctx) => updateTask(tx, ctx, { taskId: t.id, dueDate: "2026-12-22", baselineReason: "Scope grew" } as never, { at: day("2026-12-14", "10:00:00") }), lead);
+    await f.run((tx, ctx) => updateTask(tx, ctx, { taskId: t.id, status: "in_progress" }, { at: day("2026-12-14", "11:00:00") }), member);
     const data = await f.run((tx) => loadScoreData(tx, f.workspaceId));
     const evs = engineProjects(data).eventsByProject.get(p1)!.filter((e) => e.task_id === t.id && (e.type === "due_date" || e.type === "status"));
     expect(evs.map((e) => [e.type, e.actor_role])).toEqual([["due_date", "team_lead"], ["status", "member"]]);

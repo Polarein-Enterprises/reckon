@@ -1,0 +1,124 @@
+{
+  "category": "partial_duration",
+  "description": "27.2.5 validation: each refused value is listed with its reason and counts as not known; null is 'not known' and is not listed. 6000 characters given raw instead of ln(1 + characters) is out of range. Two issue types set to 1 contradict each other, so every type is dropped. dow and has_due survive.",
+  "expected": {
+    "available": true,
+    "confidence": "very_low",
+    "coverage": "1/23",
+    "ignored": [
+      {
+        "name": "blocked",
+        "reason": "not_a_number"
+      },
+      {
+        "name": "log_desc_len",
+        "reason": "out_of_range"
+      },
+      {
+        "name": "n_labels",
+        "reason": "out_of_range"
+      },
+      {
+        "name": "prio",
+        "reason": "not_an_integer"
+      },
+      {
+        "name": "sprint",
+        "reason": "unknown_name"
+      },
+      {
+        "name": "title_len",
+        "reason": "not_a_number"
+      },
+      {
+        "name": "type_bug",
+        "reason": "type_conflict"
+      },
+      {
+        "name": "type_epic",
+        "reason": "type_conflict"
+      },
+      {
+        "name": "type_story",
+        "reason": "type_conflict"
+      }
+    ],
+    "known": 2,
+    "missing": [
+      "log_points",
+      "has_points",
+      "prio",
+      "n_labels",
+      "n_components",
+      "log_est_h",
+      "has_est",
+      "n_deps",
+      "blocked",
+      "type_bug",
+      "type_story",
+      "type_task",
+      "type_improvement",
+      "type_feature",
+      "type_epic",
+      "type_other",
+      "title_len",
+      "log_desc_len",
+      "has_acceptance",
+      "n_comments_t0",
+      "log_wip",
+      "person_pace",
+      "person_n",
+      "team_pace",
+      "has_reviewer",
+      "assignee_is_reporter",
+      "log_wait",
+      "log_assign_lag",
+      "due_slack",
+      "thr_regime",
+      "scope_week",
+      "log_open",
+      "log_age",
+      "person_type_pace",
+      "team_type_pace",
+      "team_prio_pace",
+      "person_recent_pace",
+      "person_tenure",
+      "person_idle",
+      "team_people",
+      "ws_wip",
+      "has_fixversion",
+      "month_sin",
+      "month_cos"
+    ],
+    "model": "masked_46",
+    "of": 46,
+    "p50_days": 10,
+    "p85_days": 63,
+    "reason": null,
+    "schema": "reckon.partial_duration_result.v1",
+    "used": [
+      "dow",
+      "has_due"
+    ]
+  },
+  "fn": "partialDuration",
+  "id": "partial_duration_invalid",
+  "input": {
+    "inputs": {
+      "blocked": true,
+      "dow": 2,
+      "has_due": 1,
+      "log_desc_len": 6000,
+      "log_wait": null,
+      "n_labels": -1,
+      "prio": 3.5,
+      "sprint": 4,
+      "title_len": "7",
+      "type_bug": 1,
+      "type_epic": 0,
+      "type_story": 1
+    },
+    "schema": "reckon.partial_duration.v1"
+  },
+  "spec_version": "2.2.1"
+}

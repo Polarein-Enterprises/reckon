@@ -35,7 +35,7 @@ describe("no history", () => {
     expect(r.throughput.window_days).toBe(0);
     expect(r.throughput.mean_daily_c).toBeNull();
     expect(r.forecast.primary).toBe("none");
-    expect(r.forecast.monte_carlo).toStrictEqual({ available: false, reason: "history_too_short" });
+    expect(r.forecast.monte_carlo).toStrictEqual({ available: false, reason: "too_few_tasks" });
     expect(r.health.level).toBe("unknown");
   });
 

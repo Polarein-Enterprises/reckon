@@ -46,8 +46,8 @@ export interface DifficultySuggestion {
 }
 
 export const DIFFICULTY_MODEL = "claude-sonnet-5-5";
-const REFUSAL_FALLBACK_MODEL = "claude-sonnet-5";
-const FALLBACK_BETA = "server-side-fallback-2026-07-01";
+export const REFUSAL_FALLBACK_MODEL = "claude-sonnet-5";
+export const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 /** Thinking + a ~300-token JSON answer at effort low; also the worst-case output billed by the cost guard. */
 export const MAX_OUTPUT_TOKENS = 4_000;
 export const DEFAULT_TIMEOUT_MS = 20_000;
@@ -263,7 +263,7 @@ export interface SuggestOptions {
   signal?: AbortSignal;
 }
 
-function apiKeyFromEnv(): string | undefined {
+export function apiKeyFromEnv(): string | undefined {
   try {
     return getEnv().ANTHROPIC_API_KEY;
   } catch {
@@ -321,7 +321,7 @@ async function callClaude(
   return { suggestion: fromOutput(parsed.data), costUsd: cost };
 }
 
-class FallbackError extends Error {
+export class FallbackError extends Error {
   constructor(
     message: string,
     readonly costUsd = 0,
@@ -330,7 +330,7 @@ class FallbackError extends Error {
   }
 }
 
-function describeFailure(err: unknown): string {
+export function describeFailure(err: unknown): string {
   if (err instanceof FallbackError) return err.message;
   if (err instanceof Anthropic.APIConnectionTimeoutError) return "Claude did not answer in time.";
   if (err instanceof Anthropic.APIUserAbortError) return "The request was cancelled.";

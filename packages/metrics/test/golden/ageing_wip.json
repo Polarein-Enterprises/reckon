@@ -1,6 +1,6 @@
 {
   "category": "ageing",
-  "description": "Ageing chart: M P50 = 4, P85 = 8 working days (type 1 over 10 finished tasks); 'old' (age 9) is above P85, x7 (age 7) between P50 and P85; the S task uses the workspace pool; L has fewer than 5 anywhere.",
+  "description": "Ageing chart: M P50 = 4, P85 = 8 working days (type 1 over 10 finished tasks); 'old' (age 9) is above P85, x7 (age 7) between P50 and P85; the S task uses the workspace pool; L has fewer than 5 anywhere. Correction pinned to the size-class sample; section 27 covers the learned default.",
   "expected": {
     "ageing_items": 2,
     "as_of": "2026-03-13",
@@ -84,7 +84,8 @@
         "status": "blocked",
         "task_id": "x7"
       }
-    ]
+    ],
+    "track_record": null
   },
   "fn": "ageingWip",
   "id": "ageing_wip",
@@ -116,7 +117,11 @@
           "target_date": "2026-03-27"
         },
         "schema": "reckon.project.v1",
-        "settings": {},
+        "settings": {
+          "mc": {
+            "correction": "factor"
+          }
+        },
         "status_updates": [],
         "tasks": [
           {
@@ -826,5 +831,5 @@
     ],
     "schema": "reckon.task_risk.v1"
   },
-  "spec_version": "1.5.1"
+  "spec_version": "2.2.1"
 }

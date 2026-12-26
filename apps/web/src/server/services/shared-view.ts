@@ -42,6 +42,8 @@ export interface SharedProjectView {
     p95Date: string | null;
     chanceText: string | null;
     rough: boolean;
+    /** The dates come from the trained model: they say when the work open now is finished (MATH_SPEC 28.2). */
+    trained: boolean;
   };
   daysAheadText: string | null;
   paceText: string | null;
@@ -115,6 +117,7 @@ export async function buildSharedView(tx: Tx, dto: SharedProjectDTO, res: Metric
       p95Date: header.forecast.p95Date,
       chanceText: header.forecast.chanceText,
       rough: header.forecast.rough,
+      trained: header.forecasts.monteCarlo?.model === "pace" || header.forecasts.monteCarlo?.model === "counts",
     },
     daysAheadText: header.daysAhead.text,
     paceText: header.pace.text,

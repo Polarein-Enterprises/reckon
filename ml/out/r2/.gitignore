@@ -1,0 +1,6 @@
+# Row-level / scratch outputs of round 2 (not committed):
+*.parquet
+runs.jsonl
+rest.done
+# Superseded F2 run with the team_pace leak: kept locally for audit only, never reported as a result.
+f2_r2_leaky_teampace.json

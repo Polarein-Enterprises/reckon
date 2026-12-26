@@ -5,7 +5,7 @@ import { setQueryObserver } from "../../src/db/client";
 import { withWorkspace } from "../../src/db/rls";
 import * as s from "../../src/db/schema";
 import { commitPlan } from "../../src/server/services/baselines";
-import { getCalibration, NOT_ENOUGH_HISTORY_TEXT } from "../../src/server/services/calibration";
+import { getCalibration, NOT_ENOUGH_HISTORY_TEXT, NOT_ENOUGH_HISTORY_TEXT_ML } from "../../src/server/services/calibration";
 import { getProjectMetrics, recomputeProjectInTx, snapshotRow } from "../../src/server/services/forecast";
 import { buildProjectInput, inputAsOf } from "../../src/server/services/metrics-input";
 import { contributorLoad, getActivity, getDashboard, getProjectView } from "../../src/server/services/project-view";
@@ -14,6 +14,7 @@ import { getRisks } from "../../src/server/services/risks";
 import { taskDraft } from "../../src/server/services/schemas";
 import { backfillSnapshots, datesBetween, runDailySnapshots } from "../../src/server/services/snapshots";
 import { addAssignee, addDependency, createTask, updateTask } from "../../src/server/services/tasks";
+import { updateWorkspaceSettings } from "../../src/server/services/workspace";
 import { closeDb } from "./helpers";
 import { newFixture, type Fixture } from "./svc-helpers";
 
@@ -101,7 +102,7 @@ describe("recompute and snapshots", () => {
 
     const b = await f.run((tx) => buildProjectInput(tx, main.projectId, undefined, { now: NOW }));
     const m = computeProjectMetrics(b.input);
-    const want = snapshotRow(f.workspaceId, main.projectId, m, b.hash);
+    const want = snapshotRow(f.workspaceId, main.projectId, m, b.hash, "ml");
     const [row] = await f.run((tx) =>
       tx.select().from(s.progressSnapshots).where(and(eq(s.progressSnapshots.projectId, main.projectId), eq(s.progressSnapshots.date, TODAY))),
     );
@@ -330,7 +331,9 @@ describe("calibration", () => {
   it("reports not enough history for a new workspace", async () => {
     const g = await newFixture("b4fc-cal");
     const c = await g.run((tx) => getCalibration(tx, g.workspaceId));
-    expect(c).toMatchObject({ shown: false, state: "not_enough_history", forecasts: 0, text: NOT_ENOUGH_HISTORY_TEXT });
+    expect(c).toMatchObject({ shown: false, state: "not_enough_history", forecasts: 0, text: NOT_ENOUGH_HISTORY_TEXT_ML });
+    await g.run((tx, ctx) => updateWorkspaceSettings(tx, ctx, { mlPredictions: false }));
+    expect((await g.run((tx) => getCalibration(tx, g.workspaceId))).text).toBe(NOT_ENOUGH_HISTORY_TEXT);
     expect(c.factor).toMatchObject({ value: "9/8", source: "default" });
   });
 });
