@@ -23,7 +23,6 @@ env:
   ENCRYPTION_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
   CRON_SECRET: ci-cron-secret
   NOTION_WEBHOOK_VERIFICATION_TOKEN: secret_ci_webhook_token
-  FEATURE_PHASE2: "false"
 
 jobs:
   checks:
@@ -40,7 +39,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm -r typecheck
       - run: pnpm -r lint
-      - run: pnpm -r test
+      # The database tests of the web app run in the integration job.
+      - run: pnpm -r --filter "!@reckon/web" test
+      - run: pnpm --filter @reckon/web test:unit
       - name: Metrics performance budget (500 tasks x 10,000 runs, median < 500 ms)
         run: pnpm --filter @reckon/metrics bench
         env:
